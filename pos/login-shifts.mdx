@@ -5,6 +5,15 @@ description: "Sign in as a manager, let staff clock in with a PIN, open and clos
 
 This page walks you through the daily open-to-close routine on the Horyco POS terminal: a manager signs the tablet in, staff clock in with a personal PIN, you open the cash drawer for the day with a starting float, handle cash going in and out, take an interim read whenever you want, and close the day with a counted cash reconciliation. By the end you'll know exactly which screen does what, and who can do it.
 
+<CardGroup cols={2}>
+  <Card title="Who sees which tabs?" href="/pos/roles-permissions">
+    Cashier vs manager vs kitchen — permissions on the tablet.
+  </Card>
+  <Card title="POS settings (gear icon)" href="/pos/settings-terminal">
+    Theme, language, printers, sync queue on this device.
+  </Card>
+</CardGroup>
+
 ## Who signs in, and how
 
 There are two separate sign-ins, and they do different jobs:
@@ -84,7 +93,7 @@ Before anyone can sell, the branch needs an open **payment session** — Horyco'
 
 <Steps>
   <Step title="Enter the opening float">
-    Type the cash already in the drawer at the start of the day. You can tap a quick-amount chip — **$100**, **$200**, **$300**, or **$500** — to fill it instantly.
+    Type the cash already in the drawer at the start of the day. Quick-amount chips may appear (for example 100, 200, 300, 500) — tap one to fill the field fast. Enter amounts in your branch currency if the chips don't match your market.
   </Step>
   <Step title="Add a note (optional)">
     For example, "morning drawer count" or who counted it.
@@ -102,11 +111,19 @@ No physical float to count? Tap **Skip** to open with a zero float. You can reco
 The opening float is the drawer's starting point — it is **not** counted as a sale and does **not** inflate your revenue. At close, Horyco compares your *expected* cash (float + cash sales − cash refunds − paid-out + paid-in) against the cash you actually count. See Step 5.
 </Note>
 
-Once a session is open, a small status chip appears in the POS top bar showing the session number and the time it opened (for example **#42 · 08:15**). When no session is open, the chip reads **No session**.
+Once you're clocked in, a **shift status chip** appears in the POS top bar — for example **In since 08:15 · 2h 15m**. It tracks **your personal shift**, not the branch payment session number. Tap it to **clock out**; you'll get a shift summary first.
+
+### Session actions (managers)
+
+Cash management, X report, and Z close are **not** on a visible button. **Long-press** the green shift chip while a payment session is open to open the **session actions sheet**, then choose **Cash Management**, **X Report**, or close flow.
+
+<Note>
+If no payment session is open, long-press does nothing — open the day's session first (Step 3). The PIN screen may show an amber **no payment session** banner until then.
+</Note>
 
 ## Step 4 — Cash in and out during the day (paid-in / paid-out)
 
-Money sometimes enters or leaves the drawer for reasons that aren't a sale — adding change, paying a delivery driver in cash, a petty-cash withdrawal. Record these so your end-of-day count still balances. Open the session actions sheet on the POS and choose **Cash Management** ("Paid in / paid out").
+Money sometimes enters or leaves the drawer for reasons that aren't a sale — adding change, paying a delivery driver in cash, a petty-cash withdrawal. Record these so your end-of-day count still balances. **Long-press the shift chip** to open the session actions sheet, then choose **Cash Management** ("Paid in / paid out").
 
 On the **Cash Management** screen:
 
@@ -133,7 +150,7 @@ You can only record cash movements while a session is open. If no session is ope
 
 ## Step 4½ — The X report (interim read, no close)
 
-Want a mid-shift snapshot — say, before a shift change or just to see how the day is going — without closing anything? Open the session actions sheet and choose **X Report** ("Interim cash read — no close").
+Want a mid-shift snapshot — say, before a shift change or just to see how the day is going — without closing anything? **Long-press the shift chip** → session actions → **X Report** ("Interim cash read — no close").
 
 The X report is **read-only**. It does not close the session, and you can run and print it as many times as you like. It shows, for the current open session:
 

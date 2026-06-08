@@ -22,6 +22,23 @@ Open **Dashboard → Finance** in the left-hand menu. The Finance home screen is
 A small café running one register can live almost entirely in **Payment Sessions** (open the drawer in the morning, close and count it at night) and the **Financial Overview**. The Payments, Transactions, Tips, and Reports screens become more useful as you grow or run a full-service floor with multiple staff and shifts.
 </Note>
 
+## Permission gates
+
+Finance screens check **`finance:view`** at any branch to show the menu. Individual actions need more:
+
+| Permission | Unlocks |
+| --- | --- |
+| `finance:view` | Overview, read payments/transactions lists |
+| `finance:transactions` | **Refund** on Payments (API enforced), some tax/pricing admin mutations |
+| `finance:cash` | Open/close **Payment Sessions**, cash drawer reconciliation |
+| `finance:reports` | Generate/finalize **Financial Reports** |
+
+<Warning>
+The **Refund** button appears for completed payments whenever you can open **Finance → Payments**, but the server rejects the refund unless your account has **`finance:transactions`** at a branch on that payment. The default **Manager** role often has `finance:view` only — add **`finance:transactions`** explicitly for managers who refund from the admin panel. POS-side refunds use **`orders:refund`** / **`payments:refund`** instead ([Refunds & voids](/pos/refunds-voids)).
+</Warning>
+
+There is no separate **`finance:refund`** permission in the live permission catalog — documentation and API examples may mention it as shorthand; assign **`finance:transactions`**.
+
 ## Financial Overview
 
 The overview answers "how did we do?" for any date range. Set the **start** and **end** date with the two date pickers in the top right; every number and chart updates to match. It opens showing roughly the last month.
@@ -254,6 +271,60 @@ If your numbers look off, check these two settings first. See [Settings](/admin/
 <Warning>
 **Fiscal receipts are not yet live.** Horyco prints sales and refund receipts, but it does not yet submit them to the tax authority's fiscal system (Soliq / OFD) — that real fiscal integration is coming soon and is pending credentials. Until it's switched on, receipts are marked as not-a-fiscal-document and you should keep using your registered fiscal device for official fiscal receipts.
 </Warning>
+
+## Who does what (POV)
+
+### Owner
+
+- Reviews **Financial Overview** weekly; finalizes **Reports** after all drawers closed
+- Ensures managers have **`finance:transactions`** if they admin-refund
+- Configures tax and service charges in [Settings](/admin/settings) before trusting margin KPIs
+
+### Manager
+
+- Opens/closes **Payment Sessions** when POS isn't used (`finance:cash`)
+- Issues **Refunds** from Payments after guest disputes — documents reason field
+- Runs **Distribute Tips** on weekly schedule for pooled houses
+
+### Bookkeeper
+
+- **Transactions → Export CSV** for the date range handed by owner
+- Ignores **Net Profit** on overview until true cost P&L ships — uses revenue and refund totals only
+
+## Scenarios
+
+### Scenario A — End-of-day cash reconciliation
+
+1. **Finance → Payment Sessions** → **Close** on active session
+2. Count drawer → enter **Actual cash** → read **Discrepancy**
+3. Add **Notes** if short due to change charity → confirm
+4. Repeat for each register; check **Closed Sessions** table for patterns
+
+### Scenario B — Wrong card charge admin refund
+
+1. **Finance → Payments** → filter date/method → find payment
+2. **Refund** → **Full** → reason "Duplicate charge" → confirm
+3. Verify **Transactions** ledger shows refund; cash drawer expectation updates if cash payment
+
+### Scenario C — Manager refund blocked (403)
+
+1. Open [Staff](/admin/staff) → edit manager → add **`finance:transactions`**
+2. Retry refund — if still blocked, confirm payment branch matches permission branch
+
+### Scenario D — Month-end PDF for accountant
+
+1. **Finance → Reports → Generate** → **Monthly** → branch **All**
+2. After drawers closed and refunds entered → **Finalize** → **PDF**
+
+## Edge cases
+
+| Situation | Behavior |
+| --- | --- |
+| Partial refund | Payment may show Refunded when fully reversed |
+| Expenses on overview | Refunds only — not food/labor/rent |
+| Tips screen | Requires branch selected before history loads |
+| Session opened on POS | Same session visible in admin — either surface can close |
+| Fiscal receipts | Non-fiscal watermark until integration live |
 
 ## Related pages
 

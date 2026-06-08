@@ -1,9 +1,26 @@
 ---
 title: "Troubleshooting"
-description: "Fast, plain-language fixes for the problems most likely to slow down a shift on Horyco: a printer that won't print, PIN and login trouble, a payment that won't go through, kitchen tickets not arriving, the tablet offline or stuck syncing, and a cash drawer that won't open."
+description: "Fast, plain-language fixes for the problems most likely to slow down a shift on Horyco: printers, AirPrint, refunds, stale menu, KDS, PIN and login, payments, offline sync, and cash drawer."
 ---
 
-This page gives you a quick fix for the six issues most likely to interrupt service on the Horyco POS — printing, signing in, taking payment, the kitchen display, going offline, and the cash drawer. Each section starts with the single most common cause, so try the fixes in the order they're listed and you'll usually be back up in under a minute.
+By the end of this page you'll have a step-by-step fix for the problems most likely to slow down a shift — printers, refunds, login, payments, offline sync, and the cash drawer.
+
+Each section starts with the single most common cause.
+
+<CardGroup cols={2}>
+  <Card title="FAQ" href="/help/faq">
+    Short answers — onboarding, billing, devices.
+  </Card>
+  <Card title="Onboarding pitfalls" href="/getting-started/create-account#common-onboarding-pitfalls">
+    Payment step, staff invites, countries.
+  </Card>
+  <Card title="What's not live yet" href="/help/known-limitations">
+    Fiscal, station routing, barcode, KDS caveats.
+  </Card>
+  <Card title="Contact support" href="/help/contact-support">
+    When to escalate and what to send.
+  </Card>
+</CardGroup>
 
 <Tip>
 The fastest universal first step for anything connection-related: look at the small status chip in the top bar of the POS. A green dot reads **Online**, a yellow dot reads **Syncing**, and a red dot reads **Offline** or **Sync Error**. It tells you in one glance whether the tablet can reach the internet — which rules half of these problems in or out immediately.
@@ -51,6 +68,65 @@ That points at the tablet's network rather than any one printer. Check the table
 </AccordionGroup>
 
 For full setup, pairing, and roles, see [Printers](/hardware/printers).
+
+## AirPrint and IPP printers
+
+Some printers advertise **AirPrint** or **IPP** and show up in **Scan for printers** — but never produce a receipt during service.
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| Test print "succeeds" in UI, **no paper** | Consumer AirPrint printer expecting PDF, not ESC/POS raster | Replace with a **thermal ESC/POS** printer on LAN/USB |
+| Receipt jobs disappear with no error | Silent failure — queue clears without confirmation | Don't use AirPrint for production; see [Printers](/hardware/printers#airprint-and-ipp-silent-failures) |
+| **Sent — could not confirm print** banner | Printer doesn't report job status back | Glance at printer; reprint from Check history if needed |
+
+<Warning>
+Treat AirPrint discovery as a **false positive** until a live sale prints correctly. Horyco may show green status while jobs fail silently on unsupported hardware.
+</Warning>
+
+## Refunds and voids failing {#refunds-and-voids}
+
+Refunds are high-stress — a guest is waiting and the button didn't work. Use the **right screen** first.
+
+### Void vs refund
+
+| | **Void** | **Refund** |
+| --- | --- | --- |
+| **When** | Same day, payment just taken | After completion or next day |
+| **Where (POS)** | Payment screen or **Orders → Paid** | **Orders → Paid** only |
+| **PIN** | Post-sale void needs manager PIN | Manager PIN |
+| **Drawer** | Cash returns to guest | Take cash from drawer |
+
+### Use the right screen
+
+| Goal | Use this | Avoid this |
+| --- | --- | --- |
+| Refund completed sale | **Orders → Paid** → Refund | **Check history** (fails often) |
+| Reprint only | **Check history** | — |
+| Void before guest leaves | **Payment screen** | Post-sale void |
+| Cancel before kitchen | **Admin → Orders** | POS (no cancel UI) |
+| POS path failed | **Finance → Payments** | — |
+
+<Steps>
+<Step title="Confirm permission and PIN">
+Refund needs `orders:refund` and a **manager PIN**. Void needs `orders:void`. PIN expired (30-day rotation)? Reset in **Staff**.
+</Step>
+<Step title="Use Orders → Paid, not Check history">
+**Known issue:** Check history passes the wrong internal ID. Find the same order number under **Orders → Paid**.
+</Step>
+<Step title="Check network">
+Refunds need server confirmation. Wait for green **Online** chip if offline.
+</Step>
+<Step title="Partially paid / split stuck">
+Order in **New** with **partially paid**, no **Charge** button — split may have timed out (~15 min). Complete on the same terminal, or manager voids partial payments in **Admin → Finance**.
+</Step>
+<Step title="Void greyed out">
+Order already completed → use **refund**. Payment from another terminal → find on that device or use admin.
+</Step>
+</Steps>
+
+Cash refunds **reduce** expected drawer total — note large refunds on **Cash Management** paid-out if you need an audit trail.
+
+Full walkthrough: [Refunds & voids](/pos/refunds-voids) · [Orders & receipts](/pos/orders-and-receipts).
 
 ## Can't log in / PIN issues
 
@@ -121,6 +197,26 @@ Horyco records card and EPS payments as cashier-entered details — the cashier 
 
 For the full payment walkthrough, see [Taking payments](/pos/payments). For working through outages, see [Working offline](/pos/offline).
 
+## Stale menu — can't charge after long offline
+
+If the register was offline for **about a day or more**, Horyco may **block Charge** even though cash and clock-in look fine. This prevents selling items at outdated prices or from a menu that changed while you were disconnected.
+
+<Steps>
+<Step title="Confirm internet is back">
+Status chip should read **Online** or **Syncing**, not **Offline**.
+</Step>
+<Step title="Run Full refresh">
+Open **Settings → General → Run full refresh**. Wait for the panel to close — menu, tables, and session reload from the server.
+</Step>
+<Step title="Retry the sale">
+Build the order again if items looked wrong, then **Charge**.
+</Step>
+</Steps>
+
+<Note>
+This is intentional — not a bug. Don't plan multi-day fully offline operation. See [Working offline](/pos/offline) and [Network checklist](/hardware/network-checklist).
+</Note>
+
 ## Kitchen not receiving orders
 
 Horyco sends new tickets to the Kitchen Display live over a constant connection. When that live link drops, the kitchen screen tells you so with a thin colored banner across the top — and it keeps working by quietly checking for new tickets on a timer instead.
@@ -152,7 +248,21 @@ When the kitchen screen reconnects after a drop, it catches up — tickets that 
 **Routing tickets to multiple kitchen stations is coming soon.** Today every kitchen ticket goes to one Kitchen Display / Kitchen printer for the branch. Splitting a ticket so the grill, fryer, and bar each get only their own items is **not yet available**. If you run separate stations, route everything to one screen for now.
 </Warning>
 
-For the kitchen workflow, see [Kitchen display & tickets](/pos/kitchen-kds) and the hardware setup in [Kitchen display (KDS)](/hardware/kitchen-display).
+For the kitchen workflow, see [Kitchen display & tickets](/pos/kitchen-kds) and the hardware setup in [Kitchen display (KDS)](/pos/kitchen-kds#set-up-a-kitchen-device).
+
+### KDS-specific issues
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| Can't find Kitchen screen | Tap **Kitchen** in POS top nav on dedicated tablet | See [Set up a kitchen device](/pos/kitchen-kds#set-up-a-kitchen-device) |
+| Board empty but printer works | Digital KDS sync path immature | Use **kitchen printer** as primary; treat KDS as secondary |
+| Ticket shows order number but **no line items** | Known KDS contract gap on some paths | Fire via printer; verify after app update |
+| Station chips do nothing | Filters not wired yet | Work **All** board only |
+| Can't find how to open KDS | No nav entry | Manager sign-in → open kitchen route; leave device there |
+
+<Warning>
+**Recommend kitchen printer over KDS alone** until your rollout confirms digital tickets are reliable end-to-end. See [Known limitations](/help/known-limitations).
+</Warning>
 
 ## App offline / not syncing
 
@@ -191,7 +301,11 @@ For the complete offline story, including multi-device sync, see [Working offlin
 
 ## Cash drawer won't open
 
-The single most important fact: in Horyco the cash drawer plugs into your **receipt printer**, not the tablet. When a cash payment is recorded, Horyco sends an "open" pulse to the **Receipt** printer, and the drawer pops. So a drawer that won't open is almost always a printer problem.
+The cash drawer plugs into your **receipt printer**, not the tablet. On a cash sale, the drawer should pop when the receipt prints — either from an **app drawer kick** (when enabled for your branch) or from **printer firmware** that kicks on cut. If nothing happens, work through this list.
+
+<Warning>
+**App-triggered drawer kick may not fire on all builds today.** Some venues rely entirely on the printer's built-in kick-on-cut. If the drawer never opens but receipts print, open manually with the key or confirm your printer model supports drawer kick. See [Known limitations](/help/known-limitations).
+</Warning>
 
 Run through these in order — the first cause is by far the most common.
 
@@ -205,51 +319,46 @@ A drawer turned to the locked position with its physical key ignores the printer
 <Step title="Is the Receipt printer online?">
 Open **Settings → Printers** and check the status dot, or send a test print. If the printer can't be reached, it can't relay the drawer pulse either. Fix the printer first (see the printer section above).
 </Step>
-<Step title="Is the cash drawer enabled for your branch?">
-If everything above checks out, the branch setting that turns on automatic opening may be off. This is set up by the Horyco team for your branch — contact support to enable it.
+<Step title="Does a test receipt trigger the drawer?">
+If test print works but cash sales don't open the drawer, branch **cash drawer enable** or app kick may be off — contact [support](/help/contact-support).
 </Step>
 </Steps>
 
 | Situation | Does the drawer open? |
 | --- | --- |
-| Customer pays with **cash** | Yes — automatically, the moment the cash is recorded. |
-| Customer pays by **card** or **online** | No — there's no cash to handle, so it stays shut (this is intentional). |
-| **Split** payment, part cash | Yes — it opens for the cash portion. |
-| **No Receipt printer** assigned, or cable unplugged | No — nothing happens, and no error is shown. |
-| Cash drawer **not enabled** for the branch | No — nothing happens, and no error is shown. |
+| Customer pays with **cash** | Should — on receipt print / kick |
+| Customer pays by **card** or **online** | No — intentional |
+| **Split** payment, part cash | Should — for cash portion |
+| **No Receipt printer** assigned, or cable unplugged | No — silent failure |
+| App kick not wired / branch not enabled | No — open manually |
 
 <Warning>
-**No in-app "open drawer" button, and no self-service toggle yet.** Horyco opens the drawer only on a recorded cash payment — there's no button to pop it between sales (use the physical key for that), and there's not yet an in-app switch to enable or disable automatic opening yourself. Enabling the drawer for a branch is done with Horyco support today. Both are noted as **coming soon**.
+**No in-app "open drawer" button yet.** Use the physical key between sales. Self-service enable toggle is **coming soon**.
 </Warning>
 
-For wiring and setup, see [Cash drawer](/hardware/cash-drawer).
+For wiring and setup, see [Cash drawer](/hardware/printers#cash-drawer).
 
 ## Still stuck?
 
-If you've worked through the relevant section and the problem persists, gather a few quick details before contacting support — they make a fix far faster:
-
-- Which screen you were on and exactly what you tapped.
-- What the **status chip** in the top bar said (Online / Syncing / Offline / Sync Error).
-- For printer or drawer issues, whether a **test print** worked from **Settings → Printers**.
-- For a kitchen issue, the **banner text** on the Kitchen Display.
+If you've worked through the relevant section and the problem persists, gather a few quick details before [contacting support](/help/contact-support) — they make a fix far faster:
 
 <CardGroup cols={2}>
+<Card title="Contact support" href="/help/contact-support">
+What to send and how to reach us.
+</Card>
+<Card title="Refunds & voids" href="/help/troubleshooting#refunds-and-voids">
+Failed refunds and stuck splits.
+</Card>
 <Card title="Working offline" href="/pos/offline">
 What keeps working with no internet, and how the queue catches up.
 </Card>
 <Card title="Login, PINs & shifts" href="/pos/login-shifts">
 Signing in, opening the day's session, and clock-in.
 </Card>
-<Card title="Taking payments" href="/pos/payments">
-Cash, card, and EPS — and which need a connection.
-</Card>
 <Card title="Printers" href="/hardware/printers">
-Pairing printers, roles, and test prints.
+Pairing printers, roles, AirPrint caveats, test prints.
 </Card>
-<Card title="Cash drawer" href="/hardware/cash-drawer">
-How the drawer wires through the receipt printer.
-</Card>
-<Card title="Kitchen display & tickets" href="/pos/kitchen-kds">
-Sending and managing kitchen tickets.
+<Card title="Network checklist" href="/hardware/network-checklist">
+Wi-Fi and router setup for POS and kitchen.
 </Card>
 </CardGroup>

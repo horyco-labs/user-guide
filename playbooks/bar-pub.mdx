@@ -1,0 +1,489 @@
+---
+title: "Bar & pub setup"
+description: "An opinionated, end-to-end playbook for opening a bar or pub on Horyco — the bar menu template (cocktails, beer, wine, spirits, snacks), optional tabs and table service, late-night hours, tips and service charges, loyalty for regulars, and a two-printer hardware layout with food-only kitchen tickets."
+---
+
+By the end of this playbook your bar will be ready for a real Friday night: a drinks-first menu seeded from the **Bar** template, a till at the bar that takes cash, card, and EPS, optional open tabs on a simple floor plan, tips and service charges on the checks that need them, a loyalty hook for regulars, and a kitchen printer that fires **food only** while drinks stay at the bar. It's written for a single-site bar or pub — not a nightclub with five stations or a full dining room.
+
+<Note>
+This is a curated path, not a feature tour. Each linked page has the full detail — here we tell you **what to set up, in what order, and what to ignore**. If you only have an hour, do Steps 1 through 6 and ring a test round; come back for loyalty, tabs, and tip pooling before your first busy weekend.
+</Note>
+
+## How Horyco is split (read this first)
+
+Horyco is two apps that share one account:
+
+- The **Admin dashboard** — opens in a web browser on your laptop. This is where you build the menu, set tax and service charges, configure loyalty, and read reports. Nothing to install.
+- The **POS app** — the till on the bar device. This is where bartenders ring drinks, open tabs, and take payment. You set printers up here.
+
+You set things up once in the dashboard, sign in to the POS, and the POS pulls everything down automatically. New to both? Start with [What is Horyco](/getting-started/overview).
+
+## Who this is for
+
+A bar or pub is **drinks-first**: most revenue is cocktails, beer, wine, and spirits made at the bar, with snacks or a small food menu that may need a kitchen ticket. That's different from a counter café (pay up front, one printer does everything) and from a full-service restaurant (courses, a big kitchen display, recipes for every dish).
+
+| You run… | Lean toward |
+| --- | --- |
+| **Bar counter only** — guests order and pay at the bar | Counter **Takeaway** orders, [Recipe 2](/hardware/configurations#recipe-2-cashier-up-front-one-kitchen-printer-in-the-back) with kitchen printer for food only |
+| **Tables and tabs** — guests sit, run a tab, pay later | **Dine-in** + a small floor plan (Step 3) |
+| **Both** — counter for walk-ins, tables for groups | Enable dine-in and takeaway; train staff on when to open a table vs ring a quick counter sale |
+
+<Tip>
+**Café shortcut.** A coffee bar with no alcohol and no kitchen can follow the [Coffee shop playbook](/playbooks/coffee-shop) instead — one device, one printer, stamp card. Come back here when you add a real drinks list and bar tabs.
+</Tip>
+
+## The bar setup order
+
+<Steps>
+  <Step title="Enable the right modules (dashboard)">
+    Dine-in, CRM, loyalty, and financial reports — skip inventory unless you cost pours.
+  </Step>
+  <Step title="Build the drinks menu (dashboard)">
+    Use the Bar template, then tune cocktails, beer, wine, spirits, and snacks.
+  </Step>
+  <Step title="Floor plan — optional (dashboard)">
+    Halls and tables only if you run tabs; counter-only bars skip this.
+  </Step>
+  <Step title="Tax, service charges, and tips (dashboard)">
+    Rates that land on every check; train staff on the tip dialog.
+  </Step>
+  <Step title="Staff roles and PINs (dashboard, then POS)">
+    Bartender vs bar manager permissions before anyone touches the till.
+  </Step>
+  <Step title="Hardware — Recipe 2 (POS)">
+    Receipt printer at the bar; kitchen printer in the back for food only.
+  </Step>
+  <Step title="Loyalty for regulars (dashboard)">
+    Points or a stamp card — one simple program is enough.
+  </Step>
+  <Step title="Late hours and operating times (dashboard)">
+    Set when the branch is "open" so reports and sessions make sense.
+  </Step>
+  <Step title="Day-one test">
+    One counter round, one tab with food, payment, and Z report.
+  </Step>
+</Steps>
+
+---
+
+## Step 1 — Modules to enable
+
+Open **Dashboard → Settings → Modules** and switch on what a drinks-led venue actually uses. You can always add more later.
+
+| Module | Bar / pub | Why |
+| --- | --- | --- |
+| **Dine-in / tables** | ✅ if you run tabs | Unlocks the **Tables** tab, table sessions, and dine-in service charges |
+| **Takeaway** | ✅ always | Counter orders — most walk-up drink sales |
+| **Delivery** | Optional | Only if you deliver bottles or party packs |
+| **CRM / Customers** | ✅ | Guest profiles, tags, and order history for regulars |
+| **Loyalty** | ✅ | Points, stamp cards, promo codes — high value for repeat drinkers |
+| **Staff management** | ✅ | Roles, PINs, labor tracking |
+| **Financial reports** | ✅ | Revenue, payment sessions, tip pooling |
+| **Inventory** | Optional | Useful if you cost cocktails by pour; skip for launch if food is outsourced snacks |
+
+Also check **Settings → Order types** for your branch: turn **Dine-in** on for tabs, **Takeaway** on for the counter. See [Settings](/admin/settings) for the full module and order-type screens.
+
+---
+
+## Step 2 — Build a bar menu
+
+When you registered with business type **Bar**, Horyco seeded a **Bar template** — starter categories and sample products you can rename, reprice, or delete. Open **Dashboard → Menu** and work through the template rather than starting from zero. Full reference: [Menu & catalog](/admin/menu).
+
+### 2a. Categories that match how guests order
+
+Most bars need four to six top-level categories:
+
+| Category | Holds |
+| --- | --- |
+| **Cocktails** | Signature serves, classics, house specials |
+| **Beer** | Draft (by glass/pint), bottles, cans |
+| **Wine** | By glass and bottle |
+| **Spirits** | Shots, doubles, premium pours |
+| **Soft drinks & mixers** | Juice, soda, water, energy |
+| **Snacks & food** | Fries, wings, burgers, sharing plates — anything that needs the kitchen |
+
+Leave **Active** on for sections you sell tonight. Hide categories you aren't ready for rather than deleting them — you can turn them back on when the list is ready.
+
+<Tip>
+Already have a printed drinks list or chalkboard menu? On **Products**, tap the sparkle **AI import** button, upload up to four clear photos, and Horyco drafts items for you. **Always** check prices and categories before saving — spirits and wine especially need manual review.
+</Tip>
+
+### 2b. Products — drinks vs kitchen food
+
+Go to **Dashboard → Menu → Products** and add or edit each item with a **name**, **category**, and **price**.
+
+| Item type | Kitchen ticket? | Notes |
+| --- | --- | --- |
+| **Cocktails, beer, wine, spirits** | **No** — made at the bar | Ring on the POS; bartender makes the drink; no **Send to Kitchen** |
+| **Snacks and hot food** | **Yes** | Tap **Send to Kitchen** (or **Fire course N** on a table) so the slip prints in the back |
+
+Mark **allergens** on food items so they print on the kitchen ticket — see [Allergens on the POS](/pos/allergens). Drinks rarely need allergen flags unless you serve milk-heavy cocktails or nut liqueurs.
+
+### 2c. Modifiers and additions — the bar way
+
+Use **modifiers** for choices a guest must make; use **additions** for optional upsells.
+
+| | Use **modifiers** for… | Use **additions** for… |
+| --- | --- | --- |
+| What it is | A required or standard choice about the drink | An optional extra you charge for |
+| Bar examples | **Size** (Single / Double), **Beer size** (Half / Pint), **Wine pour** (Glass / Bottle), **Ice** (Regular / No ice), **Spirit mixer** (Soda / Tonic / Neat) | Extra shot, premium tonic, lime wedge, side of nuts |
+| The question | "How do they want it?" | "Anything else?" |
+
+**Example — "Choose a pour" modifier group**
+
+1. Go to **Dashboard → Menu → Modifiers → Create**.
+2. Name it **Choose a pour**.
+3. Mark it **Required**, min **1**, max **1**.
+4. Add options with prices that **add** to the base:
+
+| Option | Price added |
+| --- | --- |
+| Single | 0 |
+| Double | e.g. +15 000 |
+
+Attach the group to spirits and standard cocktails. Reuse the same modifier on every product it applies to — change it once, every drink updates.
+
+**Beer and wine shortcuts**
+
+- **Draft beer** — one product per beer with a **Pint / Half** modifier, or separate products if your menu is simpler.
+- **Wine by the glass** — one product per wine; add a **Bottle** product (or modifier) if you sell both.
+- **Cocktails** — base product + optional **Ice** modifier + **Additions** for extra shot or premium mixer.
+
+<Tip>
+Happy hour or late-night pricing? Use **promo codes** or a second product name ("Gin Tonic — HH") until scheduled pricing is broader — see [Customers & loyalty](/admin/customers-loyalty). Don't duplicate your whole menu; change a handful of bestsellers.
+</Tip>
+
+**Skip for now:** combos (meal-deal bundles) and branch overrides (per-location pricing). A single-site bar doesn't need either.
+
+---
+
+## Step 3 — Floor plan (optional)
+
+**Counter-only bar?** Skip this step entirely. Ring every order as **Takeaway** at the till and take payment when the guest is ready.
+
+**Tabs and table service?** You need a light floor plan so staff can open a session, add rounds, and **Charge table** at the end.
+
+### Set operating context
+
+Open **Dashboard → Branches**, confirm your branch details, and under **Settings → Order types** ensure **Dine-in** is on. Set **Operating hours** under **Settings → Operating hours** — important for late openings (Step 8).
+
+### Build halls and tables
+
+A **hall** is a seating area — **Main Bar**, **Lounge**, **Patio**, **Beer garden**. Open **Dashboard → Halls** and add one hall per area guests actually sit in.
+
+<Steps>
+  <Step title="Create a hall">
+    **Dashboard → Halls → Create** — name, description, floor, and capacity.
+  </Step>
+  <Step title="Add tables on the floor plan">
+    Open the hall's **Floor plan**, add tables with numbers and seat counts, drag them to match the room.
+  </Step>
+  <Step title="Optional QR codes">
+    **Generate QR** on the floor plan downloads printable table cards if you want guests to scan later — table ordering from QR is not a separate flow today; QRs are mainly for labeling.
+  </Step>
+</Steps>
+
+Full walkthrough: [Branches](/admin/branches) and [Taking orders — Seat guests at a table](/pos/taking-orders#seat-guests-at-a-table).
+
+<Note>
+**Table reservations are coming soon.** You can filter tables by **Reserved** status, but Horyco does not yet book guests in advance. Run a waitlist on paper or your existing tool until reservations ship. See [Known limitations](/help/known-limitations).
+</Note>
+
+---
+
+## Step 4 — Tax, service charges, and tips
+
+Set these once in the dashboard; they flow into every POS check and receipt.
+
+### Tax
+
+Open **Dashboard → Settings → Tax** and add your rate. Choose **inclusive** if menu prices are what guests pay; **exclusive** if tax is added at the till. See [Settings → Tax](/admin/settings).
+
+<Warning>
+**Fiscal receipts are not live yet.** Horyco prints itemised receipts today, but official fiscal submission (Soliq/OFD) is pending credentials. Printed receipts carry a **NOT A FISCAL RECEIPT** marker until fiscal is switched on. Keep your existing fiscal process for legally required documents. Detail: [Receipts & fiscal](/pos/receipts-fiscal).
+</Warning>
+
+### Service charges
+
+Open **Dashboard → Settings → Service charges** for automatic fees on checks.
+
+| Charge | Typical bar setup |
+| --- | --- |
+| **Service charge / auto-gratuity** | **Percentage**, **dine-in only** — common for table tabs on busy nights |
+| **Delivery fee** | Only if you deliver |
+
+Counter drink sales usually have **no** service charge. Table tabs often do — set **Applies to: Dine-in only** so walk-up **Takeaway** orders stay clean.
+
+### Tips
+
+Tips are added on the POS at payment time — tap the **Tip** (piggy-bank) icon, pick a preset (**5% / 10% / 15% / 20%**) or **Custom**, then **Save**. The tip is collected with the payment and prints on the receipt.
+
+At close, pool and split tips in **Dashboard → Finance → Tips** by branch and date range. See [Finance](/admin/finance) and [Taking payments — Tips](/pos/payments#tips).
+
+<Tip>
+A counter-heavy bar can leave tips at **None** on quick sales and only prompt on table closes — train bartenders when to offer the tip dialog so it doesn't slow down two-drink counter runs.
+</Tip>
+
+---
+
+## Step 5 — Staff roles and PINs
+
+Decide who can void, discount, and open the drawer before Friday rush.
+
+| Role | Typical bar permissions |
+| --- | --- |
+| **Bar manager** | Full POS, voids/refunds (with audit), discounts, open/close payment session, view reports |
+| **Bartender / Cashier** | Ring orders, take payments, attach customers, send food to kitchen — **no** open-item or large discounts unless you allow it |
+| **Owner** | Dashboard access, menu edits, loyalty setup, finance |
+
+<Steps>
+  <Step title="Review roles">
+    **Dashboard → Staff → Roles** — edit starter templates or add **Bartender** and **Bar Manager**.
+  </Step>
+  <Step title="Add staff">
+    **Dashboard → Staff** — assign roles and branch.
+  </Step>
+  <Step title="Set PINs">
+    Each bartender gets a short PIN for POS login — see [Login, PINs & shifts](/pos/login-shifts).
+  </Step>
+</Steps>
+
+<Note>
+Voiding a fired kitchen item or issuing a refund needs a **manager PIN** and a reason. Give void/refund permissions only to bar managers. See [Refunds & voids](/pos/refunds-voids).
+</Note>
+
+<Note>
+**Staff invite email/SMS is not automatic yet.** Relay temporary passwords manually until invites ship. See [Onboarding FAQ](/getting-started/create-account#common-onboarding-pitfalls).
+</Note>
+
+---
+
+## Step 6 — Hardware: Recipe 2 (bar + kitchen printer)
+
+Bars fit **[Recipe 2 — Cashier up front, one kitchen printer in the back](/hardware/configurations#recipe-2-cashier-up-front-one-kitchen-printer-in-the-back)**:
+
+| Device | Role | What prints |
+| --- | --- | --- |
+| **Register at the bar** | Order entry and payment | — |
+| **Receipt printer (bar)** | **Receipt** only | Customer receipt at checkout |
+| **Kitchen printer (back)** | **Kitchen** only | Food tickets when staff tap **Send to Kitchen** |
+
+Drinks are made at the bar — they **do not** need a kitchen ticket. Only ring food and tap **Send to Kitchen** when the kitchen should start.
+
+### Set it up on the POS
+
+<Steps>
+  <Step title="Install the POS">
+    [Install & set up the POS app](/getting-started/pos-setup) on the bar device. Windows is the most reliable build at launch.
+  </Step>
+  <Step title="Add both printers">
+    **Settings → Printers → Scan for printers** — add the bar receipt printer and the kitchen printer (USB or same Wi-Fi network).
+  </Step>
+  <Step title="Assign roles">
+    Bar printer: **Receipt** on, **Kitchen** off. Kitchen printer: **Kitchen** on, **Receipt** off. Confirm in **Active assignments**.
+  </Step>
+  <Step title="Test both">
+    Test-print each printer before service.
+  </Step>
+</Steps>
+
+Full detail: [Printers](/hardware/printers) and [Configuration recipes](/hardware/configurations).
+
+### Cash drawer (optional)
+
+Plug the drawer into the **receipt printer** at the bar. Horyco signals open on cash payment if the printer firmware supports kick — some setups need a manual open. See [Cash drawer](/hardware/printers#cash-drawer) and [Known limitations](/help/known-limitations).
+
+### Kitchen display (optional)
+
+A **Kitchen Display (KDS)** works for a busy snack kitchen, but a **printed kitchen slip is the more reliable primary** today. You can run both. Drinks still never go to the KDS unless you fire them with food — see the workflow notes below.
+
+<Warning>
+**Multi-station routing is not available yet.** Horyco cannot send cocktails to a bar printer and wings to a grill printer on the same order automatically. Every **Send to Kitchen** action prints **one ticket to the single Kitchen printer** with every item on that fire (whole order for takeaway, or the course you fire for dine-in). **There is no separate bar-station printer role.** Plan around one kitchen lane for food. Station filter chips on the KDS (Bar, Grill, etc.) are manual views only — they do not route items. See [Known limitations — Multi-station routing](/help/known-limitations#kitchen--printing).
+</Warning>
+
+### The honest food-vs-drinks workflow
+
+| Scenario | What to do |
+| --- | --- |
+| **Counter — drinks only** | Ring items, **Charge** — never tap **Send to Kitchen** |
+| **Counter — drinks + food** | Ring everything, tap **Send to Kitchen** once for food. The kitchen ticket lists **all items on that fire** including drinks unless you split workflow (see tip) |
+| **Table tab — rounds of drinks** | Add drinks to the tab; bartender makes them at the bar — **no kitchen send** |
+| **Table tab — food order** | Put food on **course 1**, leave drinks unfired, tap **Fire course 1** so only food hits the kitchen printer |
+
+<Tip>
+On busy counter orders with mixed drinks and food, some bars ring **two orders**: one Takeaway for drinks (pay now or hold), one for food sent to kitchen — then combine payment mentally or charge food when ready. It's a workaround until per-item routing exists.
+</Tip>
+
+---
+
+## Step 7 — Loyalty for regulars
+
+Regulars are the lifeblood of a local pub. Keep the program simple at launch.
+
+| Program | Best for | Setup |
+| --- | --- | --- |
+| **Points** | "Spend X, earn Y" — flexible for any drink | **Dashboard → Customers → Loyalty** |
+| **Stamp card** | "Buy 9 pints, get the 10th free" | **Dashboard → Customers → Stamp cards** |
+| **Promo codes** | Opening week, happy hour, event nights | Loyalty area — single-use or multi-use codes |
+
+<Steps>
+  <Step title="Pick one primary program">
+    Points **or** stamp card — not both competing on the same guest at first.
+  </Step>
+  <Step title="Attach customers at the till">
+    On the POS **Customers** tab, find or attach the guest before **Charge** so the visit counts.
+  </Step>
+  <Step title="Tag VIPs in admin">
+    Create a **Regular** or **VIP** tag under **Customers → Tags** for staff context.
+  </Step>
+</Steps>
+
+Full guide: [Customers & loyalty](/admin/customers-loyalty) and [Customers on the POS](/pos/customers-loyalty).
+
+<Note>
+Loyalty redemption needs the **orders:discount** permission. Bartenders without it must ask a manager to apply rewards — adjust the Bartender role if you want self-serve redemption.
+</Note>
+
+---
+
+## Step 8 — Late hours and operating times
+
+Bars often open past midnight. Set **Dashboard → Settings → Operating hours** (per branch) so your configured open/close times match reality — reports, session habits, and staff expectations align to your actual trading day.
+
+| Setting | Why it matters |
+| --- | --- |
+| **Branch hours** | Defines when you're "open" in admin context |
+| **Payment session** | Manager opens the drawer with a float at start of trade; **Z report** at close — see [Login, PINs & shifts](/pos/login-shifts) |
+| **Hourly revenue** | **Dashboard → Finance** rush chart — use it to staff Friday–Saturday peaks |
+
+<Warning>
+**Shift scheduling in admin is coming soon.** Plan rotas outside Horyco for now. PINs, clock-in, and labor dashboard work today.
+</Warning>
+
+---
+
+## Step 9 — Day-one test
+
+Walk these three scenarios before you open to the public. Fix anything broken in the dashboard — not mid-rush on a live guest.
+
+<Steps>
+  <Step title="Manager opens the day">
+    Sign in on the POS, open a **payment session** with the float, confirm both printers test OK.
+  </Step>
+  <Step title="Counter round (drinks only)">
+    **Takeaway** order: two beers and a gin tonic. **Charge**, pay **Cash** with quick-cash chips, add a **10% tip**, print receipt. Confirm **no** kitchen ticket printed.
+  </Step>
+  <Step title="Counter round with food">
+    Add wings and fries. Tap **Send to Kitchen** — confirm ticket on the **kitchen printer only**. Pay by **Card** or **EPS** (Click/Payme) if integrations are live — see payment section below.
+  </Step>
+  <Step title="Table tab (if you use tables)">
+    **Tables** → open **Table 4** → **Start & new order**. Add a round of drinks (no kitchen send), then food on course 1 → **Fire course 1**. **Charge table**, split by **Amount** if two guests pay separately, confirm **service charge** and **tip** on the receipt.
+  </Step>
+  <Step title="Loyalty touch">
+    Attach a test customer, complete an order, confirm points or a stamp applied in admin.
+  </Step>
+  <Step title="Close">
+    Run **Z report** (long-press the green shift chip on POS) and reconcile **Finance → Payment Sessions**.
+  </Step>
+</Steps>
+
+If totals look wrong, recheck Step 4 — tax inclusive/exclusive and service charge **Applies to** settings.
+
+---
+
+## Payment methods
+
+Horyco records payments on the POS; integrated card terminals are **not** plugged in directly — staff select the method and enter references where needed.
+
+| Method | When to use | Notes |
+| --- | --- | --- |
+| **Cash** | Walk-ups, tips in cash | Quick-cash chips, automatic change, drawer kick via receipt printer |
+| **Card** | Tab settle, counter card | Cashier-entered — pick card type, enter approval reference |
+| **EPS** (Click, Payme, Uzcard, Humo) | Local wallets and networks | Requires online payments enabled; guest pays in their app, you enter Transaction ID |
+| **Split** | Groups on one tab | **Amount**, **Item**, or **Person** mode — 15-minute window; see [Payments](/pos/payments) |
+
+Configure Payme/Click under **Settings → Integrations** after onboarding — don't rely on the onboarding payment step alone. See [Onboarding FAQ](/getting-started/create-account#common-onboarding-pitfalls).
+
+---
+
+## What a bar can safely skip
+
+| Skip | Why |
+| --- | --- |
+| **Inventory & recipes** | Optional until you cost cocktails by pour |
+| **Kitchen Display** | Kitchen printer is enough for snacks; KDS is optional |
+| **Courses** | Only needed if you pace food; drinks-only tabs ignore them |
+| **Multi-station printers** | Not live — one kitchen printer |
+| **Combos & branch overrides** | Single-site bar doesn't need them |
+| **Table reservations** | Coming soon — external waitlist |
+| **Fiscal submission** | Coming soon — receipts print with demo marker |
+
+---
+
+## Known limitations for bars
+
+Don't build Friday-night process around features that aren't live yet. Full list: **[Known limitations & coming soon](/help/known-limitations)**.
+
+| Topic | Status | What to do tonight |
+| --- | --- | --- |
+| **Bar / grill / pastry routing** | **Coming soon** | One kitchen printer for all fired food |
+| **Separate bar ticket printer** | **Not available** | Drinks made at bar; no print |
+| **Table reservations** | **Coming soon** | External book |
+| **Fiscal (Soliq/OFD)** | **Coming soon** | Keep existing fiscal device |
+| **Integrated card terminal** | Cashier-entered only | Enter approval on POS |
+| **Refund from Check history** | **May fail** | Use **Orders → Paid** — [Refunds troubleshooting](/help/troubleshooting#refunds-and-voids) |
+
+---
+
+## By role — how the night actually runs
+
+### Owner — before and after opening night
+
+**Before launch**, you pick counter-only vs tabs, enable **Loyalty**, seed the **Bar** template, and wire **Recipe 2** printers. You configure Payme/Click in **Integrations**, set **service charge** on dine-in only if that's your policy, and run the day-one test yourself.
+
+**Scenario — first busy Saturday:** You open **Finance** Sunday morning, set the date range to last night, and read **Revenue**, **Orders**, and **Average check**. **Hourly revenue** tells you if you were understaffed at 22:00. You check **Finance → Tips** to confirm the pool matches what bartenders counted. You do **not** trust **Net profit** yet — expenses in reports are refunds-only, not pour cost or wages.
+
+**Scenario — menu tweak Monday:** A cocktail isn't selling. You rename it, drop the price, or add a **promo code** for Thursday "industry night" — all in the dashboard; POS syncs on next online pull.
+
+### Bar manager — open, rush, close
+
+**Scenario — opening at 17:00:** Manager PIN login, open **payment session** with float, test receipt and kitchen printers, confirm **Online** status chip is green. Brief staff: food fires to kitchen printer only; drinks stay at bar.
+
+**Scenario — table 7 tab at peak:** A party of six on **Lounge → Table 7**. Server opens session, **guest count 6**. Round one: six pints — add to tab, no kitchen. Round two: two burger meals, one wings — food on course 1, **Fire course 1**, kitchen prints. Later, guest wants to split: **Charge table** → **Split mode → Amount** → two card payments and one cash. Manager approves a **void** on a wrong beer with PIN + reason.
+
+**Scenario — close at 02:00:** Last tabs closed. Manager runs **Z report**, closes payment session in **Finance → Payment Sessions**, reconciles cash, distributes tips from **Finance → Tips**. Flags any **partially paid** stuck orders to resolve in admin **Orders** — see [Known limitations](/help/known-limitations).
+
+### Bartender — counter and tab muscle memory
+
+**Scenario — two walk-ups, counter:** Guest A: gin tonic and chips. Ring gin tonic, ring chips, **Send to Kitchen** (chips only would be ideal but ticket includes all items on that fire — kitchen ignores drink line). **Charge**, cash, no tip, receipt, next guest. Guest B: two shots — ring, **Charge**, no kitchen send.
+
+**Scenario — regular at the bar:** **Customers** tab → search phone → attach **Regular** guest. Ring their usual pint. On **Charge**, remind them they have **8/10 stamps** — complete sale, stamp auto-applies.
+
+**Scenario — table service handoff:** **Tables → Main Bar → Table 3** is occupied. Tap table → **New order** → add three cocktails → no kitchen. When they want food, add loaded fries, **Fire course 1**. When they wave for the bill, **Charge table** → **Tip 15%** → **Card** → print receipt → table session ends when paid.
+
+**Scenario — 86 a keg:** Long-press the draft product on POS → **Mark sold out** until the dashboard menu is updated.
+
+---
+
+## You're live — what's next
+
+<CardGroup cols={2}>
+  <Card title="Taking orders" href="/pos/taking-orders">
+    Counter flow, tabs, courses, and send to kitchen.
+  </Card>
+  <Card title="Taking payments" href="/pos/payments">
+    Cash, card, EPS, tips, splits, and receipts.
+  </Card>
+  <Card title="Configuration recipes" href="/hardware/configurations">
+    Recipe 2 — bar receipt + kitchen printer in detail.
+  </Card>
+  <Card title="Customers & loyalty" href="/admin/customers-loyalty">
+    Points, stamp cards, and promo codes for regulars.
+  </Card>
+  <Card title="Known limitations" href="/help/known-limitations">
+    Honest list of what's not live yet — read before service.
+  </Card>
+  <Card title="Finance" href="/admin/finance">
+    Payment sessions, tips pooling, and nightly reports.
+  </Card>
+</CardGroup>

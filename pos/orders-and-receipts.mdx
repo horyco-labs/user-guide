@@ -1,0 +1,138 @@
+---
+title: "Orders & receipts"
+description: "Track open checks on the Orders board, charge from Ready, reprint old receipts from Check history, and refund from the right tab — one guide for finding any order on the tablet."
+---
+
+Two POS tabs answer different questions. **Orders** is for **right now** — charge a ready takeaway, watch the line, refund lunch. **Check history** is for **receipts** — reprint a slip a guest lost, filter today's cash tickets. Train staff on one rule: **reprint → Check history. Refund → Orders → Paid.**
+
+## Live orders board
+
+Tap **Orders** in the POS top navigation (between **Tables** and **Customers**).
+
+<Note>
+**Who sees it?** Anyone with `orders:view` or `kitchen:view`. Kitchen-only staff may see Orders without **Home** — they track tickets without ringing sales.
+</Note>
+
+### The five tabs
+
+Each order sits in **exactly one** tab:
+
+| Tab | What's here | You usually… |
+| --- | --- | --- |
+| **New** | Open and **partially paid** checks | Find a cleared cart, finish a split |
+| **In Kitchen** | Preparing, cooking | Watch line depth |
+| **Ready** | Ready, sent | **Charge** takeaway bags at the pass |
+| **Paid** | Completed today | **Refund**, reprint, void |
+| **Cancelled** | Cancelled | Audit mistakes |
+
+### Charge without going back to Home
+
+1. **Orders** → **Ready** (or **New**)
+2. Tap the order → **Charge**
+3. Complete payment
+
+Ideal when five pickup bags sit on the counter.
+
+### Search and filters
+
+- **Search** (wide screens): order number or table number on the **current tab**
+- **Filter icon**: date range, channel (dine-in / takeaway / delivery), payment status
+
+### Refunds — use Paid, not Check history
+
+<Warning>
+**Refund here, not in Check history.** Open **Orders → Paid**, tap the order, then **Refund** or **Void**. Check history refunds may fail (wrong internal ID). Manager PIN and `orders:refund` required.
+</Warning>
+
+| Action | Where | Notes |
+| --- | --- | --- |
+| Full or partial refund | **Orders → Paid** | Primary path |
+| Void same-day | **Orders → Paid** or payment screen | See [Refunds & voids](/pos/refunds-voids) |
+| Reprint only | Check history (below) | No refund from here |
+| Cancel before kitchen | **Admin → Orders** | No cancel button on POS today |
+
+**Partially paid stuck?** Order in **New** with no **Charge** — split may have timed out (~15 min). Manager intervenes in **Admin → Finance** or completes on the same terminal. See [Troubleshooting — refunds](/help/troubleshooting#refunds-and-voids).
+
+### vs Admin Orders
+
+| | POS Orders | Admin Orders |
+| --- | --- | --- |
+| Device | Tablet on the floor | Browser |
+| Best for | Charge, refund, quick lookup | Edit items, export, cancel |
+| History | Today's active + recent | Full paginated history |
+
+Both read the same data; changes sync when online.
+
+---
+
+## Check history (receipt archive)
+
+Tap **Check history** (last tab on the right).
+
+<Note>
+**Who sees it?** Order-taking or payment/finance permissions (`finance:cash`, `payments:view`, etc.).
+</Note>
+
+### Filters
+
+| Chip | Shows |
+| --- | --- |
+| **All** | Every check |
+| **Cash** | Cash-tendered |
+| **Card** | Card / EPS |
+| **Returned** | Refunded or voided |
+
+### What you can do
+
+Tap a row → detail sheet with items, totals, and:
+
+| Action | When |
+| --- | --- |
+| **Reprint receipt** | Guest lost slip — needs `orders:reprint` |
+| **Reprint kitchen copy** | Lost kitchen slip at pass |
+| **Fiscal** | Shows coming-soon until Soliq/OFD live |
+
+<Warning>
+**Do not refund from Check history** — use **Orders → Paid** (above). This tab is for **reprints and lookup** only.
+</Warning>
+
+### Common scenarios
+
+**Guest lost receipt:** Check history → **All** or **Card** → open → **Reprint receipt**.
+
+**Accountant wants cash slips:** Check history → **Cash** → reprint or use **X Report** ([Login & shifts](/pos/login-shifts)).
+
+**Trace a return:** **Returned** filter → cross-check **Admin → Finance → Transactions**.
+
+### Offline
+
+Check history reads the local database. This terminal's offline payments appear here; other terminals' checks arrive after sync.
+
+---
+
+## Quick reference
+
+| I need to… | Go to… |
+| --- | --- |
+| Charge a ready order | Orders → **Ready** → Charge |
+| Refund one item | Orders → **Paid** → Refund |
+| Reprint yesterday's slip | **Check history** |
+| Cancel unpaid order | **Admin → Orders** |
+| Order missing everywhere | Pull to refresh; confirm branch; see [Offline & sync](/pos/offline) |
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Refunds & voids" href="/pos/refunds-voids">
+    Full vs partial, void vs refund, comps.
+  </Card>
+  <Card title="Payments" href="/pos/payments">
+    Cash, card, split bill recovery.
+  </Card>
+  <Card title="Admin: Orders" href="/admin/orders">
+    Back-office edits and cancel.
+  </Card>
+  <Card title="Receipts & fiscal" href="/pos/receipts-fiscal">
+    What's on the slip and fiscal status.
+  </Card>
+</CardGroup>

@@ -1,0 +1,12 @@
+{
+  "name": "horyco-user-guide",
+  "private": true,
+  "scripts": {
+    "dev": "mintlify dev",
+    "check": "mintlify broken-links",
+    "install-cli": "npm install mintlify --save-dev"
+  },
+  "devDependencies": {
+    "mintlify": "^4.0.0"
+  }
+}

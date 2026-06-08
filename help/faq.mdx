@@ -118,7 +118,7 @@ This page gives short, honest answers to the questions café owners, restaurant 
     Yes. Your single Horyco account can have one or many **branches** (physical locations). A café usually has one; a group adds a branch per location. Menus and prices can be shared across branches with per-branch overrides. Add and manage locations under **Dashboard → Branches**. See [Branches](/admin/branches).
   </Accordion>
   <Accordion title="Can I use several tills in one venue?">
-    Yes — and you don't have to turn anything on. When two or more registers are signed in to the **same branch**, they share live order, table, and kitchen state automatically. A server's handheld order appears instantly at the counter and on the Kitchen Display. Registers on a *different* branch stay completely separate. See [Multiple devices & live sync](/hardware/multiple-devices).
+    Yes — and you don't have to turn anything on. When two or more registers are signed in to the **same branch**, they share live order, table, and kitchen state automatically. A server's handheld order appears instantly at the counter and on the Kitchen Display. Registers on a *different* branch stay completely separate. See [Multiple devices & live sync](/pos/offline#multiple-registers).
 
     <Tip>
       Most coffee shops run a single till and can skip this entirely. It matters most for full-service restaurants running a counter till plus floor or kitchen screens.
@@ -162,19 +162,118 @@ This page gives short, honest answers to the questions café owners, restaurant 
   </Accordion>
 </AccordionGroup>
 
+## Onboarding pitfalls
+
+<AccordionGroup>
+  <Accordion title="I entered Payme / Click credentials in onboarding — why don't EPS payments work?">
+    The wizard payment step is a **preview**. Credentials entered there may **not save** to live integration settings. After onboarding, open **Dashboard → Settings → Integrations**, configure Payme and/or Click with merchant ID and secret key, then run a test sale and confirm the EPS tab is active on the POS. See [Onboarding FAQ](/getting-started/create-account#common-onboarding-pitfalls).
+  </Accordion>
+  <Accordion title="My staff invite didn't arrive by email or SMS">
+    Horyco **does not send** invite messages automatically. You create the account in the wizard or **Dashboard → Staff**, then **you** share the temporary password or invite link (Telegram, WhatsApp, in person). Set their POS PIN in admin before they clock in. See [Staff management](/admin/staff).
+  </Accordion>
+  <Accordion title="Where is Uzbek national cuisine in business type?">
+    The API seeds an **uzbek_national** menu template, but that type **may not appear** in the signup selector yet. Choose **Restaurant** and follow the [Uzbek national restaurant playbook](/playbooks/uzbek-national-restaurant), or rename imported categories after onboarding.
+  </Accordion>
+  <Accordion title="Why did I get a café menu when I picked Bakery?">
+    Some types **fall back** to a parent template at signup (bakery → café, food truck → fast food). Customize in **Dashboard → Menu** or use the [Bakery playbook](/playbooks/bakery).
+  </Accordion>
+  <Accordion title="My country isn't in the registration list">
+    Registration supports a limited country list (for example Uzbekistan and United States). Other regions may be blocked at signup — contact [Horyco support](/help/contact-support) for expansion timing.
+  </Accordion>
+</AccordionGroup>
+
+## Hardware & devices
+
+<AccordionGroup>
+  <Accordion title="Can I use a barcode scanner at the till?">
+    **Not yet.** Horyco has no barcode scanner integration in the POS — staff search or tap items. USB "keyboard wedge" scanners may type into search fields unpredictably; don't rely on them for production. See [Barcode scanner](/help/known-limitations#barcode-scanner).
+  </Accordion>
+  <Accordion title="Why doesn't my AirPrint printer print anything?">
+    AirPrint and some IPP printers may **appear in scan** but **fail silently** on live receipts — Horyco queues the job and never gets confirmation. Use **Wi-Fi/LAN or USB ESC/POS** thermal printers for production. See [Printers — AirPrint](/hardware/printers#airprint-and-ipp-silent-failures).
+  </Accordion>
+  <Accordion title="Why doesn't the cash drawer open on cash sales?">
+    The drawer plugs into the **Receipt** printer, not the tablet. It opens when the printer sends a kick pulse — often on receipt cut. **App-triggered drawer kick may not fire on all builds**; some venues open manually or depend on printer firmware. See [Cash drawer](/hardware/printers#cash-drawer) and [Known limitations](/help/known-limitations).
+  </Accordion>
+  <Accordion title="Do I configure printers once in admin for all tablets?">
+    **No.** Printer pairing and roles are **per register** under **Settings → Printers** on each device. Repeat setup on every till. See [Multiple devices](/pos/offline#multiple-registers).
+  </Accordion>
+</AccordionGroup>
+
+## Kitchen & KDS
+
+<AccordionGroup>
+  <Accordion title="Where is the Kitchen tab in POS navigation?">
+    There is **no Kitchen tab** in the main POS nav today. The kitchen board is a **separate route** (often bookmarked as `/kitchen` on a dedicated tablet). Open it after manager sign-in; leave that device on the board during service. See [Kitchen display (KDS)](/pos/kitchen-kds#set-up-a-kitchen-device).
+  </Accordion>
+  <Accordion title="Should I trust the digital KDS or a kitchen printer?">
+    **Prefer a kitchen printer** as your primary fire path today. Digital KDS is maturing — some tickets may arrive without full line-item detail or reliable auto-triggering. Many venues run **both**; train the line on paper first. See [Known limitations](/help/known-limitations).
+  </Accordion>
+  <Accordion title="Can I send grill items to one printer and bar items to another?">
+    **Not yet.** Multi-station routing is **coming soon**. Today one **Kitchen** role sends the **whole order** to one printer or one KDS. See [Printers](/hardware/printers).
+  </Accordion>
+</AccordionGroup>
+
+## Refunds, voids & stuck orders
+
+<AccordionGroup>
+  <Accordion title="Refund from Check history fails every time">
+    **Known issue:** Refund from Check history may pass the wrong internal ID. Use **Orders → Paid**, open the order, and refund from there — or **Admin → Finance → Payments**. See [Refunds troubleshooting](/help/troubleshooting#refunds-and-voids).
+  </Accordion>
+  <Accordion title="How do I cancel an order before it's paid?">
+    There is **no cancel button on the POS** today. Managers cancel mistaken orders from **Dashboard → Orders**. For in-progress checks, void items or clear the cart before payment.
+  </Accordion>
+  <Accordion title="Split payment stuck at partially paid — no Charge button">
+    **Known limitation:** Orders in **partially paid** state may show no recovery actions on the detail sheet. Avoid abandoning splits — complete within ~15 minutes on the same terminal, or manager intervenes in admin Finance. See [Refunds troubleshooting](/help/troubleshooting#refunds-and-voids).
+  </Accordion>
+  <Accordion title="Where do I run an X report or add cash in/out?">
+    Session actions (X report, cash management, close session) are on a **long-press** of the green **shift chip** in the top bar — not a visible menu button. Train managers on this gesture. See [Login, PINs & shifts](/pos/login-shifts).
+  </Accordion>
+</AccordionGroup>
+
+## Offline & sync
+
+<AccordionGroup>
+  <Accordion title="Can a brand-new cashier sign in while we're offline?">
+    **Only if they signed in online on that device before.** Offline PIN works for cached staff; someone who has **never** logged in on that register needs a connection for their first login. Plan handovers before an outage. See [Working offline](/pos/offline).
+  </Accordion>
+  <Accordion title="Why can't I charge after being offline for a day?">
+    Horyco **blocks new sales** if the menu hasn't synced in roughly **24 hours** — to prevent selling discontinued items at wrong prices. Reconnect, run **Settings → General → Run full refresh**, then try again.
+  </Accordion>
+  <Accordion title="Why is search missing on my tablet?">
+    On viewports **narrower than ~1100px**, the menu search box is hidden to save space. Rotate to landscape, use category browse, or use a wider register. See [Known limitations](/help/known-limitations).
+  </Accordion>
+</AccordionGroup>
+
+## Admin & analytics
+
+<AccordionGroup>
+  <Accordion title="Analytics pages for Categories / Branches / Customers don't appear in the sidebar">
+    Those routes **exist** but may be **orphaned from sidebar navigation** in some builds. Use standard analytics screens or direct URLs your rollout provides; export buttons may also be inactive. See [Analytics](/admin/analytics).
+  </Accordion>
+  <Accordion title="Opening float quick chips show dollars on a UZS branch">
+    Quick-amount chips on session open may show **$100–$500** regardless of branch currency. **Type the amount manually** in your local currency until localized chips ship.
+  </Accordion>
+</AccordionGroup>
+
 ## Still stuck?
 
-If your question isn't here, check the related guide page for the feature you're using, or contact Horyco support. When you reach out, it helps to mention which app you were in (Admin dashboard or POS), your branch, and exactly what you saw on screen.
+If your question isn't here, check the related guide page for the feature you're using, or [contact Horyco support](/help/contact-support). When you reach out, mention which app you were in (Admin dashboard or POS), your branch, and exactly what you saw on screen.
 
 <CardGroup cols={2}>
+  <Card title="Contact support" href="/help/contact-support">
+    What to send us and how to reach Horyco.
+  </Card>
+  <Card title="Known limitations" href="/help/known-limitations">
+    Honest list of what's not live yet.
+  </Card>
+  <Card title="Onboarding FAQ" href="/getting-started/create-account#common-onboarding-pitfalls">
+    Payment stub, staff invites, business types.
+  </Card>
+  <Card title="Troubleshooting" href="/help/troubleshooting">
+    Step-by-step fixes for common errors.
+  </Card>
   <Card title="What is Horyco" href="/getting-started/overview">
     The two apps and how one account ties your branches and staff together.
-  </Card>
-  <Card title="Create your account" href="/getting-started/create-account">
-    Sign up and walk through the six-step setup wizard.
-  </Card>
-  <Card title="Login, PINs & shifts" href="/pos/login-shifts">
-    The full open-to-close routine on the POS till.
   </Card>
   <Card title="Glossary" href="/getting-started/glossary">
     Plain-language definitions of Horyco and restaurant terms.

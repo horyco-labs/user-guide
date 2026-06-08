@@ -17,6 +17,30 @@ The Horyco POS is **offline-first**. When you sign in with a connection, the tab
 A short Wi-Fi blip is a non-event on Horyco. Cashiers can usually keep working without even noticing, because the order and the cash payment never needed the internet to be saved in the first place.
 </Note>
 
+## Multiple registers at one venue {#multiple-registers}
+
+When two or more tablets sign in to the **same branch**, they share live orders, tables, and kitchen tickets automatically — no setting to turn on.
+
+| What changes | Other registers see it… |
+| --- | --- |
+| New order, status change | Instantly when online |
+| Table opened or closed | On floor plan |
+| Kitchen ticket bumped | On every Kitchen screen |
+
+<Note>
+**Single-till café?** Skim this section. One register works fine; the sync banner usually stays hidden.
+
+Registers on **different branches** never mix — sign each device into the branch it physically sits in.
+</Note>
+
+**Status banner** (top of screen): hidden = healthy; **Syncing** / **Sync slow** = catching up; **Offline** = working locally, will upload when back; **Sync error** = see Settings → General → Sync queue.
+
+While one register is offline, others **don't see its new orders** until it reconnects — then everything catches up. For a short Wi-Fi blip this is invisible.
+
+**Printer setup is per device** — repeat pairing on every till. Menu and price changes from admin reach registers via background sync (~20 min) or **Full refresh** in Settings → General.
+
+For conflict handling when two devices edit the same paid check, see [If the queue gets stuck](#if-the-queue-gets-stuck) below.
+
 ## What still works offline, and what doesn't
 
 Most front-of-house work keeps running offline because it's saved on the tablet. A few things genuinely need the internet because they talk to an outside service in real time.
@@ -30,10 +54,133 @@ Most front-of-house work keeps running offline because it's saved on the tablet.
 | Print a paper receipt or kitchen ticket (printer on same Wi-Fi) | Yes |
 | **Card / EPS** payments (Click, Payme, Uzcard, Humo) | No — these need the internet to reach the payment provider |
 | Live kitchen display updates between devices | No — tickets queue and appear once reconnected |
+| **Promo code validation** at payment | No — needs server |
+| **Sign in** after long offline (expired token) | Degraded — see auth grace below |
+| **New orders with menu >24h stale** | No — **Charge** blocked until refresh |
 
 <Tip>
 For a coffee shop that runs almost entirely on cash and quick card taps, a brief outage usually means "take cash for a few minutes." For a full-service restaurant, tables and tabs keep building normally offline — you just can't run a card until the line is back.
 </Tip>
+
+---
+
+## Menu freshness and auth grace
+
+Two warnings beyond the main offline banner:
+
+### Stale menu (1 hour / 24 hours)
+
+| Age since last menu sync | Behaviour |
+| --- | --- |
+| **> 1 hour** | Soft warning indicator — prices may be outdated; orders still allowed |
+| **> 24 hours** (or never synced) | **Hard stop** — **Charge** blocked with "Menu has not synced in over 24 hours…" |
+
+**Fix:** Reconnect → **Settings → Run full refresh** ([Terminal settings](/pos/settings-terminal)).
+
+### Auth grace mode
+
+If the tablet boots offline with an **expired login token**, Horyco enters **auth grace mode**:
+
+- Local orders and cash payments **still work** (offline-first contract)
+- Live API calls may fail until connectivity returns and the token refreshes automatically
+- Network chip/banner may note degraded auth — staff should expect to re-authenticate soon
+
+Horyco deliberately does **not** block selling during grace mode — the restaurant must keep trading through short outages.
+
+---
+
+## Validation and sync behaviour
+
+| Event | Local first? | Upload order |
+| --- | --- | --- |
+| New order + items | Yes | Queued FIFO |
+| Cash payment | Yes | Queued |
+| Discount / void / refund | Yes | Queued |
+| Failed upload | Auto-retry with backoff | Oldest first |
+
+Order identity is preserved offline — the same order number reconciles on the server (no duplicate checks from one offline session).
+
+---
+
+## Edge cases
+
+<AccordionGroup>
+  <Accordion title="Card works on terminal but EPS greyed out">
+    EPS records the wallet reference in Horyco — it needs internet even if your standalone card terminal has 4G.
+  </Accordion>
+  <Accordion title="Printer works offline but KDS doesn't update">
+    Kitchen tickets print locally; **other tablets'** Orders/KDS views update only after sync.
+  </Accordion>
+  <Accordion title="Pending count stuck at 1">
+    Often one failed event — try **Full refresh**; contact support before **Clear sync queue**.
+  </Accordion>
+  <Accordion title="Power loss mid-shift">
+    Queue persists on disk — power back on, reconnect; do not clear queue unless support says so.
+  </Accordion>
+  <Accordion title="Two tablets edited same paid check">
+    Server version wins; offline conflicting change held back — see conflict warning below.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Who does what (POV)
+
+### Cashier
+
+- Ignore red **Offline** banner for cash service — keep selling
+- Steer card guests to cash or wait for Wi-Fi
+- Don't restart tablet unnecessarily
+
+### Shift lead
+
+- Watch pending count drop after reconnect
+- Run **Full refresh** if menu/table state looks wrong post-outage
+- Brief floor: "cards back" when EPS tab becomes tappable
+
+### Manager
+
+- Approve **Clear sync queue** only with support
+- Open payment session before rush if outage happened before open
+- Multi-tablet venues: verify check state on connected tablet after conflict
+
+---
+
+## End-to-end scenarios
+
+### Scenario A — 10-minute Wi-Fi blip (cashier)
+
+1. Red **Offline · 2 queued** appears
+2. Two cash sales complete normally
+3. Wi-Fi returns → yellow **Syncing…** → banner clears
+4. No action needed
+
+### Scenario B — Morning open after overnight offline (manager)
+
+1. PIN screen may show session warning
+2. Open cash session if needed
+3. **Run full refresh** before first **Charge** if menu >24h stale
+4. Confirm pending count zero
+
+### Scenario C — Stuck sync after router swap (shift lead)
+
+1. **Sync slow — N pending** persists 5+ minutes
+2. Settings → **Run full refresh** with solid LAN
+3. Steps complete → banner gone
+
+### Scenario D — Outage + card-only guest (cashier)
+
+1. Explain EPS/card need connection
+2. Hold order in **New** or take cash if policy allows
+3. When online, complete EPS with transaction ID
+
+### Scenario E — Multi-tablet conflict (manager)
+
+1. Tablet A paid check; Tablet B edited same check offline
+2. On reconnect, B's conflicting edit not applied
+3. Manager confirms check on **Orders → Paid** on connected tablet
+
+---
 
 ## Reading the banner at the top of the screen
 
@@ -132,7 +279,10 @@ Cash, card, and EPS — and which of those need a connection.
 <Card title="Login, PINs & shifts" href="/pos/login-shifts">
 Signing in and opening a shift, which loads the data that lets the tablet run offline.
 </Card>
-<Card title="Refunds, voids & comps" href="/pos/refunds-voids">
-Reversing a charge — these also queue and upload when you reconnect.
-</Card>
+  <Card title="Refunds, voids & comps" href="/pos/refunds-voids">
+    Reversing a charge — these also queue and upload when you reconnect.
+  </Card>
+  <Card title="Terminal settings" href="/pos/settings-terminal">
+    Full refresh, clear queue, and diagnostics.
+  </Card>
 </CardGroup>

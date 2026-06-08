@@ -19,8 +19,23 @@ Open **Staff** in the left menu and you'll see these pages:
 | Scheduling | Shift planning (see the note below — this one is still being built) |
 
 <Note>
-The **Staff** menu appears for anyone whose permissions include staff access — if you don't see it, ask an owner or manager to grant you the staff-view permission (or sign in with an account that has it). **Scheduling** is the one Staff page that's gated as a separate module; the rest are always available.
+The **Staff** menu appears for anyone whose permissions include **`staff:view`** at any branch — if you don't see it, ask an owner to grant it. The entire **Staff** section is wrapped in the **`staff_management` module**: if that module is turned off under **Settings → Modules**, every Staff URL shows a “enable module” page instead of your team list. **Scheduling** is additionally gated as its own module key and is still a coming-soon placeholder.
 </Note>
+
+## Module and permission gates
+
+| Gate | What it blocks |
+| --- | --- |
+| **`staff_management` module** (tenant toggle) | All `/dashboard/staff/*` pages — employees, roles, invitations, labor, audit log |
+| **`staff:view`** permission | **Staff** item hidden in sidebar |
+| **`scheduling` module** | **Staff → Scheduling** menu entry (shows lock or coming soon) |
+| **`scheduling:view`** permission | Scheduling menu entry hidden without permission |
+
+Unlike inventory or CRM, **staff management has no plan entitlement** — it's included on all plans but can be **disabled** in Settings. Most businesses leave it on.
+
+<Warning>
+Turning **staff_management** off hides your ability to manage roles and invites from the UI. Existing POS PIN logins may still work until you deactivate individuals — don't disable the module unless you understand the impact.
+</Warning>
 
 ## How roles and permissions fit together
 
@@ -229,6 +244,65 @@ Use the **Previous / Next** buttons to page through the history. This is your go
 <Warning>
 **Coming soon.** A **Scheduling** page exists under **Staff**, but shift planning isn't built yet — opening it shows a "coming soon" placeholder. For now, plan shifts outside Horyco. Labor cost and hours are still tracked from shifts staff open and close at the POS, so the Labor Dashboard works without the scheduler.
 </Warning>
+
+## Who does what (POV)
+
+### Owner
+
+- Creates roles, assigns per-branch permissions, sends invite links, sets pay rates
+- Keeps at least one active owner account — Horyco blocks deleting the last owner-level admin
+- Adds **`finance:transactions`** to managers who must refund from admin Finance (not included in default Manager template)
+- Adds **`inventory:approve`** for managers who approve write-offs and stock counts
+
+### Manager
+
+- Adds employees via **Invitations** or full **Create** if `staff:create` granted
+- Generates PINs and invite links; prefers **Deactivate** over **Delete** for leavers
+- Edits roles cautiously — changes apply to everyone holding that role
+- Uses **Audit log** to trace menu or price changes
+
+### HR / payroll clerk
+
+- **Labor Dashboard** only: set hourly rates, export mental notes for payroll (no export button yet — read on screen)
+- No access to Roles unless explicitly granted `staff:manage` / edit
+
+## Scenarios
+
+### Scenario A — Hire a cashier (single branch)
+
+1. **Staff → Invitations** → name, phone, branch, **Cashier** role
+2. Copy **temporary password** from confirmation → hand to hire
+3. **Staff → Employees** → **⋯** → **Generate PIN** for POS
+4. Optional: **Invite link** instead so they choose their own password ([Profile & account — invites](/admin/profile-account))
+
+### Scenario B — Floor manager needs admin refunds
+
+1. **Staff → Roles** → confirm Manager role lacks **`finance:transactions`**
+2. **Employees** → edit manager → **Branches** → add permission **`finance:transactions`** for their branch (or create a custom role)
+3. They can now complete **Finance → Payments → Refund** (API check)
+
+### Scenario C — Seasonal worker leaves
+
+1. **Employees** → **⋯** → **Deactivate** (keeps sales history)
+2. Do **not** delete unless GDPR/policy requires — deletion breaks historical staff ranking ties
+3. Regenerate PIN is unnecessary — deactivated staff cannot sign in
+
+### Scenario D — “Who changed the price?”
+
+1. **Staff → Audit log**
+2. Page through entries — filter mentally by **Entity** (product) and **User**
+3. Cross-check time with [Menu](/admin/menu) edit history
+
+## Edge cases
+
+| Situation | Behavior |
+| --- | --- |
+| No branch exists | **Create employee** blocked until [Branches](/admin/branches) has at least one |
+| Invite link expired | Regenerate from **Invite link** dialog — old URL dies immediately |
+| PIN lost | Generate new PIN — old code stops working; shown **once** |
+| PIN age | PINs expire after **30 days** — regenerate proactively |
+| Multiple roles | Permissions **combine** — union of all assigned role templates before per-branch trim |
+| Last owner delete | Blocked with error — transfer ownership first |
 
 ## What's next
 

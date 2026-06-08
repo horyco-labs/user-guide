@@ -1,0 +1,119 @@
+---
+title: "Known limitations & coming soon"
+description: "An honest list of what Horyco does not do yet, what works with caveats, and what to use instead — so you can plan your setup and train staff without surprises."
+---
+
+Horyco ships a deep feature set for cafés and full-service restaurants, but not every capability on the roadmap is live yet. This page collects **everything that is partial, coming soon, or broken** in one place. Use it when planning hardware, training staff, or deciding whether Horyco fits your venue today.
+
+<Warning>
+This page reflects the product as of the launch-target branches. Re-check after major updates — items here should graduate to full guides when fixed.
+</Warning>
+
+## Legal & fiscal (Uzbekistan)
+
+| Topic | Status | What to do today |
+| --- | --- | --- |
+| **Soliq / OFD fiscal submission** | **Coming soon** — receipts print but are marked **NOT A FISCAL RECEIPT** | Keep your registered fiscal device for legally required receipts |
+| **IKPU / MXIK product codes in menu** | Not in menu form yet | Not needed until fiscal goes live |
+| **Fiscal button on Check history** | Shows "coming soon" toast | Don't train staff to rely on it |
+
+See [Receipts & fiscal](/pos/receipts-fiscal) and [Finance](/admin/finance).
+
+## Kitchen & printing
+
+| Topic | Status | What to do today |
+| --- | --- | --- |
+| **Multi-station routing** (grill / bar / pastry printers) | **Coming soon** — one kitchen ticket per order | Use a **single kitchen printer** or one shared KDS |
+| **Digital KDS reliability** | **Partial** — prefer kitchen **printer** as primary | See [Kitchen & tickets](/pos/kitchen-kds); tap **Kitchen** in POS nav |
+| **Kitchen ticket order number** | May show internal ID on some paths | Call out orders by POS order number verbally |
+| **Label printers** | Not in POS printer roles | No label printing from POS |
+| **AirPrint / some BT printers** | May discover but not print | Use TCP/USB ESC/POS where possible |
+
+## Tables & reservations
+
+| Topic | Status | What to do today |
+| --- | --- | --- |
+| **Table reservations** | **Coming soon** — Reserved status exists but no booking UI | Use external reservation book |
+| **Table session force-close** | Works with confirmation when unpaid orders exist | Train managers on consequences |
+
+## Payments, cash & refunds
+
+| Topic | Status | What to do today |
+| --- | --- | --- |
+| **Cash drawer auto-open on payment** | **Not app-triggered** — only if printer firmware kicks on cut | Open drawer manually or use kick-capable printer |
+| **Refund from Check history** | **May fail** — use **Orders → Paid** | [Troubleshooting — refunds](/help/troubleshooting#refunds-and-voids) |
+| **Cancel order from POS** | **No POS UI** — cancel from **admin Orders** | Manager workflow |
+| **Partially paid stuck orders** | Detail sheet may show no actions | Avoid split timeout; manager intervention |
+| **Integrated card terminals** | Cashier-entered card/EPS only | Enter approval on POS, not terminal-integrated |
+
+## Offline & multi-device
+
+| Topic | Status | What to do today |
+| --- | --- | --- |
+| **Fully offline trading day** | **Partial** — sell offline, but session open, new PIN login, refund, close may need network | Plan connectivity for open/close |
+| **Offline PIN for new staff** | **Not supported** if never logged in online on this device | First login must be online |
+| **Live multi-terminal sync** | **Partial** — may not see other terminals instantly | Verify on connected terminal before duplicate orders |
+| **Menu stale > 24h offline** | **Hard block** — cannot charge | Full refresh when online |
+| **Printer config** | **Per device** — not synced from admin | Configure each tablet manually |
+
+## Admin & onboarding
+
+| Topic | Status | What to do today |
+| --- | --- | --- |
+| **Onboarding payment step** | May not persist Payme/Click credentials | Configure gateways in **Settings → Integrations** after onboarding |
+| **Staff invite email/SMS** | **Not sent automatically** | Owner relays temp password manually |
+| **Countries** | Registration limited (e.g. UZ, US) | Contact support for other regions |
+| **Analytics Categories / Branches / Customers pages** | Routes exist but **may not appear in sidebar** | Use direct URLs or standard analytics screens |
+| **Analytics export button** | Not wired | Read on screen or use Finance reports |
+| **Staff scheduling page** | Placeholder | Plan shifts outside Horyco |
+| **Inventory / stock export** | Button inactive | On-screen only |
+| **Customer status change in admin** | Filter exists; detail may be read-only | Status changes via API/support if needed |
+
+## Hardware not supported
+
+| Device | Status |
+| --- | --- |
+| **Barcode scanner** | Not supported — search/tap items instead (see below) |
+| **Customer pole display** | Not supported |
+| **Third kitchen printer role** | Only Receipt + Kitchen roles |
+
+### Barcode scanner {#barcode-scanner}
+
+**Barcode scanners are not supported in the POS today.** No pairing screen, no scan-to-cart flow, and USB "keyboard wedge" scanners that type digits into whatever field is focused are **unpredictable** — digits may land in search (wrong match) or the payment keypad (wrong amount).
+
+**Use instead:** tap favorites, browse categories, or **search by product name**. Name items the way staff say them ("oat latte large") — search matches names, not SKUs.
+
+Do not buy scanner hardware expecting Horyco integration until this limitation is removed from this page.
+
+## POS UX caveats (train staff)
+
+| Topic | Workaround |
+| --- | --- |
+| **Session actions** (Cash management, X report) | **Long-press** the green shift chip in the top bar — not a visible button |
+| **KDS on dedicated tablet** | Manager signs in → tap **Kitchen** in top nav → leave device on board all service |
+| **Opening float quick chips** | May show `$` symbol regardless of branch currency — type amount manually if needed |
+| **Search hidden on narrow screens** | Rotate tablet or use category browse |
+
+## What works well today (for context)
+
+- Single-site café: menu, orders, payments, receipts, shifts, basic analytics
+- Full-service: tables, courses, split by person, tips, service charges
+- Multi-branch: branch selection, per-branch staff and shifts
+- Admin: menu builder, staff/RBAC, finance sessions, inventory (with module)
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Troubleshooting" href="/help/troubleshooting">
+    Step-by-step fixes for common errors.
+  </Card>
+  <Card title="FAQ" href="/help/faq">
+    Quick answers.
+  </Card>
+  <Card title="Venue guides" href="/playbooks/index">
+    Pick the right playbook for your venue.
+  </Card>
+  <Card title="Hardware configurations" href="/hardware/configurations">
+    Which setup recipe fits you.
+  </Card>
+</CardGroup>

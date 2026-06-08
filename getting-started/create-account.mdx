@@ -69,16 +69,22 @@ This is the first wizard screen. It tells Horyco who you are and which country y
   <Step title="Business type">
     Pick the type that best fits you. Your choice also decides which starter menu Horyco suggests later.
 
-    | Type | Best for |
-    | --- | --- |
-    | Restaurant | Full-service, sit-down dining |
-    | Café | Coffee shops, casual spots |
-    | Fast food | Quick-service counters |
-    | Bar | Bars and pubs |
-    | Bakery | Bakeries and pastry shops |
-    | Food truck | Mobile vendors |
-    | Catering | Event and off-site catering |
-    | Other | Anything that doesn't fit above |
+    | Type | Best for | Playbook |
+    | --- | --- | --- |
+    | Restaurant | Full-service, sit-down dining | [Full-service](/playbooks/full-service) |
+    | Café | Coffee shops, casual spots | [Coffee shop](/playbooks/coffee-shop) |
+    | Fast food | Quick-service counters | [Fast food & QSR](/playbooks/fast-food-qsr) |
+    | Bar | Bars and pubs | [Bar & pub](/playbooks/bar-pub) |
+    | Bakery | Bakeries and pastry shops | [Bakery](/playbooks/bakery) |
+    | Food truck | Mobile vendors | [Food truck](/playbooks/food-truck) |
+    | Catering | Event and off-site catering | [Catering & events](/playbooks/catering-events) |
+    | Other | Anything that doesn't fit above | [Venue guides](/playbooks/index) |
+
+    <Note>
+      **Uzbek national cuisine:** The API can seed a dedicated **uzbek_national** menu template, but that business type **may not appear in the signup selector yet**. If you run an oshxona or milliy taom restaurant and don't see it, choose **Restaurant** and follow the [Uzbek national restaurant playbook](/playbooks/uzbek-national-restaurant) to rename categories and set up plov, bread, and tea service the right way.
+    </Note>
+
+    Some types **fall back** to a parent template at signup — bakery uses the café template, food truck uses fast food, catering uses restaurant. That's normal; customize in **Dashboard → Menu** or follow your playbook after onboarding.
   </Step>
   <Step title="Web address (slug)">
     This becomes the short, unique handle for your business in Horyco. Keep it simple, like `blue-cup`.
@@ -169,6 +175,10 @@ For the online providers (Payme, Click, Uzum), select **Advanced settings** on t
 
 Select **Next** to continue, or **Skip** to set up payments later.
 
+<Warning>
+  **The onboarding payment step is a preview, not a live connection.** Entering Payme, Click, or Uzum credentials here may **not persist** to your production integration settings. After onboarding, configure gateways for real in **Dashboard → Settings → Integrations** (Payme and Click today), run a test sale from the POS, and confirm the EPS tab is enabled. See [payment pitfalls below](/getting-started/create-account#common-onboarding-pitfalls).
+</Warning>
+
 <Tip>
   A coffee shop taking only cash and in-person cards can leave the two defaults on and move straight ahead. You only need the online providers if you collect payment online.
 </Tip>
@@ -189,6 +199,10 @@ Add the people who'll work in your venue and choose what each can access. This s
   </Step>
 </Steps>
 
+<Warning>
+  **Invites are not emailed or texted automatically.** When you add someone here, Horyco creates their account — but **you** must share the temporary password or invite link yourself (Telegram, WhatsApp, in person). They accept at the staff-invite flow or sign in on the POS after you set a PIN in **Dashboard → Staff**. Don't tell your team "check your email" unless you sent it. See [staff invite pitfalls below](/getting-started/create-account#common-onboarding-pitfalls).
+</Warning>
+
 <Note>
   You can always invite staff and adjust their access later from **Dashboard → Staff**. See [Manage staff & permissions](/admin/staff).
 </Note>
@@ -208,7 +222,7 @@ From here you can:
 </Warning>
 
 <Note>
-  If provisioning hits a snag, the screen shows an error with a **Try again** button — your earlier steps are saved, so retrying picks up where it left off. If it keeps failing, contact support (see [Get help](/help/faq)).
+  If provisioning hits a snag, the screen shows an error with a **Try again** button — your earlier steps are saved, so retrying picks up where it left off. If it keeps failing, contact support (contact [support](/help/contact-support)).
 </Note>
 
 ## What happens after onboarding
@@ -216,6 +230,9 @@ From here you can:
 Your dashboard is now live. Good next moves:
 
 <CardGroup cols={2}>
+  <Card title="Venue guides" href="/playbooks/index">
+    Pick the playbook that matches your business type.
+  </Card>
   <Card title="Install the POS" href="/getting-started/pos-setup">
     Get the till app onto your devices and sign in as the owner.
   </Card>
@@ -225,6 +242,9 @@ Your dashboard is now live. Good next moves:
   <Card title="Set up staff PINs" href="/admin/staff">
     Give your team quick, secure sign-in on the POS.
   </Card>
+  <Card title="First sale walkthrough" href="/getting-started/first-sale">
+    One test order end-to-end — PINs, payment, receipt.
+  </Card>
   <Card title="Review tax & settings" href="/admin/settings">
     Confirm your tax rate and other defaults are right for you.
   </Card>
@@ -233,3 +253,32 @@ Your dashboard is now live. Good next moves:
 <Note>
   **Receipts and fiscal reporting:** Horyco records your sales and tax for your own reporting today. Automatic submission of fiscal receipts to the Soliq/OFD tax authority is still being finalized and is not yet live — treat it as coming soon. Your day-to-day ordering, payments, and reporting all work normally in the meantime.
 </Note>
+
+## Common onboarding pitfalls {#common-onboarding-pitfalls}
+
+These trip up owners in the first hour after **Complete**. Read them before you tell staff you're ready.
+
+### Payment gateways don't stick from the wizard
+
+Credentials entered on the onboarding **Payment methods** step may **not save** to live integrations. After onboarding:
+
+1. **Settings → Integrations** — configure **Payme** and/or **Click** with real merchant IDs and keys
+2. Run a **test sale** from the POS and confirm the EPS tab is active
+
+Integrations UI supports Payme and Click today. Uzum may appear on receipts but isn't configured the same way — confirm with support for your region.
+
+### Staff invites aren't emailed
+
+Horyco creates the account but **does not send** email or SMS automatically. You must copy the temporary password or invite link from **Staff → Invite** and send it yourself (Telegram, WhatsApp, in person). Then set a **PIN** in **Staff** for POS login.
+
+### Country and menu template surprises
+
+Registration supports a limited country list (e.g. Uzbekistan, United States). **Bakery** and **food truck** business types may seed a parent template (café or fast food) — rename categories in **Menu** or follow your [venue guide](/playbooks/index). **Uzbek national** template exists in the API but may not appear in the signup selector — choose **Restaurant** and follow the [Uzbek national playbook](/playbooks/uzbek-national-restaurant).
+
+### Optional modules stay hidden
+
+**Inventory**, **Loyalty**, and **Dine-in** are off until you enable them under **Settings → Modules** (plan may gate some). Finished onboarding but don't see Inventory? Enable the module first.
+
+### Tax settings page may say Coming soon
+
+Configure tax during branch setup where available, then **verify totals on a test sale**. See [Known limitations](/help/known-limitations) for Settings pages still rolling out.

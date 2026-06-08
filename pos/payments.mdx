@@ -7,6 +7,21 @@ This page shows you how to take payment for an order on the Horyco POS terminal 
 
 Before any of this works, the tablet needs an open cash drawer for the day and the staff member needs to be clocked in. If the **Pay** button isn't working, that's almost always why — see [Login, PINs & shifts](/pos/login-shifts).
 
+<CardGroup cols={2}>
+  <Card title="Refunds & voids" href="/pos/refunds-voids">
+    Full or partial refund, same-day void, comp an item.
+  </Card>
+  <Card title="Receipts & fiscal" href="/pos/receipts-fiscal">
+    What's on the slip, reprint, fiscal status.
+  </Card>
+  <Card title="Orders & receipts" href="/pos/orders-and-receipts">
+    Reprint vs refund — which tab to use.
+  </Card>
+  <Card title="Refunds not working?" href="/help/troubleshooting#refunds-and-voids">
+    Wrong screen, PIN, or stuck partial payment.
+  </Card>
+</CardGroup>
+
 ## Getting to the payment screen
 
 From an open order on the POS, tap to charge it. The header reads **Payment**, and the screen splits into two halves:
@@ -194,6 +209,152 @@ Email and SMS receipts send after the sale syncs to Horyco's servers, so they ne
 ## Voids and refunds
 
 Made a mistake on a payment you just took? Each recorded payment in the left-side ledger can be **voided** before you finish. Refunds on already-completed orders, and voiding sent items, are handled separately and require a manager PIN — those flows are covered in their own guide. For everyday checkout, the **Reset** button on this screen is the quick way to clear payments you haven't confirmed yet.
+
+For setting your tax rate, service charge, and delivery fee, see your admin settings. To open the drawer, clock in, or read your X/Z reports, see [Login, PINs & shifts](/pos/login-shifts).
+
+---
+
+## Loyalty and promo codes at checkout
+
+Above the payment method picker, staff with **`orders:discount`** see a **loyalty and promo** block:
+
+| Feature | How it works |
+| --- | --- |
+| **Customer search** | Attach or confirm the guest linked to this order |
+| **Loyalty balance** | Shows points/cashback; **Redeem** opens the redemption dialog |
+| **Promo code** | Type code → validate → discount applies to the order total |
+
+Promo validation needs **internet** — offline, codes won't validate. Removing an applied promo reverses the discount on the order.
+
+<Note>
+No discount permission? The entire block is hidden — not greyed out. Cashiers without `orders:discount` should ask a shift lead to apply promos or loyalty before payment.
+</Note>
+
+---
+
+## Validation rules
+
+### Before any payment records
+
+| Rule | Error / behaviour |
+| --- | --- |
+| Not clocked in | No active shift — **Pay** blocked |
+| Payment session closed | No open payment session |
+| Amount ≤ 0 | Amount must be greater than zero |
+| Card/EPS over remaining | Amount exceeds remaining balance |
+| EPS without provider | EPS provider is required |
+| EPS without transaction ID | EPS transaction ID is required |
+| Payment already processing | Payment already in progress — wait |
+
+**Cash** is special: you can enter **more than remaining** (customer's tender); change is calculated. **Card and EPS** cannot exceed what's still owed on the order portion.
+
+### Split mode
+
+| Rule | Detail |
+| --- | --- |
+| Max people | Up to **10** person buckets |
+| Type lock | After the **first recorded split payment**, you cannot switch Amount / Item / Person — use **Reset** to start over |
+| Timeout | **15 minutes** from first split payment; warning in last **2 minutes** |
+| Timeout expiry | Partial payments cancelled; **Timeout expired** panel — **Restart** or return to order |
+| Person mode | Requires guest numbers from order **Split** mode on the cart — otherwise greyed out |
+
+### Tips
+
+Tip presets calculate from the **remaining balance** at the time you open the dialog. Tip adds to what you collect; cash change includes tip in the math.
+
+---
+
+## In-checkout void vs post-checkout void
+
+Two different "void" moments — don't confuse them:
+
+| When | Where | PIN? | Effect |
+| --- | --- | --- | --- |
+| **During payment** (before Confirm) | Payment ledger on left — void icon on a row | No | Removes that tentative payment from the checkout; order still open |
+| **After order completed** (same day) | **Orders → Paid** → **Void** | Manager PIN | Erases payment as if never taken; same calendar day only |
+| **After order completed** (any day) | **Orders → Paid** → **Refund** | Manager PIN | Money back; order history kept |
+
+In-checkout void uses **Reset** to clear all recorded payments on the screen and unlock split mode again.
+
+---
+
+## Edge cases
+
+<AccordionGroup>
+  <Accordion title="EPS tab greyed out">
+    Online payments not enabled for the branch in admin. Card and cash still work.
+  </Accordion>
+  <Accordion title="Split timed out mid-checkout">
+    Order may show **partially paid** on **Orders → New**. Open it → finish remaining balance or manager resets payments from order detail.
+  </Accordion>
+  <Accordion title="Equal split leaves a few tiyin difference">
+    Horyco uses a half-cent tolerance (0.005) for "fully paid" — tiny rounding gaps won't block **Confirm**.
+  </Accordion>
+  <Accordion title="Email receipt fails offline">
+    Toast explains receipt will send after sync — use **Print** or retry when online.
+  </Accordion>
+  <Accordion title="Quick-cash chips don't match your currency">
+    Chips adapt to branch currency scale (e.g. 20 000 / 50 000 UZS notes).
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Who does what (POV)
+
+### Cashier
+
+- **Fill → Pay** for exact cash; quick-cash chips during rush
+- Record card after running external terminal
+- Void a mistaken row on the payment ledger before **Confirm**
+- Cannot apply loyalty/promo without discount permission
+
+### Shift lead
+
+- Recover stalled **split** checkouts before timeout
+- Approve EPS references when cashier unsure of transaction ID format
+- Switch guest to cash during outage (EPS needs internet)
+
+### Manager
+
+- Post-close **Refund** / **Void** from **Orders → Paid**
+- Grant `orders:discount` and `payments:process` in admin
+- Reopen payment session if session-closed banner blocks the floor
+
+---
+
+## End-to-end scenarios
+
+### Scenario A — Exact cash, single guest
+
+1. **Charge** → **Fill** → **Pay** → **Confirm**
+2. **Print** → done
+
+### Scenario B — Split bill, cash + card
+
+1. **Split mode** → **Amount** → add 2 people
+2. Person 1: **Cash** → **Equal** → **Pay**
+3. Person 2: **Card** → **Fill** → **Pay** → pick card type
+4. **Confirm** → receipt shows both methods
+
+### Scenario C — Loyalty redeem at payment
+
+1. Attach customer in loyalty block
+2. **Redeem** → choose points amount → discount applies
+3. **Fill** on reduced remaining → **Pay**
+
+### Scenario D — Wrong cash amount before confirm
+
+1. Tap void on the cash row in the left ledger
+2. Re-enter correct tender → **Pay**
+
+### Scenario E — Split timeout recovery
+
+1. Split started; guests walk away — timer hits zero
+2. **Restart** on timeout panel → re-enter split
+3. Or **Return to order** → add items if needed → **Charge** again
+
+---
 
 ## Quick reference
 

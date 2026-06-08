@@ -1,0 +1,240 @@
+---
+title: "Food truck setup"
+description: "An opinionated playbook for a single-device food truck: takeaway-only menu, cash-first payments, one printer for receipts and kitchen tickets, and a solid offline plan for festivals and dead zones."
+---
+
+By the end of this playbook your food truck will run on **one tablet or PC**, **takeaway-only** orders, a **short menu** that rings fast in a queue, and an **offline playbook** your crew can follow when the festival Wi-Fi dies. No tables, no delivery integration, no second register — just sell, print, and sync when you can.
+
+<Note>
+This is a curated path for a **mobile single-counter** operation. If you run a brick-and-mortar counter too, borrow menu steps from [Coffee shop](/playbooks/coffee-shop) or [Fast food QSR](/playbooks/fast-food-qsr) and keep this page for hardware and offline habits.
+</Note>
+
+## Who this is for
+
+| Scenario | Fit |
+| --- | --- |
+| **Festival / market stall** — long queue, spotty LTE | ✅ |
+| **Corporate lunch truck** — repeat locations, mostly card | ✅ with offline caveats |
+| **Ghost kitchen** — no wheels, delivery only | ❌ — use [Delivery kitchen](/playbooks/delivery-kitchen) |
+| **Two windows, two registers** | Partial — see [Several registers](/hardware/configurations#recipe-3--several-registers-in-one-branch); sync caveats apply |
+
+## POV: festival Saturday
+
+**The owner** built a six-item menu and trained cash-only fallback. **The cashier** faces the queue: tap item, modifier if any, **Takeaway**, cash chip, print, next guest. **The cook** hears the order shouted *or* reads the kitchen slip from the same printer — no separate KDS in the truck.
+
+## The food-truck setup order
+
+<Steps>
+  <Step title="Short menu — modifiers only where needed (dashboard)">
+    Six to twelve hero items, not forty.
+  </Step>
+  <Step title="Takeaway-only order type (dashboard)">
+    Turn off dine-in and delivery you don't use.
+  </Step>
+  <Step title="Tax (dashboard)">
+    One rate; confirm fiscal expectations.
+  </Step>
+  <Step title="One device, one printer — Recipe 1 (truck)">
+    [Recipe 1](/hardware/configurations#recipe-1-one-device-café-style-cashier--kitchen-combined).
+  </Step>
+  <Step title="Staff PINs and offline first-login (dashboard + POS)">
+    Every cashier logs in online once before the event.
+  </Step>
+  <Step title="Rehearse the outage script">
+    Cash, banner, no panic reboot.
+  </Step>
+  <Step title="Close the session when the queue ends">
+    Z report or payment session close when back on reliable Wi-Fi.
+  </Step>
+</Steps>
+
+## Step 1 — A truck menu that rings in under ten seconds
+
+Open **Dashboard → Menu**. Food trucks lose sales when the POS mirrors a restaurant PDF.
+
+### Keep the board small
+
+| Category | Example items | Modifiers |
+| --- | --- | --- |
+| **Mains** | Smash burger, chicken wrap, loaded fries | **Choose protein** (required, max 1) only if you truly offer swaps |
+| **Sides** | Fries, slaw, drink upgrade | Usually none — separate products |
+| **Drinks** | Can, bottle water, house lemonade | None |
+
+<Tip>
+Use **additions** sparingly — "Extra cheese +5 000" — not five nested modifier dialogs. The queue behind the guest is your real competitor.
+</Tip>
+
+### Modifiers vs additions (truck rule)
+
+| | Modifiers | Additions |
+| --- | --- | --- |
+| **Use for** | "No onion," "Spicy / Mild," "Single or double patty" | Paid extras guests opt into |
+| **POS flow** | Prompted before add-to-cart if required | Optional chips on the item |
+
+Mark allergen text on anything with **gluten, dairy, nuts** — it prints on the kitchen slip. [Allergens](/pos/allergens).
+
+<Note>
+**AI import** works if you have a festival flyer photo — check prices before go-live. [Menu & catalog](/admin/menu).
+</Note>
+
+## Step 2 — Order types: takeaway only
+
+**Settings → Order types** → select your branch:
+
+| Type | Food truck |
+| --- | --- |
+| **Dine-in** | **Off** — you have no tables |
+| **Takeaway** | **On** — every order |
+| **Delivery** | **Off** unless you personally deliver pre-orders |
+
+The POS defaults to the enabled types; with only takeaway on, staff never tap the wrong channel.
+
+## Step 3 — Tax and fiscal reality
+
+**Settings → Tax** — set your rate or leave at zero.
+
+<Warning>
+**Fiscal submission is coming soon.** Festival organisers may ask for "official" receipts — Horyco prints order receipts marked **NOT A FISCAL** until Soliq/OFD is live. Plan your compliance separately. [Receipts & fiscal](/pos/receipts-fiscal) · [Known limitations](/help/known-limitations#legal--fiscal-uzbekistan).
+</Warning>
+
+## Step 4 — One device, one printer (Recipe 1)
+
+This is the canonical **[Recipe 1](/hardware/configurations#recipe-1-one-device-café-style-cashier--kitchen-combined)** setup:
+
+| Hardware | Notes |
+| --- | --- |
+| **One register** | Windows touchscreen PC preferred; tablet if a published build exists on your install card |
+| **One 80mm thermal printer** | USB to the register **or** truck Wi-Fi hotspot + network printer |
+| **Cash drawer (optional)** | Into printer; kick may be manual — [Known limitations](/help/known-limitations#payments-cash--refunds) |
+
+<Steps>
+  <Step title="Install POS and sign in as manager">
+    Same phone + password as dashboard. [POS setup](/getting-started/pos-setup).
+  </Step>
+  <Step title="Add printer — both roles">
+    **Receipt** + **Kitchen** on one device. Test print before the first guest.
+  </Step>
+  <Step title="Mount where vibration won't unplug USB">
+    Festival floors shake — strain-relief your cables.
+  </Step>
+</Steps>
+
+<Warning>
+**Windows desktop is the most reliable path at launch.** If your tablet shows **Release not published yet**, use Windows or contact support — don't assume an APK exists. [Known limitations](/help/known-limitations) · [POS setup](/getting-started/pos-setup).
+</Warning>
+
+<Note>
+**Printer config is per device** — not synced from admin. Reconfigure after you swap tablets. [Hardware configurations](/hardware/configurations#how-printers-work-in-horyco-read-this-first).
+</Note>
+
+## Step 5 — Staff PINs and the offline first-login rule
+
+<Steps>
+  <Step title="Add cashiers in Dashboard → Staff">
+    Cashier role, correct branch, PIN set.
+  </Step>
+  <Step title="Before the event — online login on the truck device">
+    Each cashier enters their PIN **once while online** so credentials cache for offline shift.
+  </Step>
+  <Step title="Manager opens payment session with float">
+    Morning bank bag — coins for change. [Login, PINs & shifts](/pos/login-shifts).
+  </Step>
+</Steps>
+
+<Warning>
+**New staff cannot PIN-login offline** if they've never signed in on that device online. First login must have connectivity. [Known limitations](/help/known-limitations#offline--multi-device) · [Working offline](/pos/offline).
+</Warning>
+
+## Step 6 — The everyday truck flow
+
+<Steps>
+  <Step title="Build order">
+    Category → item → modifiers → **Takeaway**.
+  </Step>
+  <Step title="Send to kitchen (if cook is separate)">
+    **Send to Kitchen** prints the slip; or skip straight to pay if one person does all.
+  </Step>
+  <Step title="Pay — cash first mindset">
+    **Cash** → quick-cash chip or **Fill** → **Pay** → drawer (manual or auto) → **Print** receipt.
+  </Step>
+  <Step title="Hand food — next guest">
+    Call order number verbally; kitchen ticket ID may differ — [Known limitations](/help/known-limitations#kitchen--printing).
+  </Step>
+</Steps>
+
+[Taking orders](/pos/taking-orders) · [Taking payments](/pos/payments).
+
+## Step 7 — Offline: your festival survival script
+
+Horyco is **offline-first** — a dead LTE link is not a stop-work order. Full detail: [Working offline](/pos/offline). Truck-specific habits:
+
+### Scenario A — Wi-Fi drops mid-rush
+
+| What happens | What crew does |
+| --- | --- |
+| Red **Offline · N queued** banner | Keep ringing **cash** orders |
+| Card / EPS guest | "Cash only while our connection is down" — or hold order until online |
+| Kitchen printer on same local Wi-Fi | **Still prints** — printer doesn't need cloud |
+| Queue uploads alone when LTE returns | Watch pending count fall to zero |
+
+### Scenario B — All-day dead zone
+
+<Warning>
+**Don't run multiple days without sync.** Menu goes stale after ~24h offline — charging **blocks** until refresh. Plan a phone hotspot sync at least once per trading day. [Known limitations](/help/known-limitations#offline--multi-device).
+</Warning>
+
+### Scenario C — Sync stuck after the event
+
+1. Park where you have solid internet.
+2. **Settings → General → Run full refresh** — drains queue, re-pulls menu.
+3. Only **Clear sync queue** if support confirms data is lost — it discards unsynced sales. [Working offline](/pos/offline#if-the-queue-gets-stuck).
+
+<Tip>
+**Don't reboot the tablet just because you're offline** — the queue is local and safe. Rebooting adds friction, not fixes.
+</Tip>
+
+### What does not work offline
+
+| Task | Offline? |
+| --- | --- |
+| Cash sales | ✅ |
+| Print receipt / kitchen | ✅ (local printer) |
+| Click / Payme / Uzcard / Humo | ❌ |
+| Open payment session (first time) | ⚠️ May need network — open session before you lose signal if you can |
+| Refund from admin | Needs network — use POS void while offline if trained |
+
+## Step 8 — Close and reconcile
+
+When the queue is empty and the banner is gone:
+
+1. **Payment session close** on POS (long-press shift chip → session actions) or admin **Finance → Payment Sessions**.
+2. Count cash vs expected.
+3. **Finance → Overview** for the day's **Revenue** and **Orders** — ignore **Net Profit** until true COGS exists.
+
+## What a food truck can safely skip
+
+| Skip | Why |
+| --- | --- |
+| **Tables, halls, courses** | No floor service |
+| **KDS** | One line, one printer |
+| **Inventory module** | Optional until you stock a commissary |
+| **Loyalty / stamp cards** | Queue speed beats points in a festival line |
+| **Multi-device sync** | One register avoids collision edge cases |
+| **Barcode scanner** | Not supported |
+
+## You're live — what's next
+
+<CardGroup cols={2}>
+  <Card title="Working offline" href="/pos/offline">
+    Banners, queue, full refresh, and recovery.
+  </Card>
+  <Card title="Hardware Recipe 1" href="/hardware/configurations#recipe-1-one-device-café-style-cashier--kitchen-combined">
+    One device + dual-role printer.
+  </Card>
+  <Card title="Known limitations" href="/help/known-limitations">
+    Offline, fiscal, and printer caveats in one place.
+  </Card>
+  <Card title="First sale" href="/getting-started/first-sale">
+    Rehearse before the festival gate opens.
+  </Card>
+</CardGroup>

@@ -18,6 +18,20 @@ Everything in Horyco hangs off a **branch**. A branch is one physical location �
 
 Many screens in the dashboard work on **one branch at a time**. You choose which branch you're looking at using the **branch selector in the left sidebar**. Halls, for example, always show the halls of the branch you've selected. Horyco remembers your choice between visits and starts you on your first branch automatically.
 
+## Dine-in module gate
+
+**Halls**, the **floor plan**, and table QR flows require the **`dine_in` module** to be **active**:
+
+1. **Entitlement** — included from BASIC upward (can be purchased as add-on on some plans)
+2. **Toggle** — **Settings → Modules → Dine-In / Table Management** (enable globally or per branch via **Manage branches**)
+
+When inactive:
+
+- **Branches → Halls** route shows the standard module blocked page (enable or upgrade)
+- The **Halls** item under **Branches** in the sidebar may show a **lock** if entitlement is missing
+
+Counter-service venues that never use tables can leave dine-in off and skip everything after **Create a branch** in this guide.
+
 ## Branches
 
 Open **Dashboard → Branches** in the left-hand menu. You'll see a table of all your branches with their **name**, **address**, and the date each was created. Click any row to open that branch's detail page.
@@ -226,6 +240,62 @@ Set your brand logo and name first so they appear on the QR cards. You'll find t
     Print one per table if you want guests to scan your menu.
   </Step>
 </Steps>
+
+## Who does what (POV)
+
+### Owner
+
+- Creates branches, imports CSV for chains, sets hours and holidays per site
+- Enables **dine_in** module and builds halls/tables for full-service locations
+- Generates QR codes after [branding](/admin/settings) logo is uploaded
+
+### Manager
+
+- Edits hours for their branch, maintains floor plan after layout changes
+- Uses floor plan colours during service — **Close Session** when guests leave without paying on POS
+- Cannot delete branches with live data without clearing halls/staff/orders first
+
+### Counter-service café
+
+- One branch, no halls — skip dine-in entirely
+- Still set **working hours** so reporting aligns with open days
+
+## Scenarios
+
+### Scenario A — Full-service launch
+
+1. **Create branch** → hours → enable **dine_in** in Settings
+2. Sidebar branch → **Halls → Create** main dining room
+3. **Floor plan → Add table** → drag/rotate to match room
+4. **Generate QR codes** → print and place
+
+### Scenario B — Second location, no dine-in
+
+1. **Create** second branch — address and email
+2. Leave **dine_in** off for that branch in **Manage branches** if it's takeaway-only
+3. Menu [branch overrides](/admin/menu) for prices if needed
+
+### Scenario C — Table stuck red after guests left
+
+1. Open hall **Floor plan** → select table
+2. **Active Session** card → **Close Session** → confirm
+3. If delete was attempted with open session, server rejects — close session first
+
+### Scenario D — Bulk open five stores
+
+1. **Branches → Import** → CSV with headers `name, address, phone, email`
+2. Fix any preview errors → import valid rows
+3. Assign managers per branch in [Staff](/admin/staff)
+
+## Edge cases
+
+| Situation | Behavior |
+| --- | --- |
+| **Reserved** (yellow) table colour | Legend exists; reservation booking not built — treat as available/occupied only |
+| Table without map position | Yellow warning in floor plan list — drag to place |
+| Delete branch blocked | Lists blockers: halls, staff, or orders attached |
+| Operating hours in two places | **Branch detail** and **Settings → Operating hours** edit the same data — pick whichever is convenient |
+| QR branding missing | Codes still generate; upload logo under Settings for branded cards |
 
 ## Related pages
 

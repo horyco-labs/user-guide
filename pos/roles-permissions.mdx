@@ -1,0 +1,96 @@
+---
+title: "POS roles & permissions"
+description: "Which POS tabs and actions each role sees — cashier, waiter, manager, kitchen — and how admin role templates map to the tablet."
+---
+
+Not everyone on your team should see every tab. Horyco hides POS navigation based on **permissions** assigned in the admin panel. This page maps roles to tabs and critical actions so owners can configure staff confidently and cashiers know why a button is missing.
+
+## POS tabs and required access
+
+| Tab | Who typically sees it | Permission logic |
+| --- | --- | --- |
+| **Home** | Cashiers, waiters, managers | Order-taking permissions (`orders:create`, `orders:edit`, etc.) |
+| **Tables** | Waiters, managers | Table permissions **or** order-taking |
+| **Orders** | Floor staff, kitchen | `orders:view` **or** kitchen permissions |
+| **Customers** | Front-of-house with CRM | Customer permissions **or** order-taking |
+| **Check history** | Cashiers, managers | Order-taking **or** payment/finance permissions |
+
+<Note>
+If a staff member's permission list is **empty** (some legacy manager tokens), **all tabs show**. The server still enforces actions — empty list is a fallback, not a security model. Assign explicit roles for production staff.
+</Note>
+
+## Kitchen-only staff
+
+Staff with **kitchen:view** but **without** order-taking permissions:
+
+- ✅ **Orders** tab (In Kitchen, Ready)
+- ❌ **Home** (cannot ring up sales)
+- ❌ **Tables**, **Customers**, **Check history** (usually)
+
+Mount a kitchen tablet on the **Orders** tab or open the [Kitchen display](/pos/kitchen-kds) route full-screen.
+
+## Critical actions by permission
+
+| Action | Permission | Without it |
+| --- | --- | --- |
+| Ring up items | `orders:create` | No Home tab |
+| Apply discount / promo / loyalty | `orders:discount` | Discount icon and loyalty redeem hidden |
+| Open item (custom price) | Manager PIN gate + typically `orders:edit` | PIN prompt |
+| Void completed payment | `orders:void` + manager PIN | Blocked |
+| Refund | `orders:refund` + manager PIN | Blocked |
+| Reprint receipt | `orders:reprint` | Check history reprint hidden |
+| Manage tables | `tables:manage`, `tables:sessions` | View-only or no Tables tab |
+| Process payment | `payments:process` | Charge disabled |
+
+## Default role templates (admin)
+
+Configured under **Staff → Roles**. Templates are starting points — customize per employee.
+
+| Template | POS profile | Admin access |
+| --- | --- | --- |
+| **Owner** | All tabs, all actions | Full dashboard |
+| **Manager** | All tabs, voids/refunds/discounts | Most sections; subscription may vary |
+| **Cashier** | Home, Orders, Customers, Check history | Usually none or view-only |
+| **Waiter** | Home, Tables, Orders | Usually none |
+| **Cook / Kitchen** | Orders (kitchen view) | None |
+
+See [Staff management](/admin/staff) for PIN setup and invite flow.
+
+## Manager PIN vs permissions
+
+Some actions ask for a **manager PIN** even when the cashier has permission — for example **open item**. The PIN identifies which manager approved the override. Train managers not to share PINs.
+
+## Switch User
+
+The **Switch user** control in the top bar (avatar area) clocks out the current staff member and returns to the PIN screen **without** logging the tablet out of the company. Use for handoffs; don't use **Log out from company** for shift changes.
+
+## Scenarios
+
+### "I don't see Customers"
+
+Your role lacks `customers:view` and order-taking permissions. Manager adds customer permissions or assigns Cashier/Waiter template.
+
+### "Charge is greyed out"
+
+Usually not permissions — **no clock-in** or **no payment session**. Tooltip on the button says which. See [Login & shifts](/pos/login-shifts).
+
+### "Kitchen iPad shows Orders but blank Home"
+
+Correct for kitchen role. Open KDS via kitchen route if using display mode.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Staff (admin)" href="/admin/staff">
+    Roles, PINs, invites.
+  </Card>
+  <Card title="Login & shifts" href="/pos/login-shifts">
+    Clock-in and sessions.
+  </Card>
+  <Card title="Customers & loyalty" href="/pos/customers-loyalty">
+    CRM tab and payment redemption.
+  </Card>
+  <Card title="Admin basics" href="/admin/admin-basics">
+    Module locks, sidebar, and command palette.
+  </Card>
+</CardGroup>

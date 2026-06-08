@@ -101,6 +101,24 @@ At the top of the order panel are three chips. Pick the one that matches the sal
 
 For takeaway and delivery, fill in the customer fields inline. Delivery requires a full address before the order can go out; Horyco will remind you if it's missing.
 
+### Validation before you can charge
+
+Horyco blocks **Charge** until the order passes a few checks. If the button stays grey, work through this list:
+
+| Blocker | What you'll see | Fix |
+| --- | --- | --- |
+| **Not clocked in** | Dimmed screen with **Clock in** card | Tap **Clock in** (and open session if prompted) |
+| **No payment session** | Amber banner or **No session** in top bar | Manager opens the day with an opening float |
+| **Empty cart** | Charge shows $0 or is disabled | Add at least one item |
+| **Required modifiers missing** | Item highlighted; modifier panel reopens | Complete every required choice (size, milk, etc.) |
+| **Dine-in with no table** | **Select table** still empty | Pick a table, or switch to Takeaway |
+| **Delivery with no address** | Address field highlighted | Fill street, city, and phone |
+| **Stale menu (offline > ~24h)** | Hard block — cannot charge | Reconnect and run **Full refresh** in Settings |
+
+<Tip>
+Hover or tap near a disabled **Charge** button — the tooltip (English today) usually names the exact blocker: clock-in, session, or validation.
+</Tip>
+
 ## Step 4 — Send to the kitchen (optional)
 
 If the food needs to be made before the guest pays — the typical full-service flow — send it to the kitchen first.
@@ -128,6 +146,27 @@ The payment screen shows the order on the left and the payment controls on the r
 | **Card** | Tap **Card**, then pick the card type. Personal and corporate cards run through your connected terminal; you can also record a card paid by other means manually. |
 | **Digital wallet (EPS)** | Mobile-wallet payments such as Click, Payme, Uzcard, and Humo. You record the provider and transaction reference. |
 
+### EPS (electronic payments) — how it really works
+
+Horyco does **not** pull money from a guest's phone automatically at the till today. When you choose **EPS**:
+
+1. The guest pays in their **Click**, **Payme**, or bank app as they normally would.
+2. On the POS you pick the **provider** (Click, Payme, Uzcard, Humo).
+3. You type the **transaction reference** or approval code from their screen.
+4. You confirm the amount and close the order.
+
+That reference is saved on the receipt and in your end-of-day totals by provider — essential for reconciling against Payme/Click merchant statements.
+
+| Provider | Where it's configured | Needs internet? |
+| --- | --- | --- |
+| **Click** | **Dashboard → Settings → Integrations** | Yes |
+| **Payme** | **Dashboard → Settings → Integrations** | Yes |
+| **Uzcard / Humo** | Recorded on POS; integration varies by rollout | Yes |
+
+<Warning>
+The **EPS tab stays greyed out** until online payments are enabled for your branch **and** integrations are configured in admin — not just credentials typed during onboarding (that step may not persist). Configure gateways after signup, then verify the tab is active before you train staff. See [Onboarding FAQ](/getting-started/create-account#common-onboarding-pitfalls).
+</Warning>
+
 1. Pick the method.
 2. Enter or confirm the amount using the keypad or the quick-cash chips.
 3. To add a **tip**, tap the tip control above the keypad and choose an amount.
@@ -139,8 +178,21 @@ Splitting a check between people? The payment screen has a split mode — add a 
 </Tip>
 
 <Warning>
-The **digital wallet (EPS)** tab is visible but stays greyed out until online payments are enabled for your branch. If it's disabled, you can still take cash and card normally. Turning on online payments is part of your [payments setup](/admin/settings).
+The **digital wallet (EPS)** tab is visible but stays greyed out until online payments are enabled for your branch. If it's disabled, you can still take cash and card normally. Turning on online payments is part of your [payments setup](/admin/settings) and [Integrations](/admin/settings) — not the onboarding wizard alone.
 </Warning>
+
+### Edge cases worth knowing on your first sale
+
+| Situation | What happens | What to do |
+| --- | --- | --- |
+| **Guest pays more cash than total** | Change due shown; drawer may open if wired | Hand change; confirm receipt |
+| **Guest splits cash + EPS** | Split mode; each portion must reach zero **Remaining** | Use split; finish both tenders before **Confirm** |
+| **Split timer (~15 min)** | Partial payment may lock if abandoned | Complete on same terminal or manager fixes in admin |
+| **Send to Kitchen before pay** | Ticket prints; order stays open | Charge when food is ready — normal full-service flow |
+| **Pay before kitchen** | Use **Kitchen copy** on receipt screen | QSR/café pattern |
+| **Open item (custom price)** | Manager PIN required | Manager enters PIN; use sparingly |
+| **Offline mid-sale** | Cash still works; EPS/card blocked | Take cash or hold check until online |
+| **Refund same day** | Use **Orders → Paid**, not Check history | Check history refund path may fail — see [Refunds troubleshooting](/help/troubleshooting#refunds-and-voids) |
 
 ## Step 6 — Deliver the receipt
 

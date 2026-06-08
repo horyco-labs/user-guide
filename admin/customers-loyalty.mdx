@@ -8,8 +8,26 @@ This page shows you how to find and understand your guest list, label customers 
 Everything here lives under **Dashboard → Customers** in the left-hand menu. The menu shows two areas: **Customers** (your guest list, the page you land on) and **Tags** — plus **Loyalty**, which opens the points-and-tiers program. **Stamp cards** and **promo codes** are part of the loyalty area too, but they don't yet have their own menu entries (see the notes in those sections below for how to reach them).
 
 <Note>
-**Loyalty, stamp cards, and promo codes require the Loyalty module.** If your plan doesn't include it, the **Loyalty** menu item won't appear. The whole **Customers** section also depends on the CRM module. Talk to us about enabling them if you don't see these options.
+**Loyalty, stamp cards, and promo codes require the Loyalty module.** If your plan doesn't include it, the **Loyalty** menu item won't appear. The whole **Customers** section also depends on the **CRM module**. Talk to us about enabling them if you don't see these options.
 </Note>
+
+## Module gates (CRM vs Loyalty)
+
+Customers and loyalty are **separate module keys** with different plan gates:
+
+| Module | Entitlement | Settings toggle | What it unlocks |
+| --- | --- | --- | --- |
+| **`crm`** | PRO (`crm`) | CRM | **Customers** nav, guest list, **Tags**, customer profiles |
+| **`loyalty`** | ULTRA (`marketing`) | Loyalty Program | **Customers → Loyalty**, stamp cards, promo codes |
+
+Both use the **`marketing`** entitlement family for loyalty/marketing add-ons on ULTRA. **`crm`** is tenant-wide (not branch-overridable). **`loyalty`** is also tenant-wide.
+
+When locked:
+
+- Sidebar shows **Customers** with a **lock** badge (CRM missing) or **Loyalty** child locked while CRM is on
+- Direct URLs may still load partial UI — rely on module toggles and plan before go-live
+
+Guest profiles are **created automatically** when attached to orders — CRM off means no centralized list even if guests still pay on POS.
 
 <Note>
 Most coffee shops will get the most value from **stamp cards** ("buy 9 coffees, get the 10th free") and a simple **points** program. Full-service restaurants tend to lean on **tiers** and **promo codes** for VIP regulars and seasonal campaigns. You can use any combination, or none.
@@ -249,6 +267,63 @@ The promo-code table shows each code, its discount, how many times it's been use
 <Note>
 Promo codes can be created and deleted from this screen. Editing an existing code in place isn't available — to change a code's terms, delete it and create a new one.
 </Note>
+
+## Who does what (POV)
+
+### Owner / marketing lead
+
+- Enables **CRM** then **Loyalty** modules on PRO/ULTRA
+- Designs one stamp card at a time (multiple active cards double-stamp each order)
+- Sets tier thresholds and promo limits before campaigns go live
+
+### Manager
+
+- Searches guest list by phone during complaints — read-only profile today
+- Honors tier discounts manually at POS (auto tier discount not applied yet)
+- Creates promo codes for recovery comps — delete/recreate to change terms
+
+### Floor staff
+
+- No admin Customers access — attaches guests on POS ([POS customers](/pos/customers-loyalty))
+- Redemption happens at checkout, not in admin
+
+## Scenarios
+
+### Scenario A — Coffee stamp card launch
+
+1. **Settings → Modules** → CRM on, Loyalty on
+2. **Customers → Loyalty → Stamp cards** (sub-URL) → **Create** → 10 stamps, free item reward
+3. Train staff to attach phone on POS — one stamp per completed order
+
+### Scenario B — Guest says missing points
+
+1. **Customers** → search phone → open profile
+2. Check **points balance** and **last visit** — read-only; adjust via future tools or manual comp
+3. If order was refunded, points may have reversed per program rules
+
+### Scenario C — PRO plan, no Loyalty menu
+
+1. Upgrade to ULTRA or add **marketing** add-on
+2. Enable **Loyalty Program** toggle in Modules
+3. **Loyalty** appears under Customers
+
+### Scenario D — VIP tag workflow
+
+1. **Customers → Tags → Create** "VIP" with colour
+2. Tag assignment on profile is limited today — use tags list for planning; attach at POS where supported
+3. Promo code `VIP10` for campaigns
+
+## Edge cases
+
+| Situation | Behavior |
+| --- | --- |
+| Zero or negative order total | No points/cashback earned |
+| Duplicate order retry | Reward once per order |
+| Points/cashback expiry | Default **1 year**; birthday bonus **30 days** |
+| Tier discount | Recorded for reference — **not auto-applied** at till |
+| Two active stamp cards | Both advance one stamp per order |
+| Refunded stamp completion | Completion reversed; partial stamps may remain |
+| Profile edit | Read-only in admin — history for viewing |
 
 ## What's next
 

@@ -18,6 +18,16 @@ Across the top is the navigation bar with **Home**, **Tables**, **Orders**, **Cu
 The POS works offline. Items you add and orders you send are saved on the device and sync automatically when the connection returns, so a dropped network won't stop you from serving guests.
 </Note>
 
+### Other POS tabs
+
+| Tab | When to use it |
+| --- | --- |
+| **Orders** | Charge ready orders, **refund** from Paid |
+| **Check history** | **Reprint** receipts only — not refunds |
+| **Customers** | Look up a regular before you ring up |
+
+Full guide: [Orders & receipts](/pos/orders-and-receipts). Allergen badges come from Admin menu setup — see [Menu](/admin/menu).
+
 ## Browse the menu
 
 The left side is built for fast tapping during a rush.
@@ -176,6 +186,153 @@ When the order looks right:
 The exact totals — tax, service charge, and any delivery fee — are calculated from your branch's settings. Make sure those are configured in the admin panel (Settings → Tax and Settings → Service Charges) so the POS rings up the right amount.
 </Note>
 
+## Validation rules before you can charge
+
+Horyco blocks **Charge** and **Send to kitchen** when something would create a bad check. Errors appear as red toasts at the bottom of the screen — read the message; it tells you exactly what to fix.
+
+### Charge (commit order)
+
+Tapping **Charge** on a **draft** order runs validation, then saves the order locally and opens payment. If any rule fails, you stay on the order screen.
+
+| Rule | Error you'll see | Fix |
+| --- | --- | --- |
+| Empty cart | Cannot send an empty order… | Add at least one item |
+| No payment session | No payment session is open… | Manager opens the day's cash session — [Login & shifts](/pos/login-shifts) |
+| Menu older than 24 hours | Menu has not synced in over 24 hours… | Reconnect Wi-Fi → **Settings → Run full refresh** |
+| Dine-in without table | Dine-in orders must have a table assigned | Tap **Select table** or start a session from **Tables** |
+| Takeaway without name | Customer name is required for takeaway | Fill pickup name (linked customer counts) |
+| Delivery missing details | Name / phone / address required | Complete delivery destination fields |
+
+<Note>
+**Stale menu warning:** After **1 hour** without a menu sync, a small cache indicator warns prices may be outdated. After **24 hours**, **Charge** is hard-blocked until you refresh — this protects you from ringing up yesterday's prices after an admin change.
+</Note>
+
+### Modifier sheet
+
+The **Add to order** button stays disabled until required modifier groups are satisfied:
+
+- **Single-select required** (size, milk): pick exactly one option
+- **Multi-select required** (toppings with minimum): pick at least the minimum count shown in the group label
+
+Optional groups and additions never block the button.
+
+### Open item
+
+| Rule | Error |
+| --- | --- |
+| Blank name | Item name is required |
+| Zero or negative price | Price must be greater than zero |
+| Wrong manager PIN | PIN rejected — try again or pick another manager |
+
+### Order status — what you can still edit
+
+Once an order moves through the kitchen, editing limits tighten:
+
+| Action | Draft / Active | Preparing / Cooking | Ready | Sent / Completed |
+| --- | --- | --- | --- | --- |
+| Add items | ✅ | ✅ | ✅ | ❌ |
+| Edit qty / modifiers | ✅ | ✅ | ✅ | ❌ |
+| Remove unfired item | ✅ | ✅ | ❌ | ❌ |
+| Remove fired item | Manager void | Manager void | Manager void | — |
+
+Identical items (same product + modifiers + additions + guest) **merge into one row** with increased quantity instead of duplicating lines.
+
+### Kitchen send rules
+
+| Rule | When it applies |
+| --- | --- |
+| Empty order | Cannot send empty order |
+| Dine-in courses | **Fire course N** only for courses with unfired items; already-fired items can't change course |
+| All courses sent | "All courses have already been sent…" |
+| Concurrent send | "Order is already being sent…" — wait for the current fire to finish |
+
+---
+
+## Edge cases
+
+<AccordionGroup>
+  <Accordion title="Charge is greyed out but the cart has items">
+    Hover or long-press the button tooltip. Usually **not clocked in** or **payment session closed** — not a cart problem. See [Login & shifts](/pos/login-shifts).
+  </Accordion>
+  <Accordion title="Order already committed — Charge goes straight to payment">
+    If the order is no longer a draft (already sent or partially paid), **Charge** skips commit and opens the payment screen directly.
+  </Accordion>
+  <Accordion title="Linked customer fills takeaway name automatically">
+    Selecting a guest on **Customers** before building the order copies their name (and phone where needed) into destination fields when the cart destination is empty.
+  </Accordion>
+  <Accordion title="Split person mode unavailable on delivery">
+    Per-guest split ordering works for **dine-in** and **takeaway** only — not delivery.
+  </Accordion>
+  <Accordion title="Discount icon missing">
+    Your role lacks `orders:discount`. Manager assigns permission in admin **Staff → Roles**.
+  </Accordion>
+  <Accordion title="86'd item still on admin menu">
+    Till-level **sold out** hides the card on **this terminal only**. Other tablets still see it until they 86 it too or admin marks unavailable globally.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Who does what (POV)
+
+### Cashier
+
+- Ring items, modifiers, and takeaway names
+- Fire **Send to kitchen** or course buttons during service
+- Tap **Charge** when the guest is ready to pay
+- Cannot add **open items** or apply discounts without permission/PIN
+
+### Shift lead
+
+- Monitor **Tables** and **Orders** while cashiers build checks
+- **Transfer / swap** tables when guests move
+- Approve **open items** with manager PIN when the menu doesn't have a SKU
+- Run **Full refresh** after admin menu changes if prices look stale
+
+### Manager
+
+- Configure who has discount and open-item access in admin
+- Comp sent items via **Void Item** flow (see [Refunds & voids](/pos/refunds-voids))
+- End table sessions and reconcile floor state at close
+
+---
+
+## End-to-end scenarios
+
+### Scenario A — Counter takeaway (cashier)
+
+1. **Home** → order type **Takeaway**
+2. Tap products → enter **pickup name** when prompted
+3. **Send to kitchen** (if you use a kitchen printer)
+4. **Charge** → payment screen → cash → receipt
+
+### Scenario B — Dine-in with coursed meal (waiter + kitchen)
+
+1. **Tables** → seat table 12 → **Start & new order**
+2. Add starters on **course 1**, mains on **course 2**
+3. **Fire course 1** → kitchen ticket prints
+4. When guests ready, **Fire course 2**
+5. **Charge table** from table panel or order screen
+
+### Scenario C — Wrong modifier before fire (cashier)
+
+1. Tap the cart line → change milk choice → **Update**
+2. No manager PIN — item hasn't been sent yet
+
+### Scenario D — Admin changed prices mid-shift (shift lead)
+
+1. Cashier sees "Menu has not synced…" on **Charge**
+2. Shift lead: gear → **Run full refresh**
+3. Cashier retries **Charge** — new prices apply
+
+### Scenario E — VIP comp after kitchen fired (manager)
+
+1. Cashier tries to delete sent line → **Void Item** sheet opens
+2. Manager selects name, enters PIN, picks reason
+3. Line removed; total drops; audit logged
+
+---
+
 ## Where to go next
 
 <CardGroup cols={2}>
@@ -184,6 +341,9 @@ The exact totals — tax, service charge, and any delivery fee — are calculate
   </Card>
   <Card title="Printer setup" href="/hardware/printers">
     Assign receipt and kitchen printers for this terminal.
+  </Card>
+  <Card title="Terminal settings" href="/pos/settings-terminal">
+    Theme, language, printers, and full refresh.
   </Card>
   <Card title="Managing the menu" href="/admin/menu">
     Set up categories, products, modifiers, additions, and allergens.

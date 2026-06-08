@@ -1,0 +1,408 @@
+---
+title: "Fast food / QSR setup"
+description: "An opinionated, end-to-end playbook for getting a fast-food or quick-service counter live on Horyco — the fast-food menu template, meal-deal combos, takeaway-first order types, a kitchen printer, one or two registers, and the rush-lunch habits that keep the line moving."
+---
+
+By the end of this playbook your QSR will be ringing up real orders: a burger-and-sides menu seeded from the **fast-food template**, **meal-deal combos** your cashiers tap in one go, **takeaway-first** order types, a **kitchen printer** that fires tickets before payment, quick-cash at the till, and the two reports you'll check at close. It's written for a high-throughput counter — one or two registers, a separate prep line — so we skip table service, courses, and the full-service extras.
+
+<Note>
+This is a curated path, not a feature tour. Each linked page has the full detail — here we tell you **what to set up, in what order, and what to ignore**. If you only have an hour, do Steps 1 through 5 and start selling; come back for combos polish and reports later.
+</Note>
+
+## How Horyco is split (read this first)
+
+Horyco is two apps that share one account:
+
+- The **Admin dashboard** — opens in a web browser on your laptop. This is where you build your menu, turn modules on, set tax, and read reports. Nothing to install.
+- The **POS app** — the till on the counter device. This is where cashiers ring up orders and where you connect printers. Kitchen tickets fire from here.
+
+You set things up once in the dashboard, sign in to the POS, and the POS pulls everything down automatically. New to both? Start with [What is Horyco](/getting-started/overview).
+
+## The QSR setup order
+
+<Steps>
+  <Step title="Confirm modules and order types (dashboard)">
+    Takeaway on, dine-in off if you have no seating, delivery only if you actually deliver.
+  </Step>
+  <Step title="Polish the fast-food menu and build combos (dashboard)">
+    Burgers, chicken, sides, drinks — then bundle meal deals.
+  </Step>
+  <Step title="Set your tax (dashboard)">
+    One number, or none if you're not registered yet.
+  </Step>
+  <Step title="Install the POS and wire the kitchen printer (counter device)">
+    Recipe 1 (one printer) or Recipe 2 (receipt up front, kitchen in back).
+  </Step>
+  <Step title="Add staff PINs (dashboard, then POS)">
+    Cashiers, cooks, and a manager who can open the drawer.
+  </Step>
+  <Step title="Run a takeaway test order">
+    Send to Kitchen → Charge → cash → receipt.
+  </Step>
+  <Step title="Train for rush lunch">
+    Combos, quick-cash chips, and the Orders board at the pass.
+  </Step>
+  <Step title="Learn the two reports you'll actually read">
+    The daily overview and the end-of-shift drawer count.
+  </Step>
+</Steps>
+
+## Step 1 — Modules and order types
+
+Fast food is **takeaway-first**: guests order at the counter, food is made in the back, and they leave with a bag. Set that up before you touch the menu.
+
+### Modules to turn on (or leave on)
+
+Open **Dashboard → Settings → Modules**. A typical QSR counter needs only a lean slice of Horyco:
+
+| Module | QSR default | Why |
+| --- | --- | --- |
+| **Menu & orders** | On | Core selling — always on |
+| **Kitchen display** | Optional | Paper kitchen tickets are enough for most QSR; add KDS later if the line outgrows paper |
+| **Dine-in / tables** | Off | No floor plan to manage at a counter-only shop |
+| **Delivery** | Off unless you deliver | Keeps the POS simple — turn on when you add drivers |
+| **Inventory** | Off at launch | Add when you want recipe costing and stock deduction |
+| **Loyalty** | Optional | Promo codes or a stamp card if you run repeat lunch traffic |
+
+Full module reference: [Settings & configuration](/admin/settings).
+
+### Order types — takeaway-first
+
+Open **Dashboard → Settings → Order types**, pick your branch, and match the toggles to how guests actually order:
+
+| Order type | Typical QSR | POS behaviour |
+| --- | --- | --- |
+| **Takeaway** | **On** — your default | Shows **Send to Kitchen**; asks for a customer name (phone optional) |
+| **Dine-in** | Off at a counter-only shop; on if you have a small eat-in area | Asks for a table — only enable if you use [halls and tables](/admin/branches) |
+| **Delivery** | Off until you run delivery | Requires a full address before the order can go out |
+
+<Tip>
+**Counter-only shortcut.** Enable **only Takeaway** and your cashiers never see table pickers or delivery address fields. The order-type chip defaults to takeaway every time — one less tap per guest during rush.
+</Tip>
+
+If you registered as **Fast food** during onboarding, Horyco already turned on dine-in and takeaway. For a pure counter, switch **Dine-in** off and save.
+
+## Step 2 — Build a fast-food menu
+
+If you picked **Fast food** when you created your account, Horyco already seeded a **fast-food menu template** — categories and starter products you can edit rather than build from scratch. Open **Dashboard → Menu** and confirm what's there before adding more.
+
+### 2a. The fast-food template categories
+
+The template groups your menu the way a burger counter expects:
+
+| Category | Holds |
+| --- | --- |
+| **Burgers** | Classic burger, cheeseburger, double burger, chicken burger |
+| **Chicken** | Fried chicken pieces, nuggets, wings |
+| **Sides** | Fries (small/large), onion rings, coleslaw |
+| **Drinks** | Soft drinks and bottled water |
+
+Rename prices to match your board, delete what you don't sell, and add your own items in **Dashboard → Menu → Products → Create**. The full reference is on [Menu & catalog](/admin/menu).
+
+<Tip>
+Already have a printed menu or price board? On the **Products** page, tap the sparkle **AI import** button, upload up to four clear photos, and Horyco drafts the items for you. Always check prices and categories before saving — then build your combos on top.
+</Tip>
+
+### 2b. À la carte products
+
+Each burger, side, and drink is a **product** with a name, category, and price. For QSR speed:
+
+- Put your **top sellers** (classic burger, regular fries, cola) where cashiers tap first — use **sort order** on each product.
+- Mark prep-heavy items with **preparation time** so kitchen tickets show realistic timing.
+- Fill in **allergens** (`gluten`, `dairy`, etc.) on anything that carries them — they print on the kitchen ticket. See [Allergens on the POS](/pos/allergens).
+
+### 2c. Modifiers for customisation (not combos)
+
+Use **modifiers** when the guest picks **one required choice** about how an item is made. Use **additions** for optional upsells.
+
+| | Use **modifiers** for… | Use **additions** for… |
+| --- | --- | --- |
+| What it is | A required pick about the item | An optional extra you upsell |
+| QSR examples | **Drink size** (Small / Medium / Large), **Sauce** (Ketchup / BBQ / Spicy), **Cook** (Rare / Well done) | Extra cheese, bacon strip, large fries upgrade |
+| The question | "Which size? Which sauce?" | "Anything else with that?" |
+
+**Example: "Choose drink size" modifier group**
+
+1. Go to **Dashboard → Menu → Modifiers** and click **Create**.
+2. Name it **Choose drink size**.
+3. Mark it **Required**, with **minimum** and **maximum** both set to **1**.
+4. Add options — Small **0**, Medium **+3 000**, Large **+5 000** (prices are what each option **adds** to the base).
+
+Attach modifier groups to the products that need them. Fries and bottled drinks usually need no modifiers at all.
+
+### 2d. Combos and meal deals — the QSR speed lever
+
+A **combo** is one tap for the cashier: burger + fries + drink at one price. That's how you move a lunch line.
+
+Go to **Dashboard → Menu → Combos** and click **Create combo**. The wizard has three steps:
+
+<Steps>
+  <Step title="Combo details">
+    Name it clearly — **Lunch Combo**, **Family Box**, **Kids Meal**. Set the **combo price** (what the guest pays) and, if you want to show a saving, an **original price** (the higher "was" figure with a line through it).
+  </Step>
+  <Step title="Add items">
+    Search and add each product in the deal — burger, fries, drink. Set **quantity**, mark items **required or optional**, and use **price override 0** to include them free as part of the bundle.
+  </Step>
+  <Step title="Review and save">
+    Check the summary, then save. The combo appears on the POS in its own section — staff tap once instead of three separate products.
+  </Step>
+</Steps>
+
+| Combo | Typical contents | Why it matters at lunch |
+| --- | --- | --- |
+| **Lunch Combo** | Burger + regular fries + medium drink | Your default upsell — one tap, fixed price |
+| **Chicken Box** | 6 nuggets + fries + drink | Moves the chicken line without thinking |
+| **Family Deal** | 2 burgers + large fries + 2 drinks | Higher average check, still one tap |
+
+Click the **availability** badge on any combo to 86 it instantly when you run out of a component — same as products. See [Combos in Menu & catalog](/admin/menu#combos-bundles--meal-deals).
+
+<Note>
+Build the **individual products first**, then bundle them into combos. If you change a burger's price later, open the combo and confirm the bundle price still makes sense.
+</Note>
+
+**Skip for now:** branch overrides (per-location pricing) unless you already run multiple sites. A single counter uses one price list everywhere.
+
+## Step 3 — Set your tax (or confirm you have none)
+
+Open **Dashboard → Settings → Tax** and enter your tax/VAT rate. The POS applies it to every order automatically.
+
+<Tip>
+Not tax-registered yet? Leave the rate at zero. The payment screen shows **Sub Total** and **Total** with no tax line.
+</Tip>
+
+Most QSR counters can ignore **Service Charges** — that's a full-service, table-side thing. Leave it off and your combo prices stay exactly as you set them.
+
+<Warning>
+**Fiscal receipts are not live yet.** Until official fiscal submission (Soliq/OFD) is connected with your tax credentials, Horyco prints a clearly marked **demo / NOT-A-FISCAL** receipt. Treat printed receipts as order receipts, not legal fiscal documents, until your provider confirms fiscal is switched on. More detail on [Receipts & fiscal](/pos/receipts-fiscal).
+</Warning>
+
+## Step 4 — Hardware: Recipe 1 or Recipe 2
+
+A QSR almost always separates **the person at the till** from **the person on the line**. Pick the recipe that matches your kitchen layout.
+
+### Recipe 1 — One register, one printer (small counter)
+
+**Best for:** a compact shop where the cashier can hear the kitchen shout order numbers, or the cook is right behind the counter.
+
+| Item | Role |
+| --- | --- |
+| **One register** | Windows touchscreen PC or tablet at the counter |
+| **One thermal printer** | **Both** Receipt and Kitchen — same as a one-device café |
+
+Set it up on the POS under **Settings → Printers**: scan, add, turn on **both** the **Receipt** and **Kitchen** chips. Full walkthrough: [Recipe 1 — one device](/hardware/configurations#recipe-1--one-device-café-style-cashier--kitchen-combined).
+
+### Recipe 2 — Cashier up front, kitchen printer in the back (recommended)
+
+**Best for:** a real prep line — the standard QSR layout. Receipts print at the till; kitchen tickets print where the food is made.
+
+| Item | Role |
+| --- | --- |
+| **One register** (or two — see below) | At the counter |
+| **Receipt printer** | **Receipt** role only — up front |
+| **Kitchen printer** | **Kitchen** role only — in the prep area, same Wi-Fi network |
+
+On the counter device, add both printers, assign **Receipt** to the front printer and **Kitchen** to the back printer. Confirm the **Active assignments** summary at the top of **Settings → Printers**. Full walkthrough: [Recipe 2 — cashier + kitchen](/hardware/configurations#recipe-2--cashier-up-front-one-kitchen-printer-in-the-back).
+
+<Note>
+**Wi-Fi/network or USB is the simplest path.** Bluetooth and AirPrint are supported but a networked ESC/POS printer in the kitchen is the most reliable for a busy lunch. See [Printers](/hardware/printers).
+</Note>
+
+### Optional: two registers (dual terminal)
+
+When the lunch line wraps around the building, add a **second register** on the same branch — both share one menu and one kitchen printer. Each till gets its own **Receipt** printer; both point **Kitchen** at the same back printer.
+
+This is [Recipe 3 — several registers](/hardware/configurations#recipe-3--several-registers-in-one-branch). Budget a few minutes to configure printers **on each device** — printer setup is per-tablet, not synced from the dashboard.
+
+<Warning>
+**Two cashiers editing the same open order at once is not fully live yet.** Safe habit: one register owns a given order until it's paid. Opening orders and kitchen sends work fine from either till; don't have two people add items to the same check simultaneously.
+</Warning>
+
+### Cash drawer
+
+Plug the drawer into the **receipt printer** (not the register). Horyco pops it on cash payment if the printer firmware supports kick-on-cut. Fully cashless? Skip it. See [Cash drawer](/hardware/printers#cash-drawer).
+
+### Kitchen Display (KDS) — optional
+
+Paper tickets are enough for most QSR launches. If the line outgrows paper, run the **Kitchen** screen on a tablet in the prep area — see [Kitchen display & tickets](/pos/kitchen-kds). You can run printer and display together or pick one.
+
+<Note>
+**Skip halls, tables, and courses.** A counter QSR doesn't need a floor plan. If you have a small eat-in area, you can enable dine-in later — but combos and takeaway-first are the launch path.
+</Note>
+
+Install the POS from the **Setup Complete** screen in onboarding. The **Windows desktop build** is the most reliable path at launch. Full walkthrough: [Install & set up the POS app](/getting-started/pos-setup).
+
+## Step 5 — Staff roles and PINs
+
+A typical lunch crew is small but role-clear:
+
+| Role | Who | Use on a QSR shift |
+| --- | --- | --- |
+| **Owner** | You | Full access — menu, reports, integrations |
+| **Manager** | Shift lead | Opens/closes the cash session, 86s items, reads X/Z reports, handles refunds |
+| **Cashier** | Front counter | Rings orders, sends to kitchen, takes payment |
+| **Cook** | Prep line | Views orders on kitchen tickets or KDS — no till access needed |
+
+Add people in **Dashboard → Staff → Employees**, assign roles, then generate a **PIN** for each cashier and manager. On the POS, the owner signs in once to set up the device; day-to-day staff clock in with their PIN. See [Staff, roles & permissions](/admin/staff) and [Login, PINs & shifts](/pos/login-shifts).
+
+<Tip>
+**Two registers?** Any cashier with a PIN can sign in on either till — PINs are per person, not per device. Give the manager role to whoever opens the drawer each morning.
+</Tip>
+
+<Note>
+Staff invite email/SMS is **not sent automatically** yet. Relay the temporary password manually when you add someone new.
+</Note>
+
+## Step 6 — Your first takeaway sale
+
+Walk one order through before rush hour. The everyday QSR flow:
+
+<Steps>
+  <Step title="Open the drawer for the day">
+    Manager clocks in and opens a cash session with the starting float. The **Charge** button stays disabled until a session is open — that's the usual reason it looks "stuck."
+  </Step>
+  <Step title="Start a takeaway order">
+    Confirm the order-type chip is **Takeaway** (it should be if that's your only enabled type). Add a customer name if your branch asks for one.
+  </Step>
+  <Step title="Ring the combo or items">
+    Tap **Lunch Combo** (or burger + fries + drink). Pick any modifiers when prompted — drink size, sauce, etc. See [Taking orders](/pos/taking-orders).
+  </Step>
+  <Step title="Send to Kitchen">
+    Tap **Send to Kitchen**. The ticket prints in the prep area (or on your combined printer). The cart clears so you can start the next guest while the first order cooks.
+  </Step>
+  <Step title="Take the cash">
+    When the bag is ready, pull the order from **Orders → Ready** (or ring the next sale and charge this one from the board). Tap **Charge**, select **Cash**, tap a **quick-cash chip** or **Fill** for exact, then **Pay**. The drawer pops if wired correctly.
+  </Step>
+  <Step title="Hand over the receipt">
+    **Confirm** → **Print** (or Email / SMS). Done.
+  </Step>
+</Steps>
+
+Payment detail — card, EPS (Click / Payme / Uzcard / Humo), split bills — is on [Taking payments](/pos/payments).
+
+<Tip>
+**Tips and bill splitting are rare at a QSR counter.** Leave tips at **None** and skip split unless you genuinely need them.
+</Tip>
+
+## Step 7 — Rush lunch scenario
+
+This is the workflow that keeps a twelve-deep line moving. Train all three roles on it before Friday.
+
+### The line (cashier POV)
+
+1. **Default to combos.** "Meal deal or just the burger?" — tap the combo when they say meal deal. One tap beats three.
+2. **Send before you charge.** Tap **Send to Kitchen** as soon as the order is complete. The next guest steps up while the current order cooks.
+3. **Quick-cash chips.** Lunch crowds pay with round notes — tap the chip above the number pad instead of typing the amount.
+4. **Name on the bag.** Fill the takeaway name field — the kitchen ticket and receipt both show it so the pass can call "Samir" when the order is up.
+5. **Charge from the board when ready.** **Orders → Ready** → tap the order → **Charge**. You don't need to rebuild the cart on **Home**.
+
+### The pass (manager POV)
+
+1. **Open the session before the doors open** — no float, no sales.
+2. **Watch Orders → In Kitchen** on a tablet at the pass during peak. Badge counts tell you how deep the line is without walking to the till.
+3. **86 within seconds.** Ran out of large fries? Flip availability off on **Dashboard → Menu → Products** (or the combo) — it disappears from the POS immediately.
+4. **Mid-shift X report.** Long-press the green **shift chip** in the POS top bar → **X report** for a live read without closing the drawer. See [Login, PINs & shifts](/pos/login-shifts).
+5. **Close clean.** Every order in **Paid** or **Cancelled**, every cashier clocked out, then close the payment session and count the drawer.
+
+### The line (cook POV)
+
+1. **Read the ticket top to bottom** — order number large at the top, items, modifiers, allergens, takeaway name.
+2. **Call the number** when the bag is on the pass — ready-notification SMS is **coming soon**; verbal call-out is the workflow today.
+3. **Don't ring sales.** Cook role sees orders; cashiers own payment. If the cook also covers the till during a quiet shift, give them **Cashier** role too.
+
+### Two-register rush (optional)
+
+| Register A | Register B |
+| --- | --- |
+| Combos and single burgers | Family boxes and group orders |
+| Sends all kitchen tickets to the **same** back printer | Same — one kitchen, one queue |
+
+Station each cashier with a clear verbal handoff: "I take orders 1–20, you take 21–40" is a people process — Horyco doesn't split the physical line for you.
+
+## Step 8 — The two reports you'll actually read
+
+Two screens cover most of a QSR owner's week.
+
+### The daily overview — "how did lunch go?"
+
+Open **Dashboard → Finance** (home is the **Financial Overview**). Set the date range and read:
+
+- **Revenue** — money collected.
+- **Orders** — how many sales.
+- **Average Check** — are combos lifting ticket size?
+
+The **Hourly Revenue** chart shows your lunch spike — use it to decide whether a second register is worth it. **Analytics → Heatmap** does the same across weeks for staffing. See [Analytics](/admin/analytics).
+
+<Warning>
+**Don't trust "Net Profit" and "Profit Margin" yet.** Expenses today reflect refunds only — not food cost or wages. Lean on **Revenue**, **Orders**, and **Average Check** until cost-based P&L is live.
+</Warning>
+
+### The end-of-shift drawer count
+
+Open **Dashboard → Finance → Payment Sessions** to reconcile cash. Open with the morning float, sell against it, close and count at night — Horyco shows expected cash so you spot a discrepancy. Run a **Z report** on the POS at close. This is the one finance habit worth doing every day. Full tour: [Finance](/admin/finance).
+
+## What a QSR can safely skip
+
+| Skip | Why |
+| --- | --- |
+| **Halls, tables & floor plan** | Counter-first — no table map to manage |
+| **Courses & dine-in firing** | One fire per order — **Send to Kitchen** handles it |
+| **Service charges & tips** | Pay-at-counter model; leave both off |
+| **Table reservations** | Not built yet — and QSR doesn't need them |
+| **Multi-station kitchen routing** | One kitchen printer or one KDS per kitchen — grill/bar split is **coming soon** |
+| **Inventory & recipes at launch** | Add when you want food-cost tracking — not a day-one blocker |
+| **Branch overrides** | Single-site counter uses one price list |
+
+## Known limitations for QSR
+
+Plan around these so lunch service doesn't surprise you. Full list: [Known limitations](/help/known-limitations).
+
+| Topic | Status | What to do today |
+| --- | --- | --- |
+| **Fiscal submission (Soliq/OFD)** | Coming soon | Keep your registered fiscal device for legal receipts |
+| **Multi-station routing** | Coming soon | One **Kitchen** printer or one KDS for the whole line |
+| **Ready SMS to customer** | Coming soon | Call the name/number from the **Ready** column |
+| **Dual-till same-order edit** | Partial | One till owns each open order until paid |
+| **Printer config** | Per device | Set up printers on **each** register by hand |
+| **Barcode scanner** | Not supported | Search or tap — no scan-to-add |
+| **Cancel from POS** | No UI | Manager cancels from **Dashboard → Orders** |
+
+<Note>
+**Coming soon, so don't plan around them yet:** official fiscal submission, per-station grill/fryer printers, customer ready-notifications, and tablet/macOS POS builds (Windows is the published build today). Everything in this playbook works today.
+</Note>
+
+## Role cheat sheet
+
+| I am… | My job at lunch | Read next |
+| --- | --- | --- |
+| **Owner** | Confirm menu prices and combo margins; check Revenue and Average Check weekly | [Finance](/admin/finance), [Menu & catalog](/admin/menu) |
+| **Manager** | Open session, watch Orders board, 86 items, close drawer | [Orders board](/pos/orders-and-receipts), [Login, PINs & shifts](/pos/login-shifts) |
+| **Cashier** | Combos first, Send to Kitchen, quick-cash, charge from Ready | [Taking orders](/pos/taking-orders), [Taking payments](/pos/payments) |
+
+## You're live — what's next
+
+<CardGroup cols={2}>
+  <Card title="Taking orders" href="/pos/taking-orders">
+    Combos, modifiers, and Send to Kitchen on the till.
+  </Card>
+  <Card title="Taking payments" href="/pos/payments">
+    Quick-cash chips, card, and EPS — every button on the payment screen.
+  </Card>
+  <Card title="Menu & catalog" href="/admin/menu">
+    Products, modifiers, and combos in full detail.
+  </Card>
+  <Card title="Hardware configurations" href="/hardware/configurations">
+    Recipe 1, 2, and 3 — printer layouts for your counter.
+  </Card>
+  <Card title="Orders board" href="/pos/orders-and-receipts">
+    The manager's live view — New, In Kitchen, Ready, Paid.
+  </Card>
+  <Card title="Known limitations" href="/help/known-limitations">
+    Honest list of what's not live yet — train staff from this.
+  </Card>
+  <Card title="Day-one checklist" href="/playbooks/index#go-live-checklist">
+    Printable open-day list for the whole team.
+  </Card>
+  <Card title="First sale walkthrough" href="/getting-started/first-sale">
+    Step-by-step if someone missed the training session.
+  </Card>
+</CardGroup>

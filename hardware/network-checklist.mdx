@@ -1,0 +1,111 @@
+---
+title: "Network checklist"
+description: "Wi-Fi and router settings for reliable Horyco POS, kitchen printers, KDS, and multi-tablet sync — pre-opening checklist and outage playbook."
+---
+
+By the end of this page you'll have a network setup that keeps registers, printers, and kitchen screens online through a normal service — and a short playbook when the internet drops.
+
+Horyco is **offline-first** for cash sales, but **card, EPS, live KDS, refunds, and menu freshness** all need a working connection. Budget for stable Wi-Fi like you budget for refrigeration.
+
+## Pre-opening checklist (15 minutes)
+
+Run this once when you wire the venue, then spot-check monthly.
+
+<Steps>
+  <Step title="One LAN for everything that prints or syncs">
+    Put **registers, kitchen printer, and KDS tablet** on the **same business Wi-Fi** — not guest Wi-Fi, not staff phones' hotspot. Guest networks often block device-to-device traffic.
+  </Step>
+  <Step title="Reserve printer IPs (recommended)">
+    On your router, assign **DHCP reservations** for each network printer so its address never changes after a power cut.
+  </Step>
+  <Step title="Test from each register">
+    On every till: **Settings → Printers → test print** for Receipt and Kitchen roles. Fix before service, not during rush.
+  </Step>
+  <Step title="Test a live sale">
+    One cash sale with receipt + kitchen ticket (if used). Confirms queue, not just discovery.
+  </Step>
+  <Step title="Kitchen path">
+    If you use KDS, open the **kitchen route** on the kitchen tablet and confirm a test **Send to Kitchen** from the till appears (or rely on printer — see [Kitchen display](/pos/kitchen-kds#set-up-a-kitchen-device)).
+  </Step>
+  <Step title="Speed and backup">
+    Aim for **≥10 Mbps** usable internet at peak. Note your ISP account and router admin password where the manager can find them — not only on the installer's phone.
+  </Step>
+</Steps>
+
+## Router settings that matter
+
+| Setting | Recommendation | Why |
+| --- | --- | --- |
+| **Guest network isolation** | Off for POS VLAN, or don't use guest for POS | Blocks tablet → printer |
+| **AP client isolation** | **Disabled** on POS SSID | Stops registers seeing printers |
+| **Dual-band steering** | Prefer **5 GHz** for tablets if signal strong; 2.4 GHz for cheap printer radios | Reduces drops |
+| **Channel width / congestion** | Fixed channel in dense areas | Fewer mystery dropouts |
+| **Captive portal** | **No** on POS SSID | Breaks background sync |
+| **VPN on tablet** | **Off** during service | Adds latency; breaks local print paths |
+
+<Note>
+**Mobile failover:** A 4G/5G router backup saves short ISP outages. Horyco queues cash sales offline, but EPS and card entry still need upstream internet when you reconnect.
+</Note>
+
+## Device placement
+
+| Device | Tip |
+| --- | --- |
+| **Counter register** | Line of sight to AP; avoid metal shelf Faraday cages |
+| **Kitchen printer** | Ethernet if Wi-Fi is weak in the back; same subnet as tablets |
+| **KDS tablet** | Dedicated mount, always powered; don't share with staff browsing |
+| **Multiple APs** | Same SSID, seamless roam; verify tablets don't stick to distant AP |
+
+## Status chip — what to do when it changes
+
+| Chip | Meaning | Action |
+| --- | --- | --- |
+| **Online** (green) | Healthy | None |
+| **Syncing** (yellow) | Uploading queue | Wait |
+| **Offline** (red) | No internet | Cash only; fix Wi-Fi/ISP |
+| **Sync Error** (red) | Queue stuck | **Full refresh** after link returns; see [Troubleshooting](/help/troubleshooting) |
+
+## Stale menu block (~24h offline)
+
+If a register hasn't synced in about **a day**, Horyco **blocks Charge** to prevent selling outdated items. Fix:
+
+1. Restore internet
+2. **Settings → General → Run full refresh**
+3. Retry sale
+
+Don't plan multi-day fully offline operation. See [Working offline](/pos/offline).
+
+## Multi-tablet same branch
+
+Several registers on one branch share menu and tables through the cloud. They need:
+
+- Same branch selected at sign-in
+- Reliable internet for **live** table updates (offline edits can conflict)
+- **Per-device printer setup** — not synced from admin
+
+See [Multiple devices](/pos/offline#multiple-registers).
+
+## Outage playbook (read to managers)
+
+1. **Keep selling cash** — queue uploads when link returns
+2. **Steer card/EPS guests to cash** or hold checks open
+3. **Don't Clear sync queue** without support — use **Full refresh**
+4. **Kitchen:** printer still works on LAN if ISP is down but local Wi-Fi is up
+5. **After restore:** confirm pending count hits zero; run X report if long outage
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Printers" href="/hardware/printers">
+    LAN/USB setup and AirPrint warnings.
+  </Card>
+  <Card title="Working offline" href="/pos/offline">
+    What works without internet.
+  </Card>
+  <Card title="Troubleshooting" href="/help/troubleshooting">
+    Sync stuck, stale menu, print failures.
+  </Card>
+  <Card title="Configuration recipes" href="/hardware/configurations">
+    Hardware layouts by venue type.
+  </Card>
+</CardGroup>

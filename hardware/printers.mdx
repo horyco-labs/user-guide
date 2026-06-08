@@ -123,13 +123,69 @@ Always confirm a printer works before a busy service.
 
 To stop using a printer, tap the **trash / delete** icon on its row and confirm. This removes it from this register only. Removing a printer that held a role also clears that role — remember to assign the role to another printer if you still need it.
 
-## What about the cash drawer?
+## AirPrint and IPP silent failures
 
-Most cash drawers plug into the back of the receipt printer and pop open when the printer fires an "open drawer" pulse. Horyco drives this for you: when a payment is taken **in cash**, Horyco sends an open-drawer command to the printer that holds the **Receipt** role.
+Horyco can **discover** some **AirPrint** and **IPP** printers during **Scan for printers**. That does **not** mean they will print receipts reliably.
+
+| What you see | What actually happens |
+| --- | --- |
+| Printer added with green dot | Register reached the host — job may still fail |
+| Test print "queued" but **no paper** | Printer expects PDF/AirPrint docs, not ESC/POS raster |
+| Live sale — **no receipt, no error** | Silent failure; sale still completes in Horyco |
+| Banner **Sent — could not confirm print** | Job sent; printer didn't acknowledge |
+
+**Why:** Production POS receipts are rendered as **ESC/POS image bytes**. Consumer inkjet/laser AirPrint printers and some IPP-only devices don't accept that format. They may accept discovery and even queue jobs that never surface as paper.
+
+<Warning>
+**Do not run service on AirPrint-only hardware.** Use a **thermal ESC/POS** printer on **Wi-Fi/LAN, Ethernet, or USB**. If you're unsure, run a **live cash sale test** before opening — not just the test-print button.
+</Warning>
+
+<Steps>
+  <Step title="If AirPrint already failed once">
+    Remove the printer from **Settings → Printers**, add a LAN/USB thermal printer, assign roles, test with a real sale.
+  </Step>
+  <Step title="If you must keep an IPP thermal">
+    Confirm the model is ESC/POS-capable over IPP (not a home office printer). Test Cyrillic on a test print — garbled text means wrong driver path.
+  </Step>
+  <Step title="Bluetooth on non-Android">
+    Same class of problem — use network/USB on Windows, iPad, macOS.
+  </Step>
+</Steps>
+
+See [Troubleshooting — AirPrint](/help/troubleshooting#airprint-and-ipp-printers) and [Recommended equipment](/hardware/recommended-equipment).
+
+## Cash drawer {#cash-drawer}
+
+The drawer does **not** plug into the tablet — it connects to the **receipt printer** (RJ11 port on the back, like a phone jack). Horyco opens it when you take a **cash** payment, by sending a pulse through the printer assigned the **Receipt** role.
 
 <Note>
-  The automatic drawer kick only fires when **cash drawer control is enabled** for your branch and a printer is assigned the **Receipt** role. If the drawer doesn't pop on a cash payment, confirm a receipt printer is assigned (see the **Active assignments** card), that the drawer is physically wired to that printer, and that cash-drawer control is turned on for your branch — ask your manager or support if you're unsure. The drawer only opens on **cash** payments, not card or online.
+Skip this section if you're cashless. Most coffee shops with cash want a drawer; many card-only cafés don't.
 </Note>
+
+<Steps>
+  <Step title="Wire drawer to Receipt printer">
+    Plug the drawer cable into the printer's **DK / Drawer** port. Keep the physical key in the **electronic open** position (middle), not locked.
+  </Step>
+  <Step title="Assign Receipt role">
+    **Settings → Printers** → **Receipt** chip on the printer the drawer is wired to. Test print = green dot = reachable.
+  </Step>
+  <Step title="Branch must have drawer enabled">
+    Automatic opening is enabled per branch during setup. **No in-app toggle yet** — if cash sales don't open the drawer, contact support.
+  </Step>
+</Steps>
+
+| Situation | Drawer opens? |
+| --- | --- |
+| **Cash** payment | Yes (if wired + enabled) |
+| Card / EPS (Click, Payme, etc.) | No — intentional |
+| Split with cash portion | Yes |
+| No Receipt printer or unplugged cable | No (no error shown) |
+
+<Warning>
+**App-triggered kick may not fire on all builds.** If the printer prints but the drawer stays shut, the pulse may rely on **printer firmware** on receipt cut — open manually or use a kick-capable printer. See [Known limitations](/help/known-limitations).
+</Warning>
+
+**Won't open?** Check (1) cable on **Receipt** printer, (2) key unlocked, (3) printer online, (4) branch drawer enabled. No separate "open drawer" button exists — use the physical key between sales.
 
 ## Troubleshooting
 

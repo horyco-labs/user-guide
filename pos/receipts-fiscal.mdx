@@ -86,7 +86,7 @@ When you refund a sale, Horyco prints a matching **return receipt** so the refun
 
 <Steps>
   <Step title="Process the refund">
-    Refund the order from the POS as you normally would (refunds may require a manager PIN — see [Taking orders](/pos/taking-orders) for the payment and refund flow).
+    Refund from **Orders → Paid** or **Check history** (see [Refunds, voids & comps](/pos/refunds-voids)).
   </Step>
   <Step title="The return receipt prints automatically">
     Horyco registers the return and queues a receipt to your printer. You don't need a separate "print" step.
@@ -157,9 +157,122 @@ To go live with official fiscalization you'll need:
 
 Once those are in place, the DEMO banner disappears on its own and receipts begin printing the full fiscal block — no change to your day-to-day workflow at the counter.
 
+---
+
+## Reprint from Check history
+
+After the sale, duplicate receipts come from **Check history** (not the payment success screen):
+
+1. **Check history** tab → find the check (filter **Cash** / **Card** if needed)
+2. Tap the row → **Reprint receipt** or **Reprint kitchen copy**
+3. Requires **`orders:reprint`** permission
+
+Payment-success options (**Print**, **Email**, **SMS**) are for immediate handoff; **Check history** is for "guest lost their slip" later the same day or week.
+
+<Warning>
+**Email** works when online and synced. **SMS** receipt delivery is coming soon — treat **Print** and **Email** as reliable; SMS may not send yet.
+</Warning>
+
+---
+
+## Validation rules
+
+| Action | Rule |
+| --- | --- |
+| Email receipt | Valid email address required |
+| SMS receipt | Valid E.164 phone (+998…) required |
+| Reprint | Permission `orders:reprint`; receipt printer assigned |
+| Fiscal print | Fiscal enabled but credentials missing → still DEMO banner |
+
+Receipt **ID** must exist server-side before email/SMS sends — if still syncing offline, Horyco asks you to retry shortly.
+
+---
+
+## Edge cases
+
+<AccordionGroup>
+  <Accordion title="Tip not on its own receipt line">
+    Tip is included in collected total and payment lines; thermal layout does not break tip out separately today.
+  </Accordion>
+  <Accordion title="Open item on receipt">
+    Custom-priced lines print like normal items with the name entered at the till.
+  </Accordion>
+  <Accordion title="Refund receipt after partial refund">
+    Return receipt reflects the refunded amount for that transaction; multiple partial refunds each document separately.
+  </Accordion>
+  <Accordion title="Kitchen copy from payment success">
+    **Kitchen copy** on success screen prints an extra ticket — useful if the original kitchen ticket was lost.
+  </Accordion>
+  <Accordion title="Receipt language differs from POS UI">
+    UI language is **Settings → General → Language**. Receipt labels follow receipt/printer locale (Uzbek-Latin default).
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Who does what (POV)
+
+### Cashier
+
+- **Print** or **No receipt** at payment success
+- Cannot reprint from Check history without `orders:reprint`
+
+### Shift lead
+
+- Reprint for guests who lost slips
+- Confirm DEMO banner when guests ask "is this fiscal?" — explain honestly
+
+### Manager / owner
+
+- **Fiscals** tab: enable fiscal, test connection when onboarding
+- Fill IKPU/MXIK on menu before go-live
+- Plan official fiscal before public opening if law requires it
+
+---
+
+## End-to-end scenarios
+
+### Scenario A — Standard sale receipt (cashier)
+
+1. Pay to zero → **Confirm**
+2. **Print** pre-selected if auto-print on
+3. Hand slip — guest sees DEMO banner if fiscal not live
+
+### Scenario B — Guest wants email later (shift lead)
+
+1. **Check history** → open check
+2. Not available on detail for email resend from history in all builds — at payment success use **Email**, or reprint paper
+3. Ensure tablet online
+
+### Scenario C — Refund documentation (manager)
+
+1. Process refund with PIN
+2. Return receipt auto-queues to receipt printer
+3. Guest gets **REFUND** header and reason in footer
+
+### Scenario D — Fiscal go-live prep (owner)
+
+1. Admin: goods codes on menu items
+2. POS **Settings → Fiscals** → Enable → **Test connection**
+3. Test sale — banner should disappear when credentials valid; QR and fiscal number print
+
+### Scenario E — Audit asks for yesterday's cash tickets (manager)
+
+1. **Check history** → **Cash** filter
+2. Scroll or search by order number
+3. **Reprint** if physical copy needed
+
+---
+
 ## Related pages
 
 <CardGroup cols={2}>
+  <Card title="Check history" href="/pos/orders-and-receipts">
+    Reprint, filters, and Returned checks.
+  </Card>
+  <Card title="Terminal settings" href="/pos/settings-terminal">
+    Printers tab and Fiscals tab.
+  </Card>
   <Card title="Taking orders" href="/pos/taking-orders">
     Build a check, add items and additions, take payment, and process refunds.
   </Card>

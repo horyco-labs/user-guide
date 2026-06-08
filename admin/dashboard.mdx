@@ -3,7 +3,13 @@ title: "Dashboard overview"
 description: "Read your restaurant's daily numbers at a glance: revenue, orders, average check, and new customers, plus a live sales chart and quick-look widgets."
 ---
 
+By the end of this page you'll know how to read every KPI, chart, and widget on the admin dashboard and change the time period or branch to answer your own questions.
+
 The dashboard is the first screen you see after signing in to the admin panel. In one glance it tells you how your business is doing right now: how much money came in, how many orders you took, what your average check was, and how many new customers you gained. This page explains what every number and chart means and how to change the view to answer your own questions.
+
+<Note>
+**Not the same as deep Analytics.** The overview is your daily pulse; detailed reports live under **Analytics** in the sidebar. New to the admin layout, shortcuts, or two branch selectors? Read [Admin basics](/admin/admin-basics) or [Your profile](/admin/profile-account).
+</Note>
 
 ## Where to find it
 
@@ -38,6 +44,12 @@ Next to the period buttons is the **Branch** selector. Leave it on **All branche
 <Note>
 Most single-location cafés will only ever see one branch here and can leave this on "All branches." The selector matters most for multi-location restaurants comparing one site against another.
 </Note>
+
+This **dashboard branch filter** is independent of the **sidebar branch selector** (which always picks a single branch for Halls, operating hours, and per-branch modules). Changing one does not change the other — see [Admin basics — two branch selectors](/admin/admin-basics#two-different-branch-selectors).
+
+### Jump here quickly
+
+Press **⌘K** / **Ctrl+K**, then **D** (or type "Dashboard") to open Overview from anywhere in the admin panel.
 
 ## The KPI cards
 
@@ -99,6 +111,25 @@ Each widget respects the period and branch you chose at the top, so changing the
 The widget library also includes **Hourly breakdown** (a heatmap of busy hours), **Goal progress**, and **Alerts**, which show live data when you add them. A few others — **Recent orders**, **Customer segments**, and **Branch comparison** — are part of the dashboard's design but still being finished, and display a "Coming soon" placeholder instead of data. The four default widgets above are fully working today.
 </Note>
 
+### Widget tiers in the editor
+
+When you customize the dashboard, available widgets group into **Data** (lists and splits) and **Analytics** (heatmaps, goals, alerts):
+
+| Widget | Live data today? |
+| --- | --- |
+| Top products | Yes |
+| Payment methods | Yes |
+| Channel split | Yes |
+| Staff ranking | Yes |
+| Hourly breakdown | Yes |
+| Goal progress | Yes |
+| Alerts | Yes |
+| Recent orders | Coming soon placeholder |
+| Customer segments | Coming soon placeholder |
+| Branch comparison | Coming soon placeholder |
+
+The customization editor **hides** the three unfinished widgets from the picker — you won't accidentally add a blank card. If a legacy layout still references them, the tile shows a lock icon and "Coming soon."
+
 ## Customizing your dashboard
 
 If your plan includes it, you can rearrange the dashboard to suit how you run your restaurant. Look at the top-right of the Analytics page:
@@ -122,6 +153,68 @@ If your plan includes it, you can rearrange the dashboard to suit how you run yo
 Dashboard customization is a paid feature. If you try to save a custom layout without the right plan, you'll see a message that customization is available on PRO. To unlock it, visit [your subscription plans](/admin/subscription-billing). Without it, everyone on your team still sees the standard layout with all the numbers above.
 </Warning>
 
+Customization unlocks when your subscription includes **`dashboard_custom`** (PRO and above) **or** **`analytics_full`** (ULTRA). The header shows an active **Customize** button when you have access; otherwise a grey **PRO** badge appears.
+
+The editor has three tabs — **KPI Cards** (pick four visible metrics), **Main Chart** (default metric and Hours/Days/Week grouping), and **Widgets** (add, remove, drag to reorder). Save persists your layout for the whole tenant.
+
+## Who uses the dashboard (POV)
+
+### Owner
+
+- Opens **Today** each morning on **All branches**, scans revenue and average check trend badges
+- Switches to one branch before a site visit; uses **Customize** on PRO+ to pin **Refunds** or **Tips** KPIs during a promo week
+- Drills into [Finance](/admin/finance) or [Analytics](/admin/analytics) when a KPI dips
+
+### Manager
+
+- Same-day focus: **Today** + their branch, **Orders** KPI clicked to see lunch rush on the chart
+- Rarely customizes layout — uses defaults; may lack Customize button on BASIC plan
+- Uses **Staff ranking** widget to spot who rang the most sales (not the same as labor cost — see [Staff — Labor](/admin/staff))
+
+### Back-office / accountant
+
+- Sets **Custom** date range for month-end, **All branches**, exports from [Finance → Transactions](/admin/finance) rather than the overview alone
+- Treats overview **Expenses** KPIs as directional only — full P&L is not here yet
+
+## Scenarios
+
+### Scenario A — Monday morning health check (owner)
+
+1. Sign in → lands on Overview, **Today** already selected
+2. Scan four KPI cards — red down arrow on **Orders**?
+3. Click **Orders** card → chart switches to order count by hour
+4. Toggle chart grouping to **Hours** → spot 11:00 slump
+5. Open **Top products** widget → confirm best seller still available in [Menu](/admin/menu)
+
+### Scenario B — Compare two locations (multi-site)
+
+1. Set period **Week**
+2. Branch → **Downtown** → note revenue
+3. Branch → **Mall** → compare revenue and average check
+4. Return to **All branches** for company total in a owner meeting
+
+### Scenario C — Customize for a delivery-heavy week (PRO+)
+
+1. Click **Customize** → **KPI Cards** → swap **New customers** for **Returning customers**
+2. **Widgets** → add **Hourly breakdown** and **Alerts**
+3. **Save** → layout loads for all admin users on your account
+
+### Scenario D — Chart shows "no data"
+
+1. Confirm you didn't pick a **future** custom date
+2. Try **Yesterday** on a day you were closed — empty is expected
+3. New branch with no completed orders yet → same; run a test sale from [First sale](/getting-started/first-sale)
+
+## Edge cases
+
+| Situation | What to expect |
+| --- | --- |
+| CRM module off | **New customers** KPI may read zero even if guests ordered — profiles need CRM |
+| Partial API failure | Red banner with **Retry** on KPI or chart; widgets show their own retry |
+| Edit mode | Entering **Customize** pauses live KPI refresh until you save or cancel |
+| Sparkline on KPI card | Mini line reflects real movement for the **selected chart metric** card |
+| Comparison percentages | Automatic vs previous comparable period — not configurable |
+
 ## If the numbers won't load
 
 If a connection problem stops the data from loading, a red banner appears with a **Retry** button. Click it to try again. If the problem continues, check your internet connection and refresh the page.
@@ -129,6 +222,9 @@ If a connection problem stops the data from loading, a red banner appears with a
 ## What's next
 
 <CardGroup cols={2}>
+  <Card title="Admin basics" href="/admin/admin-basics">
+    Shortcuts, branch selectors, modules, and permissions.
+  </Card>
   <Card title="Deeper analytics" href="/admin/analytics">
     Go beyond the overview into detailed sales, product, staff, and customer reports.
   </Card>

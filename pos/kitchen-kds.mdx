@@ -22,8 +22,8 @@ You send food to the kitchen from the order panel on the right side of the POS, 
   <Step title="Add items to the order">
     Ring up the items as usual. The kitchen only ever sees what's in the order.
   </Step>
-  <Step title="Tap Create Order">
-    For a takeaway or delivery order, the button reads **Create Order**. Tapping it sends the whole order to the kitchen at once and clears the cart so you can start the next customer.
+  <Step title="Tap Send to Kitchen">
+    For a takeaway or delivery order, the button reads **Send to Kitchen**. Tapping it sends the whole order to the kitchen at once and clears the cart so you can start the next customer.
   </Step>
   <Step title="For dine-in, fire one course at a time">
     On a dine-in order that uses courses, the button reads **Fire course 1**, **Fire course 2**, and so on. Each tap sends only that course to the kitchen and leaves the rest of the order open, so starters go down before mains. The cart stays on screen until the table pays.
@@ -57,7 +57,11 @@ Allergen warnings entered on a menu item are carried through to the kitchen tick
 
 ## The Kitchen Display screen
 
-The Kitchen Display screen (KDS) replaces paper with a live board. Open it from the POS navigation (the **Kitchen** screen). It's designed to run full-screen on a tablet or monitor mounted in the kitchen.
+The Kitchen Display screen (KDS) replaces paper with a live board. Tap **Kitchen** in the POS top navigation (or open the kitchen route on a dedicated device). It runs full-screen on a tablet or monitor mounted in the kitchen.
+
+<Warning>
+**Prefer a kitchen printer for reliability.** Digital KDS is still maturing — tickets may not always show line items on every sync path. See [Known limitations](/help/known-limitations).
+</Warning>
 
 ### Reading the board
 
@@ -164,6 +168,32 @@ Most cafés and small kitchens never need stations — a single board under **Al
 <Note>
 Automatically texting the customer when their order is ready is **coming soon** and is off by default. Front-of-house staff should keep watching the **Ready** column to know when to run food.
 </Note>
+
+## Set up a kitchen device {#set-up-a-kitchen-device}
+
+The kitchen display uses the **same POS app** as your registers — no separate download.
+
+<Steps>
+  <Step title="Install and sign in">
+    [Install the POS](/getting-started/pos-setup) on a tablet or touchscreen PC. Manager sign-in → pick the **branch** this kitchen serves.
+  </Step>
+  <Step title="Open Kitchen">
+    Tap **Kitchen** in the POS top navigation. Leave the device on this screen all service. Mount where the line can see it; keep plugged in on stable Wi-Fi.
+  </Step>
+  <Step title="Fire a test order">
+    From a register, **Send to Kitchen** on a test order. Ticket should appear on the board (or print if you use a kitchen printer as primary).
+  </Step>
+</Steps>
+
+<Note>
+There is no lock-down "kitchen-only mode" yet — staff can navigate away from Kitchen. A dedicated mode is **coming soon**. Most venues bookmark Kitchen on a wall-mounted tablet and don't touch other tabs.
+</Note>
+
+| You need | Notes |
+| --- | --- |
+| Tablet 10"+ or touchscreen PC | iPad, Android, or Windows |
+| Strong kitchen Wi-Fi | Live updates need connection |
+| Kitchen printer (recommended) | Primary fire path until KDS is solid for your rollout |
 
 ## Related pages
 

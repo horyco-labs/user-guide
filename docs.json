@@ -1,82 +1,238 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "name": "Horyco Help",
-  "theme": "mint",
+  "description": "User guide for Horyco — the Admin dashboard and POS app for restaurants, cafés, and bars in Uzbekistan and beyond. Task-oriented help for owners, managers, and floor staff.",
+  "theme": "maple",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#4ADE80",
-    "dark": "#15803D"
+    "primary": "#10B981",
+    "light": "#34D399",
+    "dark": "#059669"
   },
+  "logo": {
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png",
+    "href": "https://horyco.com"
+  },
+  "favicon": "/favicon.svg",
+  "appearance": {
+    "default": "dark"
+  },
+  "fonts": {
+    "family": "Geist"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "background": {
+    "decoration": "gradient",
+    "color": {
+      "light": "#FAFAF9",
+      "dark": "#1A1615"
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Website",
+        "href": "https://horyco.com"
+      },
+      {
+        "label": "Support",
+        "href": "/help/contact-support"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open Horyco",
+      "href": "https://admin.horyco.com"
+    }
+  },
+  "footer": {
+    "socials": {
+      "website": "https://horyco.com",
+      "linkedin": "https://www.linkedin.com/company/horyco",
+      "instagram": "https://instagram.com/horyco_com",
+      "telegram": "https://t.me/horyco"
+    },
+    "links": [
+      {
+        "header": "Guide",
+        "items": [
+          { "label": "Get started", "href": "/getting-started/overview" },
+          { "label": "Venue playbooks", "href": "/playbooks/index" },
+          { "label": "Known limitations", "href": "/help/known-limitations" },
+          { "label": "Glossary", "href": "/getting-started/glossary" }
+        ]
+      },
+      {
+        "header": "Product",
+        "items": [
+          { "label": "Open Admin", "href": "https://admin.horyco.com" },
+          { "label": "Create account", "href": "https://admin.horyco.com/auth/register" },
+          { "label": "What's new", "href": "/changelog" }
+        ]
+      },
+      {
+        "header": "Help",
+        "items": [
+          { "label": "FAQ", "href": "/help/faq" },
+          { "label": "Troubleshooting", "href": "/help/troubleshooting" },
+          { "label": "Contact support", "href": "/help/contact-support" }
+        ]
+      }
+    ]
+  },
+  "contextual": {
+    "options": ["copy", "view", "chatgpt", "claude"],
+    "display": "header"
+  },
+  "search": {
+    "prompt": "Search the guide…"
+  },
+  "seo": {
+    "indexing": "navigable",
+    "metatags": {
+      "og:site_name": "Horyco Help",
+      "og:image": "/images/og.png",
+      "twitter:card": "summary_large_image",
+      "twitter:image": "/images/og.png"
+    }
+  },
+  "metadata": {
+    "timestamp": true
+  },
+  "redirects": [
+    { "source": "/getting-started/choose-your-path", "destination": "/" },
+    { "source": "/getting-started/day-one-checklist", "destination": "/playbooks/index#go-live-checklist" },
+    { "source": "/getting-started/onboarding-faq", "destination": "/getting-started/create-account#common-onboarding-pitfalls" },
+    { "source": "/help/refunds-troubleshooting", "destination": "/help/troubleshooting#refunds-and-voids" },
+    { "source": "/pos/orders-board", "destination": "/pos/orders-and-receipts" },
+    { "source": "/pos/check-history", "destination": "/pos/orders-and-receipts" },
+    { "source": "/pos/kitchen-display", "destination": "/pos/kitchen-kds" },
+    { "source": "/hardware/cash-drawer", "destination": "/hardware/printers#cash-drawer" },
+    { "source": "/getting-started/platform-install-guides", "destination": "/getting-started/pos-setup" },
+    { "source": "/hardware/barcode-scanner", "destination": "/help/known-limitations#barcode-scanner" },
+    { "source": "/pos/multiple-devices", "destination": "/pos/offline" }
+  ],
   "navigation": {
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Open Horyco",
+          "icon": "external-link",
+          "href": "https://admin.horyco.com"
+        },
+        {
+          "anchor": "Support",
+          "icon": "life-buoy",
+          "href": "/help/contact-support"
+        }
+      ]
+    },
     "tabs": [
       {
         "tab": "User Guide",
         "groups": [
           {
-            "group": "Getting Started",
+            "group": "Start here",
             "pages": [
               "index",
               "getting-started/overview",
               "getting-started/create-account",
               "getting-started/pos-setup",
               "getting-started/first-sale",
+              "help/known-limitations",
               "getting-started/glossary"
             ]
           },
           {
-            "group": "Admin panel",
+            "group": "Set up (Admin)",
             "pages": [
               "admin/dashboard",
               "admin/menu",
               "admin/branches",
               "admin/staff",
+              "admin/orders",
               "admin/inventory",
               "admin/finance",
               "admin/customers-loyalty",
               "admin/analytics",
-              "admin/analytics-views",
               "admin/settings",
-              "admin/subscription-billing"
+              "admin/subscription-billing",
+              {
+                "group": "Reference",
+                "expanded": false,
+                "pages": [
+                  "admin/admin-basics",
+                  "admin/profile-account",
+                  "admin/analytics-views"
+                ]
+              }
             ]
           },
           {
-            "group": "POS app",
+            "group": "Run service (POS)",
             "pages": [
               "pos/login-shifts",
               "pos/taking-orders",
               "pos/payments",
-              "pos/receipts-fiscal",
-              "pos/refunds-voids",
-              "pos/allergens",
+              "pos/orders-and-receipts",
+              "pos/customers-loyalty",
               "pos/kitchen-kds",
-              "pos/offline"
+              "pos/offline",
+              {
+                "group": "Reference",
+                "expanded": false,
+                "pages": [
+                  "pos/roles-permissions",
+                  "pos/receipts-fiscal",
+                  "pos/refunds-voids",
+                  "pos/allergens",
+                  "pos/settings-terminal"
+                ]
+              }
             ]
           },
           {
-            "group": "Hardware & setup",
+            "group": "Equipment",
             "pages": [
               "hardware/configurations",
               "hardware/printers",
-              "hardware/cash-drawer",
-              "hardware/kitchen-display",
-              "hardware/multiple-devices"
+              "hardware/recommended-equipment",
+              "hardware/network-checklist"
             ]
           },
           {
-            "group": "Playbooks",
+            "group": "Venue guides",
+            "root": "playbooks/index",
+            "directory": "accordion",
             "pages": [
               "playbooks/coffee-shop",
-              "playbooks/full-service"
+              "playbooks/full-service",
+              "playbooks/fast-food-qsr",
+              "playbooks/bar-pub",
+              "playbooks/bakery",
+              "playbooks/food-truck",
+              "playbooks/catering-events",
+              "playbooks/uzbek-national-restaurant",
+              "playbooks/multi-location-chain",
+              "playbooks/delivery-kitchen"
             ]
           },
           {
             "group": "Help",
             "pages": [
               "help/faq",
-              "help/troubleshooting"
+              "help/troubleshooting",
+              "help/contact-support"
             ]
           }
         ]
+      },
+      {
+        "tab": "What's new",
+        "icon": "sparkles",
+        "pages": ["changelog"]
       }
     ]
   }

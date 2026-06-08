@@ -238,6 +238,98 @@ A guest you've saved a record for — for loyalty, delivery addresses, or order 
 
 What your business pays for, which unlocks the Horyco features and modules you use. Managed in **Dashboard → Subscription**.
 
+## Business types (onboarding)
+
+When you register, you pick a **business type**. Horyco uses it to seed a starter menu template and suggest a playbook — not to lock you into one workflow forever.
+
+| Type | Menu template | Typical playbook |
+| --- | --- | --- |
+| **Restaurant** | Full-service categories | [Full-service](/playbooks/full-service) |
+| **Café** | Coffee and casual | [Coffee shop](/playbooks/coffee-shop) |
+| **Fast food** | QSR / counter | [Fast food & QSR](/playbooks/fast-food-qsr) |
+| **Bar** | Drinks-forward | [Bar & pub](/playbooks/bar-pub) |
+| **Bakery** | Falls back to café template | [Bakery](/playbooks/bakery) |
+| **Food truck** | Falls back to fast food | [Food truck](/playbooks/food-truck) |
+| **Catering** | Falls back to restaurant | [Catering & events](/playbooks/catering-events) |
+| **Other** | Falls back to restaurant | [Venue guides](/playbooks/index) |
+| **Uzbek national** | Dedicated national template (API) | [Uzbek national restaurant](/playbooks/uzbek-national-restaurant) — *may not appear in signup UI yet* |
+
+You can change categories, prices, and floor plan after onboarding regardless of type.
+
+## Modules and plans
+
+Horyco sells **modules** — feature packs you turn on under **Dashboard → Subscription → Plans & modules**. Your **plan** sets the base; modules add capabilities.
+
+| Layer | What it is | Examples |
+| --- | --- | --- |
+| **Core modules** | Included with your plan; can't turn off | POS, menu, orders, basic reporting |
+| **Add-ons** | Extra paid features | Inventory, advanced loyalty, extra analytics |
+| **Integrations** | Connections to outside services | Payme, Click payment gateways |
+
+| Module term | Meaning |
+| --- | --- |
+| **Activated** | Switched on for your tenant — features appear in admin and POS |
+| **Trial** | Time-limited free access before billing starts |
+| **Past Due / Suspended** | Payment failed — POS and most admin lock until renewed |
+
+<Warning>
+There is **no grace period** after trial or failed payment. Watch **Next renewal** on the Subscription overview. See [Subscription & billing](/admin/subscription-billing).
+</Warning>
+
+Common module gates you'll hit:
+
+| Module | Unlocks |
+| --- | --- |
+| **Inventory** | Recipes, stock counts, write-offs in **Dashboard → Inventory** |
+| **CRM / Loyalty** | Customer programs, points redeem on POS |
+| **Staff management** | Full staff RBAC beyond owner |
+| **Dine-in / Tables** | Halls, table map, courses on POS |
+
+If a menu item or admin page shows a lock icon, check **Subscription** before assuming something is broken.
+
+## Permissions and roles
+
+Access in Horyco is **permission-based**. Admin **roles** are templates; each employee gets a permission list (or inherits from a role).
+
+### Permission format
+
+Permissions use a **resource:action** pattern — for example `orders:refund`, `payments:process`, `tables:manage`.
+
+| Part | Meaning | Example |
+| --- | --- | --- |
+| **Resource** | Area of the product | `orders`, `payments`, `customers`, `kitchen` |
+| **Action** | What you can do | `create`, `view`, `edit`, `void`, `refund`, `process` |
+
+### Common POS permissions
+
+| Permission | Controls |
+| --- | --- |
+| `orders:create` | Ring up items on **Home** |
+| `orders:discount` | Discounts, promos, loyalty redeem |
+| `orders:void` | Void completed payments (with manager PIN) |
+| `orders:refund` | Refunds from **Orders → Paid** |
+| `orders:reprint` | Reprint from **Check history** |
+| `payments:process` | **Charge** button and payment screen |
+| `tables:manage` | Open, transfer, merge tables |
+| `kitchen:view` | **Orders** tab kitchen columns; KDS access |
+| `customers:view` | **Customers** tab |
+
+### Manager PIN
+
+A short numeric code for **sensitive overrides** — open items, voids, refunds — even when the cashier has permission. The PIN identifies **which manager approved** the action. Not the same as the staff clock-in PIN.
+
+### Role templates (starting points)
+
+| Template | Typical use |
+| --- | --- |
+| **Owner** | Full admin + all POS |
+| **Manager** | All POS tabs; voids/refunds; most admin |
+| **Cashier** | Home, Orders, Check history |
+| **Waiter** | Home, Tables, Orders |
+| **Cook / Kitchen** | Orders (kitchen view) only |
+
+See [POS roles & permissions](/pos/roles-permissions) and [Staff management](/admin/staff).
+
 ## Coming soon
 
 These terms appear in Horyco but the feature is not fully switched on yet. We list them so you know what to expect — and what *not* to rely on today.
@@ -252,9 +344,10 @@ These terms appear in Horyco but the feature is not fully switched on yet. We li
   <Accordion title="Multi-station kitchen routing">
     The KDS can **filter** tickets by station (Grill, Bar, Prep, and so on), but it does not yet automatically send each item to its own station screen. Run a single KDS for now.
   </Accordion>
+  <Accordion title="Barcode scanner">
+    USB or Bluetooth barcode scanners are **not supported** in the POS today. Staff search or tap items instead. See [Barcode scanner](/help/known-limitations#barcode-scanner).
+  </Accordion>
 </AccordionGroup>
-
-## Where to go next
 
 <CardGroup cols={2}>
   <Card title="Overview" href="/getting-started/overview">

@@ -1,0 +1,115 @@
+---
+title: "Contact support"
+description: "How to reach Horyco support, what information to include, and how to escalate urgent service issues vs billing vs hardware setup."
+---
+
+By the end of this page you'll know how to contact Horyco efficiently — so support can fix your issue in one pass instead of three email rounds.
+
+## Before you write
+
+1. Check [FAQ](/help/faq), [Troubleshooting](/help/troubleshooting), and [Known limitations](/help/known-limitations) — many reports are documented product gaps with a workaround.
+2. For refunds failing, read [Refunds troubleshooting](/help/troubleshooting#refunds-and-voids) first — use **Orders → Paid**, not Check history.
+3. For onboarding payment/staff issues, see [Onboarding FAQ](/getting-started/create-account#common-onboarding-pitfalls).
+
+## How to reach us
+
+| Channel | Best for |
+| --- | --- |
+| **In-app / dashboard support** | Use the contact path your Horyco rollout provides (chat, email, or ticket link in admin) |
+| **Email** | Non-urgent setup, billing, feature questions — include details below |
+| **Phone / Telegram** | If your contract or rollout includes a direct line — **service-down during open hours** |
+
+<Note>
+Exact phone numbers and chat URLs depend on your region and plan. Check **Dashboard → Subscription** or your welcome email from Horyco for current contacts.
+</Note>
+
+## What to include (copy-paste template)
+
+```
+Business name:
+Branch name:
+Your role (owner / manager / staff):
+
+App: Admin dashboard / POS (Windows / Android / iPad / macOS)
+App version (Settings → General on POS, or footer in admin):
+
+Issue (one sentence):
+Steps to reproduce:
+1.
+2.
+3.
+
+Expected:
+Actual:
+
+When it started:
+Status chip (POS): Online / Syncing / Offline / Sync Error
+Internet: working in browser? Y/N
+
+For print/drawer issues:
+- Printer model & connection (LAN/USB/BT/AirPrint):
+- Test print worked? Y/N
+- Receipt/Kitchen role assigned? Y/N
+
+For payment/refund issues:
+- Order number:
+- Payment method:
+- Screen used (Orders vs Check history):
+
+Screenshot or photo if possible.
+```
+
+## Priority guide
+
+| Urgency | Examples | What to say |
+| --- | --- | --- |
+| **P0 — can't trade** | All registers locked (subscription), no one can Charge, total ISP down with no cash fallback | "Service down — cannot ring sales" + branch |
+| **P1 — degraded** | Printer down, KDS blank, refunds failing, sync stuck after outage | "Degraded — cash only" + workaround in use |
+| **P2 — setup** | Onboarding credentials, playbook choice, hardware purchase advice | Normal queue; include business type |
+| **Billing** | Stripe not configured, plan change, invoice | **Dashboard → Subscription** screenshot + tenant name |
+
+<Warning>
+**Subscription lapse locks POS immediately** — no grace period. Renewal is self-serve under **Subscription** when Stripe is configured for your region; otherwise contact support to pay and restore access.
+</Warning>
+
+## What support can enable for you
+
+Some settings aren't self-service yet — support or your implementation contact may need to:
+
+- Enable **cash drawer kick** for a branch
+- Confirm **fiscal / Soliq** deployment timeline
+- Clarify **published POS builds** for your platform
+- Restore access after **sync queue** issues (never clear queue without guidance)
+
+## What support cannot do instantly
+
+| Request | Reality |
+| --- | --- |
+| "Make AirPrint work" | Use LAN/USB ESC/POS — see [Printers](/hardware/printers) |
+| "Add barcode scanning today" | Not supported — [Barcode scanner](/help/known-limitations#barcode-scanner) |
+| "Split grill/bar printers" | Multi-station routing coming soon |
+| "Email my staff invite" | Owner relays password — [Onboarding FAQ](/getting-started/create-account#common-onboarding-pitfalls) |
+| "Legal fiscal receipt now" | Soliq/OFD pending — [Receipts & fiscal](/pos/receipts-fiscal) |
+
+## After you contact us
+
+- Note the **ticket or conversation ID**
+- Don't reinstall the app or **Clear sync queue** unless support asks — try **Full refresh** first
+- For hardware, keep the failing printer powered on for remote diagnosis if requested
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Troubleshooting" href="/help/troubleshooting">
+    Printers, sync, login, drawer, KDS.
+  </Card>
+  <Card title="FAQ" href="/help/faq">
+    Quick answers by topic.
+  </Card>
+  <Card title="Known limitations" href="/help/known-limitations">
+    What's not live yet.
+  </Card>
+  <Card title="Subscription & billing" href="/admin/subscription-billing">
+    Plans, renewal, lockout.
+  </Card>
+</CardGroup>

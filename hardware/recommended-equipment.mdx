@@ -1,0 +1,127 @@
+---
+title: "Recommended equipment"
+description: "Honest hardware buying guide for Horyco — what works in production today, what to avoid, and typical bundles by venue size."
+---
+
+By the end of this page you'll have a shopping list that matches how Horyco actually behaves at launch — not a generic POS catalog.
+
+<Warning>
+Verify against [Known limitations](/help/known-limitations) before purchasing. This page reflects launch-target behavior; re-check after major app updates.
+</Warning>
+
+## Registers (choose one primary path)
+
+| Tier | Hardware | When |
+| --- | --- | --- |
+| **Best tested** | Windows 10/11 touchscreen PC, 15"+, 8 GB RAM | Fixed counter, full service, primary till |
+| **Good** | Android tablet 10"+, recent OS, always plugged in | Compact counter when APK published |
+| **When published** | iPad 10th gen+ with mount | Aesthetic counter; LAN print only |
+| **Avoid for production** | Consumer laptops without mount, phones as primary till | Too small; search hidden on narrow viewports |
+
+Download path: [Platform install guides](/getting-started/pos-setup#by-platform).
+
+## Printers (most important accessory)
+
+Buy **80mm thermal ESC/POS** printers — not office inkjet, not label printers, not "AirPrint only" home devices.
+
+| Role | Spec | Connection priority |
+| --- | --- | --- |
+| **Receipt** | 80mm, auto-cutter, ESC/POS | **Ethernet or Wi-Fi LAN** > USB > Bluetooth (Android only) |
+| **Kitchen** | Same spec, back of house | **LAN** strongly preferred — weak kitchen Wi-Fi kills tickets |
+| **Both on one** | Single printer, both roles | Café Recipe 1 — [Configurations](/hardware/configurations) |
+
+**Avoid:**
+
+- AirPrint-only discovery without live sale test — [silent failure](/hardware/printers#airprint-and-ipp-silent-failures)
+- 58mm unless space constrained — 80mm is default in Horyco
+- Printers that only accept PDF via IPP
+
+**Brands:** Epson TM-T series, Star Micronics TSP, Bixolon SRP, Xprinter XP-80 — any ESC/POS with LAN port is fine; no driver install on register.
+
+## Cash drawer
+
+| Spec | Notes |
+| --- | --- |
+| **Interface** | RJ11/RJ12 to **receipt printer** drawer kick port |
+| **Voltage** | Match printer spec (usually 24V or 12V — printer manual) |
+| **Key** | 3-position — train **electronic** middle position |
+
+Drawer opens on cash sale when printer kicks on cut — **app kick may not fire on all builds**. Test with real cash sale before opening day. See [Cash drawer](/hardware/printers#cash-drawer).
+
+## Kitchen display (optional)
+
+| Item | Notes |
+| --- | --- |
+| Spare tablet or small PC | Same POS app, kitchen route |
+| Mount + always-on power | Kitchen grease — use case |
+| **Also buy kitchen printer** | KDS alone is not reliable enough for primary fire — [Kitchen display](/pos/kitchen-kds#set-up-a-kitchen-device) |
+
+## Network
+
+| Item | Notes |
+| --- | --- |
+| Business-grade router | Client isolation **off** on POS SSID |
+| AP covering counter + kitchen | Or Ethernet run to kitchen printer |
+| Optional 4G failover | Saves ISP blips — see [Network checklist](/hardware/network-checklist) |
+
+## Not supported — don't buy for Horyco yet
+
+| Device | Status |
+| --- | --- |
+| **Barcode scanner** | Not integrated — [Barcode scanner](/help/known-limitations#barcode-scanner) |
+| **Customer pole display** | Not supported |
+| **Integrated card terminal** | Cashier-entered card/EPS only |
+| **Label printer role** | Not in POS |
+| **Third kitchen printer role** | Only Receipt + Kitchen |
+
+## Bundles by venue
+
+### Single café (Recipe 1)
+
+- 1× Windows touchscreen PC or Android tablet
+- 1× 80mm LAN/USB thermal printer (Receipt + Kitchen)
+- 1× cash drawer (optional)
+- Router with solid counter coverage
+
+### Counter + back kitchen (Recipe 2)
+
+- 1× register
+- 2× 80mm thermals (Receipt front, Kitchen back)
+- 1× drawer on receipt printer
+- Ethernet to kitchen printer if Wi-Fi weak
+
+### Full-service multi-till (Recipe 3)
+
+- 2+ registers (Windows primary)
+- Receipt printer per till
+- 1× shared kitchen printer or KDS + **backup kitchen printer**
+- Strong Wi-Fi or wired back office
+
+## Pre-purchase test script (video-ready)
+
+1. Install POS on target platform
+2. Add printer via **Scan** — not AirPrint-only
+3. Assign Receipt + Kitchen roles
+4. Test print + **live cash sale** receipt
+5. Send to Kitchen — ticket on paper
+6. Cash drawer opens on sale (or manual key plan documented)
+7. Offline 5 min — cash sale still works
+
+Fail any step → change hardware before opening day.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Configuration recipes" href="/hardware/configurations">
+    How devices connect by venue type.
+  </Card>
+  <Card title="Printers" href="/hardware/printers">
+    Pairing, roles, troubleshooting.
+  </Card>
+  <Card title="Platform install guides" href="/getting-started/pos-setup#by-platform">
+    Windows, Android, iPad, macOS.
+  </Card>
+  <Card title="Contact support" href="/help/contact-support">
+    Ask about your region's published builds.
+  </Card>
+</CardGroup>

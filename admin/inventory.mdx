@@ -6,8 +6,26 @@ description: "Track stock, cost your recipes, receive purchase orders, run inven
 Inventory is where Horyco keeps an accurate, live count of every raw material and prepared item in your kitchen. Set it up once and it works quietly in the background: when a drink or dish sells on the POS, its ingredients are deducted from stock automatically; when you receive a delivery, your costs update on their own; and when something runs low, you get an alert. This page walks you through every part — from adding your first item to receiving goods and reconciling counts.
 
 <Note>
-Inventory is part of Horyco's **Ultra** plan. If you don't see it in the menu, or you see a "module locked" screen, your current plan doesn't include it — upgrade from **Dashboard → Subscription** to turn it on.
+Inventory requires **two layers** to be active:
+
+1. **Plan entitlement** — the **`inventory`** feature (included on **ULTRA**, or available as a paid add-on ~$20/branch/month)
+2. **Settings toggle** — **Settings → Modules → Inventory Management** (can differ **per branch** via **Manage branches**)
+
+If either layer fails, you'll see a **lock** on the sidebar (no entitlement) or a full-page **enable module** / **upgrade** state when opening any Inventory URL. The route is protected by **`ModuleGuard`** — not just hidden navigation.
 </Note>
+
+## Permission gates
+
+Even with the module on, staff need inventory permissions at their branch:
+
+| Permission | Typical use |
+| --- | --- |
+| `inventory:view` | See stock, items, movements, alerts |
+| `inventory:manage` | Create items, POs, recipes, suppliers |
+| `inventory:adjust` | Manual adjustments, transfers, opening balances |
+| `inventory:approve` | Approve **write-offs** and **inventory counts** |
+
+The default **Inventory Manager** role template bundles view/manage/adjust/approve. Managers without **`inventory:approve`** can create a write-off draft but cannot finalize it.
 
 ## Where to find it
 
@@ -381,3 +399,71 @@ Once your items, recipes, and opening balances are in place, Inventory runs larg
 - **Alerts** tell you when to reorder, and **Recipes** keep your food-cost and margin figures current.
 
 For the menu products that recipes attach to, see [Menu](/admin/menu). To control which branch holds which warehouse, see [Branches](/admin/branches). To manage who can view and approve inventory documents, see [Staff & permissions](/admin/staff).
+
+## Who does what (POV)
+
+### Owner / head chef
+
+- Sets up warehouses, items, opening balances, and recipes
+- Defines min/max stock levels that drive **Alerts**
+- Reviews margin flags on recipes (amber under 30%, red under 20%)
+
+### Store manager
+
+- Runs **inventory counts** at month-end, submits for approval
+- Receives POs, confirms price variances on delivery
+- Uses **Adjustment** for small corrections; formal **Counts** for full reconciliations
+
+### Inventory clerk
+
+- **`inventory:view` + `adjust`** only — records write-off drafts, cannot approve
+- Monitors **Alerts → Order** shortcut into purchase orders for out-of-stock items
+
+## Scenarios
+
+### Scenario A — Café minimal setup (day one)
+
+1. **Warehouses** → one warehouse for the branch
+2. **Items** → milk, beans, cups with units and min stock
+3. **Stock → Opening balance** for each item
+4. **Recipes** → link cappuccino to milk/beans/cup — POS sales auto-deduct
+
+### Scenario B — Delivery received short
+
+1. Open **Sent** PO → **Receive goods**
+2. Enter **actual quantity** less than ordered → status **Partially received**
+3. Receive remainder on a later delivery — average cost blends both receipts
+
+### Scenario C — Spoilage Friday night
+
+1. **Write-offs → Create** → reason **Spoilage** → add items
+2. **Submit for approval** → manager with **`inventory:approve`** approves
+3. Stock drops; movement appears in **Movements**
+
+### Scenario D — ULTRA plan but menu shows no Inventory
+
+1. **Settings → Modules** → turn **Inventory Management** on (tenant or branch)
+2. Confirm sidebar branch matches the branch where inventory is enabled
+3. Refresh — **Inventory** nav unlocks
+
+## Edge cases
+
+| Situation | Behavior |
+| --- | --- |
+| Export buttons on Stock/Movements | Disabled — coming soon |
+| Recipe unlinked | Sale does not deduct stock until linked to menu product |
+| Count incomplete items | **Complete** warns — uncounted lines treated as zero on approval |
+| Cancel production mid-run | Ingredients return if already deducted |
+| Multi-warehouse same item | Quantities tracked separately — transfer between warehouses |
+| Module off mid-day | Existing stock data remains; UI blocked until re-enabled |
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Menu & catalog" href="/admin/menu">
+    Products that recipes attach to.
+  </Card>
+  <Card title="Admin basics" href="/admin/admin-basics">
+    Module locks and branch overrides explained.
+  </Card>
+</CardGroup>

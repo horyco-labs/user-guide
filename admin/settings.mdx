@@ -5,6 +5,41 @@ description: "Set up the rules your restaurant runs on: taxes, service charges, 
 
 Settings is where you tune Horyco to match how your restaurant actually operates. From here you control the numbers that flow into every receipt (tax and service charges), decide whether you do dine-in, takeaway, or delivery, set your opening hours, dress up your brand, switch optional features on and off, and connect online payment providers. This page walks through each settings screen in plain language.
 
+<Note>
+**Navigation split:** Opening **Settings** in the sidebar shows a **left tab rail** for some pages, but **Tax**, **Service charges**, **Operating hours**, and **Subscription** are **standalone routes** linked from the main Settings submenu — they render **without** the tab rail. See [Settings layout](#settings-layout-tabs-vs-standalone-pages) below.
+</Note>
+
+## Settings layout: tabs vs standalone pages
+
+### Inside the tabbed Settings shell
+
+These pages share a common header and **left vertical tabs** when you navigate between them:
+
+| Tab label | URL | Notes |
+| --- | --- | --- |
+| Branding | `/dashboard/settings` | Default landing — brand name, logo, currency |
+| Modules | `/dashboard/settings/modules` | Plan gates + on/off toggles |
+| Features | `/dashboard/settings/features` | Smaller feature flags |
+| Integrations | `/dashboard/settings/integrations` | Payme, Click |
+| Order types | `/dashboard/settings/order-types` | Per sidebar branch |
+
+**Branding** also has a duplicate entry **`/dashboard/settings/branding`** with an extra sub-page wrapper — same form as the index route.
+
+### Standalone settings pages (no tab rail)
+
+Linked from **Settings** in the sidebar submenu but **outside** the tab layout:
+
+| Page | URL | Why standalone |
+| --- | --- | --- |
+| Tax | `/dashboard/settings/tax` | Finance-adjacent; full-width form |
+| Service charges | `/dashboard/settings/service-charges` | Same |
+| Operating hours | `/dashboard/settings/operating-hours` | Uses **sidebar branch selector** |
+| Subscription | `/dashboard/subscription` | Billing portal — separate app section |
+
+<Tip>
+**Operating hours** appears twice in navigation — under **Branches** and under **Settings**. Both edit the same branch schedule; use whichever you opened first.
+</Tip>
+
 ## Where to find Settings
 
 Open **Settings** at the bottom of the left-hand menu. Inside, you'll find these screens:
@@ -289,6 +324,57 @@ A few capabilities that owners often ask about are not yet ready, and we want to
 <Note>
 **Table reservations are coming soon.** You can lay out halls and tables and run dine-in service today, but accepting and managing guest **reservations** isn't available yet. The same applies to advanced multi-station kitchen routing.
 </Note>
+
+## Who does what (POV)
+
+### Owner
+
+- Sets **currency** and **branding** once — avoids mid-year currency label changes
+- Turns modules on/off to match plan; uses **Upgrade** on locked module cards
+- Connects Payme/Click credentials; verifies with a real test transaction
+
+### Manager
+
+- Updates **order types** and **operating hours** for their branch if `settings:edit` granted
+- Cannot change subscription or tenant modules without owner
+
+### Accountant advisor
+
+- Reads **Tax** inclusive/exclusive setup before interpreting Finance reports
+- Does not need **Integrations** access unless configuring payments
+
+## Scenarios
+
+### Scenario A — Enable inventory for one branch only
+
+1. **Settings → Modules → Inventory → Manage branches**
+2. Enable warehouse branch; leave food-truck branch off
+3. Sidebar branch → inventory-enabled site → [Inventory](/admin/inventory) loads
+
+### Scenario B — Dine-in only on flagship
+
+1. **Modules → Dine-In → Manage branches** → on for flagship, off for kiosk
+2. Kiosk **Order types** → takeaway only
+
+### Scenario C — VAT inclusive menu
+
+1. **Settings → Tax → Create** → 12% → **Tax included in price** ON
+2. Menu prices stay as shelf prices; receipts split tax internally
+
+### Scenario D — Module shows Upgrade
+
+1. Click **Upgrade** on locked card → **Subscription** plans
+2. After purchase, return to Modules — toggle ON
+
+## Edge cases
+
+| Situation | Behavior |
+| --- | --- |
+| All order types off | Save blocked — at least one required |
+| Integration Test button | Reachability only — not credential validation |
+| Features tab empty | Plan has no optional feature flags — normal |
+| Currency change | Relabels amounts — does not convert stored prices |
+| Module disabled mid-service | Feature UI blocked; data usually retained |
 
 ## What's next
 

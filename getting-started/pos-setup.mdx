@@ -147,6 +147,35 @@ The final handoff step, listed right on the onboarding completion screen, is to 
 
 For a fuller walkthrough of taking sales, see [Take an order](/pos/taking-orders) and [Take payment](/pos/payments).
 
+## By platform {#by-platform}
+
+Same app on every device — differences are **how you install** and **what prints reliably**.
+
+| Platform | Production till | Auto-update | Printer notes |
+| --- | --- | --- | --- |
+| **Windows** | ✅ Primary today | ✅ In-app | LAN/USB ESC/POS — best tested |
+| **Android** | ✅ When published | ❌ Manual APK | Bluetooth print path exists |
+| **iPad** | ⚠️ When published | ❌ Manual | **No BT printers** — LAN/USB only |
+| **macOS** | ⚠️ Demo/counter | ❌ Manual | Prefer Windows/Android for tills |
+
+<AccordionGroup>
+  <Accordion title="Windows (recommended)">
+    Download from onboarding completion or releases. Run installer with admin rights. In-app updates prompt **Install now** / **Restart**. Pair LAN/USB thermal printers — not AirPrint.
+  </Accordion>
+  <Accordion title="Android tablet">
+    Tile may show **Release not published yet** — use **View releases** or support. When published, install APK; enable unknown sources if sideloading. Pin app or use kiosk mode during service.
+  </Accordion>
+  <Accordion title="iPad">
+    Distribution via TestFlight/enterprise when published — not necessarily App Store. **Wi-Fi/LAN or USB** thermal printers only; AirPrint is not production-safe.
+  </Accordion>
+  <Accordion title="macOS">
+    Same sign-in flow as other platforms. Fine for back-counter demo; certify with support before production service.
+  </Accordion>
+  <Accordion title="Dedicated kitchen tablet">
+    Install the **same POS app**. After manager sign-in, tap **Kitchen** in the top nav (or open the kitchen route your rollout provides) and leave the device there. Prefer a **kitchen printer** as primary fire path — see [Kitchen & tickets](/pos/kitchen-kds).
+  </Accordion>
+</AccordionGroup>
+
 ## Keeping the app up to date
 
 On the **Windows** build, the POS app checks for new versions on its own. When an update is available, a dialog appears showing the new version and release notes:

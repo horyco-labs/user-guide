@@ -1,0 +1,227 @@
+---
+title: "Admin basics"
+description: "Learn the admin panel shell: sidebar navigation, branch selector, command palette shortcuts, module locks, and how permissions decide what you can see and do."
+---
+
+Before you dive into menu, staff, or finance, it helps to know how the admin panel is put together. This page explains the layout every Horyco owner, manager, and back-office staff member shares — the sidebar, the branch picker, keyboard shortcuts, what a locked menu item means, and how permissions gate each screen.
+
+<Note>
+**Start here if you're new to the dashboard.** Once this makes sense, jump to [Dashboard overview](/admin/dashboard) for your daily numbers, or [Staff & permissions](/admin/staff) to add your team.
+</Note>
+
+## The admin shell
+
+After you sign in, you land inside a consistent frame:
+
+| Area | What it does |
+| --- | --- |
+| **Left sidebar** | Main navigation — Dashboard, Orders, Menu, Branches, Staff, Customers, Finance, Inventory, Analytics, and Settings |
+| **Top header** | Collapse/expand sidebar, breadcrumb trail, **Search** (command palette), notification bell (placeholder today), and your account menu |
+| **Main content** | Whatever page you opened — tables, forms, charts |
+
+The sidebar remembers whether you collapsed it (icon-only mode) between visits. On a narrow screen, it behaves as a slide-over drawer instead.
+
+### Your account menu (footer)
+
+At the bottom of the sidebar, click your name or avatar to open:
+
+- **Profile** — edit your name, phone, photo, and password ([Profile & account](/admin/profile-account))
+- **Language** — English, Russian, or Uzbek
+- **Theme** — Light, Dark, or System
+- **Log out**
+
+## Two different “branch” selectors
+
+Horyco uses branches in two places. They look similar but behave differently — mixing them up is a common source of “why is this screen empty?”
+
+### Sidebar branch selector
+
+Sits under the logo at the top of the left menu.
+
+- Lists **each branch by name** — there is no “All branches” option here
+- You **must** pick one location
+- Your choice is **saved in the browser** and restored next time you sign in
+- If you've never picked one, Horyco selects your **first branch** automatically
+- Drives **branch-scoped** screens: **Halls**, **Settings → Operating hours**, and **module on/off state** when a module can differ per branch (inventory, dine-in, delivery, KDS)
+
+<Warning>
+If **Operating hours** or **Halls** looks blank, check the sidebar branch selector first. Those pages always reflect the branch you've selected there — not the dashboard filter.
+</Warning>
+
+### Dashboard / report branch selector
+
+On **Dashboard → Overview** and many analytics pages, a separate **Branch** control sits next to the date-period buttons.
+
+- Includes **All branches** — combined numbers across your whole business
+- Or pick **one branch** to focus on a single site
+- Only affects **that page's KPIs, chart, and widgets** — it does not change the sidebar branch
+
+<Tip>
+**Single-location café?** Both selectors effectively show the same place. **Multi-site operator?** Use the dashboard selector to compare sites; use the sidebar selector when laying out tables or editing one branch's hours.
+</Tip>
+
+## Command palette and keyboard shortcuts
+
+### Open the palette — ⌘K (Mac) or Ctrl+K (Windows)
+
+Click **Search** in the top header or press **⌘K** / **Ctrl+K**. A command bar opens where you can type to jump anywhere in the admin panel.
+
+Each top-level nav area also registers a **single-letter shortcut** when the palette is open:
+
+| Shortcut | Goes to |
+| --- | --- |
+| **D** | Dashboard (Overview) |
+| **O** | Orders |
+| **M** | Menu |
+| **B** | Branches |
+| **S** | Staff |
+| **C** | Customers |
+| **F** | Finance |
+| **I** | Inventory |
+| **T** | Settings |
+
+Child pages (for example **Menu → Products**) appear as separate results under their parent section. Type a few letters of the page name if you don't remember the letter shortcut.
+
+### Toggle sidebar — ⌘B / Ctrl+B
+
+Press **⌘B** or **Ctrl+B** to collapse or expand the left sidebar — useful on a laptop when you want more chart width.
+
+### Toggle theme — T then T
+
+With the command palette open, **T** then **T** toggles light/dark mode. You can also set Light, Dark, or System from the account menu.
+
+## Module locks — plan vs toggle
+
+Horyco modules are controlled in **two layers**:
+
+1. **Your subscription (entitlement)** — does your plan *include* this capability?
+2. **Settings → Modules toggle** — have you *turned it on* for your business (or for a specific branch)?
+
+A module is **active** only when both are true. The sidebar and route guards use three states:
+
+| State | What you see | What to do |
+| --- | --- | --- |
+| **Active** | Normal menu item; pages load | Use the feature |
+| **Disabled** | Menu may show; opening the route shows “Enable this module in Settings” | Go to **Settings → Modules** and switch it on (needs `settings:edit`) |
+| **Locked** | Menu item greyed out with a **lock** badge; not clickable | Upgrade plan or buy the add-on — see [Subscription & billing](/admin/subscription-billing) |
+
+<Note>
+Some modules are **branch-overridable** (inventory, dine-in, delivery, KDS). Toggle them per location under **Settings → Modules → Manage branches**. Others (CRM, loyalty, staff management) apply **tenant-wide**.
+</Note>
+
+### Module quick reference
+
+| Module key | What it unlocks | Minimum plan (entitlement) | Branch override? |
+| --- | --- | --- | --- |
+| `dine_in` | Halls, floor plans, table sessions | BASIC (included) | Yes |
+| `crm` | **Customers** section (guest list, tags) | PRO | No |
+| `loyalty` | **Customers → Loyalty**, stamp cards, promo codes | ULTRA (`marketing` entitlement) | No |
+| `inventory` | Full **Inventory** menu | ULTRA | Yes |
+| `kds` | Kitchen display on POS | PRO | Yes |
+| `staff_management` | Entire **Staff** section (route guard) | No plan gate — toggle only | No |
+| `financial_reports` | Financial analytics page under Analytics | No plan gate — toggle only | No |
+| `delivery` | Delivery order flows | No plan gate — toggle only | Yes |
+
+Route-level guards (`ModuleGuard`) block the page content for **Staff**, **Inventory**, and **Halls** when the module isn't active — you'll see a full-page locked or disabled state instead of empty data.
+
+## Permissions overview
+
+Permissions are **separate from modules**. A module can be on, but a staff member still needs the right permission names for their branch.
+
+### How permissions work
+
+- Each person gets permissions **per branch** when you assign them under **Staff → Employees**
+- A **role template** (Manager, Cashier, …) is the starting set; you can fine-tune per branch
+- Wildcard **\*** means full access at that branch
+- The admin panel generally checks “does this user have permission X at **any** of their branches?” for shared resources like Menu and Settings
+
+Common permission prefixes:
+
+| Prefix | Examples | Typical use |
+| --- | --- | --- |
+| `menu:` | view, edit, manage | Menu builder |
+| `orders:` | view, void, refund, discount | Admin Orders + POS approvals |
+| `staff:` | view, edit, manage | Team management |
+| `finance:` | view, transactions, cash, reports | Finance screens and refunds |
+| `customers:` | view, manage | CRM guest list |
+| `inventory:` | view, manage, adjust, approve | Stock, write-offs, counts |
+| `settings:` | view, edit | Settings and module toggles |
+| `branches:` | view, edit, tables, halls | Locations and floor plan |
+
+See [Staff, roles & permissions](/admin/staff) for role templates and [Profile & account](/admin/profile-account) to view your own effective permissions.
+
+<Warning>
+The **Refund** button on **Finance → Payments** is visible to anyone who can open that page, but the **API requires `finance:transactions`** to complete a refund. The default **Manager** role includes `finance:view` but not `finance:transactions` — add it explicitly if managers should refund from the admin panel. POS refunds use separate `orders:refund` / `payments:refund` permissions.
+</Warning>
+
+## Who sees what (POV)
+
+### Owner
+
+- Full navigation (subject to plan entitlements for locked modules)
+- Can enable modules, edit settings, manage subscription, and assign all permissions
+- Uses command palette and dashboard customization when the plan includes it
+
+### Manager
+
+- Usually has menu, orders, staff view, finance view, and branch view — exact set depends on role assignment
+- May **not** see Settings if `settings:view` wasn't granted
+- Should have `finance:transactions` if they'll issue admin refunds; `inventory:approve` if they sign off write-offs and counts
+
+### Back-office / inventory clerk
+
+- Often limited to **Inventory** (`inventory:view` / `manage` / `adjust`) without Finance or Settings
+- Uses sidebar branch selector to pick the warehouse's location
+
+## Scenarios
+
+### Scenario A — “I don't see Customers”
+
+1. Check **Settings → Modules** — is **CRM** active?
+2. If the menu shows a lock, your plan may need PRO or the CRM add-on
+3. Confirm your user has `customers:view` at least one branch
+
+### Scenario B — “Halls page says enable dine-in”
+
+1. Open **Settings → Modules**
+2. Turn on **Dine-In / Table Management** (or enable it for this branch via **Manage branches**)
+3. Re-select the branch in the **sidebar** branch selector and open **Branches → Halls** again
+
+### Scenario C — “Manager can't refund in Finance”
+
+1. Open **Staff → Employees** → edit the manager → **Branches** tab
+2. Add **`finance:transactions`** to their permissions for the relevant branch (or switch to a role that includes it)
+3. Retry **Finance → Payments → Refund**
+
+### Scenario D — Quick navigation during service
+
+1. Press **⌘K** / **Ctrl+K**
+2. Type **orders** or press **O** to jump to active orders
+3. Press **⌘B** to collapse the sidebar for a wider order grid
+
+## Edge cases
+
+| Situation | What happens |
+| --- | --- |
+| Module locked in sidebar | Item is disabled — use Subscription to upgrade; direct URL may still hit `ModuleGuard` |
+| Module disabled but on plan | Full-page prompt links to **Settings → Modules** |
+| No `staff:view` permission | **Staff** menu hidden entirely |
+| Sidebar branch invalid after deletion | Horyco falls back to your first remaining branch |
+| Search palette on mobile | Tap the magnifying glass in the header — same palette as ⌘K |
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Dashboard overview" href="/admin/dashboard">
+    Daily KPIs, charts, widgets, and customization.
+  </Card>
+  <Card title="Profile & account" href="/admin/profile-account">
+    Your photo, password, and invite acceptance flow.
+  </Card>
+  <Card title="Settings & modules" href="/admin/settings">
+    Turn features on, taxes, branding, integrations.
+  </Card>
+  <Card title="Staff & permissions" href="/admin/staff">
+    Roles, per-branch access, PINs, and invites.
+  </Card>
+</CardGroup>
