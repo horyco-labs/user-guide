@@ -1,0 +1,197 @@
+---
+title: "Install & set up the POS app"
+description: "Download the Horyco POS app, sign in as owner or manager, pick your branch, set up staff PINs, and ring up your first sale."
+---
+
+By the end of this page you will have the Horyco POS app installed on your register, signed in with your owner account, your branch selected, and your staff able to clock in with their own PINs — ready for the first real order.
+
+<Note>
+  The POS app is a **separate app from the admin panel**. The admin panel (in your web browser) is where you build your menu, manage staff, and read reports. The POS app is the till your cashiers actually ring sales on. You need both.
+</Note>
+
+## Before you start
+
+Make sure you have already finished onboarding in the admin panel — at minimum your branch, menu, and payment methods. If you can sign in to the admin dashboard and see your menu, you are ready to install the POS.
+
+You will sign in to the POS with the **same phone number and password** you use for the admin panel. Have those handy.
+
+## Step 1 — Download the POS app
+
+The easiest place to get the download links is the **last screen of onboarding**. When you finish setup, the admin panel shows a **"Setup Complete / Congratulations!"** page with an **"Install the POS app"** card. That card lists each platform with a **Download** button and the published version and file size.
+
+<Steps>
+  <Step title="Open the install card">
+    Finish onboarding, or return to the completion screen. Look for the **Install the POS app** card under "From setup to first sale."
+  </Step>
+  <Step title="Pick your device and download">
+    Choose the tile that matches your register hardware and tap **Download**. The file downloads from Horyco's release server.
+  </Step>
+  <Step title="Install it on the register">
+    Open the downloaded file on the register device and follow the standard install prompts for that device.
+  </Step>
+</Steps>
+
+### Supported devices
+
+The install card shows tiles for these device types:
+
+| Device tile | Best for | Notes |
+|---|---|---|
+| **Windows** | Desktop or touchscreen PC at the counter | Most complete build today |
+| **Android (APK)** | Samsung, Lenovo, and other Android tablets | Availability depends on a published build (see warning below) |
+| **iOS (iPad)** | An iPad used as a fixed register | Availability depends on a published build |
+| **macOS** | A Mac used at the counter | Availability depends on a published build |
+
+<Warning>
+  **Not every platform is published yet.** A tile only shows a working **Download** button when a build for that device has actually been released. If a build is not ready, the tile reads **"Release not published yet"** and shows a **View releases** link instead of a direct download. At launch the **Windows** desktop build is the most reliable path; tablet (Android/iPad) and macOS builds may still be on the way. If your device tile has no Download button, use the View releases link or contact support for the current installer — do not assume a build exists.
+</Warning>
+
+<Tip>
+  **Café vs full-service:** A single-register coffee shop usually runs one Windows touchscreen PC or one tablet at the counter — install on that one device and you are done. A full-service restaurant with several stations installs the same app on each register; every device signs in the same way.
+</Tip>
+
+## Step 2 — Sign in as owner or manager
+
+The first time the app opens, it shows a **Terminal setup** sign-in screen. This is the manager/owner sign-in — it links the device to your business.
+
+<Steps>
+  <Step title="Enter your phone number">
+    Type the phone number for your Horyco account. The country is fixed to Uzbekistan (+998); enter the 9-digit mobile number, for example `90 123 45 67`.
+  </Step>
+  <Step title="Enter your password">
+    Use the same password as your admin panel. Tap the eye icon to show or hide what you typed. If you have forgotten it, use **Forgot password?** to reset it the same way you would for the admin panel.
+  </Step>
+  <Step title="Tap Sign in">
+    The app verifies your account and links this device to your business.
+  </Step>
+</Steps>
+
+<Note>
+  This owner/manager sign-in happens **once per device** to set it up. After that, day-to-day cashiers sign in with a short PIN (Step 4) — they never need your password. If sign-in is blocked after several wrong attempts, the screen shows a short lockout countdown; wait for it to finish and try again.
+</Note>
+
+## Step 3 — Pick your branch
+
+If your business has **more than one branch**, the app shows a **Select branch** screen right after sign-in. Each branch appears as a card with its name, address, and a small dot showing whether it is active.
+
+<Steps>
+  <Step title="Find the right branch">
+    Pick the branch this register physically sits in — the one you configured during onboarding. Choosing the correct branch is what makes the menu, staff, and payment settings on this till match reality.
+  </Step>
+  <Step title="Tap Select">
+    Tap **Select** on that branch card.
+  </Step>
+  <Step title="Open a cash session if prompted">
+    If there is no open session for that branch yet, the app asks you to **open a session** (this is the start of the day / opening the drawer). Fill in the opening details and confirm to continue.
+  </Step>
+</Steps>
+
+<Note>
+  If your business has only **one branch**, the app skips this screen and goes straight to staff sign-in. Single-location cafés will normally never see the branch picker.
+</Note>
+
+## Step 4 — Set up staff PINs
+
+After the branch is chosen, the POS shows the **staff PIN screen**: a row of staff avatars, and a number pad once a person is selected. Each cashier taps their own face and types a personal PIN to start working — no shared passwords, and every sale is tied to the right person.
+
+PINs are **created in the admin panel, not on the POS.** Set them up before the first shift.
+
+### Where to set PINs
+
+In the admin panel, go to **Dashboard → Staff → Employees**.
+
+<Steps>
+  <Step title="When you add a new employee">
+    After you save a new employee, the admin panel opens a **PIN dialog** so you can set their login PIN right away.
+  </Step>
+  <Step title="For an existing employee">
+    Open the employee, switch to the **PIN** tab, and set or reset their PIN there.
+  </Step>
+</Steps>
+
+For the full walkthrough of adding people and roles, see [Staff & permissions](/admin/staff).
+
+### What staff see on the POS
+
+<AccordionGroup>
+  <Accordion title="A staff member has a PIN">
+    Their avatar is fully lit and tappable. They tap their face, type their PIN on the number pad, and they are in.
+  </Accordion>
+  <Accordion title="A staff member has no PIN yet">
+    Their avatar appears dimmed with a small **lock** badge and cannot be selected. Tapping it shows a reminder that this person still needs a PIN. Fix it by setting their PIN in **Dashboard → Staff → Employees**, then it becomes selectable.
+  </Accordion>
+  <Accordion title="Switching users or signing out the device">
+    A cashier can step back from the PIN pad to pick a different person. To fully unlink the device from your business, use **Log out from company** in the top-right corner of the PIN screen — it asks for confirmation first. You only need this when retiring or reassigning a device.
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+  If the PIN screen says **no payment session is open**, the till can show staff but cannot take payments until a session is opened for the branch. A manager opens the session as part of selecting the branch (Step 3) or when starting the day. See [Open & close the day](/pos/login-shifts).
+</Warning>
+
+## Step 5 — Ring up a test order
+
+The final handoff step, listed right on the onboarding completion screen, is to **place one test order**. This confirms your menu, payments, and reporting all work together end to end.
+
+<Steps>
+  <Step title="Sign in as a cashier">
+    On the POS, have a staff member sign in with their PIN.
+  </Step>
+  <Step title="Add an item and take payment">
+    Add one menu item and complete a payment (cash is the simplest for a test).
+  </Step>
+  <Step title="Confirm it shows up in admin">
+    Back in the admin panel dashboard, confirm the order appears in your sales. If it does, your menu, payments, and reporting are wired up correctly.
+  </Step>
+</Steps>
+
+For a fuller walkthrough of taking sales, see [Take an order](/pos/taking-orders) and [Take payment](/pos/payments).
+
+## Keeping the app up to date
+
+On the **Windows** build, the POS app checks for new versions on its own. When an update is available, a dialog appears showing the new version and release notes:
+
+- Tap **Install now** to download and apply it, or **Later** to keep working and update next time.
+- During a download you can **Cancel**; when it finishes, the app prompts you to **Restart and install**.
+- If a download fails (network, disk space, or a corrupted file), the dialog explains the problem and offers **Retry**.
+
+<Note>
+  **In-app automatic updates are a Windows-only feature today.** On Android, iPad, and macOS the app does not check for or install updates by itself — to update on those devices you download the latest installer from the same place you got the app (Step 1) and install it over the top. Whenever in doubt, the newest version is always on the download/releases page from Step 1.
+</Note>
+
+## Quick troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My device isn't in the download list / has no Download button">
+    That platform's build may not be published yet. Use the **View releases** link on the tile, start with the **Windows** build if you can, or contact support for the current installer. Do not sideload an unofficial build.
+  </Accordion>
+  <Accordion title="Sign-in says my phone or password is wrong">
+    Use the exact phone number and password from your admin panel. Country is fixed to +998; enter the 9-digit mobile number only. Reset via **Forgot password?** if needed.
+  </Accordion>
+  <Accordion title="I'm signed in but can't see the right menu or staff">
+    You may have picked the wrong branch. Use **Log out from company**, sign in again, and select the correct branch.
+  </Accordion>
+  <Accordion title="A cashier's face is greyed out with a lock">
+    They have no PIN yet. Set one in **Dashboard → Staff → Employees**, then have them try again.
+  </Accordion>
+  <Accordion title="The till won't take payment">
+    A payment session probably isn't open for the branch. A manager opens it when selecting the branch or at the start of the day — see [Open & close the day](/pos/login-shifts).
+  </Accordion>
+</AccordionGroup>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Take an order" href="/pos/taking-orders">
+    Ring up items, send them to the kitchen, and manage tables.
+  </Card>
+  <Card title="Take payment" href="/pos/payments">
+    Cash, card, and online payments at checkout.
+  </Card>
+  <Card title="Staff & permissions" href="/admin/staff">
+    Add people, assign roles, and manage PINs.
+  </Card>
+  <Card title="Open & close the day" href="/pos/login-shifts">
+    Opening sessions, the cash drawer, and end-of-day reports.
+  </Card>
+</CardGroup>

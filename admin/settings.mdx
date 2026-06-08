@@ -1,0 +1,308 @@
+---
+title: "Settings & configuration"
+description: "Set up the rules your restaurant runs on: taxes, service charges, which order types you accept, opening hours, your branding, optional modules, and online payment integrations."
+---
+
+Settings is where you tune Horyco to match how your restaurant actually operates. From here you control the numbers that flow into every receipt (tax and service charges), decide whether you do dine-in, takeaway, or delivery, set your opening hours, dress up your brand, switch optional features on and off, and connect online payment providers. This page walks through each settings screen in plain language.
+
+## Where to find Settings
+
+Open **Settings** at the bottom of the left-hand menu. Inside, you'll find these screens:
+
+| Screen | What it controls |
+| --- | --- |
+| General / Branding | Your brand name, logo, colors, contact details, and currency (the **General** and **Branding** menu entries open the same screen) |
+| Modules | Big capabilities you can switch on or off (inventory, delivery, loyalty, and more) |
+| Features | Smaller on/off toggles for individual behaviors |
+| Integrations | Online payment providers (Payme, Click) |
+| Order types | Whether each branch does dine-in, takeaway, delivery |
+| Operating hours | Opening times and holiday closures per branch |
+| Tax | One or more tax rates and how they're applied |
+| Service charges | Extra fees like a service or delivery charge |
+| Subscription | Your plan and billing |
+
+<Note>
+Most settings are saved per **tenant** (your whole business). A few — **Order types** and **Operating hours** — are saved per **branch**, so you'll pick a branch first. Single-location cafés only ever have one branch, so this is invisible to them.
+</Note>
+
+## Tax
+
+Find it under **Settings → Tax**. This screen holds your tax rates. You can create as many as you need; each one has a name, a percentage, and a setting for whether it's already baked into your prices.
+
+### Add a tax rate
+
+<Steps>
+  <Step title="Open the tax screen and click the add button">
+    Click **Create tax** (top right). A small form opens.
+  </Step>
+  <Step title="Name the tax">
+    Type a clear name, such as "VAT" or "Sales tax." This name can appear on receipts and in reports.
+  </Step>
+  <Step title="Enter the rate">
+    Type the percentage (for example, `12`). The field is capped at 100% and accepts decimals.
+  </Step>
+  <Step title="Choose inclusive or exclusive">
+    Use the **Tax included in price** switch to set how the tax behaves (explained below).
+  </Step>
+  <Step title="Save">
+    Click **Save**. The new tax appears in the list and is active straight away.
+  </Step>
+</Steps>
+
+### Inclusive vs. exclusive — the one choice that matters
+
+This switch decides whether the tax is *added on top of* your menu prices or *already inside* them.
+
+| Setting | What it means | Example on a 100 item at 12% |
+| --- | --- | --- |
+| Exclusive (switch off) | Tax is added on top. The guest pays your price **plus** the tax. | Guest pays 112; 12 is tax. |
+| Inclusive (switch on) | Tax is already inside your listed price. Horyco works out how much of the price was tax. | Guest pays 100; about 10.71 of it is tax. |
+
+<Tip>
+Pick the one that matches how you already advertise prices. If your menu prices are the final price a guest pays, choose **inclusive**. If you add tax at the till, choose **exclusive**. Most cafés and restaurants that show "all-in" menu prices use inclusive.
+</Tip>
+
+### Manage existing taxes
+
+Each tax in the list shows its name, rate, an inclusive/exclusive badge, and an **Active** switch.
+
+- **Turn a tax on or off** with the Active switch — handy if you need to pause a tax without deleting it.
+- **Edit** a tax with the pencil icon to change its name, rate, or inclusive setting.
+- **Delete** a tax with the trash icon. You'll be asked to confirm.
+
+<Note>
+Many small cafés need just one tax rate (or none, depending on local rules). Full-service restaurants sometimes run more than one — Horyco lets you stack several and applies all active rates to an order.
+</Note>
+
+## Service charges
+
+Find it under **Settings → Service charges**. A service charge is an extra fee added to an order — for example a dine-in service fee or a delivery fee. Like taxes, you can create several, and turn each on or off.
+
+### Add a service charge
+
+<Steps>
+  <Step title="Click Create service charge">
+    The button is at the top right of the screen.
+  </Step>
+  <Step title="Name it">
+    For example, "Service fee" or "Delivery fee."
+  </Step>
+  <Step title="Choose the type">
+    Pick **Percentage** (a share of the order) or **Fixed amount** (a flat sum). The rate field changes to match — it shows a `%` for percentage, or a money amount for fixed.
+  </Step>
+  <Step title="Enter the rate or amount">
+    For example, `10` for a 10% service charge, or a flat number for a fixed fee.
+  </Step>
+  <Step title="Choose where it applies">
+    Use **Applies to** to limit the charge (see the table below).
+  </Step>
+  <Step title="Save">
+    Click **Save**. The charge is active immediately.
+  </Step>
+</Steps>
+
+### Where a service charge applies
+
+| Option | The charge is added to… |
+| --- | --- |
+| All orders | Every order, no matter the type |
+| Dine-in | Only orders eaten in |
+| Delivery | Only delivery orders |
+
+Each row in the list shows the name, type, rate, where it applies, and an **Active** switch. Use the pencil to edit and the trash icon to delete (with a confirmation).
+
+<Note>
+**Cafés:** most coffee shops can skip service charges entirely. **Full-service restaurants:** a dine-in service charge is the classic use here — set it to "Dine-in" so takeaway and delivery orders aren't fee'd.
+</Note>
+
+## Order types
+
+Find it under **Settings → Order types**. This screen decides which ways a branch can take orders. Pick a branch first (using the branch selector), then toggle the three cards:
+
+| Order type | Use it for |
+| --- | --- |
+| Dine-in | Guests eating at a table |
+| Takeaway | Guests collecting and leaving |
+| Delivery | Orders sent out to a customer's address |
+
+Flip the switches to match what the branch offers, then click **Save**.
+
+<Warning>
+You can't turn **all three** off — a branch has to accept at least one order type. If you disable everything, the screen warns you and the Save button stays locked until you re-enable at least one.
+</Warning>
+
+<Note>
+A takeaway-only coffee kiosk might enable only **Takeaway**. A full-service restaurant that also runs delivery would enable all three. These choices shape what your staff see when they ring up an order.
+</Note>
+
+## Operating hours
+
+Find it under **Settings → Operating hours** (it's also linked from the **Branches** menu). Hours are set **per branch**, so choose a branch first. The screen has two parts: weekly hours and holidays.
+
+### Set your weekly hours
+
+For each day of the week you'll see a row with a **Closed** checkbox and an open/close time:
+
+<Steps>
+  <Step title="Mark closed days">
+    Tick **Closed** for any day the branch doesn't open. Its time fields disappear.
+  </Step>
+  <Step title="Set open and close times">
+    For open days, set the **open** and **close** times using the time pickers. New rows default to 09:00–22:00.
+  </Step>
+  <Step title="Save">
+    Click the **Save** button at the bottom. A confirmation appears when it's stored.
+  </Step>
+</Steps>
+
+### Holidays and special days
+
+Below the weekly hours is **Holidays & Special Days**, for one-off closures or special hours (a public holiday, a private event, an early close).
+
+<Steps>
+  <Step title="Click Add Holiday">
+    A small dialog opens.
+  </Step>
+  <Step title="Pick the date and name it">
+    Choose the calendar **date** and give it a name, such as "New Year's Day."
+  </Step>
+  <Step title="Choose fully closed or special hours">
+    Leave **Fully closed** ticked to close for the whole day, or untick it and set special **open** and **close** times for that date.
+  </Step>
+  <Step title="Save it">
+    Click **Add Holiday**. It appears in the list, where you can remove it later with the trash icon.
+  </Step>
+</Steps>
+
+<Note>
+The holiday list shows the holidays you've added for the current year. This is a planning and reference tool for your team — set the dates you already know about whenever it's convenient.
+</Note>
+
+## Branding
+
+Find it under **Settings → General** (the first settings screen). Branding is how your restaurant looks and how customers can reach you. It's grouped into three cards.
+
+### Brand identity
+
+| Field | What to enter |
+| --- | --- |
+| Brand name | Your restaurant's name (required) |
+| Currency | The currency your prices are in (required) — pick from the list |
+| Description | A short "about us" blurb |
+| Primary color | Your brand color as a hex code (e.g. `#FF5733`); a swatch shows a live preview |
+| Working hours | A free-text hours line, e.g. `09:00 - 22:00` |
+| Logo | Upload your logo image |
+| Banner | Upload a wide banner image |
+
+<Warning>
+**Currency** affects how every price and total is displayed across Horyco. Set it correctly when you first configure your business and change it only if you really mean to — it doesn't convert existing prices, it just relabels them.
+</Warning>
+
+### Contact
+
+Add a **phone**, **email**, and **address** so customers (and your own records) have your details in one place.
+
+### Social media
+
+Add links for **Instagram**, **Telegram**, and **Facebook**.
+
+When you're done in any section, click **Save changes** at the bottom. If you're uploading a logo or banner, the button shows a spinner while the image finishes uploading.
+
+<Tip>
+You don't have to fill in everything at once. Required fields are just **Brand name** and **Currency**; the rest you can add over time.
+</Tip>
+
+## Modules
+
+Find it under **Settings → Modules**. Modules are the big building blocks of Horyco — like inventory, delivery, dine-in tables, the kitchen display, loyalty, and reporting. Turning a module on adds its screens and tools; turning it off hides them to keep your workspace simple.
+
+Each module shows as a card with a name, a short description, and an on/off switch. Use the **search box** at the top to filter the list.
+
+- **Switch a module on or off** with its toggle. (You need settings-edit permission to change them.)
+- **Locked modules** show a status badge and an **Upgrade** button instead of a switch — these belong to a higher plan. Clicking Upgrade takes you to your subscription plans.
+- Some modules can be **overridden per branch**. If a module supports this, a **Manage branches** option lets you enable it for some locations but not others.
+
+<Note>
+**Cafés** can usually leave heavy modules like inventory and delivery off and keep things lean. **Full-service restaurants** typically turn on dine-in tables, the kitchen display, and inventory.
+</Note>
+
+## Features
+
+Find it under **Settings → Features**. Where Modules are big capabilities, Features is a list of smaller on/off behaviors, each shown as a card with a name and a switch. Flip a switch and the change saves immediately — there's no separate Save button.
+
+<Tip>
+If the list is empty, your plan simply has no toggleable features at the moment — nothing is wrong. Leave the defaults in place unless you have a specific reason to change one.
+</Tip>
+
+## Integrations (online payments)
+
+Find it under **Settings → Integrations**. This is where you connect online payment providers so guests can pay electronically. Horyco currently supports two providers:
+
+| Provider | Notes |
+| --- | --- |
+| Payme | Configure with your Payme merchant ID and key |
+| Click | Configure with your Click merchant ID and secret key |
+
+Each provider appears as a card showing whether it's **Active** and whether it's **Configured**.
+
+### Connect a provider
+
+<Steps>
+  <Step title="Click Configure on the provider's card">
+    A form opens for that provider.
+  </Step>
+  <Step title="Turn it on">
+    Tick the **Active** box to enable the provider.
+  </Step>
+  <Step title="Enter your credentials">
+    Paste the **Merchant ID** and **Secret key** you received from the provider.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The card now shows a **Configured** badge.
+  </Step>
+</Steps>
+
+<Note>
+For your security, saved keys are hidden when you reopen the form — you'll see blank fields rather than the stored secret. Leave a field blank to keep the existing value, or paste a new value to replace it.
+</Note>
+
+### Test a connection
+
+Once a provider is configured, a **Test** button appears. Clicking it confirms that Horyco recognizes the provider and can reach its service.
+
+<Warning>
+The **Test** button checks that the provider is set up and reachable — it does **not** verify that your merchant ID and secret key are correct. The real proof is a successful test transaction with the provider. Double-check your credentials against what Payme or Click gave you.
+</Warning>
+
+<Note>
+Card processors outside Uzbekistan (for example, international card payments) are handled through your subscription billing setup, not on this screen. Only Payme and Click appear here today.
+</Note>
+
+## A note on fiscal receipts and reservations
+
+A few capabilities that owners often ask about are not yet ready, and we want to be upfront about it:
+
+<Warning>
+**Official fiscal (Soliq/OFD) receipt submission is coming soon.** Horyco builds the order, tax, and receipt details correctly, but live submission to the tax authority requires fiscal credentials that are still being connected. Until then, printed receipts are clearly marked as not-yet-fiscal. Don't rely on Horyco for official fiscal reporting yet.
+</Warning>
+
+<Note>
+**Table reservations are coming soon.** You can lay out halls and tables and run dine-in service today, but accepting and managing guest **reservations** isn't available yet. The same applies to advanced multi-station kitchen routing.
+</Note>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Branches & locations" href="/admin/branches">
+    Manage each location, its tables, and its specific settings.
+  </Card>
+  <Card title="Menu" href="/admin/menu">
+    Build your categories, products, and modifiers — where your prices live.
+  </Card>
+  <Card title="Finance & reports" href="/admin/finance">
+    See how taxes, service charges, and payments land in your reports.
+  </Card>
+  <Card title="Subscription & plans" href="/admin/subscription-billing">
+    Unlock locked modules and manage billing.
+  </Card>
+</CardGroup>

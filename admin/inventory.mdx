@@ -1,0 +1,383 @@
+---
+title: "Inventory"
+description: "Track stock, cost your recipes, receive purchase orders, run inventory counts and write-offs, and get alerted before you run out — all wired to your menu so sales deduct stock automatically."
+---
+
+Inventory is where Horyco keeps an accurate, live count of every raw material and prepared item in your kitchen. Set it up once and it works quietly in the background: when a drink or dish sells on the POS, its ingredients are deducted from stock automatically; when you receive a delivery, your costs update on their own; and when something runs low, you get an alert. This page walks you through every part — from adding your first item to receiving goods and reconciling counts.
+
+<Note>
+Inventory is part of Horyco's **Ultra** plan. If you don't see it in the menu, or you see a "module locked" screen, your current plan doesn't include it — upgrade from **Dashboard → Subscription** to turn it on.
+</Note>
+
+## Where to find it
+
+Open **Dashboard → Inventory** in the left-hand menu. It expands into a set of pages, listed here in the order they appear:
+
+| Page | What it's for |
+| --- | --- |
+| Stock | Current quantities and value per warehouse — your day-to-day view |
+| Items | The catalogue of everything you track (raw materials and prepared goods) |
+| Recipes | Tech cards that cost your dishes and drive automatic deduction |
+| Purchase Orders | Order goods from suppliers and receive deliveries |
+| Suppliers | Your vendor list, catalogues, and price history |
+| Warehouses | The physical or logical stockrooms each branch holds stock in |
+| Movements | A full history of every stock change |
+| Write-offs | Record spoilage, waste, and other losses |
+| Inventory Counts | Count actual stock and reconcile it against the system |
+| Production | Make prepared (semi-finished) goods in batches |
+| Alerts | Low-stock and out-of-stock notifications |
+
+<Tip>
+**Running a small café?** You can use a simple subset and ignore the rest. The honest minimum is: create one **warehouse**, add a few **items**, set their **opening balances**, and (optionally) write **recipes** for your drinks so sales deduct stock. Production, purchase orders, and formal counts are there when you grow into them — skip them until you need them.
+</Tip>
+
+## Getting started in the right order
+
+If you're setting up for the first time, follow this sequence. Each step builds on the one before.
+
+<Steps>
+  <Step title="Create a warehouse">
+    Every branch needs at least one place to hold stock. See [Warehouses](#warehouses).
+  </Step>
+  <Step title="Add your items">
+    Build the catalogue of raw materials and prepared goods you want to track. See [Items](#items).
+  </Step>
+  <Step title="Set opening balances">
+    Tell Horyco how much of each item you already have on hand, and what it cost. See [Recording opening balances](#recording-opening-balances).
+  </Step>
+  <Step title="Write recipes (optional but powerful)">
+    Link a recipe to each menu product so that selling it deducts the right ingredients and you can see your true food cost. See [Recipes and tech cards](#recipes-and-tech-cards).
+  </Step>
+  <Step title="Add suppliers and start ordering">
+    Once you're live, use purchase orders to restock and keep your costs current. See [Suppliers](#suppliers) and [Purchase orders and receiving](#purchase-orders-and-receiving).
+  </Step>
+</Steps>
+
+## Warehouses
+
+A warehouse is simply a place that holds stock — a main storeroom, a bar fridge, a prep kitchen. Each warehouse belongs to a branch, and stock quantities are always tracked per warehouse, so the same item can have different levels in different locations.
+
+Go to **Dashboard → Inventory → Warehouses**. The list shows each warehouse with its branch, item count, total stock value, and active status. You can search by name and filter by status.
+
+### Add a warehouse
+
+1. Click **Add warehouse** in the top-right.
+2. Enter a **Name** (required) — for example "Main warehouse" or "Bar."
+3. Optionally add a **Code** (a short label like `WH-001`).
+4. Choose the **Branch** this warehouse belongs to (required).
+5. Leave **Active** on.
+6. Click **Create**.
+
+<Note>
+Most single-location cafés need only one warehouse. Create extra ones only if you genuinely want to track stock separately (for example, a bar and a kitchen that count the same coffee beans differently).
+</Note>
+
+You can edit a warehouse's name, code, and active status later. A warehouse that still holds stock can't be deleted — clear it out first.
+
+## Items
+
+An item is anything you want to track the stock of: flour, milk, coffee beans, paper cups, or a prepared sauce you make in-house. Items are your inventory catalogue — they are separate from the menu products you *sell* (those live in [Menu](/admin/menu)). A recipe is what connects the two.
+
+Go to **Dashboard → Inventory → Items**. You can search by name, SKU, or barcode, and filter by **category**, **status** (active/inactive), and **product type**:
+
+| Product type | Meaning |
+| --- | --- |
+| Raw materials | Bought-in ingredients you don't make yourself (milk, beans, cups) |
+| Semi-finished goods | Items you prepare in-house from other items (a sauce, a dough, a syrup) |
+
+### Add an item
+
+Click **Add item** in the top-right and fill in the form. Only **Name** and **Unit** are required; everything else is optional.
+
+| Field | What it does |
+| --- | --- |
+| Name | What the item is called (required) |
+| SKU | Your own stock code, if you use one |
+| Barcode | For scanning, if your items are barcoded |
+| Category | Groups items (Meat, Fish, Vegetables, Fruits, Dairy, Beverages, Spices, Grains, Household supplies, Other) |
+| Unit | The unit you count this item in (required) — pieces, kg, g, L, mL, package, bottle, jar |
+| Min. stock | The level at which Horyco warns you it's running low |
+| Max. stock | An upper level, used for overstock alerts |
+| VAT (%) | The tax rate for this item, if you track it |
+| Shelf life (days) | Used for "expiring soon" alerts |
+| Active | Whether the item is in use |
+| Stock tracking | Whether Horyco keeps a running quantity for this item |
+| Semi-finished | Marks it as something you produce in-house |
+| Notes | Free text |
+
+### Item details and unit conversions
+
+Click any item to open its detail page. Here you'll see its basic info, stock thresholds (min, max, reorder point, reorder quantity), shelf life, tax rate, and notes. You can **Edit** or **Delete** the item from the top-right.
+
+The detail page also lets you set up **unit conversions**. This is how you handle items you *buy* in one unit but *use* in another — for example, you buy coffee in 1 kg bags but a recipe uses grams.
+
+1. In the **Unit conversions** section, click **Add conversion**.
+2. Choose the **From unit** and **To unit**.
+3. Enter the **factor** — how many "to" units there are in one "from" unit (for example, 1 kg = 1000 g).
+4. Add an optional note and save.
+
+<Note>
+Unit conversions aren't just cosmetic — Horyco applies them when it costs your recipes and when it deducts stock on a sale. So if a recipe lists "20 g of beans" and you hold beans in kilograms, the right fraction of a kilogram is deducted and costed automatically.
+</Note>
+
+## Stock
+
+Stock is your everyday view: how much of each item you have right now, in a given warehouse, and what it's worth.
+
+Go to **Dashboard → Inventory → Stock**. First pick a **warehouse** from the dropdown — stock is always shown per warehouse, so nothing appears until you choose one. You can then filter by **category** and by **status** (all, low stock, out of stock), and search by name.
+
+For the selected warehouse you'll see summary cards — **total items**, **low stock**, **out of stock**, and **total value** — and a table with each item's available quantity, reserved quantity (held for open orders), average cost, and total cost.
+
+<Note>
+The **average cost** shown is a weighted average (WAC). Each time you receive goods at a new price, Horyco blends it into the running average, so your cost figures stay realistic without manual updates.
+</Note>
+
+From the Stock page header you can run three actions. Each opens a dialog where you pick the warehouse and item:
+
+| Action | When to use it |
+| --- | --- |
+| Opening balance | Set the starting quantity and cost when you first begin tracking an item. See below. |
+| Transfer | Move stock from one warehouse to another (for example, storeroom → bar). |
+| Adjustment | Manually increase or decrease a quantity to correct an error. |
+
+<Warning>
+The **Export** button on the Stock page is not active yet. Exporting stock to a file is coming soon — for now, use the on-screen view.
+</Warning>
+
+### Recording opening balances
+
+When you first start using Inventory, your warehouse shows zero of everything. Opening balances tell Horyco what you already have on hand.
+
+1. On the **Stock** page, click **Opening balance**.
+2. Choose where the stock lives — either a **branch** (Horyco picks that branch's warehouse automatically) or a **specific warehouse**.
+3. Choose the **item**.
+4. Enter the **quantity** you have and the **unit cost** (what one unit cost you).
+5. Add an optional note and save.
+
+Repeat for each item you hold. This both sets your starting quantity and seeds your average cost, so your stock value is accurate from day one.
+
+### Adjusting stock manually
+
+Use an adjustment to fix a discrepancy you've spotted outside of a formal count.
+
+1. On the **Stock** page, click **Adjustment**.
+2. Pick the **warehouse** and **item**.
+3. Enter the **quantity change** — a **positive** number adds stock, a **negative** number removes it.
+4. Choose a **reason** and optionally add a document number and note.
+5. Click **Apply**.
+
+<Tip>
+For regular, scheduled stock-taking across many items, use [Inventory Counts](#inventory-counts) instead of one-off adjustments — they give you a proper reconciliation document and an approval step.
+</Tip>
+
+## Recipes and tech cards
+
+A recipe (also called a tech card) lists the ingredients that go into something you make. Recipes do two important jobs:
+
+- **Costing** — Horyco adds up the cost of the ingredients (using their current average costs) so you know what each dish or drink costs you to make, and your margin against its selling price.
+- **Automatic deduction** — when you link a recipe to a menu product, selling that product on the POS automatically deducts its ingredients from stock.
+
+Go to **Dashboard → Inventory → Recipes**. You can search and filter by status and by **link type**: a recipe can be attached to a **product**, a **modifier**, a **semi-finished** item, or be **unlinked**. The list shows each recipe's linked product, calculated cost, and margin.
+
+### Create a recipe
+
+1. Click **Create recipe** (the button may also read "Create tech card").
+2. Enter a **Name** — for example "Cappuccino."
+3. Set the **Output** quantity and **unit** (how much one batch of the recipe yields, e.g. 1 pcs, or 1 L for a syrup).
+4. Optionally set a **prep time** in minutes and add notes.
+5. Leave **Active** on (inactive recipes aren't offered when you create production orders).
+6. Save, then open the recipe to add its ingredients.
+
+### Add ingredients
+
+On the recipe's detail page, click **Add ingredient**:
+
+1. Choose the **item** from your catalogue.
+2. Enter the **quantity** and **unit** used.
+3. Optionally set a **waste factor** — `1.0` means no waste, `1.1` adds 10% to account for trim or spillage.
+4. Mark the ingredient **optional** if it can be skipped during production.
+5. Save.
+
+As you add ingredients, the recipe's **calculated cost**, **cost per unit**, and total update automatically. If the recipe is linked to a menu product, you'll also see a **comparison with the selling price** showing your margin in money and percent. Horyco flags a **low margin** (under 30%) in amber and a **critically low margin** (under 20%) in red, so you can spot dishes that aren't making money.
+
+<Note>
+Ingredient costs follow the item's current average cost. If a supplier price rises after you receive new stock, click **Recalculate** on the recipe to refresh its cost. You can also **Duplicate** a recipe to quickly create a close variant.
+</Note>
+
+<Tip>
+**Café tip:** writing recipes for your drinks (espresso, milk, syrups, cups) is the single highest-value setup step. Once they're in, every sale keeps your stock and food-cost figures honest with zero extra effort.
+</Tip>
+
+## Production
+
+Production is for making **semi-finished goods** in batches — a sauce, a dough, a batch of cold brew — from other items you hold. You only need this if you prepare things in-house ahead of service. Most cafés can skip it.
+
+Go to **Dashboard → Inventory → Production**. The list shows each production order with its number, product, quantity, status, and scheduled date.
+
+### Create and run a production order
+
+1. Click **Create order**.
+2. Choose the **warehouse**, the **recipe** to produce, the **quantity**, and a **planned date**.
+3. As you set the quantity, Horyco shows the **required ingredients** and whether you have enough in stock — it warns you if ingredients are insufficient — along with the estimated cost.
+4. Save. The order starts as **Planned**.
+
+A production order moves through three stages:
+
+| Status | What happens |
+| --- | --- |
+| Planned | Created but not started. You can still edit or delete it. |
+| In progress | You **Start** it and confirm the actual ingredient quantities used — those items are deducted from the warehouse. |
+| Completed | You **Complete** it and enter the actual quantity produced — the finished item is added to the warehouse. |
+
+You can **Cancel** a planned or in-progress order. If ingredients were already deducted, cancelling returns them to the warehouse.
+
+## Suppliers
+
+Suppliers are the vendors you buy from. Keeping them here lets you build per-supplier catalogues with prices, track price history, and turn an order into a purchase order quickly.
+
+Go to **Dashboard → Inventory → Suppliers**. The list shows each supplier's contact, item count, order count, and last order. You can search and filter by status.
+
+### Add a supplier
+
+Click **Add supplier** and fill in the details. Only the **Name** is required; the rest are optional:
+
+| Field | Notes |
+| --- | --- |
+| Name | Required |
+| Code | Your own short code |
+| Legal name / Tax ID | For invoicing and accounting |
+| Contact person, Phone, Address | How you reach them |
+| Bank / Bank account | Payment details |
+| Payment terms | Prepayment, on delivery, or deferred (7/14/30 days) |
+| Lead time (days) | Typical delivery time |
+| Min. order | Their minimum order amount |
+
+### Supplier catalogue and price history
+
+Open a supplier to see its detail page. Here you can build a **product catalogue** — the items you buy from them, each with a unit price, minimum order, supplier SKU, and a "preferred supplier" flag. Every time a price changes (including when you receive goods at a new price), Horyco records it in the supplier's **price history**, so you can see how your costs have moved over time.
+
+## Purchase orders and receiving
+
+A purchase order (PO) is a record of what you've ordered from a supplier. Receiving a PO is how stock actually enters your warehouse and how your costs update.
+
+Go to **Dashboard → Inventory → Purchase Orders**. The list shows each order's number, supplier, warehouse, amount, expected date, and status. You can search and filter by supplier, status, and warehouse.
+
+### Create a purchase order
+
+1. Click **Create order**.
+2. Choose the **warehouse** the goods will arrive at and the **supplier** (both required).
+3. Set the **order date** and an optional **expected date**.
+4. Optionally enter a **discount** and notes.
+5. Save. The PO starts as **Draft**.
+6. Open the order and **Add product** for each line — choose the item, quantity, unit, unit price, and VAT.
+
+A purchase order moves through these statuses:
+
+| Status | Meaning |
+| --- | --- |
+| Draft | Being prepared. You can add items, edit, or delete it. |
+| Sent | Sent to the supplier. Once sent, it can no longer be edited. |
+| Partially received | Some — but not all — items have arrived. |
+| Received | Everything has arrived. |
+| Cancelled | The order was cancelled (with a reason). |
+
+Click **Send** on a draft (it needs at least one item) to mark it sent. You can **Cancel** an order any time before goods start arriving, with a cancellation reason.
+
+### Receiving goods
+
+When a delivery turns up, receive it against its purchase order. This is the step that adds stock and recalculates your average cost.
+
+1. Open the order and click **Receive goods** (available once the order is **Sent** or **Partially received**).
+2. Set the **receipt date**.
+3. For each line, enter the **quantity you actually received** and the **price** — Horyco shows what was ordered, what's already been received, and what's remaining, and highlights any **price variance** against the order.
+4. Add an optional comment.
+5. Click **Confirm receipt**.
+
+<Note>
+Confirming a receipt updates your warehouse quantities and recalculates each item's **average cost** to blend in the new purchase price. If you receive less than you ordered, the order becomes **Partially received** and you can receive the rest later.
+</Note>
+
+## Movements
+
+Movements is the audit trail — every single change to your stock, in one place.
+
+Go to **Dashboard → Inventory → Movements**. Pick a warehouse, then filter by item, operation type, and date range. Each row shows the date/time, item, type, quantity, cost, and the resulting balance, and links to the document behind it (an order, purchase order, write-off, production order, or count).
+
+Movement types you'll see include purchase receipts, sale deductions, sale reversals, transfers in and out, write-offs, count adjustments, production in/out, manual adjustments, and opening balances. This is the page to open when you need to answer "why did this number change?"
+
+<Warning>
+The **Export** button on the Movements page is not active yet — exporting movement history to a file is coming soon.
+</Warning>
+
+## Write-offs
+
+A write-off records stock you've lost — spoilage, breakage, expired goods, staff meals, samples. It removes the stock and keeps a record so your losses are accounted for rather than vanishing silently.
+
+Go to **Dashboard → Inventory → Write-offs**. The list shows each write-off's number, date, reason, item count, amount, and status, with totals for amount written off and items awaiting approval.
+
+### Create a write-off
+
+1. Click **Create writeoff**.
+2. Choose the **warehouse** and a **reason** — Spoilage, Theft, Damage, Staff meal, Sample, Expired, Production, or Other.
+3. Add notes and create. It starts as a **Draft**.
+4. Open it and **Add item** for each thing you're writing off — pick the item and enter the quantity (Horyco shows current stock and average price).
+
+A write-off then follows an approval flow:
+
+| Status | Meaning |
+| --- | --- |
+| Draft | Being prepared; you can still add or remove items. |
+| Pending approval | Submitted for a manager to review. |
+| Approved | Approved — the items are removed from the warehouse. |
+| Rejected | Sent back for revision with a reason. |
+
+Click **Submit for approval** when the write-off is ready. A manager then **Approves** it (which actually deducts the stock) or **Rejects** it with a reason. The two-step flow means stock only moves once someone with authority signs off.
+
+## Inventory counts
+
+An inventory count (stock-take) is how you reconcile what the system *thinks* you have against what's *actually* on the shelf. It produces a proper document with an approval step, rather than a pile of manual adjustments.
+
+Go to **Dashboard → Inventory → Counts**. You can filter by status, type, and warehouse. There are three count types:
+
+| Type | When to use it |
+| --- | --- |
+| Full | Count everything in the warehouse. |
+| Cycle | Count a recurring subset on a rotating schedule. |
+| Spot | Quickly check a handful of items. |
+
+### Run a count
+
+1. Click **Create inventory count**, choose the **warehouse**, **type**, and **date**, and create it.
+2. Open the count and **Add items** to count, then enter the **counted quantity** for each. Horyco shows the system figure alongside yours and calculates the **variance** (shortage or surplus) and its value.
+3. When you've counted everything, click **Complete** — the count is sent for approval. Any items you didn't count are treated as zero stock, and Horyco warns you about them first.
+4. A manager then **Approves** the count, which adjusts the warehouse to match your counted figures, or **Rejects** it for revision.
+
+<Note>
+Approving a count adjusts stock to your counted numbers but **preserves each item's average cost** — so reconciling quantities won't distort your costing. You can also **Cancel** a count; the entered data is kept but no stock adjustments are applied.
+</Note>
+
+## Alerts
+
+Alerts surface the items that need attention so you can reorder before you run out.
+
+Go to **Dashboard → Inventory → Alerts** and pick a warehouse. Alerts are grouped into **critical** (out of stock) and **warnings** (low stock), and you can also see overstock and expiring-soon notifications. Each alert shows the current level against its threshold.
+
+From an alert you can:
+
+- On a **critical (out-of-stock)** alert, click **Order** to jump to Purchase Orders pre-filtered for that item, so you can restock it. On a **warning** alert (low stock, overstock, expiring), the button reads **Stock** and takes you to the Stock page for that item instead.
+- Click **Confirm** (the acknowledge action) to mark an individual alert as read, or **Mark all as read** to clear them in bulk.
+
+<Tip>
+Alerts are driven by the **Min. stock**, **Max. stock**, and **Shelf life** values you set on each item. Take a few minutes to set sensible minimums on your fast-moving items — that's what makes these alerts useful.
+</Tip>
+
+## How it all fits together
+
+Once your items, recipes, and opening balances are in place, Inventory runs largely on its own:
+
+- A **sale** on the POS deducts the recipe's ingredients from stock (applying unit conversions), at the item's average cost.
+- **Receiving a purchase order** adds stock and refreshes average costs.
+- **Production**, **write-offs**, and **count adjustments** each move stock and leave a record in Movements.
+- **Alerts** tell you when to reorder, and **Recipes** keep your food-cost and margin figures current.
+
+For the menu products that recipes attach to, see [Menu](/admin/menu). To control which branch holds which warehouse, see [Branches](/admin/branches). To manage who can view and approve inventory documents, see [Staff & permissions](/admin/staff).

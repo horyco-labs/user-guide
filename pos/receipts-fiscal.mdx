@@ -1,0 +1,175 @@
+---
+title: "Receipts & fiscalization"
+description: "Understand exactly what prints on a Horyco receipt — items, additions, tax, tips, and branch-local time — what the DEMO / NOT-A-FISCAL watermark means, how return receipts work, and where official Soliq/OFD fiscal registration stands today."
+---
+
+By the end of this page you'll know exactly what every line on a Horyco receipt means, why some receipts carry a **DEMO / NOT-A-FISCAL** banner, how to print a return receipt for a refund, and what is still on the way for official tax-office fiscalization. No technical background needed.
+
+## What prints on a receipt
+
+A standard sale receipt is laid out top to bottom in a familiar order. Here's each block and what it tells your customer.
+
+| Block | What it shows |
+| --- | --- |
+| **Header** | Your branch name, large and bold at the very top. (The branch address and phone number print at the bottom, just above the thank-you line.) |
+| **Check details** | The check number, the staff member ("Served by"), the opened and printed times, and the table number for a dine-in order. |
+| **Items** | One line per item: quantity, name, and line total. Modifiers and additions print after the item name in parentheses (e.g. `Latte (Oat milk)`). Any item note prints below the item. |
+| **Totals** | Subtotal, then any discount, service charge, and tax that apply — followed by the bold **Total due**. Each line only prints when it's non-zero. |
+| **Payment** | How the order was paid — one line per method, with the amount. Split payments (e.g. part cash, part card) each get their own line; card lines can show the card type and electronic payments show the provider. |
+| **Footer** | The branch address and phone number (if set), followed by a thank-you line. |
+
+A few details worth knowing:
+
+- **Additions and modifiers both print.** If a guest adds an extra shot, a sauce, or a side, those choices print right after the item name in parentheses — for example, `Cappuccino (Extra shot, Oat milk)`. They are listed by name; the item's line total already includes any extra charge, so individual add-on prices aren't itemized on a separate line.
+- **Tips are folded into the total the customer paid.** A tip taken at payment is charged into the collected amount, so the receipt's totals reflect it. The printed thermal receipt does not break the tip out onto its own labeled line today.
+- **Split and mixed payments print clearly.** If a guest pays part cash and part card, each method prints on its own line. Card payments can also show the card type (personal, corporate, or social), and electronic payments show the provider.
+
+<Note>
+Receipt labels can print in **Uzbek (Latin)**, **Russian**, or **English**. Uzbek-Latin is the default for new printers. The language is set per printer in the POS, so the words on the receipt ("Total due", "Tax", "Payment") will match whichever you chose.
+</Note>
+
+### Time on the receipt is branch-local
+
+Every date and time on the receipt — when the check was opened and when it was printed — is shown in your branch's local time (Tashkent time, UTC+5), no matter where the tablet thinks it is or how the order synced. You never have to mentally convert a timestamp; what prints is the wall-clock time at your venue.
+
+### Tax on the receipt
+
+Tax prints as its own line in the totals block, but only when there is tax to charge. If an order has no tax applied, the tax line is simply left off so the receipt stays clean.
+
+Your tax rate is set once in the admin dashboard, not on the tablet. See **Dashboard → Settings → Tax** (covered in [Settings](/admin/settings)) to set or change the rate that flows into POS totals.
+
+<Tip>
+**Café owners:** if you sell at tax-inclusive prices and don't itemize tax, you may have no tax line at all — that's expected. **Full-service restaurants** that itemize VAT will see a tax line on every applicable check.
+</Tip>
+
+## The DEMO / NOT-A-FISCAL watermark
+
+This is the most important thing to understand on this page, because it's about staying on the right side of the law.
+
+A receipt is only a **legal fiscal receipt** when it has been registered with the tax office and carries an official fiscal number and verification code. Until your terminal is fully connected to the tax office, Horyco does **not** pretend its receipts are official. Instead, it prints a clear banner at the very top of every receipt:
+
+```
+*** DEMO ***
+NOT A FISCAL RECEIPT
+FISKAL CHEK EMAS
+```
+
+The banner appears in both English and your receipt language so no one can mistake it. When this banner is present, the receipt is a valid internal record of the sale — perfectly fine for handing a guest as a courtesy or for your own books — but it is **not** the official fiscal document the tax authority requires.
+
+<Warning>
+If you see the **DEMO / NOT-A-FISCAL** banner, official tax-office fiscalization is **not yet active** on that terminal. Don't represent these receipts as official fiscal receipts to customers or auditors. See [Where official fiscalization stands today](#where-official-fiscalization-stands-today) below.
+</Warning>
+
+### When the banner shows, and when it goes away
+
+The banner is the POS being honest. It prints whenever the terminal cannot issue a genuine, tax-registered receipt — for example:
+
+- Fiscal mode is switched off for the branch.
+- Fiscal mode is on, but the connection to the official tax-office service (OFD/Soliq) hasn't been set up with real credentials yet.
+
+The banner disappears only once the terminal is genuinely registering each sale with the tax office. At that point the receipt instead carries the official fiscal block (described next). Today, on every shipping build, the official connection is still pending, so you should expect the DEMO banner to be present.
+
+### What a real fiscal receipt adds
+
+Once official fiscalization is live, a sale receipt gains a fiscal block that the DEMO version doesn't have:
+
+- The branch **taxpayer ID** (INN / STIR) and the registered **fiscal module serial** in the header.
+- Per-item tax details where applicable — the **VAT rate** and the product's official goods code (**IKPU** or **MXIK**).
+- A **fiscal receipt number** and verification **sign** near the bottom.
+- A **QR code** the customer can scan to verify the receipt with the tax authority.
+
+You don't configure any of this per receipt — it's filled in automatically once the connection is set up.
+
+## Return (refund) receipts
+
+When you refund a sale, Horyco prints a matching **return receipt** so the refund is documented just like the original sale.
+
+<Steps>
+  <Step title="Process the refund">
+    Refund the order from the POS as you normally would (refunds may require a manager PIN — see [Taking orders](/pos/taking-orders) for the payment and refund flow).
+  </Step>
+  <Step title="The return receipt prints automatically">
+    Horyco registers the return and queues a receipt to your printer. You don't need a separate "print" step.
+  </Step>
+  <Step title="Hand it to the customer">
+    Give the printed return receipt to the guest as their record of the refund.
+  </Step>
+</Steps>
+
+A return receipt looks like the original sale receipt, with a few differences:
+
+- It is clearly marked **REFUND** (REFUND / ВОЗВРАТ / QAYTARISH, depending on receipt language).
+- It shows the **reason** for the refund in the footer.
+- The refunded amount is the figure on the receipt.
+- If the original sale was a DEMO (non-fiscal) receipt, the return receipt carries the same **DEMO / NOT-A-FISCAL** banner. Once official fiscalization is live, the return is registered as an official refund ticket with its own fiscal number and QR code.
+
+## Reprinting and sending a receipt to a customer
+
+After a payment, the POS offers a few ways to get the receipt to your guest from the **Receipt** sheet:
+
+| Option | What it does |
+| --- | --- |
+| **Print** | Sends the receipt to your connected thermal printer. |
+| **Email** | Emails the receipt to an address the customer types in. |
+| **SMS** | Texts the receipt to a phone number. |
+
+<Note>
+**SMS receipt delivery is coming soon.** The Email and SMS buttons appear in the Receipt sheet and accept an address or number, but text-message receipt sending depends on a backend step that isn't live yet. For now, **Print** is the reliable way to give a guest their receipt.
+</Note>
+
+## Turning fiscal mode on
+
+Fiscal settings live on the tablet, under the POS settings.
+
+<Steps>
+  <Step title="Open POS Settings">
+    Open the settings panel on the POS terminal.
+  </Step>
+  <Step title="Go to the Fiscals tab">
+    In the settings panel, choose **Fiscals** in the left sidebar.
+  </Step>
+  <Step title="Toggle Enable Fiscal">
+    Switch **Enable Fiscal** on to register sales with the tax authority. When on, you can pick the country and run **Test connection** to check the link to the fiscal service.
+  </Step>
+</Steps>
+
+<Warning>
+Switching **Enable Fiscal** on does **not** by itself make your receipts legally fiscal. Until the official tax-office connection is configured with real credentials, the POS will keep printing the **DEMO / NOT-A-FISCAL** banner — by design, so it never issues a fake "official" receipt. See below for what's required to go live.
+</Warning>
+
+<Tip>
+**Most coffee shops** can leave fiscal mode as-is for now and simply hand guests the (clearly labeled) DEMO receipt or skip the printed receipt entirely. **Full-service restaurants** that must issue official tax receipts should plan the fiscalization onboarding below before opening to the public.
+</Tip>
+
+## Where official fiscalization stands today
+
+Horyco is built end-to-end for official fiscalization — sale registration, refund tickets, fiscal numbers, signs, QR codes, and the receipt fields the tax office requires are all wired up. What's not yet switched on is the live connection to the official tax-office service.
+
+<Warning>
+**Real Soliq/OFD fiscal submission is coming soon.** Live registration of sales and refunds with the tax authority requires official **OFD credentials** to be provisioned for your terminal, and your products' official goods codes (IKPU / MXIK) to be filled in. Until that's done, Horyco deliberately keeps printing the **DEMO / NOT-A-FISCAL** banner instead of issuing receipts that look official but aren't registered.
+</Warning>
+
+To go live with official fiscalization you'll need:
+
+- **OFD credentials** for your terminal (provided during fiscal onboarding).
+- Your branch **taxpayer ID** (INN / STIR) and registered **fiscal module serial**.
+- Product **goods codes** (IKPU / MXIK) filled in on your menu items so each line can carry its official code.
+
+Once those are in place, the DEMO banner disappears on its own and receipts begin printing the full fiscal block — no change to your day-to-day workflow at the counter.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Taking orders" href="/pos/taking-orders">
+    Build a check, add items and additions, take payment, and process refunds.
+  </Card>
+  <Card title="Login, PINs & shifts" href="/pos/login-shifts">
+    Open and close the day, handle cash, and read your X and Z reports.
+  </Card>
+  <Card title="Tax & charges settings" href="/admin/settings">
+    Set the tax rate and service charges that flow into POS totals.
+  </Card>
+  <Card title="Menu" href="/admin/menu">
+    Manage products, modifiers, and the goods codes used for fiscal receipts.
+  </Card>
+</CardGroup>

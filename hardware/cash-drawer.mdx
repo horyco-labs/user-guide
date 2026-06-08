@@ -1,0 +1,119 @@
+---
+title: "Cash drawer"
+description: "Connect a cash drawer to your register so it pops open automatically every time you take a cash payment."
+---
+
+By the end of this page your cash drawer will spring open on its own each time a cashier takes a cash payment, so staff never have to reach for a key or hunt for a button mid-rush.
+
+## How a cash drawer connects to Horyco
+
+This is the part that surprises most people: in Horyco, the cash drawer does **not** connect to your iPad, tablet, or computer. It plugs into your **receipt printer**.
+
+Almost every thermal receipt printer has a small port on the back (it looks like a wide telephone jack). Your cash drawer comes with a cable that fits that port. When Horyco wants the drawer to open, it sends a quick electric pulse down that cable through the printer, and the drawer pops open.
+
+What this means for you:
+
+- You must have a **receipt printer set up first**. If you have not paired one yet, do that on the [Printers](/hardware/printers) page before continuing here.
+- The printer you connect the drawer to must be the one assigned the **Receipt** role in Horyco.
+- There is nothing to pair, scan for, or connect on the Horyco side for the drawer itself. Once the cable is plugged into the receipt printer, Horyco can open it.
+
+<Note>
+A cash drawer is an optional accessory. If you only take card and online payments, you can skip this page entirely. Most coffee shops that still handle cash will want one; many fully cashless cafés do not.
+</Note>
+
+## Step 1: Plug the drawer into the receipt printer
+
+<Steps>
+<Step title="Find the drawer port on your printer">
+Look at the back of your thermal receipt printer for a port labeled something like **DK**, **Drawer**, or **Cash Drawer**. It is a wide socket that resembles a landline phone jack.
+</Step>
+<Step title="Connect the cable">
+Plug one end of the cable that came with your cash drawer into that port, and the other end into the matching port on the cash drawer. Push until it clicks.
+</Step>
+<Step title="Power on">
+Make sure both the printer and the drawer are powered. The drawer draws its power from the printer through this cable, so it has no separate power switch on most models.
+</Step>
+</Steps>
+
+<Tip>
+If your drawer came with a physical key, keep it turned to the position that allows electronic opening (usually the middle position). In the locked position, the printer pulse will not open it, and you will only be able to open it by hand with the key.
+</Tip>
+
+## Step 2: Tell Horyco which printer is the receipt printer
+
+Horyco only sends the "open" pulse to the printer that holds the **Receipt** role. So the drawer must be plugged into your Receipt printer, and that role must be assigned.
+
+<Steps>
+<Step title="Open Settings on the register">
+On the POS screen, open **Settings**, then choose the **Printers** tab.
+</Step>
+<Step title="Confirm a Receipt printer is assigned">
+At the top of the Printers tab, the **Active assignments** panel lists which printer is set for **Receipt** and which is set for **Kitchen**. The drawer follows the **Receipt** printer.
+
+If Receipt shows **Not assigned**, find your printer in the list below, and tap the **Receipt** chip on it so it turns on. (In a small café with a single printer, it is normal for one printer to hold both Receipt and Kitchen.)
+</Step>
+<Step title="Run a test print to confirm the printer is reachable">
+Tap the printer icon on the printer's row to send a test print. A green dot next to the printer means Horyco can reach it. If the test page prints, the drawer wired to that printer will open too.
+</Step>
+</Steps>
+
+For full details on pairing, roles, and test prints, see [Printers](/hardware/printers).
+
+## Step 3: Turn on automatic drawer opening for your branch
+
+Automatic drawer opening is controlled per branch, so a location without a cash drawer never tries to open one. This setting is configured for your branch when Horyco is set up for your business.
+
+<Warning>
+**Self-service toggle coming soon.** There is not yet an in-app switch to turn the cash drawer on or off yourself from the register. Today, automatic opening is enabled for your branch during setup by the Horyco team. If your drawer is connected but not popping open on cash sales, contact support and ask to have the cash drawer enabled for your branch.
+</Warning>
+
+Once your branch has the cash drawer enabled **and** a Receipt printer with the drawer plugged in, no further action is needed. It just works on the next cash payment.
+
+## How auto-open works during a sale
+
+You do not press anything to open the drawer. It happens as part of taking the payment.
+
+1. A cashier rings up an order and goes to take payment.
+2. They choose **Cash** as the payment method and confirm the amount.
+3. The moment Horyco records the cash payment, it sends the open pulse to the receipt printer.
+4. The drawer pops open so the cashier can make change.
+
+A few things worth knowing:
+
+| Situation | Does the drawer open? |
+| --- | --- |
+| Customer pays with **cash** | Yes — the drawer opens automatically. |
+| Customer pays by **card** or **online** (Click, Payme, Uzcard, Humo) | No — there is no cash to handle, so the drawer stays shut. |
+| **Split payment** — part cash, part card | Yes — it opens for the cash portion. |
+| Cash drawer **not enabled** for the branch | No — nothing happens (no error). |
+| **No Receipt printer** assigned, or the drawer cable is unplugged | No — nothing happens (no error). |
+
+<Note>
+Keeping the drawer closed on card and online payments is intentional. It protects your cash: the till only opens when there is genuinely cash changing hands.
+</Note>
+
+## When the drawer does not open
+
+Run through these in order. The most common cause is the first one.
+
+<AccordionGroup>
+<Accordion title="Nothing happens on a cash sale">
+Check, in this order:
+1. **Is the cable plugged into the Receipt printer?** The drawer only opens through the printer that holds the **Receipt** role. Plugging it into a kitchen-only printer will not work.
+2. **Is the drawer key in the unlocked (electronic) position?** A drawer locked by key ignores the printer pulse.
+3. **Is the receipt printer online?** Open **Settings → Printers**. A grey or warning dot, or an "offline" label, means Horyco cannot reach the printer, so it cannot send the pulse either. A test print is the fastest way to confirm.
+4. **Is the cash drawer enabled for your branch?** If everything above checks out, the branch setting may be off. See Step 3 above and contact support to enable it.
+</Accordion>
+
+<Accordion title="The drawer opens on card payments too">
+This should not happen in normal use — Horyco only opens the drawer for cash. If you are seeing it open on card sales, the most likely explanation is that the cashier selected **Cash** by mistake during a split or mixed payment. Review how payments are being entered on the [Payments](/pos/payments) page.
+</Accordion>
+
+<Accordion title="I need to open the drawer between sales (no sale)">
+Horyco opens the drawer automatically on cash payments. There is no separate "open drawer" button in the app for opening it without a sale. To open it outside of a sale, use the physical key that came with the drawer.
+</Accordion>
+</AccordionGroup>
+
+## A note for managers on cash control
+
+Because the drawer only opens on a recorded cash payment, every automatic opening lines up with a sale in Horyco. That ties drawer access to your records and helps your end-of-day cash count add up. For counting the till, opening and closing floats, and reconciling cash at shift change, see [Logging in and shifts](/pos/login-shifts) and the cash handling sections under [Payments](/pos/payments).

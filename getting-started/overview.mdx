@@ -1,0 +1,141 @@
+---
+title: "What is Horyco"
+description: "Meet the two halves of Horyco — the Admin dashboard you run from a computer and the POS app your team uses on a tablet — and see how one account ties your branches and staff together."
+---
+
+By the end of this page you'll understand the two apps that make up Horyco, what each one is for, and how they share a single account so your menu, prices, staff, and sales all stay in sync.
+
+Horyco has two parts that work together:
+
+- The **Admin dashboard** — your back office, opened in a web browser on a computer.
+- The **POS app** — the till your team uses on a tablet at the counter or on the floor.
+
+You set things up once in the Admin dashboard, and the POS app picks up those settings automatically. Sales made on the POS flow back into the dashboard's reports.
+
+<CardGroup cols={2}>
+  <Card title="Admin dashboard" icon="browser" href="/admin/dashboard">
+    Back office in a browser. Build your menu, set prices and tax, add branches and staff, and read your numbers.
+  </Card>
+  <Card title="POS app" icon="tablet" href="/pos/taking-orders">
+    The tablet till. Take orders, ring up payments, run tables, print receipts, and see kitchen tickets.
+  </Card>
+</CardGroup>
+
+## The Admin dashboard (back office)
+
+The Admin dashboard is where the owner or manager sets up and runs the business. It opens in any modern web browser on a laptop or desktop — there's nothing to install.
+
+Think of it as mission control. You don't take customer orders here; you decide how the restaurant works and you watch how it's doing.
+
+Here's what lives in the dashboard, organized the way the left-hand menu is:
+
+| Section | What you do there |
+|---|---|
+| **Dashboard** | A quick overview of today — sales, orders, and activity at a glance. |
+| **Orders** | Review active and past orders across your branches, and open any order for details. |
+| **Menu** | Build your menu: categories, products, modifier groups, additions, and combos. |
+| **Branches** | Add and manage your locations, plus their halls, tables, and operating hours. |
+| **Staff** | Add employees, set roles and permissions, send invitations, and schedule shifts. |
+| **Customers** | Keep a customer list, add tags and segments, and run loyalty and promo codes. |
+| **Finance** | Track payments, tips, and cash sessions; set up tax and service charges; pull reports. |
+| **Inventory** | Track stock, recipes, suppliers, purchase orders, counts, and write-offs. |
+| **Analytics** | Deeper reports — sales, products, customers, staff, and branch comparisons. |
+| **Settings** | Tax, service charges, order types, operating hours, branding, integrations, and modules. |
+| **Subscription** | Your plan, add-ons, and billing history. |
+
+<Note>
+Not every section is switched on for every restaurant. Inventory, scheduling, loyalty, and analytics are optional **modules** you can turn on in **Settings → Modules** when you need them, and some sections depend on your subscription plan. A small café can run on just Menu, Branches, Staff, and Finance.
+</Note>
+
+## The POS app (front of house)
+
+The POS app is the till. It runs on a tablet — iPad or Android — and can also run on a Windows touchscreen terminal. This is what your cashiers, waiters, and kitchen staff tap on all day.
+
+It's built for fast, finger-friendly use during a busy service, and it keeps working even if the internet drops — orders and payments are saved on the device and sync back up once you're online again.
+
+The POS app is organized into tabs across the top. Which tabs a person sees depends on their role:
+
+| Tab | What it's for |
+|---|---|
+| **Home** | Browse the menu and build an order — the main ordering screen. |
+| **Tables** | See your floor plan, open and move tables, and manage dine-in seating. |
+| **Orders** | View active and recent orders, and reopen one to add items or take payment. |
+| **Customers** | Look up or quickly add a customer and attach them to an order. |
+| **Check History** | Find past checks to reprint a receipt, void, or refund. |
+
+Alongside the ordering tabs, the POS includes a **Kitchen** (KDS) board that shows tickets as orders come in, so the kitchen can mark items as they're prepared. On a tablet at the pass, staff can update each ticket's status without paper.
+
+The POS also handles the day-to-day money and shift tasks your team needs:
+
+- **Shifts** — staff clock in and out, and a manager opens and closes the payment session for the day.
+- **Payments** — cash (with cash-drawer support) and card, plus local gateways like Click, Payme, Uzcard, and Humo.
+- **Receipts** — printed to a thermal printer or shown on screen.
+- **End of day** — cash reconciliation and a Z report so you can count the drawer against expected takings.
+
+<Warning>
+**Fiscal receipts (Soliq/OFD) are coming soon.** Horyco prints and stores receipts today, and every printed receipt is clearly marked **NOT A FISCAL RECEIPT** until official tax-authority submission is switched on. Real Soliq/OFD fiscal registration is pending tax credentials and will be enabled at deployment. Until then, keep using your existing fiscal device for legally required receipts.
+</Warning>
+
+## How the two halves connect
+
+The Admin dashboard and the POS app are not separate products — they're two windows into the same business. Here's the chain that ties them together.
+
+<Steps>
+  <Step title="One account (your restaurant)">
+    When you register, Horyco creates a single account for your business. Everything — your menu, settings, staff, and sales — belongs to this one account. Sign-in is by phone number and password.
+  </Step>
+  <Step title="Branches (your locations)">
+    Your account can have one or many **branches**. A single café usually has one; a growing group adds a branch for each location. Menus and prices can be shared across branches, with per-branch overrides where you need them (for example, a different price at the airport location).
+  </Step>
+  <Step title="Staff (your people)">
+    You add employees once in the dashboard, give them a **role** (which controls what they can see and do), and assign them to branches. Each staff member gets a PIN to log into the POS quickly during a shift. Sensitive actions like voids and refunds can require a manager's PIN.
+  </Step>
+  <Step title="The POS picks it up">
+    When a staff member opens the POS at a branch, it loads that branch's menu, prices, tax, service charges, and order types — all the settings you configured in the dashboard. No re-typing the menu at the till.
+  </Step>
+  <Step title="Sales flow back">
+    Every order and payment taken on the POS flows back into the dashboard, where it shows up in Orders, Finance, and Analytics. You manage in one place and report from the same place.
+  </Step>
+</Steps>
+
+<Tip>
+A simple way to remember it: **you configure in the dashboard, your team rings up on the POS, and the dashboard shows you the results.**
+</Tip>
+
+## Café vs. full-service: what's different for you
+
+Horyco fits both a quick coffee bar and a sit-down restaurant. The difference is mostly which features you switch on.
+
+| If you run a... | You'll lean on... | You can usually skip... |
+|---|---|---|
+| **Café / coffee shop** | Home (menu) ordering, fast card and cash payments, receipts, and basic daily totals. Most orders are takeaway or counter. | The **Tables** floor plan and multi-course dining — turn off dine-in if you don't seat guests. |
+| **Full-service restaurant** | The **Tables** floor plan, dine-in orders, courses, the **Kitchen** board, tips, and service charges. | Nothing in particular — full-service uses the most of Horyco. |
+
+<Note>
+Order types (dine-in, takeaway, delivery) are switched on per branch under **Settings → Order Types**, so each location only offers what makes sense for it.
+</Note>
+
+## A note on what's still coming
+
+Horyco is launching with a deep, working feature set, but a few capabilities are still on the way. Where this guide mentions one, it's clearly marked. The main ones to know about up front:
+
+- **Official fiscal submission (Soliq/OFD)** — receipts print and store today, marked NOT A FISCAL RECEIPT, with tax-authority submission to follow.
+- **Table reservations** — managing guest bookings inside Horyco isn't available yet.
+- **Multi-station kitchen routing** — sending different items to different kitchen stations automatically is planned; today the Kitchen board shows tickets as a single board.
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Set up your restaurant" icon="rocket" href="/getting-started/create-account">
+    Walk through registration and the setup wizard: business info, your first branch, a starter menu, payments, and inviting your team.
+  </Card>
+  <Card title="Tour the Admin dashboard" icon="gauge" href="/admin/dashboard">
+    See every section of the back office and what it does.
+  </Card>
+  <Card title="Tour the POS app" icon="cash-register" href="/pos/taking-orders">
+    Learn the tabs, the order panel, and how a shift runs at the till.
+  </Card>
+  <Card title="Hardware you'll need" icon="print" href="/hardware/configurations">
+    Tablets, printers, and cash drawers that work with Horyco.
+  </Card>
+</CardGroup>

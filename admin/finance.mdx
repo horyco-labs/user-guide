@@ -1,0 +1,267 @@
+---
+title: "Finance"
+description: "See your money in one place: a financial overview, cash sessions and drawer reconciliation, every payment and transaction, refunds, tip pooling, and saved financial reports."
+---
+
+The Finance area is where you keep an eye on the money. From here you can watch revenue come in through the day, open and close cash drawers and reconcile them at shift end, review every payment and transaction, issue refunds, pool and split tips between staff, and save dated reports you can finalize and download. This page walks through each screen and the everyday workflows behind it.
+
+## Where to find it
+
+Open **Dashboard → Finance** in the left-hand menu. The Finance home screen is the **Financial Overview** — your headline numbers and charts. From there, four quick-access cards (and the sidebar) take you to the other screens:
+
+| Screen | What it's for |
+| --- | --- |
+| Financial Overview | Revenue, orders, average check, and charts for a date range |
+| Payment Sessions | Open, close, and reconcile cash drawers |
+| Transactions | The full money ledger (cash in/out, refunds, balances) |
+| Payments | Every payment taken, with refunds |
+| Tips | Pool and distribute tips to staff |
+| Financial Reports | Generate, finalize, and download dated reports |
+
+<Note>
+A small café running one register can live almost entirely in **Payment Sessions** (open the drawer in the morning, close and count it at night) and the **Financial Overview**. The Payments, Transactions, Tips, and Reports screens become more useful as you grow or run a full-service floor with multiple staff and shifts.
+</Note>
+
+## Financial Overview
+
+The overview answers "how did we do?" for any date range. Set the **start** and **end** date with the two date pickers in the top right; every number and chart updates to match. It opens showing roughly the last month.
+
+The top of the page shows six headline cards:
+
+| Card | What it means |
+| --- | --- |
+| Revenue | Money collected from completed payments in the range |
+| Expenses | See the note below — this currently reflects refunds, not your full costs |
+| Net Profit | Revenue minus the "Expenses" figure above |
+| Profit Margin | Net Profit as a percentage of revenue |
+| Orders | Number of payments taken |
+| Average Check | Average amount per payment |
+
+Revenue and Orders also show a small change indicator (for example "+8.4%") comparing your range to the period right before it.
+
+<Warning>
+**Expenses, Net Profit, and Profit Margin are not yet a full profit-and-loss statement.** Today "Expenses" reflects refunds only — it does not include food cost, labour/wages, rent, or supplier bills. Treat Net Profit and Profit Margin as a rough revenue-minus-refunds figure, not your real bottom line. True cost-based P&L (with food and labour cost) is coming soon. For now, use **Revenue**, **Orders**, and **Average Check** as your reliable headline numbers.
+</Warning>
+
+Below the cards are two charts:
+
+- **Hourly Revenue** — a bar per hour for the **end date** you picked, so you can see your busy and quiet times of day.
+- **Payment Methods** — a doughnut chart breaking your money down by how it was paid (cash, card, Payme, Click, Uzum, and so on).
+
+At the bottom, **Quick Access** links jump you straight to Sessions, Transactions, Payments, and Reports.
+
+## Payment Sessions (cash drawers)
+
+A payment session is one cash drawer for one stretch of trading — you open it with a starting amount of cash, sell against it, then close and count it. This is the screen that keeps your cash honest.
+
+### Open a session
+
+<Steps>
+  <Step title="Click Open Session">
+    The button is in the top right of the Payment Sessions screen.
+  </Step>
+  <Step title="Choose the branch">
+    Pick which location's drawer you're opening.
+  </Step>
+  <Step title="Enter the Opening Float">
+    This is the cash you're starting the drawer with (your change float). Type the amount and confirm.
+  </Step>
+</Steps>
+
+The session now appears under **Active Sessions** as a card showing its session number, opening float, how long it's been open, total revenue so far, and the number of orders.
+
+<Note>
+Cashiers normally open and use the drawer from the POS terminal during service. This Finance screen mirrors the same sessions so an owner or manager can open, monitor, and close them from the admin panel too.
+</Note>
+
+### Close and reconcile a session
+
+When the shift ends, you count the cash and close the drawer:
+
+<Steps>
+  <Step title="Click Close on the active session card">
+    Find the open session under **Active Sessions** and click **Close Session**.
+  </Step>
+  <Step title="Check the Expected Cash">
+    The dialog shows the **Expected Cash** — what the system thinks should be in the drawer (opening float plus cash sales, minus cash refunds and cash paid out).
+  </Step>
+  <Step title="Enter the Actual Cash you counted">
+    Type the real amount you counted from the drawer.
+  </Step>
+  <Step title="Review the Discrepancy">
+    If your count doesn't match expected, a coloured **Discrepancy** banner shows the difference — green if you're over, red if you're short.
+  </Step>
+  <Step title="Add notes and confirm">
+    Use the **Notes** box to explain anything (for example "rounded a customer's change"), then confirm to close.
+  </Step>
+</Steps>
+
+<Tip>
+The opening float is counted only once, and cash refunds reduce the expected cash automatically — so a clean count should land at zero discrepancy. A repeated shortfall on the same register or person is worth a closer look.
+</Tip>
+
+### Closed sessions history
+
+Below the active cards, the **Closed Sessions** table is your shift-by-shift record. Each row shows the session number, status, opening float, total revenue, cash payments, card payments, the cash discrepancy (with a + or – when it isn't zero), and when it was opened. This is the first place to look when the day's cash doesn't add up.
+
+## Transactions
+
+The Transactions screen is your money ledger — a line for every individual movement of money, not just sales. Open **Dashboard → Finance → Transactions**.
+
+Four summary cards at the top show **Total Revenue**, **Total Refunds**, **Net Revenue** (revenue minus refunds), and the **Transaction Count** for your selected dates.
+
+You can filter the ledger by:
+
+- **Date range** (two date pickers)
+- **Type** — see the table below
+- **Payment method** — Cash, Card, Credit, Bank Transfer, Payme, Click, or Uzum
+- **Branch** — shown only when you have more than one location
+
+The transaction types you'll see are:
+
+| Type | What it records |
+| --- | --- |
+| Cash In | Cash added to the drawer outside of a sale |
+| Cash Out | Cash removed from the drawer (a payout) |
+| Refund | Money returned to a customer |
+| Adjustment | A manual correction |
+| Opening Balance | The float recorded when a drawer opened |
+| Closing Balance | The amount recorded when a drawer closed |
+
+In the table, money coming in shows in green with a "+", and refunds and cash-out show in red with a "–", so you can scan inflows and outflows at a glance.
+
+### Export to CSV
+
+Click **Export CSV** in the top right to download every transaction matching your current filters (date, type, method, branch) as a spreadsheet file. It includes the ID, date, type, payment method, amount, and description — handy for handing figures to a bookkeeper or accountant.
+
+<Note>
+The CSV export here works today. Note that the broader analytics exports elsewhere in the admin panel are still being built — when in doubt, use this Transactions export for finance data.
+</Note>
+
+## Payments
+
+The Payments screen lists each payment a customer actually made, tied to the order it paid for, and is where you **issue refunds**. Open **Dashboard → Finance → Payments**.
+
+Four summary cards show **Total Payments** (count), the **Completed** amount, the **Failed** amount, and the **Average Payment** for your range.
+
+Filter the list by **date range**, **status** (Pending, Completed, Failed, Refunded, Cancelled), **payment method** (Cash, Card, Credit, Payme, Click, Uzum), and **branch** (when you have more than one).
+
+Each row shows the payment number, the linked order number, the date, the amount, the method, a status badge, and any tip included. Completed payments show a **Refund** button.
+
+### Issue a refund
+
+<Steps>
+  <Step title="Find the payment and click Refund">
+    Only **Completed** payments can be refunded. Click **Refund** on its row.
+  </Step>
+  <Step title="Choose Full or Partial refund">
+    **Full Refund** returns the whole amount. **Partial Refund** lets you type a smaller amount (it can't exceed the original payment).
+  </Step>
+  <Step title="Enter a reason">
+    Type why you're refunding — for example "wrong item" or "customer complaint." This is kept on the record.
+  </Step>
+  <Step title="Confirm the refund">
+    Click **Confirm Refund**. The payment's status updates to Refunded.
+  </Step>
+</Steps>
+
+<Note>
+An admin refund does the bookkeeping for you: it records a refund **transaction** in the ledger and, for cash payments, a matching cash drawer movement. That means refunds you issue here flow straight through to your Transactions ledger and reduce the expected cash on the open drawer — so your end-of-shift count stays correct.
+</Note>
+
+## Tips
+
+The Tips screen pools the tips collected over a period and splits them between staff. Open **Dashboard → Finance → Tips**.
+
+First choose a **branch** and a **date range** at the top — you must pick a branch before any history appears, since tips are pooled per location.
+
+### Distribute a tip pool
+
+<Steps>
+  <Step title="Click Distribute Tips">
+    The button is in the top right.
+  </Step>
+  <Step title="Choose the branch and period">
+    Pick the location and the start and end dates for the tips you're pooling.
+  </Step>
+  <Step title="Choose a distribution method">
+    See the table below.
+  </Step>
+  <Step title="Distribute">
+    Confirm to create the distribution. It appears in the history table.
+  </Step>
+</Steps>
+
+The available split methods are:
+
+| Method | How it splits the pool |
+| --- | --- |
+| Equal Split | The total is divided evenly between staff |
+| By % of Sales | Larger share to staff who rang up more sales |
+| By Hours Worked | Larger share to staff who worked more hours in the period |
+
+Each distribution in the history table shows the date, method, total amount, and number of employees. Click **Details** on a row to see the per-employee breakdown — each person's name and the exact amount they receive.
+
+<Note>
+Tip pooling is mostly a full-service concern. A counter-service café where staff keep their own tips (or that doesn't pool at all) can ignore this screen entirely.
+</Note>
+
+## Financial Reports
+
+The Reports screen lets you generate a dated financial summary, lock it down ("finalize"), and download it as a PDF. Open **Dashboard → Finance → Reports**.
+
+### Generate a report
+
+<Steps>
+  <Step title="Click Generate Report">
+    The button is in the top right.
+  </Step>
+  <Step title="Pick a report type">
+    Choose **Daily**, **Weekly**, **Monthly**, or **Custom**.
+  </Step>
+  <Step title="Set the period">
+    Pick a **start** and **end** date for the report.
+  </Step>
+  <Step title="Choose a branch (optional)">
+    Leave it on **All Branches** for a combined report, or pick one location.
+  </Step>
+  <Step title="Add a title (optional)">
+    Give it a name so it's easy to find later. Generate to create it.
+  </Step>
+</Steps>
+
+New reports start as a **Draft**. The table lists each report with its title, type, period, total revenue, total orders, status, and the date it was created.
+
+### Finalize or delete a report
+
+- **Finalize** locks the report so its numbers can't change — useful for closing the books on a period. You'll be asked to confirm, because **finalizing can't be undone**.
+- Once a report is **Finalized**, a **PDF** button appears so you can download it for your records or your accountant.
+- A **Draft** report (not yet finalized) can be **deleted** with the trash button if it was created in error.
+
+<Tip>
+Finalize a period's report once you're confident the numbers are settled — after the day's drawers are all closed and reconciled and any refunds are in. A draft you can still edit; a finalized report is a permanent record you can hand off as a PDF.
+</Tip>
+
+## Set up taxes and service charges first
+
+The revenue figures across these Finance screens depend on the taxes and service charges you've configured, which live under **Settings**, not Finance:
+
+- **Dashboard → Settings → Tax** — set your VAT or sales-tax rate and whether it's already included in your menu prices.
+- **Dashboard → Settings → Service Charges** — set any automatic service charge (for example a percentage on dine-in or large-party orders).
+
+If your numbers look off, check these two settings first. See [Settings](/admin/settings) for the full walkthrough.
+
+<Warning>
+**Fiscal receipts are not yet live.** Horyco prints sales and refund receipts, but it does not yet submit them to the tax authority's fiscal system (Soliq / OFD) — that real fiscal integration is coming soon and is pending credentials. Until it's switched on, receipts are marked as not-a-fiscal-document and you should keep using your registered fiscal device for official fiscal receipts.
+</Warning>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Dashboard overview" href="/admin/dashboard">
+    Your at-a-glance daily numbers and live sales chart.
+  </Card>
+  <Card title="Settings" href="/admin/settings">
+    Configure tax, service charges, currency, and more.
+  </Card>
+</CardGroup>

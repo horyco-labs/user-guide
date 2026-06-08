@@ -1,0 +1,255 @@
+---
+title: "Troubleshooting"
+description: "Fast, plain-language fixes for the problems most likely to slow down a shift on Horyco: a printer that won't print, PIN and login trouble, a payment that won't go through, kitchen tickets not arriving, the tablet offline or stuck syncing, and a cash drawer that won't open."
+---
+
+This page gives you a quick fix for the six issues most likely to interrupt service on the Horyco POS — printing, signing in, taking payment, the kitchen display, going offline, and the cash drawer. Each section starts with the single most common cause, so try the fixes in the order they're listed and you'll usually be back up in under a minute.
+
+<Tip>
+The fastest universal first step for anything connection-related: look at the small status chip in the top bar of the POS. A green dot reads **Online**, a yellow dot reads **Syncing**, and a red dot reads **Offline** or **Sync Error**. It tells you in one glance whether the tablet can reach the internet — which rules half of these problems in or out immediately.
+</Tip>
+
+## Printer not printing
+
+Receipts and kitchen tickets don't print straight from a button — Horyco hands each one to a **print queue** that keeps retrying on its own until it succeeds. So a receipt that didn't come out is usually waiting in that queue for the printer to become reachable again, not lost.
+
+The queue retries automatically on a rising schedule (after a second, then a few seconds, then up to two minutes) and resumes the instant you fix a paper-out or cover-open condition. Your job is to clear whatever is blocking it.
+
+<Steps>
+<Step title="Check the printer itself first">
+Is it powered on? Is there paper, and is the cover fully closed and clicked shut? An open cover, a paper-out, or a cutter jam will hold every job in the queue until you fix it — and Horyco resumes printing automatically the moment you do.
+</Step>
+<Step title="Confirm the printer is reachable">
+On the POS, open **Settings → Printers**. Each printer shows a small status dot. A **green** dot means Horyco can reach it; a **grey** or warning dot means it can't. For a network printer that usually means it's off, asleep, or on a different Wi-Fi than the tablet.
+</Step>
+<Step title="Send a test print">
+Tap the printer icon on the printer's row to print a test page. If the test page comes out, the printer is healthy and queued jobs will follow. If it doesn't, the problem is the connection or the printer, not Horyco.
+</Step>
+<Step title="Confirm a printer is assigned to the right role">
+At the top of the Printers tab, the **Active assignments** panel shows which printer is set to **Receipt** and which to **Kitchen**. If the one you need reads **Not assigned**, tap the matching role chip on a printer to assign it. With no printer assigned to a role, that document is quietly skipped rather than printed.
+</Step>
+</Steps>
+
+<Note>
+If you take a payment and **no receipt printer is assigned**, the sale still completes — Horyco simply skips the print and the order is recorded normally. Assign a Receipt printer in **Settings → Printers** to get receipts again. The same is true of kitchen tickets and the Kitchen role.
+</Note>
+
+<Warning>
+**"Sent — could not confirm print."** Some simpler or Bluetooth printers can't report back to the tablet after a job. When that's the case, Horyco honestly tells you it sent the data but couldn't confirm the paper actually came out, instead of pretending it succeeded. Glance at the printer to confirm the receipt printed; if it didn't, check paper and connection and reprint.
+</Warning>
+
+<AccordionGroup>
+<Accordion title="The printer shows offline even though it's powered on">
+For a network printer, the tablet and the printer must be on the **same Wi-Fi network**. A printer on a guest network, or a tablet that drifted onto a different access point, will read as offline. Reconnect both to the same network, then send a test print.
+</Accordion>
+<Accordion title="Receipts print but kitchen tickets don't (or vice versa)">
+These use two separate roles. Open **Settings → Printers** and confirm both **Receipt** and **Kitchen** are assigned in the Active assignments panel. In a small café with one printer, it's normal and fine for a single printer to hold both roles.
+</Accordion>
+<Accordion title="Nothing prints and the status dot is grey on every printer">
+That points at the tablet's network rather than any one printer. Check the tablet's Wi-Fi, then power-cycle the printer. Queued jobs are safe and will print themselves once a printer comes back online.
+</Accordion>
+</AccordionGroup>
+
+For full setup, pairing, and roles, see [Printers](/hardware/printers).
+
+## Can't log in / PIN issues
+
+There are two different sign-ins, and they fail for different reasons. **Manager login** uses a phone number and password to connect the tablet to your company. **Staff PIN** is the fast all-day sign-in where a team member taps their photo and types a PIN. Match your problem to the right table below.
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| A staff avatar is **dimmed with a small lock** | That person doesn't have a PIN yet | Set their PIN in the admin dashboard under **Staff**, then it appears on the PIN screen. See [Manage staff & PINs](/admin/staff). |
+| Wrong PIN — **the dots shake** | The PIN was incorrect | Tap **Back**, re-select your photo, and try again. |
+| **Locked out** after several wrong tries, with a countdown | Security cool-down to stop guessing | Wait out the timer shown on screen, then try again. Don't keep tapping — it won't help. |
+| PIN screen shows an amber **no payment session** banner | Staff can sign in, but the till can't take payments yet | A manager needs to open the day's session first. See [Login, PINs & shifts](/pos/login-shifts). |
+| Manager login won't accept your password | Wrong password, or it was changed | It's the same password as your admin dashboard — confirm it there. If you've forgotten it, reset it from the admin dashboard sign-in, then use the new password on the tablet. |
+
+<Note>
+The lockout cool-down is deliberate and clears itself — there's no need to restart the tablet or call support. Manager login locks for roughly a quarter hour after too many failures, and the staff PIN screen has its own cool-down too. The exact wait always shows on screen, so just follow the countdown rather than guessing the length.
+</Note>
+
+<Tip>
+**You can still sign in with your PIN even when the internet is down.** Once a staff member has logged in successfully at least once on that tablet while online, Horyco remembers them so they can keep clocking in and out through an outage. A brand-new employee who has never signed in on that specific device will need a connection for their very first login.
+</Tip>
+
+<AccordionGroup>
+<Accordion title="My phone number is rejected at manager login">
+The country is preset to Uzbekistan (**+998**); enter your 9-digit mobile number without the country code. If it still won't go, confirm the number matches the one on your Horyco account.
+</Accordion>
+<Accordion title="Staff can't take payments even though they're signed in">
+Signing in with a PIN identifies the person; it doesn't open the day. If the amber **no payment session** banner is showing, a manager must open the session (set the opening float) before anyone can charge an order. See [Login, PINs & shifts](/pos/login-shifts).
+</Accordion>
+<Accordion title="Someone wants to hand the till to a coworker">
+The coworker just taps their own avatar and types their PIN — there's nothing to log out. The **Log out from company** button is only for disconnecting the whole tablet from your business, and it asks for confirmation first. Staff should never use it to swap between each other.
+</Accordion>
+</AccordionGroup>
+
+## Payment failed
+
+Most "the payment won't go through" reports fall into one of two buckets: the **Pay** button is greyed out before you even start, or a **card / online** payment can't reach its provider. They have different fixes.
+
+### The Pay button is disabled
+
+Before any payment can be taken, two things must be true: the staff member must be **clocked in**, and the branch must have an **open payment session** (the day's cash drawer is open). If either is missing, the **Pay** button won't work.
+
+<Steps>
+<Step title="Confirm you're clocked in">
+If you just signed in with your PIN but never clocked in, the POS dims the screen with a **Clock in** card. Tap it to start your shift.
+</Step>
+<Step title="Confirm the day's session is open">
+If the POS shows **No session** in the top bar or an amber "no payment session" banner, a manager must open the day with an opening float before anyone can charge. See [Login, PINs & shifts](/pos/login-shifts).
+</Step>
+</Steps>
+
+### A cash payment won't complete
+
+Cash is the most reliable method because it never needs the internet — the change is calculated on the tablet and the sale is saved locally. If a cash payment seems stuck, it's almost always that the **amount entered doesn't cover the remaining balance**, so the order isn't fully paid yet. Tap **Fill** to drop in the exact remaining amount, then confirm.
+
+### A card or online payment won't go through
+
+Card and EPS payments (Click, Payme, Uzcard, Humo) **need the internet** to reach the payment provider. During an outage these will not complete.
+
+<Note>
+Horyco records card and EPS payments as cashier-entered details — the cashier selects the provider and types in the transaction reference; the tablet does not talk to a card terminal directly. A "failed" card payment is therefore almost always a connection problem reaching Horyco's servers, not a terminal error. Check the status chip in the top bar: if it's red, you're offline.
+</Note>
+
+| Situation | What to do |
+| --- | --- |
+| Status chip is **red / Offline** and a customer wants to pay by card | Take **cash** instead, or hold the order open until you're back online and charge the card then. |
+| Card payment seems to hang | Confirm the connection is back (green chip), then re-enter the payment. |
+| Split payment won't finish | Each portion must add up to the full balance. Check the **Remaining** figure — it must reach zero for the order to close. |
+
+For the full payment walkthrough, see [Taking payments](/pos/payments). For working through outages, see [Working offline](/pos/offline).
+
+## Kitchen not receiving orders
+
+Horyco sends new tickets to the Kitchen Display live over a constant connection. When that live link drops, the kitchen screen tells you so with a thin colored banner across the top — and it keeps working by quietly checking for new tickets on a timer instead.
+
+| Banner on the kitchen screen | What it means | What to do |
+| --- | --- | --- |
+| No banner | **Live** — tickets are arriving the instant they're rung up | Nothing; this is healthy. |
+| Yellow: **Connecting…** / **Reconnecting…** | The live link is being (re)established | Wait a few seconds — it usually reconnects on its own. |
+| Yellow: **Live updates unavailable — polling** | The live link is down, so the screen is checking for new tickets on a short timer instead | Tickets still arrive, just with a small delay. Check the kitchen device's network. |
+| Red: **Disconnected** | The kitchen device has no usable connection at all | Fix the kitchen device's Wi-Fi. New tickets will appear once it reconnects. |
+
+<Steps>
+<Step title="Check the kitchen device's network first">
+The Kitchen Display needs its own internet connection to receive tickets. A red or yellow banner almost always means that device's Wi-Fi dropped. Reconnect it.
+</Step>
+<Step title="Confirm orders are actually being sent">
+A ticket only reaches the kitchen after an order is placed on the POS. If a specific order never showed, confirm it was sent from the POS, not just left open as a draft.
+</Step>
+<Step title="Check the Kitchen printer role (if you print tickets)">
+If your kitchen relies on a **printed** ticket rather than the screen, the same rules as printing apply: a printer must be assigned the **Kitchen** role in **Settings → Printers**. See the printer section above.
+</Step>
+</Steps>
+
+<Note>
+When the kitchen screen reconnects after a drop, it catches up — tickets that were placed during the outage appear once the connection returns. Nothing is lost; it's a delay, not a gap.
+</Note>
+
+<Warning>
+**Routing tickets to multiple kitchen stations is coming soon.** Today every kitchen ticket goes to one Kitchen Display / Kitchen printer for the branch. Splitting a ticket so the grill, fryer, and bar each get only their own items is **not yet available**. If you run separate stations, route everything to one screen for now.
+</Warning>
+
+For the kitchen workflow, see [Kitchen display & tickets](/pos/kitchen-kds) and the hardware setup in [Kitchen display (KDS)](/hardware/kitchen-display).
+
+## App offline / not syncing
+
+Horyco is **offline-first**: when the internet drops, the tablet keeps taking orders and cash payments and saves them in a queue, then uploads everything by itself the moment you reconnect. A red **Offline** banner is normal — keep selling. This section is only for the rare time the queue won't clear after the connection is clearly back.
+
+First, read the status chip in the top bar:
+
+| Chip | Meaning |
+| --- | --- |
+| Green — **Online** | Connected and fully caught up. |
+| Yellow — **Syncing (N)** | Connected and uploading the N changes that were waiting. Clears on its own. |
+| Red — **Offline** | No internet. Keep working; changes queue safely and upload later. |
+| Red — **Sync Error** | Some changes couldn't upload after many tries. Use the recovery below. |
+
+<Steps>
+<Step title="Confirm the internet is genuinely back">
+Open another app or a web page on the tablet. If nothing loads, the problem is the Wi-Fi or router, not Horyco — fix that and the queue usually drains on its own within a minute.
+</Step>
+<Step title="Tap the status chip to see what's pending">
+Tapping the chip opens a small **Sync status** dialog showing how many changes are pending or failed. If it says everything has synced, you're fine.
+</Step>
+<Step title="Run a Full refresh">
+With a solid connection, open **Settings → General** and tap **Run full refresh**. This drains the queue and re-pulls your menu, tables, cash session, and shift fresh from the server. It's the safe "make this tablet agree with the server again" button and closes itself when done.
+</Step>
+</Steps>
+
+<Warning>
+**Clear sync queue is a last resort.** The **Sync status** dialog (and **Settings → General**) offers a **Clear sync queue** action, but it **permanently discards local changes that never reached the server**. Only use it if support has confirmed those changes truly cannot upload. When in doubt, run **Full refresh** instead, or call support first.
+</Warning>
+
+<Note>
+If you stayed offline a long time, your sign-in token may have quietly expired. Horyco keeps letting you sell — it never blocks orders just because a token lapsed — and re-authenticates automatically the moment the connection returns. You may briefly see a note that the device will re-authenticate soon; no action is needed.
+</Note>
+
+For the complete offline story, including multi-device sync, see [Working offline](/pos/offline).
+
+## Cash drawer won't open
+
+The single most important fact: in Horyco the cash drawer plugs into your **receipt printer**, not the tablet. When a cash payment is recorded, Horyco sends an "open" pulse to the **Receipt** printer, and the drawer pops. So a drawer that won't open is almost always a printer problem.
+
+Run through these in order — the first cause is by far the most common.
+
+<Steps>
+<Step title="Is the cable in the Receipt printer?">
+The drawer only opens through the printer assigned the **Receipt** role in **Settings → Printers**. Plugged into a kitchen-only printer, it will never open.
+</Step>
+<Step title="Is the drawer key in the unlocked (electronic) position?">
+A drawer turned to the locked position with its physical key ignores the printer pulse entirely. Set the key to the middle (electronic) position.
+</Step>
+<Step title="Is the Receipt printer online?">
+Open **Settings → Printers** and check the status dot, or send a test print. If the printer can't be reached, it can't relay the drawer pulse either. Fix the printer first (see the printer section above).
+</Step>
+<Step title="Is the cash drawer enabled for your branch?">
+If everything above checks out, the branch setting that turns on automatic opening may be off. This is set up by the Horyco team for your branch — contact support to enable it.
+</Step>
+</Steps>
+
+| Situation | Does the drawer open? |
+| --- | --- |
+| Customer pays with **cash** | Yes — automatically, the moment the cash is recorded. |
+| Customer pays by **card** or **online** | No — there's no cash to handle, so it stays shut (this is intentional). |
+| **Split** payment, part cash | Yes — it opens for the cash portion. |
+| **No Receipt printer** assigned, or cable unplugged | No — nothing happens, and no error is shown. |
+| Cash drawer **not enabled** for the branch | No — nothing happens, and no error is shown. |
+
+<Warning>
+**No in-app "open drawer" button, and no self-service toggle yet.** Horyco opens the drawer only on a recorded cash payment — there's no button to pop it between sales (use the physical key for that), and there's not yet an in-app switch to enable or disable automatic opening yourself. Enabling the drawer for a branch is done with Horyco support today. Both are noted as **coming soon**.
+</Warning>
+
+For wiring and setup, see [Cash drawer](/hardware/cash-drawer).
+
+## Still stuck?
+
+If you've worked through the relevant section and the problem persists, gather a few quick details before contacting support — they make a fix far faster:
+
+- Which screen you were on and exactly what you tapped.
+- What the **status chip** in the top bar said (Online / Syncing / Offline / Sync Error).
+- For printer or drawer issues, whether a **test print** worked from **Settings → Printers**.
+- For a kitchen issue, the **banner text** on the Kitchen Display.
+
+<CardGroup cols={2}>
+<Card title="Working offline" href="/pos/offline">
+What keeps working with no internet, and how the queue catches up.
+</Card>
+<Card title="Login, PINs & shifts" href="/pos/login-shifts">
+Signing in, opening the day's session, and clock-in.
+</Card>
+<Card title="Taking payments" href="/pos/payments">
+Cash, card, and EPS — and which need a connection.
+</Card>
+<Card title="Printers" href="/hardware/printers">
+Pairing printers, roles, and test prints.
+</Card>
+<Card title="Cash drawer" href="/hardware/cash-drawer">
+How the drawer wires through the receipt printer.
+</Card>
+<Card title="Kitchen display & tickets" href="/pos/kitchen-kds">
+Sending and managing kitchen tickets.
+</Card>
+</CardGroup>

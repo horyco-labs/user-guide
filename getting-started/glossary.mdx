@@ -1,0 +1,269 @@
+---
+title: "Glossary"
+description: "Plain-language definitions of the everyday Horyco terms you'll meet on the POS tablet and in the Admin dashboard — order types, halls, tables, modifiers, combos, payments, fiscal receipts, shifts, and the X and Z reports."
+---
+
+This page explains the words Horyco uses, in plain language, so you and your staff can read the rest of this guide (and the screens themselves) without guessing. Skim it once, then come back whenever a term is unclear. Café owners can safely skip the parts marked for full-service restaurants.
+
+Horyco has two main apps, and the terms below show up across both:
+
+- **POS app** — the tablet your staff use at the counter or in the dining room to take orders and payments.
+- **Admin dashboard** — the back office (a website) where you set up the menu, branches, taxes, staff, and reports.
+
+When a term lives in a specific place, this page tells you where, like **Dashboard → Settings → Tax**.
+
+## Order and dining-room terms
+
+### Order
+
+A single sale — everything one customer or one table is buying together. The POS builds an order item by item, then you take payment to close it. Older systems sometimes call this a "check" or "ticket"; in Horyco it is always an **order**.
+
+### Order type
+
+How the order is fulfilled. Horyco supports three, and you turn each one on or off per branch in **Dashboard → Settings → Order Types**.
+
+| Order type | What it means | Typical for |
+|---|---|---|
+| **Dine-in** | Eaten in your venue, usually tied to a table | Full-service restaurants, cafés with seating |
+| **Takeaway** | Customer collects and leaves (also called pickup) | Coffee shops, fast-casual |
+| **Delivery** | Sent to the customer's address | Anyone running delivery |
+
+<Tip>
+A small coffee shop can leave just **Takeaway** turned on and ignore halls and tables entirely. A full-service restaurant will usually enable **Dine-in** so orders attach to tables.
+</Tip>
+
+### Branch
+
+One physical location of your business. If you have two cafés, that's two branches. Almost every setting — menu prices, taxes, order types, staff access — can be set per branch. You manage branches in **Dashboard → Branches**.
+
+### Hall
+
+A named area inside a branch that holds tables — for example "Main Floor," "Terrace," or "Second Floor." Halls are how the POS table screen is organized. You set them up in **Dashboard → Halls**.
+
+<Note>
+Halls and tables only matter for **dine-in**. If you only do takeaway, you can skip them.
+</Note>
+
+### Table
+
+A seat group inside a hall that a dine-in order attaches to. On the POS table screen each table shows a color for its current state:
+
+| Table status | Meaning |
+|---|---|
+| **Available** | Empty and ready to seat |
+| **Occupied** | Has a live order on it |
+| **Reserved** | Held aside (set manually) |
+| **Out of order** | Temporarily unusable (manager only) |
+
+<Note>
+You can mark a table **Reserved** by hand, but full guest **reservations** (booking by name, date, and time) are not available yet — see [Coming soon](#coming-soon).
+</Note>
+
+## Menu terms
+
+### Product
+
+Anything you sell — a latte, a burger, a bottle of water. In Horyco the menu item is always called a **product**. You manage them in **Dashboard → Menu → Products**.
+
+### Category
+
+A group of products on the menu, like "Hot Drinks" or "Mains," used to organize the menu screen. Found in **Dashboard → Menu → Categories**.
+
+### Modifier
+
+A **choice** the customer makes on a product, where one option replaces another. Think milk type on a latte (oat, soy, whole) or steak doneness (rare, medium, well done). Modifiers are grouped, and a group can be "pick one" or "pick several." Some modifiers add to the price, some don't. Set them up in **Dashboard → Menu → Modifiers**.
+
+### Addition
+
+An **extra** added on top of a product, almost always for an additional charge — an extra shot of espresso, extra cheese, a side of fries. The difference from a modifier is simple:
+
+| | Modifier | Addition |
+|---|---|---|
+| Purpose | Choose how the product is made | Add something extra on top |
+| Example | "Oat milk" instead of whole | "+ Extra shot" |
+| Price | Often free | Usually adds a charge |
+
+Additions are managed in **Dashboard → Menu → Additions**. On the kitchen ticket and the customer receipt, additions print as "+ Extra shot" lines so the cook and the customer both see them.
+
+### Combo
+
+A set meal sold as one product at one price — for example "Burger + Fries + Drink." Instead of ringing up three products, staff tap one combo. You build combos in **Dashboard → Menu → Combos**.
+
+### Allergen
+
+A safety tag on a product (for example contains nuts, dairy, gluten). When set, allergens show on the POS product card and in the cart, and they print on the kitchen ticket so the cook is warned. Manage them on the product in **Dashboard → Menu → Products**.
+
+## Payment terms
+
+### Payment method
+
+How the customer pays. Horyco records each payment as cash, card, or an electronic payment, and a single order can be split across more than one method.
+
+| Method | What it is |
+|---|---|
+| **Cash** | Physical money; opens the cash drawer |
+| **Card** | Bank card via your terminal |
+| **EPS** | Electronic payment service (see below) |
+| **Split** | One order paid partly by one method and partly by another |
+
+### EPS
+
+**Electronic Payment Service** — Uzbekistan's mobile and card-network payments. When a cashier chooses EPS, they pick which provider was used:
+
+| EPS provider | Notes |
+|---|---|
+| **Click** | Mobile wallet |
+| **Payme** | Mobile wallet |
+| **Uzcard** | National card network |
+| **Humo** | National card network |
+
+The provider is saved with the payment and printed on the receipt, so your end-of-day totals show exactly how much came in through each one.
+
+### Tip
+
+An optional amount the customer adds for staff, recorded on the payment and added to the collected total. Tips are printed on the receipt and rolled into your day-end report.
+
+### Void and refund
+
+A **void** cancels a payment or an item before the order is closed. A **refund** returns money on an already-closed order. Both are sensitive actions: an item that has already been sent to the kitchen, or a refund, requires a manager's PIN and a reason, and the action is logged.
+
+## Receipt and fiscal terms
+
+### Receipt
+
+The printed (or on-screen) record of a sale handed to the customer. It lists products, modifiers, additions, taxes, service charge, tips, the total, and how it was paid.
+
+### Fiscal receipt
+
+A tax-compliant receipt that is officially registered with the government's fiscal system. Horyco is built to support this, but the live connection to Uzbekistan's Soliq/OFD fiscal service is not switched on yet.
+
+<Warning>
+Until fiscal registration is enabled and credentials are configured for your terminal, Horyco prints receipts stamped **"DEMO — NOT A FISCAL RECEIPT."** These are valid working receipts for running your business, but they are **not** the legal tax document. Real fiscal submission is coming soon — see [Coming soon](#coming-soon).
+</Warning>
+
+### Service charge
+
+An automatic fee added to the order total — most commonly a percentage gratuity on dine-in. You configure it in **Dashboard → Settings → Service Charges**.
+
+<Tip>
+Most coffee shops leave service charges off. Full-service restaurants often add a fixed-percentage service charge to dine-in orders.
+</Tip>
+
+### Tax / VAT
+
+The sales tax (VAT) applied to orders. You set your rate in **Dashboard → Settings → Tax**, and the POS uses it when it calculates order totals.
+
+## Kitchen terms
+
+### KDS (Kitchen Display System)
+
+A screen in the kitchen that shows incoming orders as live tickets, so cooks work from a display instead of paper. The KDS shows each ticket's items, table number, timer, and additions, and cooks tap to advance a ticket from new to in-progress to ready.
+
+### Kitchen ticket
+
+The kitchen's copy of an order — the items the cooks need to make. A ticket carries a ticket number, the table number (for dine-in), and any additions and allergen warnings. Tickets can also be printed on a kitchen printer.
+
+### Station
+
+A part of the kitchen — Grill, Prep, Bar, Pastry, Expo. On the KDS, cooks can **filter** the ticket board to show one station at a time.
+
+<Note>
+Today the station chips on the KDS are a **filter** for the whole board. Automatically **routing** each item to its own station screen is coming soon — see [Coming soon](#coming-soon). For now, run one KDS for the kitchen and use the station filter as needed.
+</Note>
+
+### Course
+
+A stage of a dine-in meal (starters, mains, dessert). Items can be assigned to courses so the kitchen fires them in the right order. This is a full-service feature; cafés can ignore it.
+
+## Shift, cash, and report terms
+
+Horyco separates the **money in the drawer** (a session) from **who is working** (a shift). This matters when you read the reports.
+
+### Shift
+
+A staff member's work session — from clock-in to clock-out. The shift tracks how many orders that person rang up and the revenue they took, which feeds staff performance numbers.
+
+### Session (cash drawer / payment session)
+
+The life of the cash drawer for a branch, opened with a starting cash amount (the **opening float**) and closed at the end of the day. One session usually covers the whole business day, and several staff shifts can run inside one session.
+
+### Opening float
+
+The cash you put in the drawer at the start of the day to make change. Horyco records it when you open the session and uses it to work out how much cash should be in the drawer later.
+
+### Cash in / cash out
+
+Money added to or removed from the drawer during the day that isn't a sale — for example paying a supplier in cash (cash out) or adding more change (cash in). Recorded on the POS so the expected drawer total stays accurate.
+
+### X report
+
+A **mid-shift snapshot** you can run at any time without closing the day. It shows sales so far and the expected cash in the drawer, so a manager can check in or hand over without ending the session.
+
+### Z report
+
+The **end-of-day report**, produced when you close the session. It locks in the day's totals — sales by payment method, discounts, refunds, tips — and reconciles the expected cash against the actual cash counted, showing any variance (over or short).
+
+| Report | When you run it | Does it close the day? |
+|---|---|---|
+| **X report** | Any time during the day | No |
+| **Z report** | At close | Yes |
+
+## Inventory terms
+
+These matter most to full-service restaurants and any business tracking stock. A simple café can run on the menu alone and add inventory later.
+
+### Recipe (tech card)
+
+The list of ingredients and quantities that make one product — sometimes called a **technical card** or "tech card." Horyco uses recipes to know how much stock to deduct when a product sells and to estimate food cost. Managed in **Dashboard → Inventory → Recipes**.
+
+### Write-off
+
+Recording stock that was lost rather than sold — spillage, spoilage, breakage, or staff meals — so your inventory counts stay honest. Found in **Dashboard → Inventory → Write-offs**.
+
+### Stock count
+
+A physical count of what's actually on your shelves, entered into Horyco to correct the system's numbers. Found in **Dashboard → Inventory → Counts**.
+
+## Business and account terms
+
+### Tenant
+
+Your business as a whole in Horyco — the top-level account that owns all your branches, staff, and settings. You'll rarely see the word "tenant" on screen, but it's the unit your subscription applies to.
+
+### Customer
+
+A guest you've saved a record for — for loyalty, delivery addresses, or order history. Distinct from a one-off walk-in, who needs no record.
+
+### Subscription / plan
+
+What your business pays for, which unlocks the Horyco features and modules you use. Managed in **Dashboard → Subscription**.
+
+## Coming soon
+
+These terms appear in Horyco but the feature is not fully switched on yet. We list them so you know what to expect — and what *not* to rely on today.
+
+<AccordionGroup>
+  <Accordion title="Live fiscal receipts (Soliq / OFD)">
+    Horyco is built for tax-compliant fiscal receipts, but the live connection to Uzbekistan's Soliq/OFD service is a deployment step still pending credentials. Until it's enabled, receipts print a **"DEMO — NOT A FISCAL RECEIPT"** watermark. They work for running your business but are not the legal tax document.
+  </Accordion>
+  <Accordion title="Guest reservations">
+    You can mark a table **Reserved** by hand, but booking guests by name, date, and time is not available yet.
+  </Accordion>
+  <Accordion title="Multi-station kitchen routing">
+    The KDS can **filter** tickets by station (Grill, Bar, Prep, and so on), but it does not yet automatically send each item to its own station screen. Run a single KDS for now.
+  </Accordion>
+</AccordionGroup>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Overview" href="/getting-started/overview">
+    How Horyco's two apps fit together.
+  </Card>
+  <Card title="Create your account" href="/getting-started/create-account">
+    Set up your business and first branch.
+  </Card>
+  <Card title="Your first sale" href="/getting-started/first-sale">
+    Ring up and close an order on the POS.
+  </Card>
+</CardGroup>

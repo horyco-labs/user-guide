@@ -1,0 +1,172 @@
+---
+title: "Printers"
+description: "Pair a receipt or kitchen printer to a Horyco register, run a test print, and assign which printer prints customer receipts versus kitchen tickets."
+---
+
+By the end of this page you will have a thermal printer paired to your register, confirmed it works with a test print, and told Horyco whether it should print customer receipts, kitchen tickets, or both.
+
+Printers are set up **on each register, locally** — directly in the POS app, not from the admin panel in your browser. If you have several registers, you set the printer up on each one. There is nothing to configure in the web dashboard for this.
+
+<Note>
+  A single coffee shop can run one 80mm thermal printer that does **both** receipts and kitchen tickets — that is the most common café setup and it works well. A full-service restaurant typically uses one printer at the counter for receipts and a second printer in the kitchen for tickets.
+</Note>
+
+## Where printer settings live
+
+On the register, open the POS app and tap the **gear / settings icon** in the top bar of the POS screen. The settings panel opens with a sidebar on the left — **General**, **Printers**, and **Fiscals**. Tap **Printers**.
+
+The Printers screen has three parts:
+
+- An **Active assignments** card at the top, showing which printer is currently doing **Receipt** and which is doing **Kitchen**.
+- A **Scan for printers** button to find and add new hardware.
+- A list of the printers you have already added, each with its own controls.
+
+## What kinds of printers work
+
+Horyco prints to standard **thermal receipt printers** — the small printers that print on heat-sensitive paper rolls and tear or auto-cut each receipt. It supports both common paper sizes:
+
+| Paper width | Typical use |
+|---|---|
+| **80mm** | The standard for receipts and kitchen tickets. Most counter printers. Default. |
+| **58mm** | Narrower rolls, common on small or portable printers. |
+
+For how the printer connects to your register, these are the connections that work today:
+
+| Connection | How it connects | Good for |
+|---|---|---|
+| **Network (Wi-Fi or Ethernet)** | Printer is on the same Wi-Fi / network as the register | A printer that sits anywhere on your network — including a kitchen printer away from the till. Most flexible and the best-tested path. |
+| **USB** | Plugged directly into the register by cable | A printer that lives right next to the register, such as the counter receipt printer. |
+| **Bluetooth** | Paired to the register over Bluetooth | A portable or compact printer with no network port. Best on Android registers. |
+
+<Note>
+  **For the most reliable setup, prefer Wi-Fi/network or USB.** Those are the most widely tested connections. Bluetooth and IPP/AirPrint printers are supported too, with a couple of limits worth knowing:
+
+  - **Bluetooth** printing works on **Android** registers. On iPad/iOS, Windows, and macOS registers, connect the printer over Wi-Fi/network or USB instead.
+  - **IPP / AirPrint** works for IPP-capable thermal printers. Some consumer "AirPrint-only" home printers that only accept PDF documents are not supported — use a standard thermal POS printer over network or USB.
+
+  If a printer only offers Bluetooth or AirPrint and you are unsure it will work, place it on your network instead, or contact support before relying on it for live service.
+</Note>
+
+<Tip>
+  Most modern thermal printers work out of the box because Horyco speaks the common ESC/POS printer language and renders receipts as images, so Cyrillic and Latin text print correctly even on inexpensive printers. No driver install is needed on the register.
+</Tip>
+
+## Pair a printer
+
+<Steps>
+  <Step title="Connect the printer first">
+    Power on the printer and connect it the way it will be used: plug it into the register with a **USB** cable, or join it to the **same Wi-Fi / network** as the register. A network printer must be reachable from the register for it to be found.
+  </Step>
+  <Step title="Open Settings → Printers and tap Scan for printers">
+    Horyco searches your network and connected devices at the same time and lists everything it finds. This takes a few seconds. You can tap the **refresh** icon to scan again.
+  </Step>
+  <Step title="Tap Add on your printer">
+    Each found printer shows its name and address. Tap **Add** next to the one you want. A confirmation appears and the printer drops into your list below.
+  </Step>
+  <Step title="Set the paper width">
+    On the new printer's row, use the **58mm / 80mm** toggle to match the paper roll it actually uses. Getting this right keeps receipts from printing too wide or too narrow.
+  </Step>
+</Steps>
+
+<Note>
+  **Nothing found?** Make sure the printer is powered on and — for a network printer — on the **same Wi-Fi** as the register (not a separate guest network). Then tap **refresh** to scan again. USB printers must be plugged in before you scan.
+</Note>
+
+## Assign the receipt and kitchen roles
+
+A printer does nothing until you tell it what to print. Each printer row has two toggle chips:
+
+| Role | What it prints |
+|---|---|
+| **Receipt** | The customer's receipt at payment. |
+| **Kitchen** | The kitchen ticket when an order is sent to the kitchen. |
+
+Tap a chip to turn that role on or off for that printer. The **Active assignments** card at the top always shows which printer currently holds each role.
+
+<Steps>
+  <Step title="Pick the receipt printer">
+    On the printer at your counter, tap the **Receipt** chip so it is highlighted. This printer now prints customer receipts.
+  </Step>
+  <Step title="Pick the kitchen printer">
+    On the printer in your kitchen, tap the **Kitchen** chip. This printer now prints kitchen tickets.
+  </Step>
+  <Step title="Or use one printer for both (café)">
+    With a single printer, turn on **both** Receipt and Kitchen on the same row. One printer then handles receipts and kitchen tickets. Most coffee shops do exactly this.
+  </Step>
+</Steps>
+
+<Note>
+  **Only one printer can hold each role at a time.** If you turn on **Receipt** for a second printer, Horyco automatically clears Receipt from the printer that had it before — the role moves rather than splitting. The same is true for Kitchen.
+</Note>
+
+<Warning>
+  **Splitting the kitchen across stations is not available yet.** Horyco prints the whole order to the *one* printer assigned the Kitchen role. There is currently no way to send grill items to a grill printer and bar items to a bar printer from separate stations — that multi-station routing is coming later. A single combined kitchen printer (or kitchen display) is the supported setup today.
+</Warning>
+
+## Run a test print
+
+Always confirm a printer works before a busy service.
+
+<Steps>
+  <Step title="Check the status dot">
+    Each printer row has a small dot on the left: **green** means the register can reach it, **grey ring** means it has not been checked yet, and an **amber** dot means the register currently cannot reach it. A red/amber state usually means the printer is off, out of paper, or off the network.
+  </Step>
+  <Step title="Tap the printer (test print) icon">
+    On the printer's row, tap the **printer icon**. Horyco queues a short test page and shows a confirmation. The test icon is only active when the printer shows as reachable.
+  </Step>
+  <Step title="Check the paper">
+    A small test receipt should print within a few seconds. If it does, the printer is ready. If nothing comes out, see troubleshooting below.
+  </Step>
+</Steps>
+
+## Remove a printer
+
+To stop using a printer, tap the **trash / delete** icon on its row and confirm. This removes it from this register only. Removing a printer that held a role also clears that role — remember to assign the role to another printer if you still need it.
+
+## What about the cash drawer?
+
+Most cash drawers plug into the back of the receipt printer and pop open when the printer fires an "open drawer" pulse. Horyco drives this for you: when a payment is taken **in cash**, Horyco sends an open-drawer command to the printer that holds the **Receipt** role.
+
+<Note>
+  The automatic drawer kick only fires when **cash drawer control is enabled** for your branch and a printer is assigned the **Receipt** role. If the drawer doesn't pop on a cash payment, confirm a receipt printer is assigned (see the **Active assignments** card), that the drawer is physically wired to that printer, and that cash-drawer control is turned on for your branch — ask your manager or support if you're unsure. The drawer only opens on **cash** payments, not card or online.
+</Note>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The scan finds nothing">
+    Confirm the printer is powered on. For a network printer, make sure it is on the **same Wi-Fi** as the register — not a guest network or a different access point. For USB, plug it in before scanning. Then tap **refresh** to scan again.
+  </Accordion>
+  <Accordion title="The printer shows offline (amber dot)">
+    The register cannot reach it right now. Check power, paper, and the network/USB connection. Once it is back, the dot returns to green within a few seconds — you may need to reopen the Printers screen or tap **Scan for printers** to refresh sooner.
+  </Accordion>
+  <Accordion title="The test print never comes out">
+    Check that the roll is loaded, the cover is closed, and the paper-width toggle (58mm / 80mm) matches the actual roll. Confirm the status dot is green. If the printer connects over **Bluetooth** on a non-Android register, or it is an **AirPrint-only** consumer printer, it may not print — move it to **Wi-Fi/network** or **USB**, which are the best-tested connections.
+  </Accordion>
+  <Accordion title="Receipts print but kitchen tickets do not (or vice-versa)">
+    Open **Settings → Printers** and check the **Active assignments** card. Make sure a printer has the **Receipt** chip on and a printer has the **Kitchen** chip on. If you only have one printer, turn on **both** chips on its row.
+  </Accordion>
+  <Accordion title="Text is garbled or the receipt is the wrong width">
+    Set the **58mm / 80mm** toggle to match the paper roll your printer actually uses, then run another test print.
+  </Accordion>
+  <Accordion title="I set up a printer on one register but another register can't see it">
+    Printer setup is **per register**. Each register keeps its own printer list — repeat the pairing and role assignment on each one.
+  </Accordion>
+</AccordionGroup>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Receipts & fiscal" href="/pos/receipts-fiscal">
+    What prints on a receipt and how fiscal receipts work.
+  </Card>
+  <Card title="Take payment" href="/pos/payments">
+    Cash, card, and online payments at checkout.
+  </Card>
+  <Card title="Take an order" href="/pos/taking-orders">
+    Ring up items and send tickets to the kitchen.
+  </Card>
+  <Card title="Install & set up the POS app" href="/getting-started/pos-setup">
+    Get the app on your register and sign in.
+  </Card>
+</CardGroup>

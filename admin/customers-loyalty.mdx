@@ -1,0 +1,262 @@
+---
+title: "Customers & loyalty"
+description: "Keep a record of your guests, organize them with tags, and reward repeat visits with points, tiers, stamp cards, and promo codes — all from the admin panel."
+---
+
+This page shows you how to find and understand your guest list, label customers with tags, and set up a loyalty program that rewards people for coming back. By the end you'll know how points are earned, how membership tiers work, how to run a "buy 10, get 1 free" stamp card, and how to hand out promo codes.
+
+Everything here lives under **Dashboard → Customers** in the left-hand menu. The menu shows two areas: **Customers** (your guest list, the page you land on) and **Tags** — plus **Loyalty**, which opens the points-and-tiers program. **Stamp cards** and **promo codes** are part of the loyalty area too, but they don't yet have their own menu entries (see the notes in those sections below for how to reach them).
+
+<Note>
+**Loyalty, stamp cards, and promo codes require the Loyalty module.** If your plan doesn't include it, the **Loyalty** menu item won't appear. The whole **Customers** section also depends on the CRM module. Talk to us about enabling them if you don't see these options.
+</Note>
+
+<Note>
+Most coffee shops will get the most value from **stamp cards** ("buy 9 coffees, get the 10th free") and a simple **points** program. Full-service restaurants tend to lean on **tiers** and **promo codes** for VIP regulars and seasonal campaigns. You can use any combination, or none.
+</Note>
+
+## Your customer list
+
+Open **Dashboard → Customers** to see everyone who has a profile with your restaurant. The list shows each guest's name, phone number, total orders, total spent, last visit, and a status badge.
+
+Customer profiles are created automatically as guests order — there is no "add customer" button in the admin panel. A profile appears once a guest is attached to an order (for example at the POS or through online ordering), so this list grows on its own as you do business.
+
+### Find a specific guest
+
+1. Use the **search box** at the top to type a name or phone number. The list filters as you type.
+2. Use the **status dropdown** next to it to narrow the list. The options are:
+
+| Status | Meaning |
+| --- | --- |
+| All | Everyone (the default) |
+| Active | Guests who are ordering normally |
+| Inactive | Guests who haven't been around for a while |
+| Blocked | Guests you've barred (for example, repeated no-shows or abuse) |
+| VIP | Your most valued regulars |
+
+Long lists are split into pages of 20. Use the arrow buttons at the bottom to move between them.
+
+### Open a guest's profile
+
+Click a customer's name to open their profile. At a glance you'll see:
+
+- **Contact details** — phone and email, plus their current loyalty tier and points balance if they're in your program.
+- **Tags** — any labels you've applied (see below).
+- **Key numbers** — total orders, total spent, average order value, and referrals.
+- **Loyalty & visit details** — points balance, cashback balance, lifetime value, days since their last order, and their first and most recent visit dates.
+
+<Note>
+The profile screen is a read-only summary today. You can review a guest's history and loyalty standing here, but editing their details or adding tags directly on this screen isn't available yet. Tags themselves are created and managed on the **Tags** page described next.
+</Note>
+
+## Tags: label your guests
+
+Tags are colored labels you create once and reuse — think "VIP," "Regular," "Allergy: nuts," or "Birthday club." They help you spot the right guests at a glance. Open **Dashboard → Customers → Tags** to manage them.
+
+### Create a tag
+
+<Steps>
+  <Step title="Open the tag form">
+    Click **Create** (top right).
+  </Step>
+  <Step title="Name it">
+    Type a short, clear name such as "VIP" or "Wholesale."
+  </Step>
+  <Step title="Pick a color">
+    Choose one of the ten preset color swatches, or click the color box on the right to pick any custom color. The color is how the tag shows up next to a guest's name.
+  </Step>
+  <Step title="Add a note (optional)">
+    Use the note field to remind yourself and your team what the tag is for.
+  </Step>
+  <Step title="Set the sort order (optional)">
+    A lower number floats the tag higher in your list. Leave it at 0 if you don't care about ordering.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The tag now appears in your tag list.
+  </Step>
+</Steps>
+
+The tag list shows each tag's color, name, how many customers carry it, whether it's active, and its sort order. Use the pencil icon to edit a tag or the trash icon to delete one.
+
+## Loyalty: points, cashback, and tiers
+
+The loyalty program rewards guests for spending with you. Open **Dashboard → Customers → Loyalty** to set it up. You run **one** loyalty program per restaurant, and it can hand out points, cashback, or both.
+
+### Set up your program
+
+Click **Create program** (or **Edit program** if you already have one) and fill in the form.
+
+| Field | What it does |
+| --- | --- |
+| Name | A label for your program, e.g. "Café Rewards" |
+| Description | An optional note for your own reference |
+| Type | **Points**, **Cashback**, or **Hybrid** (both at once) |
+| Points calculation | **Fixed**, **Percentage**, or **Tiered** — how points are worked out (see below) |
+| Points per currency unit | The rate used to calculate points |
+| Cashback rate | The share of each order returned as cashback (e.g. 0.05 = 5%) |
+| Points-to-money ratio | What each point is worth when a guest redeems it (e.g. 0.01 = 1 point is worth 0.01 of your currency) |
+
+Once saved, the top of the Loyalty page shows three summary cards: your program **type**, your **points-per-currency** rate, and your **cashback rate** as a percentage.
+
+### How points are earned
+
+Points are awarded automatically when an order is completed, based on your **Points calculation** setting:
+
+- **Fixed** — every qualifying order earns the same flat number of points (your "points per currency unit" value, rounded down). Good for a simple "1 point per visit" feel.
+- **Percentage** or **Tiered** — points scale with the order total: order total multiplied by your points-per-currency rate, rounded down. For example, at a rate of 1, a 50,000-spend order earns 50,000 points; at a rate of 0.01, it earns 500.
+
+<Note>
+Orders with a zero or negative total never earn points or cashback, and each order is only ever rewarded once — a duplicate or retried order won't double-credit a guest.
+</Note>
+
+### How cashback is earned
+
+If your program type is **Cashback** or **Hybrid**, each completed order also returns a slice of its total as cashback, set by your **Cashback rate**. If you turn on cashback but leave the rate empty, the program falls back to 5%.
+
+### How points and cashback are spent
+
+Guests redeem points and cashback for a discount at checkout (this happens at the point of sale, not in the admin panel). Points convert to money using your **Points-to-money ratio**. The system protects you here: it blocks a guest from spending more than they have, and it won't let the same order be redeemed twice.
+
+<Note>
+Earned points and cashback **expire after one year** by default. The system clears expired balances automatically (a daily cleanup runs in the background), so a guest's available balance always reflects what they can actually use.
+</Note>
+
+### Automatic bonus points
+
+On top of order rewards, the program grants a couple of bonuses on its own, with no setup required:
+
+- **Birthday bonus** — guests with a birthday on file get a one-time bonus each year (these points expire after 30 days, so they're a nudge to come celebrate with you).
+- **Referral bonus** — when a new guest who was referred by an existing customer places their first order, both the new guest and the person who referred them receive bonus points.
+
+### Membership tiers
+
+Tiers are levels guests climb as their points add up — for example Bronze, Silver, Gold — and each level records a discount percentage and a list of perks. Tiers appear in a table on the Loyalty page once your program exists.
+
+<Note>
+A tier's **discount** and **benefits** are recorded here so you and your team know what each level is worth, but the system does **not** yet apply a tier discount to a guest's bill automatically. Treat both the discount and the perks as a reference you honor at the point of sale.
+</Note>
+
+<Steps>
+  <Step title="Add a tier">
+    Click **Add tier**.
+  </Step>
+  <Step title="Name the tier">
+    For example "Silver."
+  </Step>
+  <Step title="Set the points range">
+    Enter the **minimum points** a guest needs to reach this tier. Optionally set a **maximum**; leave it blank for "no upper limit" (shown as ∞).
+  </Step>
+  <Step title="Set the tier discount">
+    Enter a **discount percentage** for this tier. This is recorded for your reference — see the note above; it isn't deducted from a guest's bill automatically yet.
+  </Step>
+  <Step title="List the benefits">
+    Type one perk per line (e.g. "Free birthday dessert," "Priority seating"). These are descriptive perks you honor in your restaurant.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The tier joins the table, showing its name, points range, discount, and status.
+  </Step>
+</Steps>
+
+Use the pencil and trash icons in the table to edit or remove a tier.
+
+**How a guest's tier is decided:** the system always places a guest in the **highest tier whose minimum points they've reached**, using their current points balance. Tiers move **both ways** — if a guest's balance drops (for example, after points expire or an order is refunded), they move down to the tier they now qualify for. You'll see a guest's current tier on their profile.
+
+<Tip>
+Keep tier thresholds well spaced and make the discount meaningful but sustainable. A café might run a single "Regular" tier; a full-service restaurant might use three or four tiers to give VIP guests a visible reason to keep climbing.
+</Tip>
+
+## Stamp cards
+
+Stamp cards are the classic "collect stamps, earn a freebie" loyalty card, made digital. Each completed order adds one stamp; when a guest reaches the target, they earn the reward and the card resets.
+
+<Note>
+The stamp-cards screen doesn't have its own menu entry yet. Reach it from the **Loyalty** area at the address `…/dashboard/customers/loyalty/stamp-cards`. The page itself works as described below.
+</Note>
+
+### Create a stamp card
+
+<Steps>
+  <Step title="Open the form">
+    Click **Create**.
+  </Step>
+  <Step title="Name the card">
+    For example "Coffee Club."
+  </Step>
+  <Step title="Set stamps required">
+    The number of orders needed to earn the reward (e.g. 10).
+  </Step>
+  <Step title="Choose the reward type">
+    | Reward | What the guest gets |
+    | --- | --- |
+    | Free item | A free product on completion |
+    | Discount % | A percentage off |
+    | Discount fixed | A fixed amount off |
+  </Step>
+  <Step title="Set the reward value">
+    For a percentage or fixed discount, enter the amount. For a free item, this field is still required but the free product is tracked by the reward itself.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The card appears as a tile showing its target, reward type, value, and active status.
+  </Step>
+</Steps>
+
+Each card tile has pencil and trash icons to edit or delete it.
+
+<Note>
+One stamp is added per completed order, and it applies to **every active stamp card** you're running. If you have two stamp cards live at once, a single order adds a stamp to both. Most restaurants keep one stamp card active at a time to keep it simple.
+</Note>
+
+<Warning>
+If a stamp-completion order is later refunded or cancelled, the system reverses that completion so the guest doesn't keep a free-item reward they no longer earned. Individual non-completing stamps from a refunded order are left in place. Keep this in mind if a guest disputes a stamp after a refund.
+</Warning>
+
+## Promo codes
+
+Promo codes are shareable discount codes — perfect for a grand-opening offer, a social-media campaign, or a "we're sorry" gesture.
+
+<Note>
+Like stamp cards, the promo-codes screen doesn't have its own menu entry yet. Reach it from the **Loyalty** area at the address `…/dashboard/customers/loyalty/promo-codes`. The page itself works as described below.
+</Note>
+
+### Create a promo code
+
+<Steps>
+  <Step title="Open the form">
+    Click **Create**.
+  </Step>
+  <Step title="Enter the code">
+    Type the code guests will use, e.g. `WELCOME10`. It's automatically saved in capital letters.
+  </Step>
+  <Step title="Choose the discount type and amount">
+    Pick **%** for a percentage off or **Fixed** for a set amount off, then enter the value.
+  </Step>
+  <Step title="Set a minimum order (optional)">
+    Require a minimum spend before the code applies. Leave at 0 for no minimum.
+  </Step>
+  <Step title="Set a usage limit (optional)">
+    Cap how many times the code can be used in total. Leave blank for unlimited (∞).
+  </Step>
+  <Step title="Set the active dates (optional)">
+    Choose a start date and an expiry date to make the code time-limited.
+  </Step>
+  <Step title="Save">
+    Click **Create**. The code appears in your list.
+  </Step>
+</Steps>
+
+The promo-code table shows each code, its discount, how many times it's been used (against its limit), its expiry date, and whether it's active. Use the trash icon to remove a code.
+
+<Note>
+Promo codes can be created and deleted from this screen. Editing an existing code in place isn't available — to change a code's terms, delete it and create a new one.
+</Note>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Dashboard overview" href="/admin/dashboard">
+    See new-customer counts and your daily numbers at a glance.
+  </Card>
+  <Card title="Menu" href="/admin/menu">
+    Set up the products your stamp cards and rewards point to.
+  </Card>
+</CardGroup>

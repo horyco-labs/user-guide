@@ -1,0 +1,138 @@
+---
+title: "Dashboard overview"
+description: "Read your restaurant's daily numbers at a glance: revenue, orders, average check, and new customers, plus a live sales chart and quick-look widgets."
+---
+
+The dashboard is the first screen you see after signing in to the admin panel. In one glance it tells you how your business is doing right now: how much money came in, how many orders you took, what your average check was, and how many new customers you gained. This page explains what every number and chart means and how to change the view to answer your own questions.
+
+## Where to find it
+
+After you log in you land on the dashboard automatically. To return to it from anywhere, open **Dashboard → Overview** in the left-hand menu. The screen is titled **Analytics**, with the subtitle "Track your key business metrics."
+
+## Choose what you're looking at
+
+Two controls at the top of the page set the scope for everything below them: the time period and the branch. Change either one and all the KPI cards, the chart, and the widgets update together.
+
+### Pick a time period
+
+The period buttons sit at the top left. The dashboard opens on **Today** by default.
+
+| Button | What it shows |
+| --- | --- |
+| Today | Sales so far today |
+| Yesterday | All of yesterday |
+| Week | The current week |
+| Month | The current month |
+| Custom (calendar) | Any date range you pick |
+
+To choose your own range, click the **calendar** button, select a start and end date on the two-month calendar, then click **Apply**. You cannot pick future dates. To start over, click **Cancel**.
+
+<Tip>
+Comparisons are automatic. When you look at "Today," each number is compared against the same period before it, and the card shows whether you're up or down. You don't need to set up the comparison yourself.
+</Tip>
+
+### Pick a branch
+
+Next to the period buttons is the **Branch** selector. Leave it on **All branches** to see your whole business combined, or choose a single location to focus on just that one.
+
+<Note>
+Most single-location cafés will only ever see one branch here and can leave this on "All branches." The selector matters most for multi-location restaurants comparing one site against another.
+</Note>
+
+## The KPI cards
+
+Just below the controls are four cards showing your most important numbers. Out of the box they are:
+
+| Card | What it measures |
+| --- | --- |
+| Revenue | Total money taken in the selected period |
+| Orders | Number of orders placed |
+| Average check | Revenue divided by orders — your typical ticket size |
+| New customers | First-time guests gained in the period |
+
+Each card shows three things:
+
+1. **The headline number** — the value for the period you selected.
+2. **A trend badge** — a small pill with an up arrow (green), a down arrow (red), or a flat line (grey) and a percentage. This compares the current period against the previous one, so "+12%" on Revenue means you earned 12% more than the comparable period before.
+3. **A mini trend line** (sparkline) — a small graph in the corner that traces how the number moved across the period.
+
+<Note>
+The mini trend line appears on the card you have selected for the main chart (see below). Click a different card and the trend line follows your selection. Earlier versions of the dashboard drew a random, decorative squiggle here; that was removed, so the line you see now reflects your real sales movement.
+</Note>
+
+### Switch the chart with one click
+
+Click any KPI card to make the large chart underneath redraw itself for that metric. For example, click **Orders** and the chart switches from revenue to your order count over time. The card you've selected is highlighted with a colored border.
+
+<AccordionGroup>
+  <Accordion title="What other KPIs can I show?">
+    Beyond the four defaults, the system also tracks **Returning customers**, **Tips**, **Refunds**, and **Cancellations**. You can swap these onto your cards if your plan includes dashboard customization — see [Customizing your dashboard](#customizing-your-dashboard) below.
+  </Accordion>
+</AccordionGroup>
+
+## The main sales chart
+
+The large chart in the middle of the page plots the metric from your selected KPI card across the chosen time period. Above the chart you'll see the period total and the same up/down percentage badge as on the cards.
+
+Use the **Hours / Days / Week** toggle in the chart's top-right corner to change how the data is grouped:
+
+- **Hours** is the natural choice for **Today** or **Yesterday** — see your busy and quiet times across the day.
+- **Days** suits a **Week** or **Month** view.
+- **Week** rolls a longer range up into weekly bars.
+
+If there's no activity for the period you picked, the chart shows a short "no data" message instead of an empty grid. That's expected on a brand-new branch or a closed day.
+
+## Quick-look widgets
+
+Below the chart are smaller cards that break your sales down by different angles. By default you'll see:
+
+| Widget | What it tells you |
+| --- | --- |
+| Top products | Your best-selling menu items by revenue for the period |
+| Payment methods | How sales split across cash, card, and other tenders |
+| Channel split | Where orders came from (for example dine-in vs. takeaway) |
+| Staff ranking | Your top staff by the sales they rang up |
+
+Each widget respects the period and branch you chose at the top, so changing the date range updates them too. If a widget can't load (for example, a brief connection hiccup), it shows a retry button.
+
+<Note>
+The widget library also includes **Hourly breakdown** (a heatmap of busy hours), **Goal progress**, and **Alerts**, which show live data when you add them. A few others — **Recent orders**, **Customer segments**, and **Branch comparison** — are part of the dashboard's design but still being finished, and display a "Coming soon" placeholder instead of data. The four default widgets above are fully working today.
+</Note>
+
+## Customizing your dashboard
+
+If your plan includes it, you can rearrange the dashboard to suit how you run your restaurant. Look at the top-right of the Analytics page:
+
+- A **Customize** button means customization is available to you.
+- A greyed-out **PRO** button means this feature is part of a higher plan.
+
+<Steps>
+  <Step title="Open the editor">
+    Click **Customize** to enter the visual editor.
+  </Step>
+  <Step title="Adjust your cards, chart, and widgets">
+    Choose which KPIs appear on your four cards, set the default chart metric and grouping, and pick which widgets to display.
+  </Step>
+  <Step title="Save">
+    Click **Save**. Your layout is remembered and will load this way every time you open the dashboard.
+  </Step>
+</Steps>
+
+<Warning>
+Dashboard customization is a paid feature. If you try to save a custom layout without the right plan, you'll see a message that customization is available on PRO. To unlock it, visit [your subscription plans](/admin/subscription-billing). Without it, everyone on your team still sees the standard layout with all the numbers above.
+</Warning>
+
+## If the numbers won't load
+
+If a connection problem stops the data from loading, a red banner appears with a **Retry** button. Click it to try again. If the problem continues, check your internet connection and refresh the page.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Deeper analytics" href="/admin/analytics">
+    Go beyond the overview into detailed sales, product, staff, and customer reports.
+  </Card>
+  <Card title="Finance & reports" href="/admin/finance">
+    See payments, transactions, tips, and financial reports in one place.
+  </Card>
+</CardGroup>

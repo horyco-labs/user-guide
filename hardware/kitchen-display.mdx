@@ -1,0 +1,158 @@
+---
+title: "Kitchen display (KDS)"
+description: "Turn a spare tablet or monitor into a live kitchen display: what to install, how the board shows incoming tickets, and how cooks start, ready, and serve each order."
+---
+
+By the end of this page you will have a tablet or touchscreen running the Horyco **Kitchen Display** — a live board in the kitchen that shows every order the moment it's sent, so your line can start cooking, mark food ready, and clear tickets with a single tap instead of chasing paper slips.
+
+<Note>
+This page covers the **device setup** — picking hardware and getting the board on screen. For the day-to-day flow of sending orders, reading a ticket, and the bump buttons, see [Kitchen display & tickets](/pos/kitchen-kds), which goes deeper on each screen.
+</Note>
+
+## What a kitchen display is for
+
+A kitchen display (often called a **KDS**, for Kitchen Display System) is a screen in the kitchen that replaces printed order slips. When a cashier or server sends an order, a ticket appears on the board automatically. Cooks tap through it as the food moves down the line: started, ready, served. No paper, no lost slips, and a built-in timer on every ticket so nothing sits too long.
+
+<Tip>
+**Most small cafés can skip this.** If the person taking the order is also the one making the coffee, you don't need a separate kitchen screen at all — just take payment. A kitchen display earns its keep once you have a separate prep area, a busy line, or a second person cooking. Full-service kitchens with several cooks get the most out of it.
+</Tip>
+
+## What you need
+
+| Item | Notes |
+| --- | --- |
+| **A tablet or touchscreen** | An iPad, an Android tablet, or a Windows touchscreen PC all work. A 10-inch or larger screen is comfortable for a busy line. |
+| **A stand or wall mount** | The display is meant to live in one spot in the kitchen, mounted where the line can see it. |
+| **Power** | Keep it plugged in — the screen stays on all service. |
+| **Internet** | The board updates live over your internet connection. Wi-Fi is fine; a strong, stable signal in the kitchen matters most. |
+| **A manager login** | The kitchen screen signs in the same way as the till — your owner or manager phone and password, then the branch this kitchen belongs to. See [Install & set up the POS app](/getting-started/pos-setup). |
+
+<Note>
+The kitchen display is part of the **same Horyco POS app** you install on your registers — there's no separate "kitchen app" to download. You set up a device as a kitchen screen simply by installing the POS app and opening the **Kitchen** screen on it. The Windows build is the most complete today; iPad and Android also run the display.
+</Note>
+
+## Set up a tablet as a kitchen display
+
+<Steps>
+  <Step title="Install the Horyco POS app on the tablet">
+    Download and install the app exactly as you would for a register — the download links are on the **last screen of onboarding** in the admin panel. Follow [Install & set up the POS app](/getting-started/pos-setup) for the full walk-through.
+  </Step>
+  <Step title="Sign in and choose the kitchen's branch">
+    Open the app and sign in with your owner or manager phone and password, then pick the **branch** this kitchen belongs to. The board only ever shows tickets for the branch you select, so a kitchen at one location never sees another location's orders.
+  </Step>
+  <Step title="Open the Kitchen screen">
+    From the POS navigation, open the **Kitchen** screen. The live board appears, titled **Kitchen Display**, with a running clock in the top corner. Leave the device on this screen during service.
+  </Step>
+  <Step title="Mount it where the line can see it">
+    Park the tablet in its stand or mount, keep it plugged in, and you're done. Orders will start landing on the board as soon as they're sent from the POS.
+  </Step>
+</Steps>
+
+<Note>
+Horyco doesn't yet have a one-tap "kitchen-only" device mode that locks the tablet to the board and hides the rest of the POS. For now you open the **Kitchen** screen manually after signing in, and leave it there for the shift. A dedicated kitchen-display device mode is **coming soon**.
+</Note>
+
+## What the board shows
+
+Once orders start coming in, the screen is laid out top to bottom:
+
+- A **Kitchen Display** title and a **live clock**.
+- A **status bar** with running counts — **Pending**, **In Progress**, and **Ready** — plus the **average wait** and a red **overdue** alert when tickets run long.
+- A row of **station chips** (All, Grill, Prep, Pastry, Bar, Expo) — placeholders for upcoming per-station filtering; today they don't change the board (see [One screen or several?](#one-screen-or-several-stations)).
+- The **ticket board** itself: three columns that track each order's journey.
+
+| Column | What it means |
+| --- | --- |
+| **New** | Just sent — nobody has started it yet. |
+| **In Progress** | A cook has started this ticket. |
+| **Ready** | The food is done and waiting to be served or run out. |
+
+Each ticket card shows the **order number**, the **items and quantities** (like `2× Margherita Pizza`), any **additions** under the item (`+ Extra cheese`), **special notes** in capital letters, the **table number** for dine-in, and a **timer** counting up from the moment the order was sent. Served tickets simply drop off the board. When nothing is active, the board reads **"No active tickets."**
+
+### Color tells you what's running late
+
+Each ticket's header changes color as it waits, so the line can spot a slow order across the room:
+
+| Color | Wait time |
+| --- | --- |
+| **Blue** | Under 5 minutes — fresh. |
+| **Yellow** | 5 to 10 minutes — keep an eye on it. |
+| **Red** | Over 10 minutes — running late. A red **overdue** count also shows in the status bar. |
+
+A ticket marked urgent gets a red outline around the whole card.
+
+<Note>
+Allergen warnings set on a menu item carry through onto the kitchen ticket, so the line sees them while cooking. Keep allergens accurate in your menu — see the [menu guide](/admin/menu) and [Allergens on the POS](/pos/allergens).
+</Note>
+
+## Start, ready, serve (bump)
+
+Working a ticket is a single tap. Tap the card — or the big button at the bottom of it — to move it to the next stage. The button label always tells you the next step.
+
+<Steps>
+  <Step title="START">
+    On a new ticket, tap **START** when a cook picks it up. The ticket moves to the **In Progress** column.
+  </Step>
+  <Step title="READY">
+    When the food is done, tap **READY**. The ticket moves to the **Ready** column and the display plays a sound so the pass knows something just came up.
+  </Step>
+  <Step title="SERVED">
+    When the food leaves the kitchen, tap **SERVED**. The ticket is bumped off the board.
+  </Step>
+</Steps>
+
+Tickets always move forward in this order — New, then In Progress, then Ready, then served. You can't skip a step, and a quick double-tap won't bump a ticket twice by accident.
+
+### Recall a ticket you bumped too soon
+
+Cleared a ticket too early, or need to re-fire something? A served ticket stays reachable for about **30 seconds** in a **Recently Served** strip along the bottom of the board, labelled "Long-press to recall." **Press and hold** the card, confirm, and the order returns to the **New** column with a red **RECALLED** badge so the line knows it's a re-fire, not a fresh order. After about 30 seconds it clears for good — to get an order back after that, re-send it from the POS.
+
+## Staying connected
+
+The board keeps itself up to date automatically. When everything is healthy, you just see the live board with no banner. If the connection has trouble, a colored banner appears under the title:
+
+| Banner | What it means |
+| --- | --- |
+| **Reconnecting…** | The connection blipped; Horyco is retrying. The board keeps working. |
+| **Live updates unavailable — polling** | Live push is down, so the screen refreshes itself every few seconds instead. New tickets still arrive, just a beat slower. |
+| **Disconnected** | The screen can't reach Horyco. Check the device's internet connection. |
+
+No banner means the display is fully live. Because a stable connection is what keeps tickets flowing, give the kitchen device the strongest Wi-Fi you can and keep it on power.
+
+## One screen or several? (stations)
+
+A row of station chips runs across the top of the board — **All, Grill, Prep, Pastry, Bar, Expo**. These are placeholders for the per-station setup that's on the way.
+
+<Warning>
+**Stations and separate station screens are coming soon.** The chips are visible, but they don't filter the board yet — every ticket appears under **All** no matter which chip is highlighted, and Horyco does not yet route each item to its own station screen or printer (for example, sending drinks to a bar display and grilled items to a grill display from the same order). For now, run **one kitchen display per kitchen** and work the whole board on one screen. Per-station filtering and routing — including the expediter (**Expo**) view — are planned.
+</Warning>
+
+<Note>
+Most cafés and small kitchens never touch stations — a single board under **All** is everything you need, and that's all the display does today. Stations matter most for larger full-service kitchens with distinct grill, pastry, and bar lines, which is exactly the setup the upcoming filtering and routing are being built for.
+</Note>
+
+## Café vs. full-service at a glance
+
+- **Cafés and quick counters** — one tablet on the counter or in the prep area, working a single **All** board. Send the order, then Start → Ready → Served. That's it.
+- **Full-service restaurants** — mount the display where the whole line sees it, watch the timer colors to keep tables on pace, and keep an eye on the **Ready** column at the pass to track what's ready to run. (A dedicated **Expo** view for the expediter is coming with stations.)
+
+<Note>
+Automatically texting the customer when their order is ready is **coming soon** and off by default. Keep front-of-house staff watching the **Ready** column to know when to run food.
+</Note>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Kitchen display & tickets" href="/pos/kitchen-kds">
+    The full operating guide: sending orders, reading the ticket, and every bump button.
+  </Card>
+  <Card title="Install & set up the POS app" href="/getting-started/pos-setup">
+    Download the app, sign in, and pick your branch — the same steps you use for a kitchen device.
+  </Card>
+  <Card title="Taking orders" href="/pos/taking-orders">
+    Build the cart and send food to the kitchen from the register.
+  </Card>
+  <Card title="Allergens" href="/pos/allergens">
+    How allergen warnings reach the line on every kitchen ticket.
+  </Card>
+</CardGroup>

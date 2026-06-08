@@ -1,0 +1,239 @@
+---
+title: "Branches, halls & tables"
+description: "Set up your locations: create branches, set working hours and holidays, build halls, lay out a drag-and-drop floor plan, define tables, and print QR codes for ordering."
+---
+
+This page shows you how to set up the physical side of your business in Horyco — your locations (branches), the rooms inside them (halls), and the tables guests sit at. Once your tables exist, you can arrange them on a visual floor plan and print a QR code for each one. By the end you'll have a working layout that your POS and kitchen use every day.
+
+<Note>
+Running a single coffee shop? You still need **one branch** so the rest of Horyco has a home. Halls and tables are optional — if you only sell over the counter, you can skip them. A full-service restaurant will want halls, a floor plan, and a table for every seatable spot.
+</Note>
+
+## The multi-branch model
+
+Everything in Horyco hangs off a **branch**. A branch is one physical location — one café, one restaurant. Your menu, staff, orders, and reports are all organized by branch.
+
+- **One location?** Create a single branch and you're done with this part.
+- **Several locations?** Create a branch for each one. You can then give each branch its own working hours, its own halls and tables, and (with the menu's branch overrides) its own prices and availability.
+
+Many screens in the dashboard work on **one branch at a time**. You choose which branch you're looking at using the **branch selector in the left sidebar**. Halls, for example, always show the halls of the branch you've selected. Horyco remembers your choice between visits and starts you on your first branch automatically.
+
+## Branches
+
+Open **Dashboard → Branches** in the left-hand menu. You'll see a table of all your branches with their **name**, **address**, and the date each was created. Click any row to open that branch's detail page.
+
+### Create a branch
+
+1. Click **Create** in the top-right.
+2. Optionally upload an **Image** (a logo or storefront photo).
+3. Enter a **Name** (required) — for example "Downtown Café."
+4. Enter an **Address** (required).
+5. Optionally add a **Phone** number.
+6. Enter an **Email** (required).
+7. Save.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| Image | No | Logo or photo shown on the branch card. |
+| Name | Yes | How the branch appears everywhere in Horyco. |
+| Address | Yes | The street address of the location. |
+| Phone | No | Contact number for the branch. |
+| Email | Yes | Contact email for the branch. |
+
+### Import many branches at once
+
+If you're opening (or migrating) several locations, you can load them in one go instead of typing each by hand.
+
+1. On the Branches screen, click **Import**.
+2. Click **Upload CSV file** and pick a spreadsheet saved in **CSV** format.
+3. The first row must be the headers: **name, address, phone, email**. Each row after that is one branch.
+4. Wrap any value that contains a comma in double quotes, for example `"123 Main St, Suite 4"`.
+5. Horyco shows you a **preview**: how many rows are ready to import and how many were skipped because of errors. Rows with problems are listed so you can fix them.
+6. Click the import button to create the valid branches.
+
+<Tip>
+Most owners only ever have one or a handful of branches and add them by hand. Bulk import is there for chains and quick migrations.
+</Tip>
+
+### The branch detail page
+
+Click a branch to open its page. From here you can:
+
+- **Review the branch info** — its image, address, phone, email, an **Active / Inactive** status badge, and live counts of its **halls, tables,** and **staff**.
+- **Edit** the branch (top-right) to change any of the fields above.
+- **Delete** the branch (top-right). See the warning below.
+- Set its **working hours** and **holidays** (next section).
+- See its **statistics** — revenue, orders, and capacity for **Today, This Week, This Month,** or **This Year**.
+
+<Warning>
+A branch can't be deleted while it still has **halls, staff, or orders** attached to it. If deletion is blocked, Horyco lists exactly what's in the way so you can clear it first. This protects your sales history.
+</Warning>
+
+## Working hours
+
+Each branch keeps its own opening times. On the branch detail page, scroll to the **operating hours** section.
+
+<Steps>
+  <Step title="Set each day">
+    You'll see a row for every day of the week. For a day you're open, leave the **Closed** box unchecked and set the **open** and **close** times.
+  </Step>
+  <Step title="Mark closed days">
+    Tick **Closed** on any day you don't open — for example a Monday closure. The time pickers disappear for that day.
+  </Step>
+  <Step title="Save">
+    Click **Save** to store the schedule for this branch.
+  </Step>
+</Steps>
+
+### Holidays & special days
+
+Underneath the weekly hours is **Holidays & Special Days**, for one-off dates that differ from your normal week.
+
+1. Click **Add Holiday**.
+2. Pick the **Date** and give it a **Name** (for example "New Year's Day").
+3. Leave **Fully closed** ticked to mark the location closed that day, or untick it and set special **Open** and **Close** times (for example shorter hours on a holiday).
+4. Save.
+
+Existing holidays are listed with their date and hours; use the trash icon to remove one.
+
+## Halls
+
+A **hall** is a room or area inside a branch — your main dining room, a terrace, a private room, a second floor. Halls group your tables and let you build a separate floor plan for each space.
+
+Open **Dashboard → Halls**. First, make sure the correct branch is chosen in the **sidebar branch selector** — the Halls screen always shows the halls of the selected branch. (If no branch is selected yet, Horyco prompts you to pick one.)
+
+### Create a hall
+
+1. With the right branch selected, click **Create**.
+2. Enter a **Name** — for example "Main Dining Room."
+3. Enter a **Description** (required) — a short note like "Ground floor, by the window."
+4. Set the **Capacity** (how many guests the room seats; defaults to 50).
+5. Set the **Floor** number (defaults to 1).
+6. Save.
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| Name | Yes | The room's name. |
+| Description | Yes | A short note about the space. |
+| Capacity | Yes | Total seats in the room. |
+| Floor | Yes | Which floor it's on (1, 2, …). |
+
+Each hall appears as a card showing its floor, capacity, and how many tables it has. From the card you can open its **Floor Plan**, **Edit** it, or **Delete** it.
+
+<Note>
+A counter-service café often needs just one hall (or none at all). A full-service restaurant typically creates a hall per distinct area so staff can find tables quickly.
+</Note>
+
+## The floor plan
+
+Each hall has its own visual **floor plan** — a top-down map of the room where your tables appear as coloured shapes. On a hall card, click **Floor Plan** to open it.
+
+The screen has two parts:
+
+- **The map (left):** a grid where your tables are placed. You drag tables to position them and rotate them to match your real layout.
+- **The table list (right):** every table in the hall, with its number, status, seats, and shape, plus edit and delete buttons.
+
+At the top you'll find the hall's floor, capacity, and table count, and two buttons: **Generate QR codes** and **Add table**.
+
+### Add a table
+
+1. On the floor plan, click **Add table**.
+2. Enter the **Table number** — what staff and guests call it (defaults to 1).
+3. Set the **Capacity** — how many seats (defaults to 4).
+4. Choose a **Shape**: Round, Square, Rectangle, or Oval.
+5. Optionally set the **X** and **Y** position numbers, which place the table on the map. You can leave the defaults and simply drag the table into place afterwards.
+6. Save.
+
+| Field | Notes |
+| --- | --- |
+| Table number | The label guests and staff use. |
+| Capacity | Number of seats. |
+| Shape | Round, Square, Rectangle, or Oval — pick what matches the real table. |
+| Position (X / Y) | Where it sits on the map. Optional — you can drag it later. |
+
+### Arrange tables on the map
+
+The floor plan is drag-and-drop, so you can recreate your real room:
+
+- **Move a table:** click and drag it anywhere on the grid.
+- **Rotate a table:** click the table to select it, then drag the small rotate handle that appears at its top-right corner.
+- **Select a table:** click it once to highlight it (it gets a blue ring) and see its details.
+
+Your changes save automatically as you drop or rotate a table — there's no separate save button on the map.
+
+<Note>
+If a table was created without a position, it won't appear on the map yet. The floor plan shows a yellow warning and the table is flagged **position not set** in the side list. Edit the table (or just drag it once it appears) to place it.
+</Note>
+
+### Reading table colours
+
+Tables are colour-coded by status so you can read the room at a glance. A legend on the map shows the main three:
+
+| Colour | Status | Meaning |
+| --- | --- | --- |
+| Green | Available | Free and ready to seat. |
+| Red | Occupied | A guest session is currently open at the table. |
+| Yellow | Reserved | Held for a reservation. |
+| Grey | Inactive | Not in service. |
+| Orange | Out of order | Temporarily unusable. |
+
+These statuses are driven by what's happening at the table in real time — for example, a table turns **red (Occupied)** when your staff open a session on it from the POS.
+
+<Warning>
+**Table reservations are coming soon.** A "Reserved" status exists in the colour legend, but Horyco doesn't yet have a way to book or reserve a table from the admin panel. Until reservations ship, treat tables as available or occupied only.
+</Warning>
+
+### Edit or remove a table
+
+In the table list on the right, each table has an **edit** (pencil) and **delete** (trash) button. Editing lets you change the number, seats, shape, or position. 
+
+<Note>
+Avoid deleting a table that has an **active guest session** — close the session first (see below). The floor plan's delete button asks you to confirm but doesn't check for an open session itself; Horyco protects your sales data on the server side, so a delete may be rejected if the table is still in use.
+</Note>
+
+### Active sessions
+
+When you select a table that currently has guests, an **Active Session** card appears below the table list. It shows when the session started and how long it's been running, the guest count, the waiter, how many orders have been placed, and the running total. If you need to free the table manually, use **Close Session** on that card and confirm. Closing a session returns the table to **Available**.
+
+## QR codes for ordering
+
+Horyco can print a QR code for each table so guests can scan to view your menu. From a hall's floor plan, click **Generate QR codes**.
+
+1. Tick the tables you want codes for — or use **Select all**.
+2. Click the generate button.
+3. Horyco builds a printable QR card for each selected table — branded with your logo and name — and downloads them together as a single archive you can print and place on the tables.
+
+<Tip>
+Set your brand logo and name first so they appear on the QR cards. You'll find these under **Dashboard → Settings** (branding). Re-generate the codes any time you add new tables.
+</Tip>
+
+## Recommended setup order
+
+<Steps>
+  <Step title="Create your branch(es)">
+    One per physical location. Single-site businesses need just one.
+  </Step>
+  <Step title="Set working hours and holidays">
+    On each branch's detail page, so reports and schedules line up with reality.
+  </Step>
+  <Step title="Create halls">
+    One per room or area. Pick the branch in the sidebar first.
+  </Step>
+  <Step title="Add tables and lay out the floor plan">
+    Add each table, then drag and rotate them to match your room.
+  </Step>
+  <Step title="Generate QR codes">
+    Print one per table if you want guests to scan your menu.
+  </Step>
+</Steps>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Menu & catalog" href="/admin/menu">
+    Build what you sell, including branch-specific prices and availability.
+  </Card>
+  <Card title="Dashboard overview" href="/admin/dashboard">
+    See revenue and orders across your branches.
+  </Card>
+</CardGroup>

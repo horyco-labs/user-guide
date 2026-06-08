@@ -1,0 +1,243 @@
+---
+title: "Login, PINs & shifts"
+description: "Sign in as a manager, let staff clock in with a PIN, open and close the cash drawer for the day, record paid-in/paid-out, and read your X and Z reports — the full open-to-close routine on the Horyco POS."
+---
+
+This page walks you through the daily open-to-close routine on the Horyco POS terminal: a manager signs the tablet in, staff clock in with a personal PIN, you open the cash drawer for the day with a starting float, handle cash going in and out, take an interim read whenever you want, and close the day with a counted cash reconciliation. By the end you'll know exactly which screen does what, and who can do it.
+
+## Who signs in, and how
+
+There are two separate sign-ins, and they do different jobs:
+
+| Sign-in | Who uses it | What it unlocks |
+| --- | --- | --- |
+| **Manager login** | The owner or manager setting up the tablet | Connects the tablet to your company and picks the branch. You do this once when the device starts (or after someone logs the tablet out of the company). |
+| **Staff PIN** | Every team member, all day | Identifies who is taking orders and handling cash. Staff tap their photo and type a PIN — fast, no passwords. |
+
+In short: a manager gets the tablet onto the right branch, then the tablet stays on the PIN screen so staff can come and go all shift without re-entering a phone number and password.
+
+## Step 1 — Manager login
+
+The manager login is the first screen on a fresh tablet. It's a split screen — a sign-in form on the left, a photo on the right.
+
+<Steps>
+  <Step title="Enter your phone number">
+    The country is preset to Uzbekistan (**+998**). Type your 9-digit mobile number, for example `90 123 45 67`.
+  </Step>
+  <Step title="Enter your password">
+    This is the same password you use for the Horyco admin dashboard. Tap the eye icon to show or hide it. Forgot it? Reset your password from the Horyco admin dashboard, then sign the tablet in with the new one.
+  </Step>
+  <Step title="Tap Sign In">
+    The tablet connects to your company account.
+  </Step>
+</Steps>
+
+<Note>
+After too many failed attempts the login locks for a short cool-down and shows how long to wait. This is a security feature — wait out the timer and try again.
+</Note>
+
+### Pick your branch
+
+If your company has more than one branch, you'll see a **Select branch** screen after signing in. Each branch shows its name, address, and a small dot — green means active. Tap **Select** on the branch this tablet is for.
+
+This is also the moment Horyco checks whether the cash drawer for the day is already open. If it isn't, the **Open Payment Session** dialog appears right here so you can start the day's float before anyone takes an order. (See [Step 3](#step-3-open-the-day-starting-float) below.)
+
+<Tip>
+Single-location café? You'll usually skip the branch picker entirely and go straight to opening the session. Most coffee shops set the tablet up once and never touch the manager login again until the device is reset.
+</Tip>
+
+## Step 2 — Staff PIN login & clock-in
+
+Once the tablet is on a branch, it rests on the **PIN screen** all day. This is where staff sign in for their own shift.
+
+<Steps>
+  <Step title="Tap your photo">
+    A row of staff avatars runs across the screen. Tap yours. (Someone whose avatar is dimmed with a small lock badge hasn't been given a PIN yet — set PINs in the admin dashboard under staff management.)
+  </Step>
+  <Step title="Type your PIN">
+    A number pad appears with your name and photo above it. Tap your PIN; the dots fill in as you go. A wrong PIN shakes the dots so you can try again. Tap **Back** to choose a different person.
+  </Step>
+  <Step title="Clock in">
+    Signing in with your PIN starts your shift. If your shift isn't active yet, the POS dims the whole screen and shows a **Clock in** card in the middle — nothing behind it is tappable until you clock in. Tap **Clock in** to start your shift and unlock the till.
+  </Step>
+</Steps>
+
+The top of the PIN screen always shows your company and branch name, plus a **Log out from company** button in the corner. That button is only for when you genuinely want to disconnect the tablet from your company (it asks for confirmation first) — staff switching between each other should **not** use it. To hand the till to a coworker, they just tap their own avatar and PIN.
+
+<Note>
+If the PIN screen shows an amber banner saying **no payment session is open**, the till can show staff but can't take payments yet. A manager needs to open the day's session first — see Step 3. The repeated PIN-screen lockout protection works the same way as manager login: too many wrong PINs triggers a short cool-down.
+</Note>
+
+### Clocking out
+
+When your shift ends, clock out from the POS. Horyco shows a **review** dialog first so you can check your shift before confirming:
+
+- How long you were clocked in (your shift duration)
+- How many orders you handled
+- Your revenue total, split into **cash** and **card**
+
+Review the numbers, then confirm **Clock out**. This is your personal shift summary — it does **not** close the cash drawer for the whole day. That's a separate manager step (Step 5).
+
+## Step 3 — Open the day (starting float)
+
+Before anyone can sell, the branch needs an open **payment session** — Horyco's name for "the cash drawer is open for business today." The **Open Payment Session** dialog appears automatically at the right moment: when a manager selects the branch and no session is open yet, or when the first person tries to clock in for the day.
+
+<Steps>
+  <Step title="Enter the opening float">
+    Type the cash already in the drawer at the start of the day. You can tap a quick-amount chip — **$100**, **$200**, **$300**, or **$500** — to fill it instantly.
+  </Step>
+  <Step title="Add a note (optional)">
+    For example, "morning drawer count" or who counted it.
+  </Step>
+  <Step title="Tap Open Session">
+    The drawer is now open and staff can take orders.
+  </Step>
+</Steps>
+
+<Tip>
+No physical float to count? Tap **Skip** to open with a zero float. You can record cash put in later from Cash management. But counting honestly at open is what makes your end-of-day cash check accurate, so it's worth the 20 seconds.
+</Tip>
+
+<Note>
+The opening float is the drawer's starting point — it is **not** counted as a sale and does **not** inflate your revenue. At close, Horyco compares your *expected* cash (float + cash sales − cash refunds − paid-out + paid-in) against the cash you actually count. See Step 5.
+</Note>
+
+Once a session is open, a small status chip appears in the POS top bar showing the session number and the time it opened (for example **#42 · 08:15**). When no session is open, the chip reads **No session**.
+
+## Step 4 — Cash in and out during the day (paid-in / paid-out)
+
+Money sometimes enters or leaves the drawer for reasons that aren't a sale — adding change, paying a delivery driver in cash, a petty-cash withdrawal. Record these so your end-of-day count still balances. Open the session actions sheet on the POS and choose **Cash Management** ("Paid in / paid out").
+
+On the **Cash Management** screen:
+
+<Steps>
+  <Step title="Choose the type">
+    Tap **Paid In** (money going into the drawer) or **Paid Out** (money leaving it).
+  </Step>
+  <Step title="Enter the amount">
+    Any amount greater than zero.
+  </Step>
+  <Step title="Add a reason">
+    A reason is **required** for Paid Out (for example, "petty cash withdrawal") and optional for Paid In (for example, "change fund top-up").
+  </Step>
+  <Step title="Tap Record">
+    The button reads **Record Paid In** or **Record Paid Out**. Recorded movements appear in a **Recent movements** list below, newest first, with a green **+** for cash in and an amber **−** for cash out.
+  </Step>
+</Steps>
+
+Every paid-in and paid-out adjusts the expected drawer total automatically, so your closing count later in the day will still line up.
+
+<Note>
+You can only record cash movements while a session is open. If no session is open, this screen tells you to open one first.
+</Note>
+
+## Step 4½ — The X report (interim read, no close)
+
+Want a mid-shift snapshot — say, before a shift change or just to see how the day is going — without closing anything? Open the session actions sheet and choose **X Report** ("Interim cash read — no close").
+
+The X report is **read-only**. It does not close the session, and you can run and print it as many times as you like. It shows, for the current open session:
+
+| What you'll see | Meaning |
+| --- | --- |
+| **Opening Float** | The cash you started the session with |
+| **Expected Cash** | What should be in the drawer right now (float + cash sales − refunds − paid-out + paid-in) |
+| **Total Revenue / Orders / Avg Check** | Sales so far this session |
+| **Net Revenue** | Revenue after discounts (the discount total is shown beneath it) |
+| **Tips** | Tips collected this session |
+| **Payments breakdown** | How sales split across cash, card, and online |
+| **Staff performance** | Each person's contribution this session |
+| **Top products** | Best-selling items so far |
+
+A banner at the top reminds you this is an **interim read — session still open**. Tap **Refresh** to update the numbers, and **Print X Report** to send it to your receipt printer.
+
+<Tip>
+The X report is the manager's friend at a shift change: take a read, hand over to the next manager, and there's a printed snapshot of where the day stood.
+</Tip>
+
+## Step 5 — Close the day (Z report: real float & variance)
+
+At the end of the day a manager closes the session and counts the drawer. This produces the **Z report** — the official end-of-day report. Closing happens in two parts: count the cash (reconciliation), then review and print the report.
+
+### Count the cash (reconciliation)
+
+The **Cash Reconciliation** screen lists each bill and coin denomination, highest first. For each one, use the **−** and **+** buttons to enter how many you counted. As you go, Horyco tallies a running **Total counted** and a live **variance banner**:
+
+- **Expected** — what the system says should be in the drawer
+- **Counted** — what you actually counted
+- The result, color-coded:
+
+| Result | Meaning | Colour |
+| --- | --- | --- |
+| **Exact** | Counted matches expected — you're balanced | Green |
+| **Over** | You counted more than expected | Yellow |
+| **Short** | You counted less than expected | Red |
+
+Add **Closing notes** to explain any difference (recommended whenever you're over or short). Before you close, Horyco also warns you if there are still **active orders** open, or **staff still clocked in** — those staff are clocked out automatically when the session closes.
+
+When you're ready, tap **Close Session & Reconcile**.
+
+<Warning>
+Closing the session is the end of the trading day for that drawer. Make sure all checks are paid and the drawer is fully counted first — the warnings on this screen flag anything still open.
+</Warning>
+
+### Read the Z report (Day-End Report)
+
+After you close, the **Day-End Report** opens automatically. This is your Z report — a permanent record of the closed session. It shows:
+
+- **Total Revenue**, **Orders**, and **Average Check** for the session
+- **Net Revenue** (after discounts) and **Tips**
+- A **Payments breakdown** across cash, card, and online
+- **Staff performance** for everyone who worked the session
+- **Top products** sold
+
+Tap **Print Report** to print it for your records, then **Done** to return the tablet to the PIN screen, ready for the next day.
+
+<Note>
+Because you counted the real drawer during reconciliation, the Z report reflects your **actual float and variance** — not just an estimate. The opening float, every cash sale and refund, and each paid-in/paid-out all feed into the expected figure you reconciled against.
+</Note>
+
+## Café vs. full-service: what's different
+
+- **Café / coffee shop.** One tablet, one drawer, a handful of staff. You'll set up the manager login once, open a session each morning with the actual till float (or **Skip** if you run cashless), and close with a quick count at night. Cash in/out is rare — mostly change top-ups.
+- **Full-service restaurant.** Expect more PINs, more shift changes, and heavier cash handling. Use the **X report** at each manager hand-over, record **paid-out** every time cash leaves the drawer (drivers, supplier COD, petty cash), and keep an eye on the active-orders warning at close so you don't reconcile while tables are still running tabs.
+
+<Warning>
+**Coming soon — official fiscal receipts.** Horyco prints sales, X, and Z reports for your own records and cash control. Submission to the Uzbekistan tax authority (Soliq/OFD) is **not yet live** — it's pending fiscal credentials and configuration. Until then, treat these reports as operational documents, not official fiscal receipts. Receipts printed before fiscal submission is enabled are marked accordingly.
+</Warning>
+
+## Quick troubleshooting
+
+<AccordionGroup>
+  <Accordion title="A staff member's avatar is dimmed with a lock — they can't tap in">
+    They don't have a PIN yet. Set one in the admin dashboard under staff management, then it appears on the PIN screen.
+  </Accordion>
+  <Accordion title="The PIN screen says no payment session is open">
+    A manager needs to open the day's session first (Step 3). The till can show staff but can't take payments until then.
+  </Accordion>
+  <Accordion title="Clock-in is blocked / the screen is dimmed with a Clock in card">
+    That's normal — you simply haven't clocked in yet. Tap **Clock in**. If there's no open session, the Open Payment Session dialog appears so you can set the float in the same step.
+  </Accordion>
+  <Accordion title="Login is locked after wrong attempts">
+    Both manager login and staff PIN lock for a short cool-down after repeated wrong entries. Wait for the timer shown on screen, then try again.
+  </Accordion>
+  <Accordion title="Cash Management says there's no open session">
+    You can only record paid-in/paid-out while a session is open. Open the day's session first (Step 3).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Set up the POS tablet" href="/getting-started/pos-setup">
+    Install and connect the terminal before your first day.
+  </Card>
+  <Card title="Your first sale" href="/getting-started/first-sale">
+    Build an order, take payment, and print a receipt.
+  </Card>
+  <Card title="Take payment" href="/pos/payments">
+    Cash, card, change, and tips at checkout.
+  </Card>
+  <Card title="Manage staff & PINs" href="/admin/staff">
+    Add team members and set their login PINs.
+  </Card>
+</CardGroup>

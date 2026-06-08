@@ -1,0 +1,185 @@
+---
+title: "Your first sale (quickstart)"
+description: "Open a shift, build an order, take payment, and print a receipt — the full Horyco POS checkout flow, start to finish."
+---
+
+By the end of this page you'll have rung up a complete sale on the Horyco POS: clocked in and opened the cash drawer for the day, added items (with modifiers), chosen an order type, taken a payment, and handed the customer a receipt. The whole loop takes well under a minute once you know where the buttons are.
+
+<Note>
+This guide assumes you're already signed in to the POS app on your tablet with your staff PIN, and that your branch has a menu loaded. If you still need to set those up, start with the [admin menu setup](/admin/menu) and your [device setup](/getting-started/pos-setup) first.
+</Note>
+
+## The big picture
+
+The Horyco POS is a split screen. The **menu** fills the left side; the **order panel** (the current check) sits on the right. You tap items on the left, they stack up on the right, and the right panel is where you choose the order type and send the order to the kitchen or to payment.
+
+Across the top you'll find the navigation tabs — **Home**, **Tables**, **Orders**, **Customers**, and **Check history** — plus the current time, your shift status, a settings gear, and your user avatar. (Which tabs you see depends on your role permissions, so your screen may show fewer.)
+
+Here's the path every sale follows:
+
+<Steps>
+  <Step title="Clock in and open the drawer">
+    Start your shift and set the opening cash float.
+  </Step>
+  <Step title="Build the order">
+    Add items, customize them with modifiers, and pick dine-in / takeaway / delivery.
+  </Step>
+  <Step title="Send to the kitchen (optional)">
+    Fire food to the kitchen printer before or instead of charging.
+  </Step>
+  <Step title="Take payment">
+    Cash, card, or a digital wallet — with change and tips handled for you.
+  </Step>
+  <Step title="Deliver the receipt">
+    Print, email, or text it — then start the next order.
+  </Step>
+</Steps>
+
+## Step 1 — Clock in and open the shift
+
+You can't ring up a sale until your shift is open. If no shift is active, the POS dims the whole screen and shows a **Clock in** card in the middle. Nothing behind it is tappable until you clock in.
+
+1. Tap **Clock in**.
+2. If this is the first sale of the day at this branch (no cash session is open yet), the **Open Payment Session** dialog appears. This is where you record the opening cash float — the money already in the drawer.
+3. Type the opening amount, or tap one of the quick-amount chips (**$100**, **$200**, **$300**, **$500**) to fill it instantly.
+4. Optionally add a note (for example, "morning drawer count").
+5. Tap **Open Session**. You're now clocked in and ready to sell.
+
+<Tip>
+No physical cash to count? Tap **Skip** in the dialog to open the session with a zero float. You can record cash put in or taken out later from **Cash management**. Counting honestly at open makes your end-of-day cash report accurate, so it's worth the 20 seconds.
+</Tip>
+
+<Note>
+The opening float is just the starting point for your drawer — it is **not** counted as a sale. At the end of the day Horyco compares your expected drawer cash (float + cash sales − cash refunds − payouts) against your actual count for you. See [shifts and cash management](/pos/login-shifts) for the full close-out.
+</Note>
+
+## Step 2 — Add items to the order
+
+With the **Home** tab selected, the menu is on the left. Tap a category in the side rail to filter, or use the search box in the top bar to jump straight to an item. Frequently used items appear in a **Favorites** strip at the top.
+
+**To add a simple item** (no choices to make), just tap its card. It drops straight into the order panel on the right.
+
+**To add an item with options**, tap a card that shows an options hint (you'll see small badges like "2 options" or "1 add-on"). A panel slides up from the bottom where you can:
+
+| Section | What it does |
+| --- | --- |
+| **Modifier groups** | Required or optional choices like size, milk, or temperature. Some are single-choice, some let you pick several. |
+| **Add-ons** | Extra items that carry their own price, like an extra shot or a side. |
+| **Comment** | A free-text note that prints on the kitchen ticket — for example "no ice" or "allergy: nuts." |
+| **Quantity** | Use the **−** and **+** buttons to set how many. |
+
+The button at the bottom shows the running price (for example **Add to order · $5.40**). Tap it to add the customized item to the check.
+
+<Tip>
+Need to charge for something that isn't on the menu — a one-off item or a custom price? Tap the **edit-note icon** in the order panel header to add an **open item** with a name and price you type in. Because open items bypass your fixed menu pricing, adding one requires a **manager PIN**.
+</Tip>
+
+### Reviewing and editing the order
+
+Every item lands in the order panel on the right, with a running **Subtotal**, any **Tax**, **Service charge**, and the **Total** at the bottom.
+
+- Tap an item already in the order to reopen its options and change modifiers, quantity, or the note.
+- The header icons let you add an open item, apply a **discount** (if your role allows it), or clear the whole cart. Cleared a cart by accident? An **Undo** action appears so you can bring it right back.
+
+<Note>
+Whether tax and a service charge appear depends on your branch settings. A café that sells tax-inclusive prices may see neither line; a full-service restaurant may see both. You configure these in **Dashboard → Settings → Tax** and **Dashboard → Settings → Service Charges**. See [tax and service charges](/admin/settings).
+</Note>
+
+## Step 3 — Choose the order type
+
+At the top of the order panel are three chips. Pick the one that matches the sale:
+
+| Order type | When to use it | What it asks for |
+| --- | --- | --- |
+| **Dine-in** | Guest is eating in | A table — tap **Select table** to assign one |
+| **Takeaway** | Customer takes it to go | Customer name (phone is optional) |
+| **Delivery** | You're sending it out | Customer name, phone, address, city, and delivery instructions |
+
+<Note>
+**Most coffee shops can stay on Takeaway** (or Dine-in without tables) and never touch the table map. Full-service restaurants will usually start from the **Tables** tab instead — tap a table, then **New order** — which assigns the table and brings you back to the menu automatically. Either way works.
+</Note>
+
+For takeaway and delivery, fill in the customer fields inline. Delivery requires a full address before the order can go out; Horyco will remind you if it's missing.
+
+## Step 4 — Send to the kitchen (optional)
+
+If the food needs to be made before the guest pays — the typical full-service flow — send it to the kitchen first.
+
+- **Takeaway and delivery orders** show a **Send to Kitchen** button. Tap it to fire the whole order to the kitchen printer.
+- **Dine-in orders** support **courses**: you'll see a **Fire course** button for each course that hasn't gone out yet, so appetizers can fire before mains.
+
+When you send, Horyco prints a kitchen ticket that includes the table or order number, the items, any comments, and — importantly — **allergen warnings** for items that carry them.
+
+<Note>
+Kitchen tickets print to the printer assigned the "kitchen" role on your network. Sending the same order to **different printers for different stations** (for example, a separate bar and grill printer) is **coming soon** — today all kitchen items print together. Set up your printers in [hardware → printers](/hardware/printers).
+</Note>
+
+A quick-service café that takes payment first can skip this step entirely and go straight to charging — the kitchen copy can be printed at the end instead.
+
+## Step 5 — Take payment
+
+When you're ready to collect, tap the big **Charge** button at the bottom of the order panel (it shows the total, e.g. **Charge $12.60**). This opens the payment screen.
+
+The payment screen shows the order on the left and the payment controls on the right. Choose a method from the tabs at the top:
+
+| Method | How it works |
+| --- | --- |
+| **Cash** | Enter what the customer hands you, or tap a quick-cash chip. **Round up** snaps to a clean amount, and Horyco shows the **change due**. On a cash payment the connected cash drawer pops open automatically. |
+| **Card** | Tap **Card**, then pick the card type. Personal and corporate cards run through your connected terminal; you can also record a card paid by other means manually. |
+| **Digital wallet (EPS)** | Mobile-wallet payments such as Click, Payme, Uzcard, and Humo. You record the provider and transaction reference. |
+
+1. Pick the method.
+2. Enter or confirm the amount using the keypad or the quick-cash chips.
+3. To add a **tip**, tap the tip control above the keypad and choose an amount.
+4. Tap **Pay**. For cash, the change due is shown and the drawer opens. For card and wallet, you'll confirm the type/reference.
+5. When the balance reaches zero, tap **Confirm** to finish.
+
+<Tip>
+Splitting a check between people? The payment screen has a split mode — add a person, then assign or evenly divide the balance across each one. This is most useful for full-service tables; cafés rarely need it.
+</Tip>
+
+<Warning>
+The **digital wallet (EPS)** tab is visible but stays greyed out until online payments are enabled for your branch. If it's disabled, you can still take cash and card normally. Turning on online payments is part of your [payments setup](/admin/settings).
+</Warning>
+
+## Step 6 — Deliver the receipt
+
+Once payment is confirmed, the **Payment successful** screen shows the amount, the method, and any change given. From here, choose how the customer wants their receipt — you can pick more than one:
+
+| Option | What it does |
+| --- | --- |
+| **Print** | Prints a paper receipt to your receipt printer. |
+| **Email** | Type the customer's email and send it digitally. |
+| **SMS** | Type the customer's phone and text it to them. |
+| **Kitchen copy** | Prints an extra kitchen ticket (handy if you took payment first). |
+| **Fiscal** | Includes the fiscal (tax) details on the printed receipt. |
+| **No receipt** | Skip it entirely. |
+
+Make your selection (or tap **No receipt**), then tap **Confirm** to finish. The POS clears the check and returns you to a fresh Home screen, ready for the next customer. If you don't touch anything, it returns on its own after a short delay.
+
+<Tip>
+You can make **Print** the default so every sale prints automatically without an extra tap. Turn on auto-print in your [POS settings](/getting-started/pos-setup).
+</Tip>
+
+<Warning>
+**Fiscal receipts are running in demo mode for now.** Horyco prints a clearly marked, non-fiscal receipt until your government fiscal (Soliq/OFD) credentials are connected at deployment — at which point the same button issues a real fiscal receipt with no change to your workflow. **Email and SMS receipt delivery** also depend on your email/SMS provider being configured for your account; if a send doesn't go through, check that setup with your administrator.
+</Warning>
+
+## You did it
+
+That's a complete sale, end to end. Everything you rang up flows into your reports automatically: the **Orders** and **Check history** tabs keep a record you can reopen or refund, and your shift totals build toward the end-of-day **Z report** when you close out.
+
+<CardGroup cols={2}>
+  <Card title="Refunds and voids" href="/pos/refunds-voids">
+    Reverse a payment or remove an item from a check — with manager approval where required.
+  </Card>
+  <Card title="Closing your shift" href="/pos/login-shifts">
+    Count the drawer, run the X and Z reports, and clock out at the end of the day.
+  </Card>
+  <Card title="Tables and courses" href="/admin/branches">
+    Run a full-service floor: seat tables, fire courses, transfer and split.
+  </Card>
+  <Card title="Set up your menu" href="/admin/menu">
+    Add products, modifiers, add-ons, and allergens from the back office.
+  </Card>
+</CardGroup>

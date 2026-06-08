@@ -1,0 +1,269 @@
+---
+title: "Menu & catalog"
+description: "Build and manage everything you sell: categories, products with photos, modifiers and additions, combo deals, branch-specific prices, and marking items out of stock (86)."
+---
+
+Your menu is the heart of Horyco — it's the list of everything you can sell, and it feeds straight into your POS, your kitchen tickets, and your reports. This page walks you through building it from scratch: grouping items into categories, adding products with photos and prices, offering choices and upsells, bundling combos, fine-tuning prices per location, and pulling items off the menu the moment you run out.
+
+## Where to find it
+
+Open **Dashboard → Menu** in the left-hand menu. The Menu home screen shows a quick count of your **Categories, Products, Modifiers,** and **Additions**, with a card for each area so you can jump straight in.
+
+### Build your menu in this order
+
+The Menu home screen suggests a recommended order, and it's worth following — each step builds on the one before:
+
+<Steps>
+  <Step title="Create categories">
+    Group your menu, for example Drinks, Pizza, Desserts.
+  </Step>
+  <Step title="Add products">
+    Put your sellable items into those categories with prices and photos.
+  </Step>
+  <Step title="Add modifiers">
+    Offer required choices like crust type or size.
+  </Step>
+  <Step title="Add additions">
+    Offer optional extras and upsells like an extra shot or a side.
+  </Step>
+  <Step title="Set branch overrides">
+    Only if you run more than one location and need different prices or availability per site.
+  </Step>
+</Steps>
+
+<Note>
+Most coffee shops can keep things simple: a few categories, a list of drinks and pastries, and one or two modifier groups for size and milk. Combos and branch overrides are optional — skip them until you need them.
+</Note>
+
+## Categories
+
+Categories are the sections of your menu. Customers and staff see them as tabs or groups on the POS, so clear categories make ordering faster.
+
+Go to **Dashboard → Menu → Categories**. You can view your categories as a **grid** of cards or as a **tree** (use the view toggle on the right). The tree view is handy if you use sub-categories, because you can drag categories to reorder them.
+
+### Add a category
+
+1. Click **Create** in the top-right.
+2. Enter a **Name** (required) — for example "Hot Drinks."
+3. Optionally add a **Description**.
+4. Optionally choose a **Parent category** to nest this one underneath another (for example "Lattes" under "Coffee"). Leave it empty for a top-level category.
+5. Optionally upload an **Image**.
+6. Leave **Active** on so the category shows up on the POS. Turn it off to hide the whole section without deleting it.
+7. Save.
+
+The stat cards at the top show your **total** categories, how many are **active**, and the **total products** across all of them.
+
+## Products
+
+A product is anything you sell — a flat white, a Margherita pizza, a slice of cheesecake. This is where you'll spend most of your menu-building time.
+
+Go to **Dashboard → Menu → Products**. You'll see your items as cards (grid) or a table, with a search box and two filters:
+
+| Filter | What it does |
+| --- | --- |
+| Category | Show only products in one category |
+| Availability | Show only **Available** or only **Unavailable** items |
+
+### Add a product
+
+Click **Create** in the top-right, then fill in the form:
+
+| Field | Notes |
+| --- | --- |
+| Photo | Upload an image of the dish (see [Photos](#photos-for-your-products) below) |
+| Name | Required |
+| Category | Pick which section it belongs to |
+| Price | The base selling price |
+| Preparation time | Optional, in minutes — helps the kitchen |
+| Calories | Optional |
+| Description | A short sell — what's in it |
+| Allergens | Type allergens separated by commas, for example `nuts, dairy, gluten` |
+| Available | Leave on to sell it; turn off to hide it (see [Out of stock & 86](#marking-items-out-of-stock-86)) |
+
+Click **Create** to save. You'll return to the product list.
+
+<Tip>
+Writing descriptions is tedious. After you've typed at least a short description, click the **sparkle "Expand with AI"** button and Horyco will flesh it out into appetizing menu copy for you. This AI helper is limited to a handful of uses, so save it for the items that need it most.
+</Tip>
+
+<Note>
+**Allergens are not just for show.** Once saved, allergens follow the product through to the POS — they appear on the item card and in the cart, and they print on the kitchen ticket — so your team can warn guests and avoid mistakes.
+</Note>
+
+### Edit a product
+
+Click a product (or its pencil icon) to open the edit screen. It has the same fields as the create form, plus the ability to attach **modifier groups** (see [Modifiers](#modifiers-required-choices) below). Changes save when you click **Update**.
+
+<Note>
+Tax-authority product codes (IKPU/MXIK) are not yet captured in the menu form. They are only needed for official fiscal receipts in Uzbekistan, which are still being connected — see [Receipts & fiscal](/admin/finance) for the current status. Your everyday menu, prices, and printing work fully today.
+</Note>
+
+## Photos for your products
+
+A good photo sells the dish. On both the create and edit forms there's an **image** area at the top.
+
+1. Click the image area and choose a photo from your device.
+2. The photo uploads when you save the product.
+3. To change it later, open the product, upload a new image, and click **Update**.
+
+Products without a photo show a small utensils icon as a placeholder, so nothing looks broken — but photos make your POS and any future online menu far more appealing.
+
+## AI photo-to-menu import
+
+If you already have a printed menu or a price list, you don't have to type every item by hand. Horyco can read a photo of your menu and turn it into draft products.
+
+On the **Products** page, click the sparkle **Add with AI** button in the top-right.
+
+<Steps>
+  <Step title="Upload menu photos">
+    Drag in up to four clear photos of your menu (JPG, PNG, or WEBP, up to 5 MB each).
+  </Step>
+  <Step title="Let Horyco read them">
+    Click **Start processing**. Horyco extracts the items it finds, each with a name, price, and description.
+  </Step>
+  <Step title="Review and fix">
+    Check every extracted item. You can edit the **name, price,** and **description** of each one right there before saving — AI isn't perfect, so confirm prices especially.
+  </Step>
+  <Step title="Save them all">
+    Click **Save products** to create them in one go. They land in your product list, ready for you to add photos, categories, and modifiers.
+  </Step>
+</Steps>
+
+<Warning>
+AI import is meant as a fast first draft, not the final word. Always review the extracted prices and names before saving. Imported items go into a default category and are marked available — open each one afterward to set the right category, photo, and any choices. The importer is limited to a small number of uses.
+</Warning>
+
+## Modifiers (required choices)
+
+Use **modifiers** for choices a guest must make about an item — the kind of choice that changes how it's made. Classic examples: "Choose a size," "Choose a crust," "Pick your milk." Modifiers are organized into **modifier groups**, and each group is attached to the products it applies to.
+
+Go to **Dashboard → Menu → Modifiers**. Groups are listed as expandable rows; click one to see the options inside it.
+
+### Create a modifier group
+
+1. Click **Create** at the top.
+2. Give the group a **Name** (for example "Choose a size").
+3. Optionally add a **Description**.
+4. Mark it **Required** if the guest must choose before ordering.
+5. Set the **minimum** and **maximum** number of options a guest can pick. For a single mandatory choice, set both around 1; for "pick up to 3 toppings," set the maximum to 3.
+6. Save.
+
+### Add options to a group
+
+Expand the group and click **Create** to add a modifier (an option). Each option has:
+
+| Field | Notes |
+| --- | --- |
+| Name | The choice itself, for example "Large" |
+| Description | Optional |
+| Price | How much this option adds (use 0 if it's free) |
+| Active | Turn off to hide an option without deleting it |
+
+### Attach a group to products
+
+A modifier group only does something once it's attached to a product. Open a product for editing, click **Modifier groups**, and toggle on the groups that apply. A badge shows how many are attached. Detach a group the same way.
+
+<Tip>
+The same group can power many products. Build one "Choose a size" group and attach it to every drink — change it once and every drink updates.
+</Tip>
+
+## Additions (optional extras & upsells)
+
+### How additions differ from modifiers
+
+This is the question every restaurateur asks, so here's the simple rule:
+
+| | Modifiers | Additions |
+| --- | --- | --- |
+| Purpose | A **required or built-in choice** about how the item is made | **Optional extras** you suggest on top |
+| Typical use | Size, crust, cooking temperature, milk type | Extra shot, add bacon, a side, a sauce |
+| Feel | "How do you want it?" | "Anything else with that?" |
+
+In short: reach for **modifiers** when the guest is configuring the item itself, and **additions** when you're upselling something extra. Many cafés only ever need modifiers; full-service restaurants tend to use both.
+
+### Set up additions
+
+Go to **Dashboard → Menu → Additions**. Like modifiers, additions are organized into groups, and each group holds individual items. Use the **product** filter at the top to see additions tied to a specific item, and drag the grip handles to reorder groups and items.
+
+1. Click **Create** to make an addition group.
+2. Pick the **product** it belongs to, give it a **Name**, and optionally a description and price.
+3. Choose how it behaves:
+
+| Option | What it means |
+| --- | --- |
+| Required | The guest must pick something from this group |
+| Multiple | The guest can choose more than one item |
+| Countable | The guest can choose quantities of an item |
+
+4. Set the **minimum** and **maximum** selections allowed.
+5. Save, then expand the group and click **Create** to add the individual extras, each with its own **name, price,** and optional calories. You can mark one as the **default**.
+
+Items show helpful badges at a glance — **Default, Required, Multiple, Countable, Active/Inactive,** and **Unavailable** — so you can scan a group quickly.
+
+## Combos (bundles & meal deals)
+
+A **combo** bundles several products together at one price — a burger, fries, and a drink for a set total. Combos are great for value deals and faster ordering.
+
+Go to **Dashboard → Menu → Combos** and click **Create combo**. A short three-step wizard walks you through it:
+
+<Steps>
+  <Step title="Combo details">
+    Enter a **name** and optional description. Set the **combo price** (what the guest pays) and, if you like, the **original price** — the higher "before" figure shown with a line through it to highlight the saving. You can also set a SKU and a sort order.
+  </Step>
+  <Step title="Add items">
+    Search your products and click to add each one to the bundle. For every item you can set the **quantity**, mark it **required or optional**, and set a **price override** (use 0 to include it free as part of the deal).
+  </Step>
+  <Step title="Review and save">
+    Check the summary — the items, quantities, and any savings — then click **Save**.
+  </Step>
+</Steps>
+
+In the combo list, each combo shows its price (with the original struck through if you set one), its item count, and two status badges. Click the **availability** badge to switch a combo on or off for sale instantly.
+
+## Branch-specific prices & availability (overrides)
+
+<Note>
+This section is only for businesses with more than one location. Single-site cafés and restaurants can skip it entirely — your normal product prices apply everywhere.
+</Note>
+
+By default, every product's price and availability are the same across all your branches. **Branch overrides** let one location charge a different price for an item, or hide an item that location doesn't carry — without changing your master menu.
+
+Go to **Dashboard → Menu → Branch overrides**.
+
+1. Choose a **product** from the filter (the table stays empty until you pick one).
+2. Optionally filter to a single **branch**.
+3. Click **Create** to add an override:
+   - Set an **override price** for that product at that branch, or
+   - Set its **availability** at that branch (available or unavailable).
+4. Save.
+
+The table then shows each override next to the base price, so it's clear where a branch differs from your standard menu. Anything not overridden simply uses the master product's price and availability.
+
+## Marking items out of stock (86)
+
+When the kitchen runs out of an item, you want it off the POS immediately so staff can't keep selling it. In restaurant slang this is "86-ing" an item, and Horyco makes it instant.
+
+### Take an item off the menu everywhere
+
+On **Dashboard → Menu → Products**, each item has an **Availability** switch (clearest in the table view). Flip it off and the product is marked unavailable across your business right away — no need to open or save anything. Flip it back on when you've restocked.
+
+In the grid view, each card clearly labels items as **Available** or **Unavailable**, and you can use the **Availability** filter to list everything that's currently off.
+
+### Take an item off at one branch only
+
+If only one location has run out, don't pull it from the whole company. Instead use a [branch override](#branch-specific-prices--availability-overrides): set that product's **availability** to unavailable for that branch only. Every other location keeps selling it.
+
+<Tip>
+For something you'll restock the same day, the product-level **Availability** switch is the fastest tool — one click off, one click on. Use branch overrides for differences that last, like an item one location never carries.
+</Tip>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="The dashboard" href="/admin/dashboard">
+    See how your menu items perform — top sellers, revenue, and trends.
+  </Card>
+  <Card title="Receipts & fiscal" href="/admin/finance">
+    How prices, taxes, and receipts flow from your menu to the printer.
+  </Card>
+</CardGroup>

@@ -1,0 +1,182 @@
+---
+title: "Frequently asked questions"
+description: "Quick answers to the questions new Horyco owners and staff ask most — about accounts and onboarding, the POS app and login, payments and receipts, working offline, running multiple branches, and your subscription."
+---
+
+This page gives short, honest answers to the questions café owners, restaurant managers, and their staff ask in their first weeks on Horyco. Each answer links to the full guide page if you want the step-by-step version. Skim the headings, or use your browser's find (Ctrl/Cmd+F) to jump to a topic.
+
+<Note>
+  Horyco has two apps: the **Admin dashboard** (your back office, in a web browser) and the **POS app** (the till, on a tablet or Windows PC). Many answers below point you to one or the other. If that split is new to you, start with [What is Horyco](/getting-started/overview).
+</Note>
+
+## Account & onboarding
+
+<AccordionGroup>
+  <Accordion title="How do I create a Horyco account?">
+    Horyco is self-serve — you sign up yourself, no sales call needed. On the sign-up screen, register with your **phone number** or choose **Register with email instead**, get a 6-digit verification code, set a password, and accept the terms. You're taken straight into the setup wizard. Full walkthrough: [Create your account & onboarding](/getting-started/create-account).
+  </Accordion>
+  <Accordion title="How long does setup take?">
+    Most owners finish in 10–15 minutes. The wizard has six steps; only **Business information** and **Branch setup** are required. The **Menu**, **Payment methods**, and **Invite staff** steps can be skipped and finished later. Your progress is saved as you go, so you can leave and come back.
+  </Accordion>
+  <Accordion title="Do I have to build my whole menu during onboarding?">
+    No. The menu step offers a starter menu based on your business type, but you can **Skip** it and build your menu carefully later under **Dashboard → Menu**. Skipping is common for full-service restaurants with large menus. See [Build your menu](/admin/menu).
+  </Accordion>
+  <Accordion title="Why does the wizard only ask for my country, not my currency or tax?">
+    Picking your **country** (and, in countries like the US, your **state/province**) sets your currency, tax rate, language, and time zone automatically — so you don't configure them by hand. You can fine-tune the tax rate afterward under **Dashboard → Settings → Tax** if your local rate differs from the default.
+  </Accordion>
+  <Accordion title="Can I change my business name, branch, or tax settings after onboarding?">
+    Yes — everything you set in the wizard can be changed later from your **Dashboard**. Business and tax settings live under **Dashboard → Settings**, locations under **Dashboard → Branches**, and your team under **Dashboard → Staff**. See [Settings & configuration](/admin/settings).
+  </Accordion>
+</AccordionGroup>
+
+## Devices & login
+
+<AccordionGroup>
+  <Accordion title="What devices does the POS app run on?">
+    The POS app runs on **Windows** (desktop or touchscreen PC), and on **Android** and **iPad** tablets, plus **macOS**. At launch, the **Windows** build is the most complete and reliable path; tablet and macOS builds roll out by platform.
+
+    <Warning>
+      **POS downloads are rolling out by platform.** On the final onboarding screen, each device tile shows a **Download** button only when a build for that device has actually been published. If your device isn't ready yet, the tile shows **"Release not published yet"** with a **View releases** link instead. Don't assume a build exists — use the link or contact support for the current installer.
+    </Warning>
+
+    Full instructions: [Install & set up the POS app](/getting-started/pos-setup).
+  </Accordion>
+  <Accordion title="There are two sign-ins on the POS — what's the difference?">
+    They do different jobs:
+
+    | Sign-in | Who uses it | What it does |
+    | --- | --- | --- |
+    | **Manager login** | Owner or manager, once per device | Connects the tablet to your company and picks the branch. Uses your phone number and admin password. |
+    | **Staff PIN** | Every team member, all day | A quick personal PIN to clock in and ring orders — no passwords. |
+
+    A manager gets the tablet onto the right branch once; after that it rests on the PIN screen so staff can come and go all shift. See [Login, PINs & shifts](/pos/login-shifts).
+  </Accordion>
+  <Accordion title="A staff member's photo is dimmed with a little lock — why can't they tap in?">
+    They haven't been given a PIN yet. Set one in the Admin dashboard under **Dashboard → Staff**; their avatar then becomes tappable on the POS PIN screen. See [Manage staff & permissions](/admin/staff).
+  </Accordion>
+  <Accordion title="I'm locked out after wrong password or PIN tries.">
+    Both the manager login and the staff PIN screen lock for a short cool-down after repeated wrong entries — this is a security feature. Wait out the timer shown on screen, then try again. Forgot your admin password? Use **Forgot password?** on the login screen to reset it.
+  </Accordion>
+  <Accordion title="How does a coworker take over the till?">
+    They simply tap their own avatar and enter their PIN. Don't use **Log out from company** for shift changes — that disconnects the whole tablet from your company and is only for resetting the device.
+  </Accordion>
+</AccordionGroup>
+
+## Payments & fiscal receipts
+
+<AccordionGroup>
+  <Accordion title="What payment methods can I take on the POS?">
+    **Cash** (with change calculated for you and cash-drawer support) and **card**, plus electronic payment services — **Click**, **Payme**, **Uzcard**, and **Humo**. You can split a bill by amount, item, or person, and add a tip. See [Taking payments](/pos/payments).
+  </Accordion>
+  <Accordion title="The Pay button won't work — what's wrong?">
+    Almost always one of two things: the day's **cash drawer (payment session) isn't open**, or the staff member **isn't clocked in**. A manager opens the session with a starting float, and each person clocks in with their PIN before selling. See [Login, PINs & shifts](/pos/login-shifts).
+  </Accordion>
+  <Accordion title="Why does my receipt say DEMO / NOT A FISCAL RECEIPT?">
+    A receipt is only a legal **fiscal** receipt once it's registered with the tax office and carries an official fiscal number. Until your terminal is connected to the tax authority, Horyco is honest about it and prints a clear banner — `*** DEMO *** NOT A FISCAL RECEIPT / FISKAL CHEK EMAS` — at the top of every receipt. The receipt is still a valid internal record of the sale and fine to hand a guest as a courtesy; it just isn't the official tax document.
+  </Accordion>
+  <Accordion title="Does Horyco submit fiscal receipts to the tax authority (Soliq/OFD) yet?">
+    <Warning>
+      **Not yet — official Soliq/OFD fiscalization is coming soon.** Horyco prints and stores every sale, and prints X and Z reports for your cash control today, but automatic submission to the Uzbekistan tax authority is **pending fiscal credentials and configuration**. Until it's switched on, your printed receipts carry the **NOT A FISCAL RECEIPT** banner, and you should keep using your existing fiscal device for legally required receipts. See [Receipts & fiscalization](/pos/receipts-fiscal).
+    </Warning>
+  </Accordion>
+  <Accordion title="Where does the tax rate on the receipt come from?">
+    From one place: **Dashboard → Settings → Tax** in the Admin dashboard. The POS reads the same rate your back office uses, so receipts and reports always agree. If you sell at tax-inclusive prices and don't itemize tax, your receipts may show no tax line at all — that's expected. Service charges and delivery fees are set the same way and fold into the order total before payment.
+  </Accordion>
+  <Accordion title="How do I refund or void a sale?">
+    From the POS, find the check in **Check History** to void or refund it; cash refunds reduce the expected drawer cash automatically. Sensitive actions like voiding a sent item or refunding from history can require a **manager PIN** and a reason. See [Refunds, voids & comps](/pos/refunds-voids).
+  </Accordion>
+</AccordionGroup>
+
+## Working offline
+
+<AccordionGroup>
+  <Accordion title="Can I keep selling if the internet goes down?">
+    Yes. The POS is **offline-first**. Orders, items, **cash** payments, voids, comps, and discounts are saved on the tablet first and queued to upload when you're back online — nothing is lost. The queue uploads itself the moment the connection returns; you don't press anything. See [Working offline](/pos/offline).
+  </Accordion>
+  <Accordion title="What doesn't work offline?">
+    Anything that has to reach an outside service in real time: **card and EPS payments** (Click, Payme, Uzcard, Humo) need the internet, as does fiscal submission. Live kitchen-display updates between devices also wait until you reconnect. During an outage, steer card customers to cash, or hold the check open until you're back online.
+  </Accordion>
+  <Accordion title="What does the colored bar at the top of the POS mean?">
+    It only appears when there's something to tell you (no bar = healthy and synced):
+
+    | Bar | Meaning | What to do |
+    | --- | --- | --- |
+    | Red **Offline · N queued** | No internet; N changes waiting | Keep selling cash. The queue uploads when the connection returns. |
+    | Yellow **Syncing…** | Back online, uploading now | Nothing — it clears on its own. |
+    | Yellow **Sync slow** | Changes waiting a while; weak connection | Check the Wi-Fi/router. |
+    | Red **Sync error / stuck** | Hasn't uploaded after many tries | Run **Full refresh** in Settings; contact support if it won't clear. |
+  </Accordion>
+  <Accordion title="Do I need to do anything to re-sync after an outage?">
+    No. When the tablet sees the internet again it works through the queue automatically, oldest change first, and an order you started offline keeps its identity so it never duplicates. If a **Sync error / stuck** banner lingers after the Wi-Fi is clearly back, open **Settings → General** on the POS and tap **Run full refresh**. See [Working offline](/pos/offline).
+  </Accordion>
+</AccordionGroup>
+
+## Multiple branches & devices
+
+<AccordionGroup>
+  <Accordion title="Can I run more than one location on one account?">
+    Yes. Your single Horyco account can have one or many **branches** (physical locations). A café usually has one; a group adds a branch per location. Menus and prices can be shared across branches with per-branch overrides. Add and manage locations under **Dashboard → Branches**. See [Branches](/admin/branches).
+  </Accordion>
+  <Accordion title="Can I use several tills in one venue?">
+    Yes — and you don't have to turn anything on. When two or more registers are signed in to the **same branch**, they share live order, table, and kitchen state automatically. A server's handheld order appears instantly at the counter and on the Kitchen Display. Registers on a *different* branch stay completely separate. See [Multiple devices & live sync](/hardware/multiple-devices).
+
+    <Tip>
+      Most coffee shops run a single till and can skip this entirely. It matters most for full-service restaurants running a counter till plus floor or kitchen screens.
+    </Tip>
+  </Accordion>
+  <Accordion title="What happens if two devices edit the same check and one is offline?">
+    Horyco protects your money. If an offline tablet reconnects and the server has already moved that check to a paid/finished state, Horyco keeps the safe server version and holds the conflicting offline change aside rather than overwriting it.
+
+    <Warning>
+      A guided "review this conflict side by side" screen is **coming soon**. Today the safe server version is kept automatically. If a check looks off after an outage on a multi-tablet setup, re-open it on a connected tablet to confirm, and contact support if anything doesn't add up.
+    </Warning>
+  </Accordion>
+  <Accordion title="Can I book and manage table reservations in Horyco?">
+    <Note>
+      **Not yet — table reservations are coming soon.** You can manage your floor plan, open and seat tables, and run dine-in orders today, but taking and managing guest bookings inside Horyco isn't available at launch.
+    </Note>
+  </Accordion>
+</AccordionGroup>
+
+## Subscription & billing
+
+<AccordionGroup>
+  <Accordion title="Where do I see my plan and what's included?">
+    Under **Dashboard → Subscription**. The **Overview** screen shows your current plan, price, status badge, next renewal date, and which modules are switched on. You'll only see these screens if your role includes subscription permissions. See [Subscription & billing](/admin/subscription-billing).
+  </Accordion>
+  <Accordion title="How do I pay for Horyco?">
+    Card payment through **Stripe** is the self-service option built into the Subscription screens. Choose a paid plan or module and a secure card window opens. Free plans and free modules switch on instantly with no card.
+
+    <Warning>
+      **Card checkout needs Stripe set up for your region.** Where Horyco doesn't yet bill through Stripe, the payment window shows a "Stripe is not configured" message instead of a card form and takes no charge — contact Horyco support to arrange payment.
+    </Warning>
+  </Accordion>
+  <Accordion title="What happens if my subscription lapses?">
+    There's **no grace period**. The moment a trial ends without payment, or your status becomes Past Due, Suspended, or Canceled, the POS and the rest of the Admin dashboard lock — staff can't ring sales. Only the Subscription screens stay open so you can renew. To avoid a surprise lockout during service, watch the **Next Renewal** date on the Overview screen and renew before it. See [Subscription & billing](/admin/subscription-billing).
+  </Accordion>
+  <Accordion title="Can I turn features on and off?">
+    Yes. Under **Dashboard → Subscription → Plans & modules**, the catalog is split into **Core**, **Add-ons**, and **Integrations**. Activate free modules instantly, start a free trial where offered, or pay to switch on a paid module. Core modules can't be deactivated since your plan depends on them. A café can run lean on core modules; a full-service restaurant tends to switch on more.
+  </Accordion>
+  <Accordion title="Can I cancel from the dashboard?">
+    Self-service cancellation isn't available on these screens yet — contact Horyco support to stop or change your subscription. Switching to a free plan from **Plans & modules** is available where one is offered.
+  </Accordion>
+</AccordionGroup>
+
+## Still stuck?
+
+If your question isn't here, check the related guide page for the feature you're using, or contact Horyco support. When you reach out, it helps to mention which app you were in (Admin dashboard or POS), your branch, and exactly what you saw on screen.
+
+<CardGroup cols={2}>
+  <Card title="What is Horyco" href="/getting-started/overview">
+    The two apps and how one account ties your branches and staff together.
+  </Card>
+  <Card title="Create your account" href="/getting-started/create-account">
+    Sign up and walk through the six-step setup wizard.
+  </Card>
+  <Card title="Login, PINs & shifts" href="/pos/login-shifts">
+    The full open-to-close routine on the POS till.
+  </Card>
+  <Card title="Glossary" href="/getting-started/glossary">
+    Plain-language definitions of Horyco and restaurant terms.
+  </Card>
+</CardGroup>

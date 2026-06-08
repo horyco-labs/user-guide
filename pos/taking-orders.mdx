@@ -1,0 +1,194 @@
+---
+title: "Taking orders"
+description: "Browse the menu, build an order with modifiers and extras, choose dine-in, takeaway or delivery, seat guests at a table, move tables, and fire courses to the kitchen."
+---
+
+This page walks you through ringing up an order on the Horyco POS: finding items on the menu, customizing them, choosing how the order is served, seating guests at a table, and sending food to the kitchen. By the end you'll be able to take a full order from an empty cart to "Charge."
+
+## The order screen at a glance
+
+When you sign in to the POS, the **Home** tab is the order screen. It is split into two working areas:
+
+- **Menu (left, larger side)** — a category sidebar, an optional favorites row, a search box, and a grid of product cards.
+- **Order panel (right side)** — the running cart for the current order, with the order-type selector at the top and the **Charge** and kitchen buttons at the bottom.
+
+Across the top is the navigation bar with **Home**, **Tables**, **Orders**, **Customers**, and **Check history** tabs, a clock, your shift status, the settings gear, and your user avatar. The exact tabs you see depend on your role's permissions.
+
+<Note>
+The POS works offline. Items you add and orders you send are saved on the device and sync automatically when the connection returns, so a dropped network won't stop you from serving guests.
+</Note>
+
+## Browse the menu
+
+The left side is built for fast tapping during a rush.
+
+- **Category sidebar** — a vertical strip of icons down the far left. The top entry is **All**; below it are your menu categories (Coffee, Mains, Desserts, and so on). Tap a category to filter the grid; tap **All** to clear the filter. Categories show the image you set in the admin menu, or an icon chosen from the category name.
+- **Favorites row** — a horizontal row of popular items shown above the grid. Its heading changes with the time of day (for example, a breakfast-leaning set in the morning). If you haven't marked any favorites, this row simply doesn't appear.
+- **Search** — the search box in the top bar (visible on the Home tab on wider screens). Type part of a name to jump straight to an item.
+- **Product grid** — tap any card to add that item to the order.
+
+### Add an item
+
+1. Find the item using the sidebar, favorites, or search.
+2. Tap its card.
+3. If the item has no options, it drops straight into the order panel on the right.
+4. If the item has modifiers or extras, a customization sheet slides up from the bottom first (see below).
+
+<Tip>
+Sold out of something? **Press and hold** a product card to open its availability sheet, then tap **Mark sold out** to hide it ("86" it) on this terminal. Hold and tap **Mark available** to bring it back. This is a fast, till-level toggle for the current device.
+</Tip>
+
+## Customize an item: modifiers and extras
+
+When an item has options, the customization sheet opens with the product name, photo, price, and any allergen badges at the top. It can include several sections:
+
+| Section | What it's for | How it behaves |
+|---|---|---|
+| **Modifier groups** | Choices that define the item (size, milk, doneness, spice level) | Marked **Required** or **Optional**. Some groups let you pick **one** option; others let you pick **several** up to a set limit. Required groups must be answered before you can add the item. |
+| **Additions** | Optional paid extras (extra shot, side of fries, add cheese) | Always optional. Tap to toggle each one on or off. Each shows its added price, or "Included" when it's free. |
+| **Comment** | A free-text note for the kitchen ("no onions", "well done") | Type anything; it prints on the kitchen ticket. |
+| **Quantity** | How many of this exact configuration to add | Use the minus/plus buttons. |
+
+The button at the bottom shows the running total. Tap **Add to order** to drop the configured item into the cart. The total updates as you toggle paid additions.
+
+### Edit an item already in the cart
+
+Tap an item's name or price in the order panel to reopen the same sheet, pre-filled with its current choices. Adjust modifiers, extras, the note, or the quantity, then tap **Update**. To remove it, use the delete (trash) icon in the sheet header, or swipe the row left in the cart. You can also change quantity directly with the round minus/plus buttons on each cart row.
+
+<Note>
+Allergen badges shown on a card and in the cart come from the product's allergen settings in the admin menu. They also print on the kitchen ticket. Keep allergens accurate in the menu so staff and the line cooks see the right warnings.
+</Note>
+
+### Add a custom-priced "open" item
+
+Need to ring up something that isn't on the menu? Tap the **edit/note** icon in the order panel header to open the **Open item** sheet, enter a name and price, and confirm. This action is manager-gated, so it asks for a manager PIN.
+
+## Choose the order type
+
+At the top of the order panel, pick how the order is served. The choice affects what else you'll be asked for.
+
+| Order type | When to use it | What it asks for next |
+|---|---|---|
+| **Dine-in** | Guests eating in | A table assignment. If none is set, you're prompted to pick one. Unlocks per-item **courses**. |
+| **Takeaway** | Pickup / to-go | Pickup details (name/phone fields). |
+| **Delivery** | Sending out for delivery | Delivery details. |
+
+For **Dine-in**, the panel shows the assigned table as a chip. Tap it to change the table, or tap the small "x" to clear it. Tap **Select table** to open the table picker.
+
+<Tip>
+For a café counter, most orders are **Takeaway** (or dine-in without a table if you don't run table service). A full-service restaurant will mostly use **Dine-in** with a table assigned so checks stay organized by table.
+</Tip>
+
+## Seat guests at a table
+
+Table service lives on the **Tables** tab. Use it to open (seat) a table, attach orders to it, and close it out.
+
+### Find and open a table
+
+1. Tap the **Tables** tab in the top navigation.
+2. Pick a **hall** from the tabs at the top (for example, Main Room, Patio, Bar). Halls and tables are configured in the admin panel under your branch's floor plan.
+3. Switch between the **grid (floor map)** view and the **list** view using the toggle on the right. Use the status filter pills — **All**, **Available**, **Occupied**, **Reserved**, **Out of order** — to narrow what you see.
+4. Tap a table. A panel opens on the right showing its status and capacity.
+
+### Start a session
+
+For an **available** table, tap **Start session**. Set the **guest count** with the stepper (capped at the table's seat count), then choose:
+
+- **Start & new order** — seats the table and jumps you to the order screen with this table already attached. Start adding items right away.
+- **Start session only** — marks the table occupied without opening an order yet.
+
+Once a table is **occupied**, its panel shows a live timer (how long the table has been seated) and these actions:
+
+| Button | What it does |
+|---|---|
+| **Charge table** | Loads the table's active order and goes straight to payment. |
+| **New order** | Starts another order attached to this table (useful for adding a round later). |
+| **Transfer** | Moves the session to a different open table. |
+| **Swap** | Exchanges two occupied tables' sessions. |
+| **End session** | Closes the table and marks it available again. |
+
+The panel also lists the table's active orders. Tap one to view it, send it to the kitchen, transfer it, or take it to payment.
+
+<Warning>
+**Table reservations are coming soon.** You can filter tables by a **Reserved** status, but the POS does not yet let you create or manage reservations from the floor screen. Don't rely on it for booking guests yet.
+</Warning>
+
+## Move tables: transfer and swap
+
+Guests change seats. Two tools handle it cleanly, both from the occupied table's action panel:
+
+- **Transfer** — move this table's whole session and order to an **empty** table. Tap **Transfer**, pick the destination from the list of available tables, and confirm. The original table is freed.
+- **Swap** — exchange two **occupied** tables. Tap **Swap**, pick the other occupied table, and confirm. The two sessions trade places.
+
+If no eligible destination exists (no free table to transfer to, or no other occupied table to swap with), the dialog tells you so.
+
+<Note>
+Transfer and swap are also reachable from the **Orders** quick-actions sheet: open an order, choose **Transfer**, and pick the new table.
+</Note>
+
+## Send food to the kitchen
+
+How items reach the kitchen depends on the order type.
+
+### Takeaway and delivery
+
+For takeaway and delivery orders, the order panel shows a **Send to kitchen** button. Tap it to fire the whole order at once and print a kitchen ticket.
+
+### Dine-in: fire by course
+
+Dine-in orders support **courses** so the kitchen can pace a meal — appetizers first, mains when the table is ready. Each dine-in cart item carries a small numbered **course badge** (1 to 4):
+
+1. **Tap** the badge to advance an item to the next course (1 → 2 → 3 → 4 → back to 1).
+2. **Press and hold** the badge to pick a course from a list.
+3. Assign each item the course you want it fired in.
+
+The order panel then shows one **Fire course N** button for each course that still has unfired items. Tap a course's button to send just those items to the kitchen and print their ticket. Items already fired show a greyed-out badge and can't be moved.
+
+<Tip>
+For straightforward tables, leave everything on course 1 and fire it all at once. Reach for multiple courses only when a guest wants their starter and main sent separately.
+</Tip>
+
+<Warning>
+Kitchen tickets print to the printer assigned to this terminal's printer role. **Routing different items to different kitchen stations (multi-station routing) is not available yet** — tickets go to the configured kitchen printer for the order, not to per-station printers. See [Printer setup](/hardware/printers) for how printing is configured.
+</Warning>
+
+## Split an order by person
+
+When several guests share a check but want their items tracked separately, use split ordering (available for dine-in and takeaway, not delivery):
+
+1. In the order panel, tap **Split** to turn on person mode.
+2. Tap **+ Person** to add diners (up to 10).
+3. As you add items, they're assigned to the active person. On any cart row, **tap** the colored person badge to cycle who it belongs to, or **press and hold** to choose from a list. Items can also be left **Shared**.
+4. Tap **Exit** to leave split mode.
+
+This keeps each person's items grouped in the cart, which makes splitting the bill at payment time much easier. See [Payments](/pos/payments) for how splitting carries into checkout.
+
+## Finish the order
+
+When the order looks right:
+
+- **Charge** — the large button at the bottom shows the order total. Tap it to commit the order and move to the payment screen. See [Payments](/pos/payments) for taking money.
+- **Discount** — if your role allows it, the tag icon in the order panel header opens the discount dialog.
+- **Attach a customer** — pulling a guest in from the **Customers** tab links them to the order (handy for loyalty and history).
+- **Clear** — the trash icon empties the cart. If you clear it by accident, the on-screen message has an **Undo**.
+
+<Note>
+The exact totals — tax, service charge, and any delivery fee — are calculated from your branch's settings. Make sure those are configured in the admin panel (Settings → Tax and Settings → Service Charges) so the POS rings up the right amount.
+</Note>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Payments" href="/pos/payments">
+    Take cash and card, split the bill, add tips, and close the check.
+  </Card>
+  <Card title="Printer setup" href="/hardware/printers">
+    Assign receipt and kitchen printers for this terminal.
+  </Card>
+  <Card title="Managing the menu" href="/admin/menu">
+    Set up categories, products, modifiers, additions, and allergens.
+  </Card>
+  <Card title="Floor plan & tables" href="/admin/branches">
+    Create halls and tables that show up on the POS Tables tab.
+  </Card>
+</CardGroup>

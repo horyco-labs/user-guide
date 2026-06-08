@@ -1,0 +1,242 @@
+---
+title: "Staff, roles & permissions"
+description: "Add employees, assign roles and per-branch permissions, hand out POS PINs, set pay rates for labor cost, and review who changed what in the audit log."
+---
+
+This page walks you through building your team in Horyco: adding each employee, choosing what they're allowed to do, giving them a PIN to log in at the till, recording their pay rate so you can track labor cost, and checking the audit log to see who changed what. Everything here lives under **Dashboard → Staff** in the left-hand menu.
+
+## Where to find it
+
+Open **Staff** in the left menu and you'll see these pages:
+
+| Page | What it's for |
+| --- | --- |
+| Employees | Your team list — add people, edit them, hand out PINs and invite links |
+| Roles | Job templates (Manager, Cashier, Waiter…) and the permissions each one carries |
+| Invitations | A quick one-form way to add a person to a single branch with a temporary password |
+| Labor Dashboard | Set pay rates and see hours, labor cost, and labor percentage |
+| Audit Log | A history of create, edit, and delete actions across your business |
+| Scheduling | Shift planning (see the note below — this one is still being built) |
+
+<Note>
+The **Staff** menu appears for anyone whose permissions include staff access — if you don't see it, ask an owner or manager to grant you the staff-view permission (or sign in with an account that has it). **Scheduling** is the one Staff page that's gated as a separate module; the rest are always available.
+</Note>
+
+## How roles and permissions fit together
+
+Horyco keeps two ideas separate so you stay in control:
+
+- A **role** is a reusable job template — "Cashier," "Waiter," "Manager." It carries a set of permissions. You pick a role (or several) when you add a person, and everyone with that role inherits the same baseline.
+- A **per-branch permission set** is what that person can actually do **at one specific location**. When you assign someone to a branch, you decide exactly which permissions apply there. The same person can have broad rights at your flagship and a narrower set at a second site.
+
+Roles belong to your business only. The templates below are created for your account when you first set up, and any role you add or edit stays private to you — nobody else's restaurant sees or shares them.
+
+### The starter role templates
+
+When your account is set up, Horyco creates a standard set of roles you can use right away or change to taste. Here is what each one is built to do:
+
+| Role | Built for | Can do |
+| --- | --- | --- |
+| Owner | You / the business owner | Everything, with no restrictions |
+| Manager | Floor or general manager | Full menu and orders, view and edit staff, manage role templates, cash management, customers, reports, shifts, and tables; view finance and branches |
+| Cashier | Till operator | View menu, take and edit orders, apply discounts, open/close/view shifts, manage cash, view and create customers, view tables and seat guests |
+| Waiter | Table service | View menu, take and edit orders, view customers, view tables and manage table sessions |
+| Host | Front-of-house greeter | View tables and seat guests, view and create customers, view orders |
+| Cook | Kitchen line | View menu and view orders |
+| Barista | Coffee bar | View menu, view orders, and create orders |
+| Courier | Delivery driver | View orders and view customers |
+| Inventory Manager | Stock control | View, manage, adjust, and approve inventory; view menu; view inventory reports |
+
+<Tip>
+**Café vs. full-service.** A coffee shop usually only needs **Owner**, **Barista**, and maybe **Manager** — you can ignore the rest. A full-service restaurant tends to use **Manager**, **Waiter**, **Host**, **Cashier**, and **Cook**. Unused templates do no harm; just don't assign them.
+</Tip>
+
+## Add an employee
+
+This is the main way to add a team member. It's a two-step form, and at the end Horyco offers to create their POS PIN.
+
+<Steps>
+  <Step title="Open the Add form">
+    Go to **Staff → Employees** and click **Create** (top right).
+  </Step>
+  <Step title="Fill in the basics">
+    Step 1 collects the person's details:
+
+    - **Photo** (optional)
+    - **Full name** (required)
+    - **Phone** (required) — this is how they'll be identified
+    - **Email** (optional)
+    - **Password** (required) — their login password for the admin/POS sign-in
+    - **Birth date** and **Hire date** (optional)
+    - **Notes** (optional)
+
+    Click **Next** to continue. If anything required is missing, the field is highlighted.
+  </Step>
+  <Step title="Choose roles, branches, and permissions">
+    Step 2 has two parts:
+
+    - **Select roles** — tick one or more role templates. A person can hold several roles; they get the combined permissions. Each role shows how many permissions it carries.
+    - **Branches & permissions** — turn on the switch for each branch this person works at. When you switch a branch on, a permissions editor opens so you can fine-tune exactly what they can do **at that branch**. Use the **Permissions** button next to a branch to reopen it later.
+  </Step>
+  <Step title="Create">
+    Click **Create**. The employee is saved and a **PIN** dialog opens automatically so you can generate their till code right away (see below).
+  </Step>
+</Steps>
+
+<Note>
+You need at least one branch set up before you can finish adding staff. If you haven't created one yet, do that first under [Branches](/admin/branches).
+</Note>
+
+## Give an employee a POS PIN
+
+A PIN lets a staff member log in quickly at the POS terminal without typing a password. You can generate one straight after creating the employee, or any time afterward.
+
+<Steps>
+  <Step title="Open the PIN dialog">
+    From **Staff → Employees**, click the **⋯** menu on the person's row and choose **Generate PIN** (this dialog also appears automatically right after you create someone).
+  </Step>
+  <Step title="Generate it">
+    Click **Generate**. Horyco creates a 4-digit PIN for that person.
+  </Step>
+  <Step title="Save it now — it's shown only once">
+    The PIN appears one time. Use the **eye** icon to reveal it and the **Copy** button to copy it. Then share it with the employee in person, by SMS, or by phone. Tick **I saved the PIN** to close the dialog.
+  </Step>
+</Steps>
+
+<Warning>
+For security, the PIN is displayed **only once** and is never shown again. If it's lost, just open the menu and generate a new one — the old code stops working. PINs expire automatically after 30 days, so you'll regenerate them periodically.
+</Warning>
+
+## Send an invite link
+
+Instead of setting a password yourself, you can send the employee a private link to finish their own setup.
+
+1. On the employee's row, open the **⋯** menu and choose **Invite link**.
+2. Horyco generates a one-time link and shows how many days it stays valid.
+3. Click the **copy** icon and send the link to the employee.
+4. Need a fresh one? Click **Generate new link** — the previous link stops working.
+
+## Quick invitation (single branch)
+
+The **Staff → Invitations** page is a faster, one-form alternative for adding someone to a **single** branch. Fill in name, phone, optional email, pick a branch and a role, optionally set a password, and click **Invite**. Horyco creates the employee and shows a confirmation card with a **temporary password** and the permissions that were applied from the role — copy these and pass them to the new hire.
+
+<Note>
+Use the full **Create** flow on the Employees page when someone works at more than one branch or needs different permissions per location. Use **Invitations** for a quick single-branch add.
+</Note>
+
+## Edit, deactivate, or remove someone
+
+From the **⋯** menu on any employee row you can:
+
+| Action | What it does |
+| --- | --- |
+| Edit | Opens a tabbed dialog: **Info** (personal details), **Branches** (branch assignment and per-branch permissions), and **PIN** (manage their code) |
+| Generate PIN | Creates a new POS code (see above) |
+| Invite link | Creates or refreshes their setup link |
+| Activate / Deactivate | Turns POS/admin access off without deleting the record — good for a seasonal or departed worker. Deactivate disables a currently active person; Activate switches them back on |
+| Delete | Removes the employee record |
+
+<Tip>
+Prefer **Deactivate** over **Delete** when someone leaves. Deactivating keeps their history (sales, shifts) intact for your reports while immediately blocking access. To protect your business, Horyco won't let you remove your last owner-level administrator.
+</Tip>
+
+## Manage role templates
+
+If the starter roles don't match how you work, edit them or build your own on **Staff → Roles**.
+
+<Steps>
+  <Step title="Open Roles">
+    Go to **Staff → Roles**. You'll see each role with its description and a badge showing how many permissions it has.
+  </Step>
+  <Step title="Create or edit">
+    Click **Create** for a new role, or the **pencil** icon to edit one. Give it a **name**, an optional **description**, and a **sort order** (controls where it appears in lists).
+  </Step>
+  <Step title="Pick permissions">
+    Permissions are grouped by area (menu, orders, finance, customers, inventory, and so on). Tick individual permissions, or use a group's top checkbox to select or clear the whole group at once.
+  </Step>
+  <Step title="Save">
+    Save the role. It's immediately available the next time you add or edit an employee.
+  </Step>
+</Steps>
+
+To remove a role, click the **trash** icon and confirm. Changing a role's permissions changes what everyone holding that role can do, so edit shared roles with care.
+
+<Note>
+A role gives the **baseline**, but the permissions that actually apply to a person are set **per branch** when you assign them (see "Add an employee" above). Think of the role as the starting point and the per-branch set as the final say for that location.
+</Note>
+
+## Pay rates and labor cost
+
+Recording a pay rate lets Horyco calculate what each shift costs, so you can see labor as a percentage of sales. This lives on **Staff → Labor Dashboard**.
+
+### Set a pay rate
+
+<Steps>
+  <Step title="Open the Labor Dashboard">
+    Go to **Staff → Labor Dashboard** and choose a **branch** and a **date range** at the top.
+  </Step>
+  <Step title="Find the Employee Pay Rates table">
+    It lists everyone assigned to that branch with their current hourly rate, overtime rate, and overtime threshold.
+  </Step>
+  <Step title="Set the rate">
+    Click **Edit** on a person and fill in:
+
+    - **Hourly rate** (required) — used to calculate labor cost per shift
+    - **Overtime rate** (optional) — defaults to 1.5× the hourly rate if you leave it blank
+    - **Overtime threshold** (optional) — hours worked in a shift before the overtime rate kicks in; the default is 8 hours
+
+    Click **Save rate**.
+  </Step>
+</Steps>
+
+<Note>
+Labor cost is calculated from hours worked, so it depends on staff opening and closing their shifts at the POS. If someone has **no rate set**, their pay shows as "Not set" and they won't contribute to the labor-cost figures.
+</Note>
+
+### Read the labor numbers
+
+Once a branch and date range are selected, the dashboard shows headline cards and a per-employee breakdown:
+
+| Card | What it means |
+| --- | --- |
+| Total Labor Cost | Total wages for the period, from hours and pay rates |
+| Revenue | Sales for the same branch and period |
+| Labor % | Labor cost as a share of revenue — a green "On target" or red "Over target" badge tells you whether you're inside your goal |
+| Shifts | Number of shifts worked |
+
+Below the cards, a table breaks down shifts, hours, labor cost, revenue, orders, and average cost per hour for each employee.
+
+<Tip>
+Labor percentage is one of the most-watched restaurant numbers. If the badge turns red, you're spending more on staff than your target allows for the sales you made — a sign to tighten scheduling. Most small cafés can set rates once and glance at this weekly.
+</Tip>
+
+## Audit log
+
+The **Staff → Audit Log** page records create, edit, and delete actions across your business so you can see who changed what and when. Each entry shows:
+
+| Column | What it tells you |
+| --- | --- |
+| Time | When the change happened |
+| Action | Whether something was created, updated, or deleted |
+| Entity | What was changed (and its reference) |
+| User | Who made the change, or "System" for automatic actions |
+| Changed fields | Which fields were affected |
+
+Use the **Previous / Next** buttons to page through the history. This is your go-to when you need to answer "who removed that menu item?" or "when did this price change?"
+
+## Scheduling
+
+<Warning>
+**Coming soon.** A **Scheduling** page exists under **Staff**, but shift planning isn't built yet — opening it shows a "coming soon" placeholder. For now, plan shifts outside Horyco. Labor cost and hours are still tracked from shifts staff open and close at the POS, so the Labor Dashboard works without the scheduler.
+</Warning>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Branches & locations" href="/admin/branches">
+    Set up the branches you assign staff to and their per-location permissions.
+  </Card>
+  <Card title="Menu & products" href="/admin/menu">
+    Build the menu your cashiers, waiters, and kitchen will work from.
+  </Card>
+</CardGroup>

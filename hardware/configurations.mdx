@@ -1,0 +1,263 @@
+---
+title: "Configuration recipes"
+description: "Step-by-step hardware setups for four common venues — a one-device café, a cashier with a separate kitchen, several terminals in one branch, and a multi-branch business — with exactly what to buy, what to configure, and what works today."
+---
+
+By the end of this page you'll know exactly how to wire up Horyco for your kind of venue: which devices and printers you need, what to configure on each, and — just as importantly — where the current limits are so nothing surprises you on opening day. Pick the recipe that matches your business and follow it top to bottom.
+
+Each recipe lists the hardware, the setup steps, and an honest "what works today" note. If you're brand new, start with [Install & set up the POS app](/getting-started/pos-setup) first — these recipes assume the app is installed and you can sign in.
+
+## How printers work in Horyco (read this first)
+
+Everything below builds on one simple idea. In the POS app you add each printer once and give it one or both **roles**:
+
+| Role | What it prints |
+| --- | --- |
+| **Receipt** | The customer's receipt at checkout. |
+| **Kitchen** | The kitchen ticket when an order is sent to the kitchen. |
+
+A single physical printer can hold **both** roles at the same time (that's how a one-device café works), or you can put each role on its own printer (a receipt printer up front, a kitchen printer in the back).
+
+You manage all of this in the POS app under **Settings → Printers**. That screen shows:
+
+- An **Active assignments** summary at the top — which printer is currently the Receipt printer and which is the Kitchen printer.
+- A **Scan for printers** button that searches your network, USB, and Bluetooth for printers to add.
+- One card per added printer, with **Receipt** and **Kitchen** toggle chips, a **paper width** switch (58mm or 80mm), a **test print** button, and a **remove** button.
+
+<Note>
+**Only one printer can hold each role at a time.** If you turn on the **Kitchen** chip for a second printer, it automatically turns off on the first. That's deliberate — it keeps tickets from printing twice. Putting several printers on the same role (one per station) is **coming soon**; see [Multiple kitchen stations](#what-about-grill-bar-pastry-lanes) below.
+</Note>
+
+<Warning>
+**Printer setup lives on each device, not in the cloud.** Whatever you configure under **Settings → Printers** applies to that one tablet or PC. If you run several registers, you set up printers on each one by hand — there's no central printer list yet.
+</Warning>
+
+---
+
+## Recipe 1 — One device, café style (cashier + kitchen combined)
+
+**Best for:** a coffee shop, kiosk, or small counter where the person taking the order is often the same person making it.
+
+This is the simplest, most reliable setup Horyco offers today, and most cafés never need anything more.
+
+### Hardware you need
+
+| Item | Notes |
+| --- | --- |
+| **One register** | A Windows touchscreen PC or a tablet at the counter. The Windows build is the most complete today. |
+| **One thermal printer** | An 80mm network (Wi-Fi/LAN) or USB receipt printer. This single printer prints both receipts and kitchen slips. |
+| **Cash drawer (optional)** | A drawer that connects to the printer and pops open on a cash sale. |
+
+### Set it up
+
+<Steps>
+  <Step title="Sign in and pick your branch">
+    Install the app, sign in with your owner/manager account, and select this branch. A single-location café skips the branch picker automatically. See [Install & set up the POS app](/getting-started/pos-setup).
+  </Step>
+  <Step title="Add your printer">
+    Go to **Settings → Printers** and tap **Scan for printers**. When your printer appears in the list, tap it to add it. Set the paper width (most thermal printers are **80mm**).
+  </Step>
+  <Step title="Give it both roles">
+    On the printer's card, turn on **both** the **Receipt** chip and the **Kitchen** chip. Now the same printer prints the customer receipt at checkout and the kitchen slip when you send an order back.
+  </Step>
+  <Step title="Run a test print">
+    Tap the test-print button on the card to confirm paper comes out. You're ready.
+  </Step>
+</Steps>
+
+### What works today
+
+You get the full sale flow: ringing items with modifiers and notes, dine-in / takeaway / delivery, split and partial payments, and printed receipts and kitchen tickets on the one printer. A barista who also rings orders can skip the kitchen entirely and go straight to payment — see [Kitchen display & tickets](/pos/kitchen-kds).
+
+<Note>
+**Cash drawer:** Horyco sends an "open drawer" signal on a cash payment, but a drawer only pops if it's physically wired to the printer and the printer is set to kick on a receipt. If your drawer doesn't open, check that cabling first.
+</Note>
+
+<Warning>
+**Fiscal receipts are coming soon.** Receipts print and are correct for handing to a customer, but Horyco is **not yet submitting them to the tax authority (Soliq/OFD)** — that's pending official credentials. Until it's live, treat Horyco receipts as non-fiscal and keep your existing fiscal process. See [Receipts & fiscal](/pos/receipts-fiscal) for the current status.
+</Warning>
+
+---
+
+## Recipe 2 — Cashier up front, one kitchen printer in the back
+
+**Best for:** a café or small restaurant with a real prep area — the cook is a different person from the cashier, and food orders need to reach the kitchen on paper.
+
+### Hardware you need
+
+| Item | Notes |
+| --- | --- |
+| **One register** | At the counter, where orders are rung up. |
+| **Receipt printer** | An 80mm thermal printer up front for customer receipts. |
+| **Kitchen printer** | A second thermal printer in the kitchen, on the same network. |
+
+### Set it up
+
+<Steps>
+  <Step title="Sign in, pick your branch, add both printers">
+    In **Settings → Printers**, tap **Scan for printers** and add both the front printer and the kitchen printer. Give each a name you'll recognize.
+  </Step>
+  <Step title="Assign the front printer to Receipt only">
+    On the counter printer's card, turn on **Receipt** and leave **Kitchen** off.
+  </Step>
+  <Step title="Assign the kitchen printer to Kitchen only">
+    On the kitchen printer's card, turn on **Kitchen** and leave **Receipt** off.
+  </Step>
+  <Step title="Check the Active assignments summary">
+    The summary at the top of the screen should now show your counter printer next to **Receipt** and your kitchen printer next to **Kitchen**. Test-print each one.
+  </Step>
+</Steps>
+
+### What works today
+
+When a cashier taps **Send to Kitchen** (or fires a course on a dine-in order), the kitchen slip prints automatically on the back printer while the receipt prints up front at checkout. This separate-kitchen-printer setup is solid and is the recommended way to run a kitchen today.
+
+#### Want a kitchen screen instead of paper?
+
+Horyco also has a **Kitchen Display screen (KDS)** — a live, on-screen board of tickets on a tablet or monitor in the kitchen, with Start / Ready / Served buttons and color-coded timers. Open it from the **Kitchen** screen in the POS. It's a great option for a busy line that wants to cut paper.
+
+<Note>
+You can run the printed kitchen slip and the Kitchen Display at the same time, or use just one. For the full walkthrough — reading the board, bumping tickets, recalling a served ticket — see [Kitchen display & tickets](/pos/kitchen-kds).
+</Note>
+
+---
+
+## Recipe 3 — Several registers in one branch
+
+**Best for:** a busier restaurant or café with two or more tills sharing the same menu, the same tables, and the same kitchen.
+
+### Hardware you need
+
+| Item | Notes |
+| --- | --- |
+| **Two or more registers** | Each one runs the Horyco POS app. |
+| **Printers** | Typically one shared kitchen printer (or a Kitchen Display), plus a receipt printer at each till. |
+| **Stable internet** | Terminals share live order and table state through the cloud, so a reliable connection matters here. |
+
+### Set it up
+
+<Steps>
+  <Step title="Sign every register into the same branch">
+    On each device, sign in with your owner/manager account and select the **same branch**. This is what makes them share one menu, one set of tables, and one kitchen.
+  </Step>
+  <Step title="Add each cashier's PIN once">
+    PINs are set in the admin panel under **Dashboard → Staff → Employees**, not on the POS. Any staff member can then sign in on any register with their own PIN. See [Staff & permissions](/admin/staff).
+  </Step>
+  <Step title="Set up printers on each device">
+    Printer setup is per-device, so open **Settings → Printers** on **each** register and add its printers. A common pattern: every till has its own **Receipt** printer, and they all point the **Kitchen** role at the same shared kitchen printer (added on each device by its network address).
+  </Step>
+</Steps>
+
+### What works today
+
+- **Shared menu, staff, and tables.** Every register signed into the branch sees the same menu and the same floor plan, and any staff member can sign in on any till.
+- **Cloud-synced sales.** Each terminal works offline-first and syncs to the cloud, which is the single source of truth — there's no "main till" that the others depend on.
+- **Live table status.** When the connection is healthy, opening or closing a table on one register updates on the others.
+
+<Warning>
+**Two people editing the same open check at once is coming soon.** If two staff add items to the *same* table from two different registers at the same moment, those item-by-item changes don't yet merge live between the devices. The safe habit for now: have **one** register "own" a given table while it's open. Opening and closing tables syncs fine; mid-check edits from two tills simultaneously can collide. Real-time, item-level shared editing is on the way.
+</Warning>
+
+<Tip>
+Give each register a recognizable device/printer name during setup. When you have several tills, clear names make it obvious which receipt printer belongs to which counter.
+</Tip>
+
+---
+
+## Recipe 4 — Multiple branches
+
+**Best for:** an owner running two or more locations from one Horyco account.
+
+### Hardware you need
+
+The same per-branch hardware as recipes 1–3 — repeated at each location. There's no special "headquarters" hardware; you run each branch's registers and printers locally, and the cloud ties them together.
+
+### Set it up
+
+<Steps>
+  <Step title="Create each branch in the admin panel first">
+    Set up every location in the admin panel under **Dashboard → Branches** — its name, address, and its working hours (set the open/close times per day on the branch's page, or under **Settings → Operating hours**). See [Branches](/admin/branches).
+  </Step>
+  <Step title="Pick the right branch on each register">
+    When you sign a register into the app, it shows a **Select branch** screen. Choose the branch that register physically sits in. This is what makes that till load the correct menu, staff, and settings. See [Install & set up the POS app](/getting-started/pos-setup).
+  </Step>
+  <Step title="Set up that branch's printers locally">
+    Configure printers on each device at each location, exactly as in recipes 1–3.
+  </Step>
+  <Step title="Read your numbers by branch">
+    In the admin panel you can switch branches and read each location's sales and reports separately. See [Dashboard & reports](/admin/dashboard).
+  </Step>
+</Steps>
+
+### What works today
+
+- **One login, many branches.** A manager signs in once per device and chooses which branch that till serves. Staff shifts and sales are tracked per branch.
+- **Per-branch reporting.** Each location's sales roll up under its own branch in the admin panel.
+
+<Note>
+**Check each new branch's basic settings after you create it.** Set the branch's open/close hours per day (on the branch page or under **Settings → Operating hours**), and confirm its currency, time zone, and tax so a new location doesn't inherit the wrong defaults. See [Settings](/admin/settings).
+</Note>
+
+<Note>
+**Printer settings don't copy between branches or devices.** Each location's printers are configured on its own registers. There's no central printer manager yet — budget a few minutes per device when you open a new branch.
+</Note>
+
+---
+
+## What about grill / bar / pastry lanes?
+
+A larger full-service kitchen often wants each order **split by station** — drinks to the bar printer, grilled items to a grill screen, desserts to the pastry station. Here's the honest status.
+
+<Warning>
+**Multi-station kitchen routing is coming soon.** Today every kitchen ticket goes to the **one** Kitchen printer (or the single Kitchen Display) as a whole order — Horyco does not yet send each item to its own station's printer or screen. The Kitchen Display does show **station filter chips** (All, Grill, Prep, Pastry, Bar, Expo), but for now tickets land under **All**; the chips don't yet route items automatically. There's also no per-station setup screen yet, and no separate **label** printer role. If you need true grill/bar/pastry lanes, that's actively being built — plan around a single kitchen lane for launch.
+</Warning>
+
+For most venues this isn't a blocker: run one kitchen printer or one Kitchen Display per kitchen and you're covered. Stations only matter for larger kitchens with genuinely separate lines — see [Kitchen display & tickets](/pos/kitchen-kds) for how the board behaves today.
+
+## A note on running fully offline
+
+Horyco is offline-first, so a **dropped connection mid-service** won't stop you. Cash sales ring up and queue locally, opening and closing the cash session work offline (they sync when you reconnect, and the day reconciles then), and cash refunds go through too. Everything replays to the cloud once you're back online.
+
+<Note>
+**One thing still needs a recent online sign-in: a cashier's first PIN login on a given device.** Horyco can verify a PIN offline only for staff who have signed in online at least once on *that* register — their credentials are then cached locally. A brand-new staff member who has never signed in on a device can't log in there while it's offline. In practice this only bites if you boot a register cold with no internet and a never-before-used cashier; the simple fix is to let each device sign in online once (which it does on any normal day) before relying on it offline.
+</Note>
+
+<Warning>
+**Don't plan to run for days with no internet at all.** Short and even multi-hour outages are fine, but Horyco needs to sync the menu periodically — if a register hasn't synced in about a day it stops taking new orders until it reconnects, to avoid selling from a stale menu. Treat offline as a safety net for outages, not a permanent operating mode. See [Login & shifts](/pos/login-shifts) and [Refunds & voids](/pos/refunds-voids).
+</Warning>
+
+---
+
+## Quick picker
+
+<CardGroup cols={2}>
+  <Card title="One device café">
+    One register + one printer doing both roles. The simplest, most reliable setup. → Recipe 1
+  </Card>
+  <Card title="Cashier + separate kitchen">
+    Receipt printer up front, kitchen printer (or display) in the back. → Recipe 2
+  </Card>
+  <Card title="Several tills, one branch">
+    Multiple registers on the same branch, sharing menu and tables. → Recipe 3
+  </Card>
+  <Card title="Multiple branches">
+    One account, many locations, each configured locally. → Recipe 4
+  </Card>
+</CardGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Install & set up the POS app" href="/getting-started/pos-setup">
+    Download, sign in, pick your branch, and set staff PINs.
+  </Card>
+  <Card title="Kitchen display & tickets" href="/pos/kitchen-kds">
+    Send orders to the kitchen, read tickets, and run the display board.
+  </Card>
+  <Card title="Branches" href="/admin/branches">
+    Create and manage your locations in the admin panel.
+  </Card>
+  <Card title="Receipts & fiscal" href="/pos/receipts-fiscal">
+    What prints today and where fiscal submission stands.
+  </Card>
+</CardGroup>
