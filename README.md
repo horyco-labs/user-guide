@@ -2,7 +2,8 @@
 
 End-user and staff-facing documentation for Horyco: the **Admin dashboard** (back office) and the **POS app** (tablet). Task-oriented, plain-language, non-technical.
 
-**Live site:** [docs.horyco.com](https://docs.horyco.com) (Mintlify hosted)
+**Live site:** [docs.horyco.com](https://docs.horyco.com) (Mintlify hosted)  
+**Repo:** [github.com/horyco-labs/user-guide](https://github.com/horyco-labs/user-guide)
 
 ## What this repo is
 
