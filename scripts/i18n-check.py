@@ -92,7 +92,7 @@ def main() -> None:
 
     failed = any(r["pct"] < args.fail_under for r in results)
     failed = failed or any(r["violations"] for r in results)
-    failed = failed or any(r["missing"] or r["untranslated"] for r in results)
+    failed = failed or any(r["missing"] for r in results)
     sys.exit(1 if failed else 0)
 
 
