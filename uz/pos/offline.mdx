@@ -1,0 +1,288 @@
+---
+title: "Working offline"
+description: "Keep ringing up orders on the Horyco POS when the internet drops: how the offline queue holds your sales, what the on-screen banner is telling you, how everything re-syncs the moment you reconnect, and what to do if the queue gets stuck."
+---
+
+This page explains what happens to your Horyco POS when the internet goes down — and reassures you that the answer is "keep selling." You'll learn how the tablet keeps taking orders and cash payments with no connection, how to read the banner at the top of the screen, how your sales catch up automatically when you're back online, and the two recovery buttons in Sozlamalar for the rare day something gets stuck.
+
+## The short version
+
+The Horyco POS is **offline-first**. When you sign in with a connection, the tablet quietly downloads everything it needs to run on its own — your menu, your tables and halls, the open shift, and the active cash session. After that, a dropped connection doesn't stop service:
+
+- Buyurtmalar, items, cash payments, voids, comps, and discounts are saved **on the tablet first**, then sent to the server.
+- If there's no connection, those changes wait in a **queue** on the device. Nothing is lost.
+- The moment the tablet sees the internet again, the queue **uploads on its own**, oldest change first. You don't press anything.
+
+<Note>
+A short Wi-Fi blip is a non-event on Horyco. Cashiers can usually keep working without even noticing, because the order and the cash payment never needed the internet to be saved in the first place.
+</Note>
+
+## Multiple registers at one venue {#multiple-registers}
+
+When two or more tablets sign in to the **same branch**, they share live orders, tables, and kitchen tickets automatically — no setting to turn on.
+
+| What changes | Other registers see it… |
+| --- | --- |
+| New order, status change | Instantly when online |
+| Table opened or closed | On floor plan |
+| Oshxona ticket bumped | On every Oshxona screen |
+
+<Note>
+**Single-till café?** Skim this section. One register works fine; the sync banner usually stays hidden.
+
+Registers on **different branches** never mix — sign each device into the branch it physically sits in.
+</Note>
+
+**Status banner** (top of screen): hidden = healthy; **Syncing** / **Sync slow** = catching up; **Offline** = working locally, will upload when back; **Sync error** = see Sozlamalar → General → Sync queue.
+
+While one register is offline, others **don't see its new orders** until it reconnects — then everything catches up. For a short Wi-Fi blip this is invisible.
+
+**Printer setup is per device** — repeat pairing on every till. Menu and price changes from admin reach registers via background sync (~20 min) or **Full refresh** in Sozlamalar → General.
+
+For conflict handling when two devices edit the same paid check, see [If the queue gets stuck](#if-the-queue-gets-stuck) below.
+
+## What still works offline, and what doesn't
+
+Most front-of-house work keeps running offline because it's saved on the tablet. A few things genuinely need the internet because they talk to an outside service in real time.
+
+| Task | Works offline? |
+| --- | --- |
+| Open a table, build an order, add and remove items | Yes |
+| Take a **cash** payment and calculate change | Yes |
+| Void an order or comp a sent item (with manager PIN) | Yes — uploads when reconnected |
+| Apply a discount | Yes — uploads when reconnected |
+| Print a paper receipt or kitchen ticket (printer on same Wi-Fi) | Yes |
+| **Card / EPS** payments (Click, Payme, Uzcard, Humo) | No — these need the internet to reach the payment provider |
+| Live kitchen display updates between devices | No — tickets queue and appear once reconnected |
+| **Promo code validation** at payment | No — needs server |
+| **Sign in** after long offline (expired token) | Degraded — see auth grace below |
+| **New orders with menu >24h stale** | No — **To'lash** blocked until refresh |
+
+<Tip>
+For a coffee shop that runs almost entirely on cash and quick card taps, a brief outage usually means "take cash for a few minutes." For a full-service restaurant, tables and tabs keep building normally offline — you just can't run a card until the line is back.
+</Tip>
+
+---
+
+## Menu freshness and auth grace
+
+Two warnings beyond the main offline banner:
+
+### Stale menu (1 hour / 24 hours)
+
+| Age since last menu sync | Behaviour |
+| --- | --- |
+| **> 1 hour** | Soft warning indicator — prices may be outdated; orders still allowed |
+| **> 24 hours** (or never synced) | **Hard stop** — **To'lash** blocked with "Menu has not synced in over 24 hours…" |
+
+**Fix:** Reconnect → **Sozlamalar → Run full refresh** ([Terminal settings](/uz/pos/settings-terminal)).
+
+### Auth grace mode
+
+If the tablet boots offline with an **expired login token**, Horyco enters **auth grace mode**:
+
+- Local orders and cash payments **still work** (offline-first contract)
+- Live API calls may fail until connectivity returns and the token refreshes automatically
+- Network chip/banner may note degraded auth — staff should expect to re-authenticate soon
+
+Horyco deliberately does **not** block selling during grace mode — the restaurant must keep trading through short outages.
+
+---
+
+## Validation and sync behaviour
+
+| Event | Local first? | Upload order |
+| --- | --- | --- |
+| New order + items | Yes | Queued FIFO |
+| Cash payment | Yes | Queued |
+| Discount / void / refund | Yes | Queued |
+| Failed upload | Auto-retry with backoff | Oldest first |
+
+Order identity is preserved offline — the same order number reconciles on the server (no duplicate checks from one offline session).
+
+---
+
+## Edge cases
+
+<AccordionGroup>
+  <Accordion title="Card works on terminal but EPS greyed out">
+    EPS records the wallet reference in Horyco — it needs internet even if your standalone card terminal has 4G.
+  </Accordion>
+  <Accordion title="Printer works offline but KDS doesn't update">
+    Oshxona tickets print locally; **other tablets'** Buyurtmalar/KDS views update only after sync.
+  </Accordion>
+  <Accordion title="Pending count stuck at 1">
+    Often one failed event — try **Full refresh**; contact support before **Clear sync queue**.
+  </Accordion>
+  <Accordion title="Power loss mid-shift">
+    Queue persists on disk — power back on, reconnect; do not clear queue unless support says so.
+  </Accordion>
+  <Accordion title="Two tablets edited same paid check">
+    Server version wins; offline conflicting change held back — see conflict warning below.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Who does what (POV)
+
+### Cashier
+
+- Ignore red **Offline** banner for cash service — keep selling
+- Steer card guests to cash or wait for Wi-Fi
+- Don't restart tablet unnecessarily
+
+### Shift lead
+
+- Watch pending count drop after reconnect
+- Run **Full refresh** if menu/table state looks wrong post-outage
+- Brief floor: "cards back" when EPS tab becomes tappable
+
+### Manager
+
+- Approve **Clear sync queue** only with support
+- Open payment session before rush if outage happened before open
+- Multi-tablet venues: verify check state on connected tablet after conflict
+
+---
+
+## End-to-end scenarios
+
+### Scenario A — 10-minute Wi-Fi blip (cashier)
+
+1. Red **Offline · 2 queued** appears
+2. Two cash sales complete normally
+3. Wi-Fi returns → yellow **Syncing…** → banner clears
+4. No action needed
+
+### Scenario B — Morning open after overnight offline (manager)
+
+1. PIN screen may show session warning
+2. Open cash session if needed
+3. **Run full refresh** before first **To'lash** if menu >24h stale
+4. Confirm pending count zero
+
+### Scenario C — Stuck sync after router swap (shift lead)
+
+1. **Sync slow — N pending** persists 5+ minutes
+2. Sozlamalar → **Run full refresh** with solid LAN
+3. Steps complete → banner gone
+
+### Scenario D — Outage + card-only guest (cashier)
+
+1. Explain EPS/card need connection
+2. Hold order in **New** or take cash if policy allows
+3. When online, complete EPS with transaction ID
+
+### Scenario E — Multi-tablet conflict (manager)
+
+1. Tablet A paid check; Tablet B edited same check offline
+2. On reconnect, B's conflicting edit not applied
+3. Manager confirms check on **Buyurtmalar → Paid** on connected tablet
+
+---
+
+## Reading the banner at the top of the screen
+
+The order screen shows a thin colored banner across the top **only when there's something to tell you**. When everything is connected and synced, there's no banner at all — that's the healthy state.
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| Red bar: **Offline** (or **Offline · 3 queued**) | No internet. The number is how many changes are waiting to upload. | Keep selling cash orders. The queue uploads itself when the connection returns. |
+| Yellow bar: **Syncing…** | You're back online and the tablet is uploading the queue right now. | Nothing — it clears on its own in a moment. |
+| Yellow bar: **Sync slow — N pending (oldest 4m). Check connection.** | Changes have been waiting more than a couple of minutes. Usually a weak or flapping connection. | Check the Wi-Fi or router. Once a solid connection returns, the queue drains. |
+| Red bar: **Sync error** or **Sync stuck** | Something hasn't uploaded after many tries, or has been waiting a very long time. | Use the recovery steps below, and contact support if it doesn't clear. |
+
+The pending number counting **down** to zero is your sign that everything caught up. When the banner disappears, you're fully synced.
+
+## How catching up works when you reconnect
+
+You don't have to do anything to re-sync — but it helps to know the order of events so the banner makes sense.
+
+<Steps>
+<Step title="The tablet notices the internet is back">
+As soon as the device regains a connection, Horyco starts working through the queue automatically.
+</Step>
+<Step title="It checks for changes from other devices first">
+Before re-uploading anything you did offline, Horyco compares each queued change against the current server version. This is what keeps two tablets from quietly overwriting each other (more on that below).
+</Step>
+<Step title="It uploads your queued changes, oldest first">
+Buyurtmalar and payments go up in the order they happened. If one upload temporarily fails, Horyco waits a moment and retries on its own, backing off a little longer each time so it never hammers a shaky connection.
+</Step>
+<Step title="The banner clears">
+When the pending count reaches zero, the banner disappears and the tablet is fully in sync with the server.
+</Step>
+</Steps>
+
+<Note>
+An order you started offline keeps the same identity when it reaches the server — it lines up by its order number rather than creating a duplicate. So a ticket you rang up during an outage shows up once, correctly, in reports and on the kitchen side once everyone is reconnected.
+</Note>
+
+## Using more than one device
+
+Many restaurants run several tablets — a couple of POS stations, a host stand, a kitchen screen. Horyco is built for this, and online it keeps everyone in step in real time over a live connection.
+
+The one situation to understand is when **two devices change the very same thing while one of them is offline** — for example, one tablet closes and pays a check while a second tablet, briefly offline, is still editing that same check. When the offline tablet reconnects, Horyco notices the server already moved that check to a finished state and flags it rather than blindly overwriting the paid version. Your money and the closed check are protected.
+
+<Warning>
+The screen for reviewing these rare cross-device conflicts side by side (keep your version vs. keep the server's version) is **not yet available in the app**. Today, if a conflict is flagged, the safe server version is kept and the conflicting offline change is held back so nothing is silently overwritten. A guided "resolve conflict" screen is **coming soon**. In the meantime, if a check looks off after an outage on a multi-tablet setup, re-open it on a connected tablet to confirm its current state, and contact support if anything doesn't add up.
+</Warning>
+
+<Tip>
+Most coffee shops run a single till and will essentially never hit a cross-device conflict. It's mainly a full-service concern, and only when a station spends real time offline while another keeps working the same table.
+</Tip>
+
+## If the queue gets stuck
+
+On a normal day you'll never open these. But if the banner shows **Sync error** or **Sync stuck** and a solid connection hasn't cleared it, there are two recovery actions in Sozlamalar.
+
+To get there, tap the **gear icon (Sozlamalar)** in the top bar of the POS, then open the **General** tab.
+
+### Full refresh
+
+The **Full refresh** card has one button, **Run full refresh**. It drains whatever is waiting in the queue and then re-pulls all your data — menu, tables and halls, cash session, and shift — fresh from the server. Use this first when sync seems stuck but you do have a connection: it's the safe "make this tablet agree with the server again" button. It shows its progress step by step and closes itself when it's done.
+
+<Steps>
+<Step title="Confirm you actually have internet">
+Full refresh needs a live connection to re-pull data. If you're still offline, fix the connection first — the queue will likely drain on its own once you do.
+</Step>
+<Step title="Open Sozlamalar → General and tap Run full refresh">
+Watch the steps tick through (sync queue, menu, tables, cash session, shift). It closes automatically on success.
+</Step>
+</Steps>
+
+### Clear sync queue
+
+The **Sync queue** card only appears when there's actually something stuck — a healthy tablet won't show it at all. It tells you how many changes haven't reached the server and offers one button: **Clear sync queue (N)**.
+
+<Warning>
+**Clear sync queue permanently discards local changes that never reached the server.** Use it only as a last resort, when support has confirmed those changes truly cannot be uploaded — for example after a device problem. It will not silently throw away a flagged cross-device conflict; those are kept aside. When in doubt, run a **Full refresh** instead, or call support before clearing.
+</Warning>
+
+## Good habits for outages
+
+- **Keep selling.** A red **Offline** banner is normal. Cash orders are saved locally and will upload themselves.
+- **Watch the number come down.** After the connection returns, the pending count should fall to zero and the banner should vanish within a minute or two.
+- **Steer card customers to cash during an outage**, since card and EPS payments need the internet. Ring the same order as cash, or hold it open until you're back online.
+- **Don't power-cycle the tablet just because you're offline.** The queue is saved safely; restarting isn't necessary and only adds friction.
+- **If a sync-error banner lingers after the Wi-Fi is clearly back,** try **Full refresh** first, and contact support if it won't clear.
+
+## Related pages
+
+<CardGroup cols={2}>
+<Card title="Taking orders" href="/uz/pos/taking-orders">
+Build tabs and checks — the work that keeps flowing during an outage.
+</Card>
+<Card title="Taking payments" href="/uz/pos/payments">
+Cash, card, and EPS — and which of those need a connection.
+</Card>
+<Card title="Login, PINs & shifts" href="/uz/pos/login-shifts">
+Signing in and opening a shift, which loads the data that lets the tablet run offline.
+</Card>
+  <Card title="Refunds, voids & comps" href="/uz/pos/refunds-voids">
+    Reversing a charge — these also queue and upload when you reconnect.
+  </Card>
+  <Card title="Terminal settings" href="/uz/pos/settings-terminal">
+    Full refresh, clear queue, and diagnostics.
+  </Card>
+</CardGroup>

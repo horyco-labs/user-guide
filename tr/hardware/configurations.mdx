@@ -1,0 +1,275 @@
+---
+title: "Yapılandırma tarifleri"
+description: "Dört ortak mekan için (tek cihazlı bir kafe, ayrı mutfağı olan bir kasiyer, bir şubedeki birkaç terminal ve çok şubeli bir işletme) tam olarak neyin satın alınacağı, neyin yapılandırılacağı ve bugün neyin işe yaradığı ile ilgili adım adım donanım kurulumları."
+---
+Bu sayfanın sonunda, kendi türünüzdeki mekan için Horyco kablolarını nasıl bağlayacağınızı tam olarak öğreneceksiniz: hangi cihazlara ve yazıcılara ihtiyacınız var, her birinde neyi yapılandırmanız gerekiyor ve - bir o kadar önemlisi - mevcut sınırların nerede olduğu, dolayısıyla açılış gününde sizi hiçbir şey şaşırtmaz. İşletmenize uygun tarifi seçin ve onu baştan sona takip edin.
+
+Her tarifte donanım, kurulum adımları ve dürüst bir "bugün neyin işe yaradığı" notu listelenir. Yepyeniyseniz ilk önce [POS uygulamasını yükleyin ve kurun](/tr/getting-started/pos-setup) ile başlayın; bu tariflerde uygulamanın yüklü olduğu ve oturum açabileceğiniz varsayılmaktadır.
+
+<CardGroup cols={2}>
+  <Card title="Ne satın alınır" href="/tr/hardware/recommended-equipment">
+    Mekan boyutuna göre yazıcılar, tabletler ve paketler.
+  </Card>
+  <Card title="POS uygulamasını yükleyin" href="/tr/getting-started/pos-setup#by-platform">
+    Windows, Android, iPad, macOS.
+  </Card>
+  <Card title="Wi‑Fi kontrol listesi" href="/tr/hardware/network-checklist">
+    Açılış gününden önce ağ.
+  </Card>
+  <Card title="Barkod tarayıcı" href="/tr/help/known-limitations#barcode-scanner">
+    Bugün desteklenmiyor — geçici çözümler.
+  </Card>
+</CardGroup>
+
+
+
+## Horyco'da yazıcılar nasıl çalışır (önce bunu okuyun)
+
+Aşağıdaki her şey basit bir fikir üzerine kuruludur. POS uygulamasında her yazıcıyı bir kez eklersiniz ve ona bir veya her iki **rol** verirsiniz:
+
+| Rol | Ne yazdırıyor |
+| --- | --- |
+| **Makbuz** | Ödeme sırasında müşterinin makbuzu. |
+| **Mutfak** | Mutfağa sipariş gönderildiğinde mutfak fişi. |
+
+Tek bir fiziksel yazıcı aynı anda **her iki** rolü de üstlenebilir (tek cihazlı bir kafe böyle çalışır) veya her rolü kendi yazıcısına yerleştirebilirsiniz (önde bir makbuz yazıcısı, arkada bir mutfak yazıcısı).
+
+Tüm bunları POS uygulamasında **Ayarlar → Yazıcılar** altından yönetebilirsiniz. Bu ekranda şunlar gösterilir:
+
+- Üst kısımda **Etkin atamalar** özeti; hangi yazıcının şu anda Makbuz yazıcısı ve hangisinin Mutfak yazıcısı olduğu.
+- Ağınızı, USB'nizi ve Bluetooth eklenecek yazıcıları arayan **Yazıcıları tara** düğmesi.
+- Eklenen yazıcı başına bir kart, **Makbuz** ve **Mutfak** geçiş çipleri, **kağıt genişliği** anahtarı (58 mm veya 80 mm), **test baskısı** düğmesi ve **kaldır** düğmesi.
+
+<Note>
+**Her rolü aynı anda yalnızca bir yazıcı üstlenebilir.** İkinci bir yazıcı için **Mutfak** çipini açarsanız, ilk yazıcıda otomatik olarak kapanır. Bu kasıtlı; biletlerin iki kez basılmasını önlüyor. Birden fazla yazıcıyı aynı role (istasyon başına bir tane) yerleştirmek **çok yakında** geliyor; aşağıdaki [Çoklu mutfak istasyonları](#ızgara-bar-pastry-şeritleri hakkında ne var) konusuna bakın.
+</Note>
+
+<Warning>
+**Yazıcı kurulumu bulutta değil, her cihazda çalışır.** **Ayarlar → Yazıcılar** altında yapılandırdığınız her şey o tablet veya PC için geçerlidir. Birden fazla kayıt çalıştırırsanız, her birinde yazıcıları elle ayarlarsınız; henüz merkezi bir yazıcı listesi yoktur.
+</Warning>
+
+---
+
+## Tarif 1 — Tek cihaz, kafe tarzı (kasiyer + mutfak birleştirilmiş)
+
+**En iyisi:** Siparişi alan kişinin genellikle siparişi verenle aynı olduğu bir kahve dükkanı, kiosk veya küçük tezgah.
+
+Bu, Horyco'un günümüzde sunduğu en basit, en güvenilir kurulumdur ve çoğu kafenin artık daha fazlasına ihtiyacı yoktur.
+
+### İhtiyacınız olan donanım
+
+| Ürün | Notlar |
+| --- | --- |
+| **Bir kayıt** | Tezgahta bir Windows dokunmatik ekranlı bilgisayar veya tablet. Windows yapısı bugünün en eksiksiz yapısıdır. |
+| **Bir termal yazıcı** | 80 mm ağ (Wi-Fi/LAN) veya USB makbuz yazıcısı. Bu tek yazıcı hem makbuzları hem de mutfak fişlerini yazdırır. |
+| **Para çekmecesi (isteğe bağlı)** | Yazıcıya bağlanan ve peşin satışta açılan bir çekmece. |
+
+### Ayarlayın
+
+<Steps>
+  <Step title="Oturum açın ve şubenizi seçin">
+Uygulamayı yükleyin, sahip/yönetici hesabınızla oturum açın ve bu şubeyi seçin. Tek konumlu bir kafe, şube seçiciyi otomatik olarak atlar. Bkz. [POS uygulamasını yükleyin ve kurun](/tr/getting-started/pos-setup).
+  </Step>
+  <Step title="Yazıcınızı ekleyin">
+**Ayarlar → Yazıcılar**'a gidin ve **Yazıcıları tara**'ya dokunun. Yazıcınız listede göründüğünde eklemek için ona dokunun. Kağıt genişliğini ayarlayın (çoğu termal yazıcı **80 mm**'dir).
+  </Step>
+  <Step title="Her iki rolü de ver">
+Yazıcının kartında **hem** **Makbuz** çipini ve **Mutfak** çipini açın. Artık aynı yazıcı, ödeme sırasında müşteri makbuzunu ve siparişi geri gönderdiğinizde mutfak fişini yazdırıyor.
+  </Step>
+  <Step title="Bir deneme baskısı çalıştırın">
+Kağıdın çıktığını onaylamak için karttaki deneme baskısı düğmesine dokunun. Hazırsın.
+  </Step>
+</Steps>
+
+
+
+### Bugün ne işe yarıyor?
+
+Tam satış akışını elde edersiniz: tek yazıcıda değiştiriciler ve notlarla öğelerin zili, yemek / paket servisi / teslimat, bölünmüş ve kısmi ödemeler ve basılı makbuzlar ve mutfak biletleri. Aynı zamanda siparişleri çalan bir barista, mutfağı tamamen atlayıp doğrudan ödeme aşamasına geçebilir - bkz. [Mutfak vitrini ve biletler](/tr/pos/kitchen-kds).
+
+        <Note>
+    **Nakit çekmecesi:** Horyco nakit ödemede "çekmeceyi aç" sinyali gönderir, ancak çekmece yalnızca fiziksel olarak yazıcıya bağlıysa ve yazıcı makbuzu başlatacak şekilde ayarlanmışsa açılır. Çekmeceniz açılmıyorsa öncelikle kabloları kontrol edin.
+    </Note>
+
+<Warning>
+**Mali makbuzlar yakında gelecek.** Makbuzlar yazdırılıyor ve müşteriye teslim edilmeye hazır, ancak Horyco **bunları henüz vergi dairesine göndermiyor (Soliq/OFD)** — resmi kimlik bilgileri bekleniyor. Yayınlanana kadar Horyco makbuzlarını mali olmayan olarak değerlendirin ve mevcut mali sürecinizi sürdürün. Güncel durum için [Makbuzlar ve mali](/tr/pos/receipts-fiscal) adresine bakınız.
+</Warning>
+
+---
+
+## Tarif 2 — Önde kasiyer, arkada bir mutfak yazıcısı
+
+**En iyisi:** Gerçek bir hazırlık alanına sahip bir kafe veya küçük restoran; aşçı, kasiyerden farklı bir kişidir ve yemek siparişlerinin kağıt üzerinde mutfağa ulaşması gerekir.
+
+### İhtiyacınız olan donanım
+
+| Ürün | Notlar |
+| --- | --- |
+| **Bir kayıt** | Siparişlerin verildiği tezgahta. |
+| **Makbuz yazıcısı** | Müşteri makbuzları için ön tarafta 80 mm termal yazıcı. |
+| **Mutfak yazıcısı** | Mutfakta aynı ağ üzerinde ikinci bir termal yazıcı. |
+
+### Ayarlayın
+
+<Steps>
+  <Step title="Oturum açın, şubenizi seçin, iki yazıcıyı da ekleyin">
+**Ayarlar → Yazıcılar**'da **Yazıcıları tara**'ya dokunun ve hem ön yazıcıyı hem de mutfak yazıcısını ekleyin. Her birine tanıyacağınız bir isim verin.
+  </Step>
+  <Step title="Ön yazıcıyı yalnızca Fiş'e atayın">
+Sayaç yazıcısının kartında **Fiş**'i açın ve **Mutfak**'ı kapalı bırakın.
+  </Step>
+  <Step title="Mutfak yazıcısını yalnızca Mutfak'a atayın">
+Mutfak yazıcısının kartında **Mutfak**'ı açın ve **Makbuz**'u kapalı bırakın.
+  </Step>
+  <Step title="Etkin atamalar özetini kontrol edin">
+Artık ekranın üst kısmındaki özette **Fiş**'in yanında sayaç yazıcınız ve **Mutfak**'ın yanında mutfak yazıcınız gösterilmelidir. Her birini deneme amaçlı yazdırın.
+  </Step>
+</Steps>
+
+
+
+### Bugün ne işe yarıyor?
+
+Kasiyer **Mutfağa Gönder** seçeneğine dokunduğunda (veya yemek siparişinde bir yemek hazırladığında), makbuz ödeme sırasında ön tarafa yazdırılırken mutfak fişi otomatik olarak arkadaki yazıcıda yazdırılır. Bu ayrı mutfak yazıcısı kurulumu sağlamdır ve günümüzde bir mutfağı çalıştırmanın önerilen yoludur.
+
+#### Kağıt yerine mutfak ekranı mı istiyorsunuz?
+
+Horyco ayrıca bir **Mutfak Görüntüleme ekranı (KDS)** içerir; Başlat / Hazır / Sunuldu düğmeleri ve renk kodlu zamanlayıcılar ile mutfaktaki bir tablet veya monitörde canlı, ekran üstü bilet panosu. POS'taki **Mutfak** ekranından açın. Kağıt kesmek isteyen yoğun bir hat için harika bir seçenek.
+
+        <Note>
+    Basılı mutfak fişini ve Mutfak Teşhirini aynı anda çalıştırabilir veya yalnızca birini kullanabilirsiniz. Tahtanın okunması, biletlerin çarpılması, servis edilen bir biletin geri çağrılması gibi ayrıntılı açıklama için, bkz. [Mutfak vitrini ve biletler](/tr/pos/kitchen-kds).
+    </Note>
+
+---
+
+## Tarif 3 — Bir dalda birden fazla kayıt
+
+**En iyisi:** aynı menüyü, aynı masaları ve aynı mutfağı paylaşan iki veya daha fazla kasanın bulunduğu daha yoğun bir restoran veya kafe.
+
+### İhtiyacınız olan donanım
+
+| Ürün | Notlar |
+| --- | --- |
+| **İki veya daha fazla kayıt** | Her biri Horyco POS uygulamasını çalıştırır. |
+| **Yazıcılar** | Tipik olarak bir paylaşılan mutfak yazıcısı (veya bir Mutfak Teşhiri) artı her kasada bir makbuz yazıcısı. |
+| **Kararlı internet** | Terminaller bulut aracılığıyla canlı düzeni ve tablo durumunu paylaşır, dolayısıyla burada güvenilir bir bağlantı önemlidir. |
+
+### Ayarlayın
+
+<Steps>
+  <Step title="Her kaydı aynı şubeye imzalayın">
+Her cihazda sahip/yönetici hesabınızla oturum açın ve **aynı şubeyi** seçin. Bir menüyü, bir masayı ve bir mutfağı paylaşmalarını sağlayan da budur.
+  </Step>
+  <Step title="Her kasiyerin PIN'ini bir kez ekleyin">
+PIN'ler POS'ta değil, yönetici panelinde **Kontrol Paneli → Personel → Çalışanlar** altında ayarlanır. Daha sonra herhangi bir personel kendi PIN'iyle herhangi bir kayıtta oturum açabilir. Bkz. [Personel ve izinler](/tr/admin/staff).
+  </Step>
+  <Step title="Yazıcıları her cihaza kurun">
+Yazıcı kurulumu cihaz başına yapılır, bu nedenle **her** kayıtta **Ayarlar → Yazıcılar**'ı açın ve yazıcılarını ekleyin. Ortak bir model: Her kasanın kendi **Makbuz** yazıcısı vardır ve hepsi **Mutfak** rolünü aynı paylaşılan mutfak yazıcısına yönlendirir (her cihaza ağ adresiyle eklenir).
+  </Step>
+</Steps>
+
+
+
+### Bugün ne işe yarıyor?
+
+- **Ortak menü, personel ve masalar.** Şubeye giriş yapan her kayıt aynı menüyü ve aynı kat planını görür ve herhangi bir personel istediği kasada oturum açabilir.
+- **Bulutla senkronize satışlar.** Her terminal önce çevrimdışı çalışır ve tek gerçek kaynak olan bulutla senkronize edilir; diğerlerinin bağlı olduğu bir "ana kasa" yoktur.
+- **Canlı tablo durumu.** Bağlantı sağlıklı olduğunda, bir kayıttaki tablonun açılması veya kapatılması diğer kayıtlarda güncellenir.
+
+<Warning>
+**Aynı açık çeki aynı anda düzenleyen iki kişi yakında geliyor.** İki personel *aynı* tabloya aynı anda iki farklı kayıttan öğeler eklerse, bu öğe bazındaki değişiklikler henüz cihazlar arasında canlı olarak birleşmez. Şimdilik güvenli alışkanlık: **bir** kişinin belirli bir tabloyu açıkken "sahip" olarak kaydetmesini sağlamak. Tabloların açılması ve kapatılması iyi bir şekilde senkronize edilir; Aynı anda iki kasadan yapılan kontrol ortası düzenlemeleri çarpışabilir. Gerçek zamanlı, öğe düzeyinde paylaşımlı düzenleme yolda.
+</Warning>
+
+<Tip>
+Kurulum sırasında her kayda tanınabilir bir aygıt/yazıcı adı verin. Birden fazla kasanız olduğunda anlaşılır isimler, hangi makbuz yazıcısının hangi kasaya ait olduğunu açıkça gösterir.
+</Tip>
+
+---
+
+## Tarif 4 — Çoklu dallar
+
+**En iyisi:** tek bir Horyco hesabından iki veya daha fazla konumu çalıştıran sahip.
+
+### İhtiyacınız olan donanım
+
+Her lokasyonda tekrarlanan, 1-3 numaralı tariflerle aynı dal başına donanım. Özel bir "karargah" donanımı yoktur; her şubenin kayıtlarını ve yazıcılarını yerel olarak çalıştırırsınız ve bulut bunları birbirine bağlar.
+
+### Ayarlayın
+
+<Steps>
+  <Step title="Her şubeyi önce yönetici panelinde oluşturun">
+Yönetici panelinde **Kontrol Paneli → Şubeler** altında her konumun adını, adresini ve çalışma saatlerini ayarlayın (şube sayfasında veya **Ayarlar → Çalışma saatleri** altında günlük açılış/kapanış saatlerini ayarlayın). Bkz. [Şubeler](/tr/admin/branches).
+  </Step>
+  <Step title="Her kayıtta doğru şubeyi seçin">
+Uygulamada kayıt imzaladığınızda **Şube seç** ekranı görüntülenir. Kaydın fiziksel olarak bulunduğu şubeyi seçin. Doğru menü, personel ve ayarlar yüklenene kadar bunu yapan şey budur. Bkz. [POS uygulamasını yükleyin ve kurun](/tr/getting-started/pos-setup).
+  </Step>
+  <Step title="Söz konusu şubenin yazıcılarını yerel olarak kurun">
+Yazıcıları her konumdaki her cihazda, tam olarak 1-3 tariflerinde olduğu gibi yapılandırın.
+  </Step>
+  <Step title="Numaralarınızı şubeye göre okuyun">
+Yönetici panelinde şubeler arasında geçiş yapabilir, her lokasyonun satış ve raporlarını ayrı ayrı okuyabilirsiniz. Bkz. [Kontrol Paneli ve raporlar](/tr/admin/dashboard).
+  </Step>
+</Steps>
+
+
+
+### Bugün ne işe yarıyor?
+
+- **Tek giriş, birçok şube.** Bir yönetici, cihaz başına bir kez oturum açar ve hangi şubenin hizmet vereceğini seçer. Personel vardiyaları ve satışları şube bazında takip edilmektedir.
+- **Şube bazında raporlama.** Yönetici panelinde her lokasyonun satışları kendi şubesi altında toplanır.
+
+        <Note>
+    **Her yeni şubeyi oluşturduktan sonra temel ayarlarını kontrol edin.** Şubenin günlük açılış/kapanış saatlerini ayarlayın (şube sayfasında veya **Ayarlar → Çalışma saatleri** altında) ve para birimini, saat dilimini ve vergisini onaylayın, böylece yeni bir konum yanlış varsayılanları devralmaz. Bkz. [Ayarlar](/tr/admin/settings).
+    </Note>
+
+<Note>
+**Yazıcı ayarları şubeler veya cihazlar arasında kopyalanmaz.** Her konumun yazıcıları kendi kayıtlarında yapılandırılır. Henüz merkezi bir yazıcı yöneticisi yok; yeni bir şube açtığınızda cihaz başına birkaç dakika ayırın.
+</Note>
+
+---
+
+## Izgara / bar / hamur işleri yollarına ne dersiniz?
+
+Daha büyük bir tam hizmet mutfağı genellikle her siparişin **istasyona göre bölünmesini** ister - içecekler bar yazıcısına, ızgara ürünler ızgara ekranına, tatlılar pastane istasyonuna. İşte dürüst durum.
+
+<Warning>
+**Çok istasyonlu mutfak yönlendirme yakında geliyor.** Bugün her mutfak bileti, siparişin tamamı olarak **bir** Mutfak yazıcısına (veya tek Mutfak Ekranına) gidiyor — Horyco henüz her öğeyi kendi istasyonunun yazıcısına veya ekranına göndermiyor. Mutfak Ekranı **istasyon filtre çiplerini** (Tümü, Izgara, Hazırlık, Pasta, Bar, Fuar) gösteriyor, ancak şimdilik biletler **Tümü** altında yer alıyor; Çipler henüz öğeleri otomatik olarak yönlendirmiyor. Ayrıca henüz istasyon başına kurulum ekranı ve ayrı bir **etiket** yazıcı rolü de yok. Gerçek ızgara/bar/pasta yollarına ihtiyacınız varsa, bu aktif olarak inşa ediliyor; lansman için tek bir mutfak şeridi planlayın.
+</Warning>
+
+Çoğu mekan için bu bir engelleyici değildir: mutfak başına bir mutfak yazıcısı veya bir Mutfak Teşhiri çalıştırın ve güvendesiniz. İstasyonlar yalnızca gerçekten ayrı hatlara sahip daha büyük mutfaklar için önemlidir; panonun bugün nasıl davrandığını öğrenmek için [Mutfak vitrini ve biletler](/tr/pos/kitchen-kds) adresine bakın.
+
+## Tamamen çevrimdışı çalıştırmayla ilgili bir not
+
+Horyco öncelikli olarak çevrimdışı olduğundan **hizmetin ortasında bağlantının kesilmesi** sizi durdurmaz. Nakit satışlar yerel olarak çalınır ve kuyruğa alınır, nakit oturumunun açılması ve kapatılması çevrimdışı çalışır (yeniden bağlandığınızda senkronize edilirler ve gün mutabakatı sağlanır) ve nakit iadeleri de yapılır. Tekrar çevrimiçi olduğunuzda her şey bulutta yeniden oynatılır.
+
+<Note>
+**Hâlâ yakın zamanda çevrimiçi oturum açmayı gerektiren bir şey var: kasiyerin belirli bir cihazdaki ilk PIN girişi.** Horyco yalnızca *o* kayıtta en az bir kez çevrimiçi oturum açan personel için çevrimdışı PIN'i doğrulayabilir; kimlik bilgileri daha sonra yerel olarak önbelleğe alınır. Bir cihazda hiç oturum açmamış yepyeni bir personel, cihaz çevrimdışıyken orada oturum açamaz. Uygulamada bu yalnızca interneti olmayan ve daha önce hiç kullanılmamış bir kasiyeri olan bir kasayı soğuk olarak başlattığınızda ısırır; Bunun basit çözümü, her cihazın çevrimdışı olarak bağlanmadan önce bir kez (herhangi bir normal günde yaptığı gibi) çevrimiçi oturum açmasına izin vermektir.
+</Note>
+
+<Warning>
+**İnternet olmadan günlerce çalışmayı planlamayın.** Kısa ve hatta birkaç saat süren kesintiler sorun değil, ancak Horyco'nin menüyü periyodik olarak senkronize etmesi gerekiyor — bir kasa yaklaşık bir gün içinde senkronize edilmemişse, eski bir menüden satış yapmaktan kaçınmak için yeniden bağlanana kadar yeni sipariş almayı durdurur. Çevrimdışına kalıcı bir çalışma modu olarak değil, kesintilere karşı bir güvenlik ağı olarak davranın. Bkz. [Giriş ve vardiyalar](/tr/pos/login-shifts) ve [Geri ödemeler ve geçersizlikler](/tr/pos/refunds-voids).
+</Warning>
+
+---
+
+## Hızlı seçici
+
+<CardGroup cols={2}>  <Card title="Tek cihazlı kafe">Her iki rolü de yerine getiren bir kayıt + bir yazıcı. En basit, en güvenilir kurulum. → Tarif 1  </Card>  <Card title="Kasiyer + ayrı mutfak">Önde makbuz yazıcısı, arkada mutfak yazıcısı (veya ekranı). → Tarif 2  </Card>  <Card title="Birkaç kasa, bir şube">Aynı dalda birden fazla kayıt, menü ve tabloların paylaşılması. → Tarif 3  </Card>  <Card title="Çoklu şube">Her biri yerel olarak yapılandırılmış bir hesap, birçok konum. → Tarif 4  </Card></CardGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="POS uygulamasını yükleyin ve ayarlayın" href="/tr/getting-started/pos-setup">
+    İndirin, oturum açın, şubenizi seçin ve personel PIN'lerini ayarlayın.
+  </Card>
+  <Card title="Mutfak vitrini ve biletler" href="/tr/pos/kitchen-kds">
+    Siparişleri mutfağa gönderin, biletleri okuyun ve teşhir panosunu çalıştırın.
+  </Card>
+  <Card title="Şubeler" href="/tr/admin/branches">
+    Yönetici panelinde konumlarınızı oluşturun ve yönetin.
+  </Card>
+  <Card title="Makbuzlar ve mali" href="/tr/pos/receipts-fiscal">
+    Bugün ne basılıyor ve mali teslim nerede duruyor?
+  </Card>
+</CardGroup>
+

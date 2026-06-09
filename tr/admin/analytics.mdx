@@ -1,0 +1,190 @@
+---
+title: "Analitik"
+description: "Dig into your numbers across sales, products, categories, channels, payments, staff, customers, busy-hour heatmaps, branches, financials, cash flow, and automatic alerts — each on its own focused screen."
+---
+
+This page shows you how to read every Analitik screen in the admin panel, so you can answer real questions: what sold, when you're busiest, which staff member rang up the most, where your money came from, and whether anything looks off. Each topic has its own dedicated screen, and they all share the same controls, so once you learn one you've learned them all.
+
+Everything here lives under **Kontrol paneli → Analitik** in the left-hand menu. When you open Analitik you land on the **Sales** screen; the other screens are listed beneath it.
+
+<Note>
+Want a saved report you build yourself (filters, columns, sort)? See [Custom analytics views](/tr/admin/analytics-views) — separate guide, same Analitik area in the product.
+</Note>
+
+## How every analytics screen works
+
+Before the individual screens, here's the layout they all share so the rest of this page can stay short.
+
+<Steps>
+  <Step title="Pick a time period">
+Top-right of every screen is a **period selector**. Choose Today, Yesterday, This Week, Last Week, Last 7 Days, This Month, Last Month, Last 30 Days, Last 90 Days, This Year, or a Custom range. The whole screen updates to that window. Most screens also compare the current period against the one before it, so you can see whether a number went up or down.
+  </Step>
+  <Step title="Read the table or chart">
+The main area is usually a sortable table (top products, staff ranking, payment methods, and so on). Some screens use tabs or a visual grid instead — those are called out below.
+  </Step>
+  <Step title="Drill in with filters">
+Screens that have a lot of rows (Products, Staff) add a search box and a dropdown filter (for example, filter products by category, or staff by role) just above the table.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    **Export is coming soon.** Several screens show an **Export** button at the bottom. It is not wired up yet — clicking it does nothing. For now, read the numbers on screen or use the saved [financial reports](/tr/admin/finance) area when you need a downloadable document. We'll enable analytics export in a future update.
+    </Note>
+
+### What you can see depends on your plan
+
+Analitik screens are grouped into three tiers. Your subscription decides which ones appear in the menu. If a screen is above your plan, opening it shows an upgrade prompt instead of data.
+
+| Tier | Screens unlocked |
+|---|---|
+| **Basic** | Sales, Products, Ödemeler |
+| **Pro** | Everything in Basic, plus Staff, Heatmap, Channels |
+| **Ultra** | Everything in Pro, plus Financial, Cash Flow Projection, Alerts |
+
+The **Categories** screen appears in the Analitik sidebar for all plans. **Müşteriler** analytics requires **Pro** or higher; **Branches** analytics requires **Ultra**. Branches is only meaningful with more than one location; Müşteriler analytics needs guests on file.
+
+<Note>
+**Saved views are live** under the **Analitik** section of the sidebar — look for your saved view cards beneath the standard analytics screens, or open the Views builder to create one. Pro plans allow up to three saved views per data source; Ultra is unlimited. See [Custom analytics views](/tr/admin/analytics-views) for the full builder walkthrough. Some filters inside the builder are still being expanded (richer Siparişler date/amount filters, chart display).
+</Note>
+
+## Sales
+
+**Sales** is your headline summary and the screen you land on first. It shows a metrics table comparing the selected period against the previous one, so you can read the direction of travel at a glance.
+
+The rows you'll see:
+
+| Metric | What it means |
+|---|---|
+| Gross Sales | Total rung up before any deductions |
+| Refunds | Money given back to guests |
+| Discounts | Value of discounts applied |
+| Net Revenue | What's left after refunds and discounts |
+| Siparişler | Number of orders |
+| Average Check | Net revenue divided by orders |
+| Tips | Tips collected |
+
+Each row shows the current value, the previous-period value, and the change, so a café owner can see in one line whether this week beat last week.
+
+## Products
+
+**Products** ranks every item you sold in the period by revenue. Use the search box to find one dish, or the **All categories** dropdown to narrow to a section of your menu.
+
+Columns include quantity sold, revenue, each product's **share** of total revenue, an **ABC** class, and a small trend indicator. ABC is a simple ranking that flags your A-items (the handful of products that drive most of your sales), B-items, and C-items (the long tail). It's a quick way to spot which dishes to protect and which to consider cutting.
+
+## Categories
+
+**Categories** rolls the same idea up to the menu-section level — Drinks, Mains, Desserts, and so on. For each category you see how many products it contains, its order count, revenue, its share of the total, and the change versus the previous period. A summary line shows the total number of categories and combined revenue. This is handy when you want the big picture rather than item-by-item detail.
+
+## Channels
+
+**Channels** breaks revenue down by where the order came from — for example dine-in, takeaway, or delivery. For each channel you get orders, revenue, share of the total, average check, and the change versus last period.
+
+<Note>
+A full-service restaurant that runs dine-in alongside delivery apps will get the most from this screen. A coffee shop that only does walk-up counter service will see most of its volume in a single channel and can largely skip it.
+</Note>
+
+## Ödemeler
+
+**Ödemeler** shows how guests paid. Each payment method appears with its transaction count, total amount, share of the total, and average amount. A summary line totals everything and breaks it into cash, cards, and online. This is the fast way to see your cash-versus-card mix before you reconcile the drawer in [Finance](/tr/admin/finance).
+
+## Staff
+
+**Staff** ranks your team by performance over the period. Search for one employee or filter by role. For each person you see orders handled, revenue rung up, tips, and the change versus the previous period.
+
+<Note>
+This is a sales-attribution view: it reflects which staff member processed the orders, which is most meaningful when servers and cashiers ring up their own tables. Use it for friendly leaderboards and tip context, not as a formal labor report. Pay rates and the labor-cost side of staffing live under [Staff](/tr/admin/staff).
+</Note>
+
+## Heatmap
+
+**Heatmap** turns your week into a colored grid: hours down one side, days across the top. Darker, hotter cells are your busiest times. You can switch the grid between **Siparişler** and **Revenue**, and the screen calls out your single peak day and peak hour.
+
+This is one of the most practical screens for scheduling. A café manager can see exactly when the morning rush peaks and staff the counter accordingly; a full-service restaurant can confirm whether Friday dinner really is the crunch it feels like.
+
+## Branches
+
+**Branches** compares your locations side by side. It's only useful if you run more than one branch.
+
+It has two tabs:
+
+- **Comparison** — average revenue, average orders, and average check across branches, plus a per-branch table showing each location's revenue, orders, average check, and how it sits versus the group average.
+- **Benchmark** — lines your branches up against each other on a chosen metric (revenue, orders, average check, customer count, retention rate) so you can see who's leading and who's lagging.
+
+<Note>
+Single-location cafés and restaurants can skip Branches entirely.
+</Note>
+
+## Müşteriler
+
+**Müşteriler** is about your guests rather than your products. It has three tabs:
+
+- **Genel bakış** — total, active, new, returning, and churned customer counts, plus activity, retention, and churn rates, average revenue per customer, and a breakdown of your customer segments.
+- **RFM Analysis** — groups guests by **R**ecency, **F**requency, and **M**onetary value. In plain terms, it sorts your guests into groups like best customers, regulars at risk of drifting away, and one-time visitors.
+- **Cohorts** — retention by sign-up group, showing what share of guests came back after one, three, and six months.
+
+These insights depend on having guests on file. They're most powerful once you've been collecting customers and running loyalty for a while — see [Müşteriler & loyalty](/tr/admin/customers-loyalty) for how guests get added.
+
+## Financial
+
+**Financial** is your accounting-style view and sits behind the Ultra plan. It also depends on the **Financial reports** module being switched on — if you don't see it, an owner can enable it under **Kontrol paneli → Ayarlar → Modules**.
+
+It has two tabs:
+
+- **P&L** — a profit-and-loss statement: gross revenue, minus discounts and refunds, gives net revenue; minus cost of goods sold gives gross profit; minus operating expenses gives operating profit, with the operating margin shown. Each line compares the current period to the previous one. A short **Insights** list highlights notable movements.
+- **Margins** — every product with its cost, price, margin percentage, and a class label (High, Medium, Low, or Negative), so you can spot items that look popular but barely make money.
+
+<Warning>
+**Cost figures are estimates.** Cost of goods sold on the P&L and product costs on the Margins tab are derived from your recipe and ingredient costing, not from a full bookkeeping ledger. Treat them as a strong directional guide, not as your filed accounts. Labor cost is not yet fully folded into the P&L. For the authoritative money trail — every payment, refund, and cash session — use [Finance](/tr/admin/finance).
+</Warning>
+
+## Cash Flow Projection
+
+This Ultra screen is labeled **Cash Flow Projection (Naive)**, and the label is deliberate and honest.
+
+<Warning>
+**This is not a statistical forecast.** Despite the name, this screen shows your **historical** cash flow for the period you select — money in, money out, daily net flow, a running balance, your peak day, and a cash-to-card split. No predictive model is applied, and the figures are not projected future values. A banner at the top of the screen says exactly this. Statistical revenue and order forecasting, plus seasonal trend models, are **coming soon** in a later release.
+</Warning>
+
+So today you can use it as a clean week-by-week or month-by-month cash-movement report, with a daily table you can expand to see every day in the period. Just don't read the closing balance as a prediction — it's the actual closing balance for a past period.
+
+## Alerts
+
+**Alerts** is your watchdog, available on the Ultra plan. It flags things that look unusual so you don't have to go hunting for them.
+
+It has two tabs:
+
+- **Active** — current alerts, each tagged Critical, Warning, or Info, with when it was detected and which branch it relates to. When everything is normal you'll see a friendly "No Alerts" message.
+- **History** — alerts you've already dismissed, for reference.
+
+You can **dismiss** an alert from the Active tab once you've dealt with it; it moves to History.
+
+<Note>
+Alerts are generated automatically from your sales and operations data. There's no setup screen for custom thresholds yet — the system uses built-in anomaly detection.
+</Note>
+
+## A quick reading routine
+
+For a café owner who wants a five-minute daily check: open **Sales** for the headline numbers, glance at **Ödemeler** to confirm your cash-versus-card mix before counting the drawer, and check **Heatmap** weekly to fine-tune staffing.
+
+For a full-service manager: add **Staff** for the shift leaderboard, **Channels** to keep an eye on the dine-in versus delivery split, and on the Ultra plan, **Financial** at month-end and **Alerts** whenever you sign in.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Kontrol paneli overview" href="/tr/admin/dashboard">
+    The at-a-glance home screen with today's revenue, orders, and live chart.
+  </Card>
+  <Card title="Finance" href="/tr/admin/finance">
+    The authoritative money trail: payments, cash sessions, refunds, and saved reports.
+  </Card>
+  <Card title="Müşteriler & loyalty" href="/tr/admin/customers-loyalty">
+    How guests get added to the list that powers the Müşteriler analytics.
+  </Card>
+  <Card title="Branches" href="/tr/admin/branches">
+    Set up the locations compared on the Branches analytics screen.
+  </Card>
+</CardGroup>
+
+

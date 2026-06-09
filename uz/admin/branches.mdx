@@ -1,0 +1,259 @@
+---
+title: "Filiallar, zallar va stollar"
+description: "Joylaringizni sozlang: filiallar yarating, ish vaqtlari va bayramlarni belgilang, zallar quring, sudrab olib tashlash rejasini tuzing, jadvallarni belgilang va buyurtma berish uchun QR kodlarini chop eting."
+---
+Bu sahifa Horyco da biznesingizning jismoniy tomonini qanday o'rnatishni ko'rsatadi - sizning joylashuvingiz (filiallar), ular ichidagi xonalar (zallar) va mehmonlar o'tirgan stollar. Jadvallaringiz mavjud bo'lgandan so'ng, ularni vizual qavat rejasida tartibga solishingiz va har biri uchun QR kodini chop etishingiz mumkin. Oxirida siz POS va oshxonangiz har kuni foydalanadigan ish tartibiga ega bo'lasiz.
+
+<Note>Bitta qahvaxona ishlayapsizmi? Sizga hali ham **bitta shoxcha** kerak, shuning uchun Horyconing qolgan qismi uyga ega. Zallar va stollar ixtiyoriy - agar siz faqat peshtaxtada sotsangiz, ularni o'tkazib yuborishingiz mumkin. To'liq xizmat ko'rsatadigan restoran har bir o'tiradigan joy uchun zallar, qavat rejasi va stolni talab qiladi.</Note>
+
+## Ko'p tarmoqli model
+
+Horyco dagi hamma narsa **filialda** osilgan. Filial bitta jismoniy joy - bitta kafe, bitta restoran. Sizning menyuingiz, xodimlaringiz, buyurtmalaringiz va hisobotlaringiz filiallar tomonidan tartibga solinadi.
+
+- **Bir joymi?** Yagona filial yarating va bu qism bilan tugatdingiz.
+- **Bir nechta joymi?** Har biri uchun filial yarating. Keyin har bir filialga o'z ish vaqtini, o'z zallari va stollarini va (menyu filiali bekor qilingan holda) o'z narxlari va mavjudligini berishingiz mumkin.
+
+Boshqaruv panelidagi ko'plab ekranlar **bir vaqtning o'zida bitta filialda** ishlaydi. Chap yon paneldagi **filial selektori** yordamida qaysi filialni ko‘rayotganingizni tanlaysiz. Masalan, zallar har doim siz tanlagan filialning zallarini ko'rsatadi. Horyco tashriflar orasidagi tanlovingizni eslab qoladi va sizni avtomatik ravishda birinchi filialingizda boshlaydi.
+
+## Ovqatlanish moduli eshigi
+
+**Zallar**, **qavat rejasi** va jadval QR oqimlari **`dine_in` moduli** **faol bo'lishini talab qiladi**:
+
+1. **Huquq** — BASICdan yuqoriga kiritilgan (baʼzi rejalarda qoʻshimcha sifatida sotib olish mumkin)
+2. **Almashtirish** — **Sozlamalar → Modullar → Ovqatlanish / Jadvalni boshqarish** (global yoki har bir filial uchun **Filiallarni boshqarish** orqali yoqish)
+
+Faol bo'lmaganda:
+
+- **Filiallar → Zallar** marshruti standart modul bloklangan sahifani ko'rsatadi (yoqish yoki yangilash)
+- Yon paneldagi **Filiallar** ostidagi **Zallar** bandida huquq yo‘q bo‘lsa **qulf** ko‘rinishi mumkin.
+
+Hech qachon stol ishlatmaydigan qarama-qarshi xizmatlar ushbu qoʻllanmadagi **Filial yaratish** boʻlimidan soʻng ovqatlanishni oʻchirib qoʻyishi va hammasini oʻtkazib yuborishi mumkin.
+
+## Filiallar
+
+Chap tarafdagi menyuda **Boshqaruv paneli → Filiallar**-ni oching. Siz barcha filiallaringiz jadvalini ularning **nomi**, **manzil** va har birining yaratilgan sanasi bilan ko‘rasiz. Click filialning batafsil sahifasini ochish uchun istalgan qator.
+
+### Filial yarating
+
+1. Yuqori oʻng tomonda Click **Yaratish**.
+2. Ixtiyoriy ravishda **Rasm** (logotip yoki vitrina surati) yuklang.
+3. **Ism** (majburiy) kiriting — masalan, “Downtown Café”.
+4. **Manzil** kiriting (majburiy).
+5. Ixtiyoriy ravishda **Telefon** raqamini qo'shing.
+6. **E-pochtani** kiriting (majburiy).
+7. Saqlash.
+
+| Maydon | Majburiy | Eslatmalar |
+| --- | --- | --- |
+| Rasm | Yo'q | Filial kartasida ko'rsatilgan logotip yoki fotosurat. |
+| Ism | Ha | Filial Horyco da hamma joyda qanday paydo bo'ladi. |
+| Manzil | Ha | Joylashuvning ko'cha manzili. |
+| Telefon | Yo'q | Filial uchun aloqa raqami. |
+| Elektron pochta | Ha | Filial uchun elektron pochta manziliga murojaat qiling. |
+
+### Bir vaqtning o'zida bir nechta filiallarni import qiling
+
+Agar siz bir nechta joyni ochayotgan bo'lsangiz (yoki ko'chirayotgan bo'lsangiz), har birini qo'lda yozish o'rniga ularni bir martalik yuklashingiz mumkin.
+
+1. Filiallar ekranida **Import** tugmasini bosing.
+2. Click **CSV faylni yuklang** va **CSV** formatida saqlangan elektron jadvalni tanlang.
+3. Birinchi qator sarlavhalar bo'lishi kerak: **ism, manzil, telefon, elektron pochta**. Undan keyingi har bir qator bitta novdadir.
+4. Vergulni oʻz ichiga olgan har qanday qiymatni qoʻsh tirnoq ichiga oʻrang, masalan, `"123 Main St, Suite 4"`.
+5. Horyco sizga **oldindan ko‘rish**ni ko‘rsatadi: qancha qator import qilishga tayyor va qanchasi xatolar tufayli o‘tkazib yuborilgan. Muammoli qatorlar ro'yxatga olingan, shuning uchun ularni tuzatishingiz mumkin.
+6. Click joriy filiallarni yaratish uchun import tugmasi.
+
+<Tip>Aksariyat egalar faqat bitta yoki bir nechta shoxlarga ega bo'lib, ularni qo'lda qo'shadilar. Ommaviy import zanjirlar va tezkor migratsiya uchun mavjud.</Tip>
+
+### Filial tafsilotlari sahifasi
+
+Click sahifasini ochish uchun filial. Bu yerdan siz:
+
+- **Filial maʼlumotlarini** koʻrib chiqing — uning rasmi, manzili, telefoni, elektron pochtasi, **Faol/Nofaol** holat nishoni hamda **zallari, stollari** va **xodimlarining** jonli hisoblari.
+- **Tahrirlash** yuqoridagi maydonlardan birini o'zgartirish uchun filialni (yuqori o'ngda).
+- ** Filialni o'chirish** (yuqori o'ngda). Quyidagi ogohlantirishga qarang.
+- **ish vaqtini** va **bayramlarni** belgilang (keyingi bo'lim).
+- Uning **statistik maʼlumotlarini** — **Bugun, shu hafta, shu oy** yoki **Bu yil** uchun daromad, buyurtmalar va imkoniyatlarni koʻring.
+
+<Warning>Filialga hali **zallar, xodimlar yoki buyurtmalar** biriktirilgan bo‘lsa, uni o‘chirib bo‘lmaydi. Agar oʻchirish bloklangan boʻlsa, Horyco aniq nimalar roʻyxatini koʻrsatadi, shunda avval uni tozalashingiz mumkin. Bu sizning savdo tarixingizni himoya qiladi.</Warning>
+
+## Ish vaqti
+
+Har bir filial o'zining ochilish vaqtini saqlaydi. Filial tafsilotlari sahifasida **ish vaqti** bo'limiga o'ting.
+
+<Steps>  <Step title="Har kuni belgilang">Siz haftaning har bir kuni uchun qatorni ko'rasiz. Ochiq bo'lgan bir kun davomida **Yopiq** katagiga belgi qo'ying va **ochiq** va **yopiq** vaqtlarini belgilang.  </Step>  <Step title="Yopiq kunlarni belgilang">Ochilmaydigan istalgan kunda **Yopiq** belgisini belgilang, masalan, dushanba kuni yopilish. Vaqtni tanlovchilar o'sha kun uchun yo'qoladi.  </Step>  <Step title="Saqlash">Click Ushbu filial uchun jadvalni saqlash uchun **Saqlash**.  </Step></Steps>
+
+### Bayramlar va maxsus kunlar
+
+Haftalik ish soatlari ostida **Bayramlar va maxsus kunlar**, odatdagi haftangizdan farq qiladigan bir martalik sanalar uchun.
+
+1. Click **Bayram qo‘shish**.
+2. **Sana**ni tanlang va unga **Ism** bering (masalan, “Yangi yil kuni”).
+3. O'sha kuni yopilgan joyni belgilash uchun **To'liq yopiq** belgisini qo'ying yoki belgini olib tashlang va maxsus **Ochish** va **Yopish** vaqtlarini belgilang (masalan, dam olish kunlari qisqaroq soat).
+4. Saqlash.
+
+Mavjud bayramlar sanasi va soatlari bilan ko'rsatilgan; birini olib tashlash uchun axlat qutisi belgisidan foydalaning.
+
+## Zallar
+
+**Zal** - bu filial ichidagi xona yoki maydon — sizning asosiy ovqat xonangiz, terasta, shaxsiy xona, ikkinchi qavat. Zallar sizning stollaringizni guruhlaydi va har bir joy uchun alohida qavat rejasini tuzishga imkon beradi.
+
+**Boshqaruv paneli → Zallar** ni oching. Birinchidan, **yon panel selektorida** to‘g‘ri filial tanlanganligiga ishonch hosil qiling — Zallar ekrani har doim tanlangan filialning zallarini ko‘rsatadi. (Agar hali hech qanday filial tanlanmagan bo'lsa, Horyco birini tanlashni taklif qiladi.)
+
+### Zal yarating
+
+1. Tanlangan o'ng filial bilan **Yaratish** tugmasini bosing.
+2. **Ism** kiriting — masalan, "Asosiy ovqat xonasi".
+3. **Ta'rif** (majburiy) kiriting — "Zamonaviy qavat, deraza yonida" kabi qisqa eslatma.
+4. **Sig'im** ni o'rnating (xonada qancha mehmon joy oladi; standart 50).
+5. **Floor** raqamini o'rnating (standart 1).
+6. Saqlash.
+
+| Maydon | Majburiy | Eslatmalar |
+| --- | --- | --- |
+| Ism | Ha | Xonaning nomi. |
+| Tavsif | Ha | Bo'sh joy haqida qisqacha ma'lumot. |
+| Imkoniyat | Ha | Xonadagi jami o'rindiqlar. |
+| Qavat | Ha | U qaysi qavatda (1, 2, …). |
+
+Har bir zal uning qavati, sig'imi va qancha stol borligini ko'rsatadigan karta sifatida paydo bo'ladi. Kartadan siz uning **Qat rejasini** ochishingiz, **Tahrirlash** yoki **O'chirish** mumkin.
+
+<Note>Qarshi xizmat ko'rsatish kafesi ko'pincha bitta zalga muhtoj (yoki umuman yo'q). To'liq xizmat ko'rsatadigan restoran odatda har bir alohida hudud uchun zal yaratadi, shuning uchun xodimlar stollarni tezda topishlari mumkin.</Note>
+
+## Qavat rejasi
+
+Har bir zalda o'ziga xos vizual **qavat rejasi** mavjud - stollaringiz rangli shakllar sifatida ko'rinadigan xonaning yuqoridan pastga xaritasi. Zal kartasida uni ochish uchun **Floor Plan** tugmasini bosing.
+
+Ekran ikki qismdan iborat:
+
+- **Xarita (chapda):** jadvallaringiz joylashtirilgan panjara. Jadvallarni joylashtirish uchun ularni sudrab olib, ularni haqiqiy tartibingizga moslashtirish uchun aylantirasiz.
+- **Jadval ro'yxati (o'ngda):** zaldagi har bir stol, uning raqami, holati, o'rindiqlari va shakli, shuningdek tahrirlash va o'chirish tugmalari.
+
+Yuqori qismida siz zalning qavati, sig‘imi va stollar sonini va ikkita tugmani topasiz: **QR kodlarini yaratish** va **Jadval qo‘shish**.
+
+### Jadval qo'shing
+
+1. Qavat rejasida **Jadval qo'shish** tugmasini bosing.
+2. **Jadval raqamini** kiriting — xodimlar va mehmonlar uni qanday chaqirishadi (standart 1).
+3. ** Imkoniyat ** ni o'rnating - qancha o'rindiq (standart 4).
+4. **Shakl** tanlang: dumaloq, kvadrat, to‘rtburchak yoki tasvirlar.
+5. Ixtiyoriy ravishda jadvalni xaritaga joylashtiradigan **X** va **Y** pozitsiya raqamlarini o'rnating. Siz standart sozlamalarni qoldirib, keyin jadvalni joyiga sudrab o'tishingiz mumkin.
+6. Saqlash.
+
+| Maydon | Eslatmalar |
+| --- | --- |
+| Jadval raqami | Mehmonlar va xodimlar foydalanadigan yorliq. |
+| Imkoniyat | O'rindiqlar soni. |
+| Shakl | Dumaloq, kvadrat, to'rtburchak yoki tasvirlar - haqiqiy stolga mos keladigan narsani tanlang. |
+| Lavozim (X / Y) | U xaritada qaerda joylashgan. Majburiy emas — uni keyinroq sudrab olishingiz mumkin. |
+
+### Xaritada jadvallarni tartibga soling
+
+Qavat rejasi sudrab tashlash usulidir, shuning uchun siz haqiqiy xonangizni qayta yaratishingiz mumkin:
+
+- **Jadvalni siljitish:** bosing va uni panjaraning istalgan joyiga torting.
+- **Jadvalni aylantirish:** uni tanlash uchun jadvalni bosing, so‘ng uning yuqori o‘ng burchagida paydo bo‘ladigan kichik aylantirish tutqichini torting.
+- **Jadvalni tanlang:** uni ajratib ko'rsatish uchun bir marta bosing (u ko'k halqa oladi) va uning tafsilotlarini ko'ring.
+
+Jadvalni tashlaganingizda yoki aylantirganingizda o'zgartirishlaringiz avtomatik ravishda saqlanadi — xaritada alohida saqlash tugmasi yo'q.
+
+<Note>Agar jadval joylashuvsiz yaratilgan bo'lsa, u hali xaritada ko'rinmaydi. Qavat rejasi sariq ogohlantirishni ko'rsatadi va stol yon ro'yxatda **joylashuv o'rnatilmagan** belgisi bilan ko'rsatilgan. Joylashtirish uchun jadvalni tahrirlang (yoki paydo bo'lgandan keyin uni sudrab olib boring).</Note>
+
+### O'qish jadvali ranglari
+
+Jadvallar holati bo'yicha ranglar bilan kodlangan, shuning uchun siz xonani bir qarashda o'qishingiz mumkin. Xaritadagi afsona asosiy uchtasini ko'rsatadi:
+
+| Rang | Holati | Ma'nosi |
+| --- | --- | --- |
+| Yashil | Mavjud | Bepul va o'tirishga tayyor. |
+| Qizil | Ishg'ol qilingan | Hozirda stolda mehmon sessiyasi ochiq. |
+| Sariq | Zaxiralangan | Rezervasyon uchun o'tkaziladi. |
+| Kulrang | Faol emas | Xizmatda emas. |
+| Apelsin | ishdan chiqqan | Vaqtinchalik foydalanishga yaroqsiz. |
+
+Bu holatlar stolda real vaqt rejimida sodir bo‘layotgan voqealarga bog‘liq – masalan, sizning xodimlaringiz POS-dan sessiyani ochganda, jadval **qizil (ishg‘ol qilingan)** ga aylanadi.
+
+<Warning>**Jadval bandlovlari tez orada.** Rang afsonasida "Zaxiralangan" holati mavjud, biroq Horycoda administrator panelidan jadvalni band qilish yoki band qilish imkoni hali yo‘q. Rezervasyonlar jo'natilgunga qadar jadvallarni mavjud yoki faqat band bo'lgan deb hisoblang.</Warning>
+
+### Jadvalni tahrirlash yoki olib tashlash
+
+O'ng tarafdagi jadvallar ro'yxatida har bir jadvalda **tahrirlash** (qalam) va **o'chirish** (axlat qutisi) tugmalari mavjud. Tahrirlash raqam, oʻrindiqlar, shakl yoki joylashuvni oʻzgartirish imkonini beradi.
+
+<Note>**faol mehmon sessiyasi** bo‘lgan jadvalni o‘chirishdan saqlaning — avval sessiyani yoping (pastga qarang). Qavat rejasining o'chirish tugmasi tasdiqlashingizni so'raydi, lekin ochiq seansning o'zini tekshirmaydi; Horyco sizning savdo ma'lumotlaringizni server tomonida himoya qiladi, shuning uchun jadval hali ham ishlatilayotgan bo'lsa, o'chirish rad etilishi mumkin.</Note>
+
+### Faol seanslar
+
+Mehmonlar bo'lgan jadvalni tanlaganingizda, jadval ro'yxati ostida **Faol sessiya** kartasi paydo bo'ladi. Unda seans qachon boshlangani va qancha vaqt davom etayotgani, mehmonlar soni, ofitsiant, qancha buyurtma berilganligi va jami ishlayotganligi ko'rsatiladi. Jadvalni qo'lda bo'shatish kerak bo'lsa, ushbu kartadagi **Seansni yopish**-dan foydalaning va tasdiqlang. Seansni yopish jadvalni **Mavjud** ga qaytaradi.
+
+Buyurtma uchun ## QR kodlari
+
+Horyco har bir jadval uchun QR kodini chop etishi mumkin, shunda mehmonlar menyuingizni ko‘rish uchun skanerlashi mumkin. Zalning qavat rejasidan **QR kodlarini yaratish** tugmasini bosing.
+
+1. Kodlar kerak bo'lgan jadvallarni belgilang yoki **Hammasini tanlang** dan foydalaning.
+2. Click yaratish tugmasi.
+3. Horyco har bir tanlangan jadval uchun sizning logotipingiz va ismingiz koʻrsatilgan, chop etiladigan QR kartani yaratadi va ularni bitta arxiv sifatida yuklab oladi, siz chop etishingiz va jadvallarga joylashtirishingiz mumkin.
+
+<Tip>QR kartalarida paydo bo'ladigan tarzda brend logotipi va nomini o'rnating. Bularni **Boshqarish paneli → Sozlamalar** (brending) bo‘limida topasiz. Har safar yangi jadvallar qo'shganingizda kodlarni qayta yarating.</Tip>
+
+## Tavsiya etilgan sozlash tartibi
+
+<Steps>  <Step title="Filial(lar)ingizni yarating">Har bir jismoniy joylashuv uchun bittadan. Yagona sayt korxonalariga faqat bitta kerak.  </Step>  <Step title="Ish vaqti va dam olish kunlarini belgilang">Har bir filialning batafsil sahifasida hisobotlar va jadvallar haqiqatga mos keladi.  </Step>  <Step title="Zallarni yarating">Har bir xona yoki hudud uchun bittadan. Avval yon paneldagi filialni tanlang.  </Step>  <Step title="Jadvallarni qo'shing va zamin rejasini tuzing">Har bir jadvalni qo'shing, so'ngra ularni xonangizga mos keladigan tarzda sudrab aylantiring.  </Step>  <Step title="QR kodlarini yarating">Mehmonlar menyuingizni skanerlashini istasangiz, har bir stolga bittadan chop eting.  </Step></Steps>
+
+## Kim nima qiladi (POV)
+
+### Egasi
+
+- Filiallar yaratadi, zanjirlar uchun CSV import qiladi, har bir sayt uchun soat va bayramlarni belgilaydi
+- **dine_in** modulini yoqadi va to'liq xizmat ko'rsatish joylari uchun zallar/stollar quradi
+- [brending](/uz/admin/settings) logotipi yuklangandan keyin QR kodlarini yaratadi
+
+### Menejer
+
+- Filialning ish vaqtini tahrir qiladi, tartib o'zgargandan keyin qavat rejasini yuritadi
+- Xizmat davomida qavat rejasi ranglarini ishlatadi — **Seansni yopish** mehmonlar POS orqali to'lamasdan chiqib ketganda
+- Avval zallarni/xodimlarni/buyurtmalarni tozalamasdan turib, jonli ma'lumotlarga ega bo'lgan filiallarni o'chirib bo'lmaydi
+
+### Qarshi xizmat ko'rsatish kafesi
+
+- Bitta filial, zal yo'q - ovqatlanishni butunlay o'tkazib yuboring
+- Hali ham **ish vaqtini** belgilang, shuning uchun hisobot ochiq kunlarga mos keladi
+
+## Ssenariylar
+
+### A stsenariysi - to'liq xizmatni ishga tushirish
+
+1. **Filial yaratish** → soatlar → Sozlamalarda **dine_in** funksiyasini yoqing
+2. Yon paneldagi filial → **Zallar → Yaratish** asosiy ovqat xonasi
+3. **Qat rejasi → Jadval qo‘shish** → xonaga mos kelish uchun sudrab/aylantiring
+4. **QR kodlarini yarating** → chop eting va joylashtiring
+
+### V stsenariysi - Ikkinchi joy, tushlik qilish mumkin emas
+
+1. **Yaratish** ikkinchi filial — manzil va elektron pochta
+2. **Filiallarni boshqarish** bo‘limida o‘sha filial uchun **dine_in** o‘chirib qo‘ying, agar u faqat olib ketish uchun bo‘lsa
+3. Agar kerak bo'lsa narxlar uchun [filial bekor qiladi](/uz/admin/menyu) menyusi
+
+### S stsenariysi - Mehmonlar ketganidan keyin stol qizil bo'lib qoldi
+
+1. Ochiq zal **Qavat rejasi** → jadvalni tanlang
+2. **Faol sessiya** kartasi → **Seansni yopish** → tasdiqlang
+3. Agar ochiq seans bilan o'chirishga urinilgan bo'lsa, server rad etadi — avval seansni yoping
+
+### D stsenariysi - Beshta do'konni ommaviy ochish
+
+1. **Filiallar → Import** → "ism, manzil, telefon, elektron pochta" sarlavhalari bilan CSV
+2. Oldindan ko‘rish xatolarini tuzating → joriy qatorlarni import qiling
+3. [Staff](/uz/admin/staff) da har bir filialga menejerlarni tayinlang
+
+## Edge holatlari
+
+| Vaziyat | Xulq-atvor |
+| --- | --- |
+| **Zaxiralangan** (sariq) stol rangi | Afsonalar mavjud; rezervatsiyani bron qilish qurilmagan - faqat mavjud/ishg'ol qilingan deb hisoblang |
+| Xarita holatisiz jadval | Qavat rejasi ro'yxatidagi sariq ogohlantirish — joylashtirish uchun torting |
+| Bloklangan filialni o'chirish | Bloklovchilarni ro'yxatlaydi: zallar, xodimlar yoki biriktirilgan buyurtmalar |
+| Ikki joyda ish vaqti | **Filial tafsilotlari** va **Sozlamalar → Ish soatlari** bir xil maʼlumotlarni tahrirlash — qaysi biri qulay boʻlganini tanlang |
+| QR brendi etishmayapti | Kodlar hali ham ishlab chiqariladi; Brendli kartalar uchun sozlamalar | ostidagi logotipni yuklang
+
+## Tegishli sahifalar
+
+<CardGroup cols={2}>  <Card title="Menyu va katalog" href="/uz/admin/menu">Sotgan narsangizni, jumladan, filialga oid narxlar va mavjudligini yarating.  </Card>  <Card title="Boshqaruv paneliga umumiy nuqtai" href="/uz/admin/dashboard">Filiallaringiz boʻylab daromad va buyurtmalarni koʻring.  </Card></CardGroup>

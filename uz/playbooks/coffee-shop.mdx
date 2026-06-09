@@ -1,0 +1,275 @@
+---
+title: "Coffee shop / quick-service setup"
+description: "An opinionated, end-to-end playbook for getting a café or quick-service counter live on Horyco — menu with sizes and milk options, fast cash, one combined register and printer, a simple stamp card, and the few reports you'll actually read."
+---
+
+By the end of this playbook your coffee shop will be ringing up real orders: a clean drinks-and-pastries menu with size and milk choices, a register that takes cash fast and pops the drawer on its own, one printer doing both receipts and kitchen tickets, a "buy 9, get the 10th free" stamp card, and the two or three reports you'll check at close. It's written for a single-counter café, so we skip everything a quick-service shop doesn't need.
+
+<Note>
+This is a curated path, not a feature tour. Each linked page has the full detail — here we tell you **what to set up, in what order, and what to ignore**. If you only have an hour, do Steps 1 through 5 and start selling; come back for loyalty and reports later.
+</Note>
+
+## How Horyco is split (read this first)
+
+Horyco is two apps that share one account:
+
+- The **Admin dashboard** — opens in a web browser on your laptop. This is where you build your menu, set tax, and read reports. Nothing to install.
+- The **POS app** — the till on the counter device. This is where staff ring up coffees. You set printers up here.
+
+You set things up once in the dashboard, sign in to the POS, and the POS pulls everything down automatically. New to both? Start with [What is Horyco](/uz/getting-started/overview).
+
+## The café setup order
+
+<Steps>
+  <Step title="Build the menu (dashboard)">
+    Categories, drinks and pastries, and your size and milk choices.
+  </Step>
+  <Step title="Set your tax (dashboard)">
+    One number, or none if you're not registered yet.
+  </Step>
+  <Step title="Install the POS and connect one printer (counter device)">
+    One device, one thermal printer doing receipts and kitchen tickets.
+  </Step>
+  <Step title="Add staff PINs (dashboard, then POS)">
+    So baristas clock in and ring up without your password.
+  </Step>
+  <Step title="Take your first cash sale">
+    Open the drawer, ring a coffee, take cash, hand over a receipt.
+  </Step>
+  <Step title="Add a stamp card (dashboard)">
+    The classic loyalty card, made digital.
+  </Step>
+  <Step title="Learn the two reports you'll actually read">
+    The daily overview and the end-of-shift drawer count.
+  </Step>
+</Steps>
+
+## Step 1 — Build a café menu
+
+Open **Boshqaruv paneli → Menu**. Build it in this order — each step builds on the last. The full reference is on the [Menu & catalog](/uz/admin/menu) page; here's the minimal café version.
+
+### 1a. A few categories
+
+Go to **Boshqaruv paneli → Menu → Categories** and click **Create**. Most cafés need only two or three:
+
+| Category | Holds |
+| --- | --- |
+| **Hot Drinks** | Espresso, latte, flat white, cappuccino, tea |
+| **Cold Drinks** | Iced coffee, cold brew, juices, bottled water |
+| **Food** | Croissants, muffins, sandwiches, cakes |
+
+Leave **Active** on so each section shows on the till. That's enough — skip sub-categories unless your menu is large.
+
+### 1b. Your drinks and pastries as products
+
+Go to **Boshqaruv paneli → Menu → Products → Create** and add each item with a **name**, **category**, and a **base price**. The base price is the price of the drink before any size or milk upgrade. A photo, calories, and prep time are optional.
+
+<Tip>
+Already have a printed menu or price list? On the **Products** page, tap the sparkle **AI import** button, upload up to four clear photos, and Horyco drafts the items for you. Always check the prices before saving — then open each one to set its category and choices.
+</Tip>
+
+### 1c. Sizes and milk — the heart of a café menu
+
+This is the one part every café gets wrong, so here is the rule that keeps it simple. Horyco has two kinds of choices, and you want **modifiers** for both size and milk:
+
+| | Use **modifiers** for… | Use **additions** for… |
+| --- | --- | --- |
+| What it is | A required choice about how the drink is made | An optional extra you upsell |
+| Café examples | **Size** (Small / Medium / Large), **Milk** (Whole / Oat / Almond) | Extra espresso shot, flavour syrup, a side |
+| The question | "Which size? Which milk?" | "Anything else with that?" |
+
+Most cafés only ever need **modifiers**. Build them once and reuse them on every drink.
+
+**Create a "Choose a size" modifier group**
+
+1. Go to **Boshqaruv paneli → Menu → Modifiers** and click **Create**.
+2. Name it **Choose a size**.
+3. Mark it **Required** (the guest must pick).
+4. Set both the **minimum** and **maximum** to **1** — exactly one size per drink.
+5. Save, then expand the group and add the options. The price on each option is the amount it **adds** to the base price:
+
+| Option | Price added |
+| --- | --- |
+| Small | 0 (the base price) |
+| Medium | e.g. +3 000 |
+| Large | e.g. +6 000 |
+
+**Create a "Choose your milk" modifier group** the same way — Required, min and max 1 — with options like **Whole 0**, **Oat +2 000**, **Almond +2 000**, **Skim 0**. Put `0` on any free option.
+
+**Attach both groups to your drinks**
+
+A group does nothing until it's attached to a product. Open a drink for editing, click **Modifier groups**, and toggle on **Choose a size** and **Choose your milk**. A badge shows how many are attached. Because the groups are reusable, attach the same two to every espresso-based drink — change "Choose a size" once and every drink updates.
+
+<Tip>
+Pastries usually need no modifiers at all — just a product and a price. Save the size/milk groups for drinks.
+</Tip>
+
+<Note>
+Allergens you type on a product (for example `nuts, dairy, gluten`) follow it all the way to the POS and onto the kitchen ticket, so your baristas can warn guests. Worth filling in for anything with nuts or dairy. See [Allergens on the POS](/uz/pos/allergens).
+</Note>
+
+**Skip these for now:** combos (meal-deal bundles) and branch overrides (different prices per location). A single-site café doesn't need either — they're there when you grow.
+
+## Step 2 — Set your tax (or confirm you have none)
+
+Open **Boshqaruv paneli → Sozlamalar → Tax** and enter your tax/VAT rate. The POS automatically applies it to every order, so you set it once here and never touch it on the till.
+
+<Tip>
+Not tax-registered yet? Leave the rate at zero. Your payment screen will simply show **Sub Total** and **Total**, with no tax line — nothing to configure and nothing to skip.
+</Tip>
+
+Most coffee shops can ignore **Service Charges** (that's a full-service, table-side thing). If you don't add an automatic service charge, leave it off and your prices stay exactly as you set them.
+
+<Warning>
+**Fiscal receipts are not live yet.** Until official fiscal submission (Soliq/OFD) is connected with your tax credentials, Horyco prints a clearly marked **demo / NOT-A-FISCAL** receipt. Treat printed receipts as order receipts, not legal fiscal documents, until your provider confirms fiscal is switched on. Your menu, prices, tax, and printing all work fully today — only the official fiscal stamp is coming soon. More detail on [Receipts & fiscal](/uz/pos/receipts-fiscal).
+</Warning>
+
+## Step 3 — One device, one printer
+
+A coffee shop almost always runs **one register and one thermal printer**, and that single printer prints **both** the customer receipt and the kitchen ticket. That's the whole hardware setup.
+
+### Install the POS app
+
+Get the download from the **last screen of onboarding** (the "Setup Complete" page has an **Install the POS app** card), install it on your counter device, and sign in with the **same phone number and password** you use for the dashboard. Full walkthrough: [Install & set up the POS app](/uz/getting-started/pos-setup).
+
+<Warning>
+**The Windows desktop build is the most reliable path at launch.** Tablet (Android / iPad) and macOS builds appear on the install card only once a build for that device has actually been published — a tile that isn't ready reads **"Release not published yet."** If your device has no working **Download** button, use the **View releases** link or contact support rather than assuming a build exists. (Tablet and Mac builds are coming.)
+</Warning>
+
+### Connect the one printer
+
+Set printers up **on the register, in the POS app** — not in the web dashboard. Tap the **gear / settings icon** in the POS top bar, open **Printers**, and tap **Scan for printers**.
+
+1. Connect the printer first — by **USB** cable to the register, or on the **same Wi-Fi** as the register.
+2. **Scan**, then tap **Add** next to your printer.
+3. Set the paper width toggle to match your roll (**80mm** is the café standard).
+4. Assign it **both** roles — **Receipt** and **Oshxona** — so the one printer handles your customer receipts and any kitchen tickets.
+
+Full detail, including roles and a test print, is on the [Printers](/uz/hardware/printers) page.
+
+<Note>
+**Wi-Fi/network or USB is the simplest, most-tested path** — and it's what almost every café uses. Bluetooth (including Android Bluetooth printers), AirPrint, and IPP printers are also supported: the POS will discover them in **Scan for printers** and print to them. If you have the choice, a networked or USB receipt printer is still the easiest to keep running, especially because the cash drawer plugs into it.
+</Note>
+
+### Add a cash drawer (optional)
+
+If you still take cash, plug the drawer's cable into the **back of your receipt printer** — not into the register. Horyco pops the drawer open through that cable every time you take a cash payment. There's nothing to pair on the Horyco side; just plug it into the printer that holds the **Receipt** role. Fully cashless café? Skip this entirely. See [Cash drawer](/uz/hardware/printers#cash-drawer).
+
+<Note>
+**Skip the Oshxona Display (KDS).** A counter café where the barista makes the drink they just rang up doesn't need a separate kitchen screen — the receipt-printer kitchen ticket is plenty. KDS is for kitchens with a separate line; it's there if you ever add one. See [Oshxona display](/uz/pos/kitchen-kds).
+</Note>
+
+## Step 4 — Add staff PINs
+
+So your baristas can clock in and ring up sales without ever knowing your password:
+
+1. In the dashboard, go to **Boshqaruv paneli → Staff** and add each employee with a role.
+2. On the POS, the owner/manager signs in **once** to set the device up; after that, day-to-day staff sign in with a short **PIN**.
+
+How clock-in, PINs, and shifts work day to day is on [Login, PINs & shifts](/uz/pos/login-shifts).
+
+## Step 5 — Take your first cash sale
+
+You're live. The everyday café flow:
+
+<Steps>
+  <Step title="Open the drawer for the day">
+    Clock in and open a cash session with your starting float. The **Pay** button won't work until a drawer is open and you're clocked in — that's the usual reason it looks "stuck."
+  </Step>
+  <Step title="Ring the order">
+    Tap the category, tap the drink, pick the **size** and **milk** when prompted, and add it to the order. See [Taking orders](/uz/pos/taking-orders).
+  </Step>
+  <Step title="Take the cash">
+    Tap to charge. On the payment screen, **Cash** is already selected. Tap a **quick-cash chip** (the common notes shown above the number pad) or **Fill** for exact, then **Pay**. If the guest overpays, a **Change Due** line shows exactly what to hand back — and the drawer pops open on its own.
+  </Step>
+  <Step title="Give the receipt">
+    Pay the balance to zero, tap **Confirm**, and choose **Print** (or Email / SMS). Done — back to the next order.
+  </Step>
+</Steps>
+
+Every button on the payment screen, including card and EPS (Click / Payme / Uzcard / Humo), is covered on [Taking payments](/uz/pos/payments).
+
+<Tip>
+**Tips are usually a full-service thing.** A quick-service café that doesn't take tips can leave the tip option at **None** and never open the dialog. Splitting bills, likewise, is rare at a counter — it's there if you need it.
+</Tip>
+
+## Step 6 — A simple stamp card
+
+The classic "collect stamps, get a freebie" card is the single highest-value loyalty tool for a café, and it's the easiest to run. Each completed order adds one stamp; when the guest hits the target, they earn the reward and the card resets.
+
+Open **Boshqaruv paneli → Mijozlar → Stamp cards → Create**:
+
+| Field | Café example |
+| --- | --- |
+| Name | Coffee Club |
+| Stamps required | 10 |
+| Reward type | **Free item** (or **Discount %** / **Discount fixed**) |
+| Reward value | The discount amount; for a free item this is still required but the reward itself tracks the free product |
+
+Save, and the card goes live. A stamp is added per completed order automatically.
+
+<Note>
+One stamp applies to **every active stamp card** at once, so keep just **one** card running to stay simple. If a stamp-completing order is later refunded, Horyco reverses that completion so a guest doesn't keep a freebie they no longer earned.
+</Note>
+
+<Tip>
+Want more than a stamp card? A café can also run a simple **points** program (e.g. points per spend) from **Boshqaruv paneli → Mijozlar → Loyalty**, and hand out **promo codes** for a grand-opening offer. Both are optional — the stamp card alone is enough for most shops. Full detail on [Mijozlar & loyalty](/uz/admin/customers-loyalty).
+</Tip>
+
+## Step 7 — The two reports you'll actually read
+
+You don't need the whole Finance suite to run a counter. Two screens cover 90% of a café's needs.
+
+### The daily overview — "how did we do?"
+
+Open **Boshqaruv paneli → Finance** (the home screen is the **Financial Umumiy ko'rinish**). Set the date range in the top-right and read the three numbers that are rock-solid today:
+
+- **Revenue** — money collected.
+- **Buyurtmalar** — how many sales.
+- **Average Check** — average spend per sale.
+
+The **Hourly Revenue** chart is gold for a café: it shows your rush hours so you can staff and prep around them.
+
+<Warning>
+**Don't trust "Net Profit" and "Profit Margin" yet.** Today the "Expenses" figure reflects refunds only — it doesn't include coffee cost, wages, or rent — so Net Profit is really just revenue-minus-refunds. A true cost-based profit-and-loss (with food and labour cost) is coming soon. Until then, lean on **Revenue**, **Buyurtmalar**, and **Average Check**.
+</Warning>
+
+### The end-of-shift drawer count
+
+Open **Boshqaruv paneli → Finance → To'lov Sessions** to open, close, and **reconcile** your cash drawer. Open it with your morning float, sell against it, then close and count it at night — Horyco shows the expected cash so you can spot a discrepancy. You can also run an **X report** (a mid-shift read) and a **Z report** (the end-of-day close) right on the POS. This is the one finance habit worth doing every day.
+
+The rest of Finance — To'lovlar, Transactions, Tips, saved Reports — becomes useful as you grow or run multiple staff and shifts. A single-register café can happily ignore it for now. Full tour: [Finance](/uz/admin/finance).
+
+## What a café can safely skip
+
+To keep your setup minimal, here's what you do **not** need as a quick-service shop:
+
+| Skip | Why |
+| --- | --- |
+| **Combos & branch overrides** | Meal-deal bundles and per-location pricing — for larger or multi-site menus. |
+| **Service charges** | An automatic table-side charge — a full-service thing. |
+| **Tips & bill splitting** | Rare at a counter; both stay out of your way at **None**. |
+| **Oshxona Display (KDS)** | The receipt-printer kitchen ticket is enough when the barista makes what they ring. |
+| **Stollar & halls** | A counter has no floor plan to manage. |
+| **Tiers, segments, full loyalty** | One stamp card covers most cafés; add points/tiers only if you want them. |
+
+<Note>
+**Coming soon, so don't plan around them yet:** official fiscal (Soliq/OFD) receipt submission, the tablet (Android/iPad) and macOS POS builds (Windows is the published build today), a true cost-based profit-and-loss, and table reservations. Everything in this playbook works today.
+</Note>
+
+## You're live — what's next
+
+<CardGroup cols={2}>
+  <Card title="Taking orders" href="/uz/pos/taking-orders">
+    The everyday flow your baristas use all day.
+  </Card>
+  <Card title="Taking payments" href="/uz/pos/payments">
+    Every button on the payment screen, cash to card to EPS.
+  </Card>
+  <Card title="Menu & catalog" href="/uz/admin/menu">
+    The full menu reference behind Step 1.
+  </Card>
+  <Card title="Mijozlar & loyalty" href="/uz/admin/customers-loyalty">
+    Grow beyond the stamp card with points and promo codes.
+  </Card>
+</CardGroup>

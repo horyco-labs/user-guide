@@ -1,0 +1,76 @@
+---
+title: "Tarmoq nazorat ro'yxati"
+description: "Wi-Fi va ishonchli Horyco POS, oshxona printerlari, KDS va koʻp planshetli sinxronlash uchun marshrutizator sozlamalari — ochilishdan oldin nazorat roʻyxati va uzilishlar kitobi."
+---
+Ushbu sahifaning oxiriga kelib siz registrlar, printerlar va oshxona ekranlarini oddiy xizmat orqali onlayn saqlaydigan tarmoq sozlamalariga va internet uzilib qolganda qisqa o'yin kitobiga ega bo'lasiz.
+
+Horyco naqd pul bilan sotish uchun **oflayn-birinchi** hisoblanadi, lekin **karta, EPS, jonli KDS, toʻlovlarni qaytarish va menyuning yangiligi** uchun ishlayotgan ulanish kerak. Sovutgich uchun byudjet kabi barqaror Wi-Fi uchun byudjet.
+
+## Ochilishdan oldingi nazorat ro'yxati (15 daqiqa)
+
+Joyga sim o'tkazganingizda buni bir marta ishga tushiring, so'ngra har oy joyida tekshiring.
+
+<Steps>  <Step title="Chop etish yoki sinxronlash uchun bitta LAN">**registrlar, oshxona printeri va KDS planshetni** **bir xil biznes Wi-Fi** ga qo‘ying — mehmon Wi-Fi emas, xodimlarning telefonlari ulanish nuqtasi emas. Mehmon tarmoqlari ko'pincha qurilmadan qurilmaga trafikni bloklaydi.  </Step>  <Step title="Printerning IP manzillarini zaxiralash (tavsiya etiladi)">Routeringizda har bir tarmoq printeri uchun **DHCP zahiralarini** belgilang, shunda uning manzili elektr uzilganidan keyin hech qachon o'zgarmaydi.  </Step>  <Step title="Har bir registrdan test">Har safar: **Sozlamalar → Printerlar → Kvitansiya va Oshxona rollari uchun sinov nashri**. Shoshilinch vaqtida emas, xizmat ko'rsatishdan oldin tuzating.  </Step>  <Step title="Jonli savdoni sinab ko'ring">Kvitansiya + oshxona chiptasi bilan bitta naqd savdo (agar foydalanilgan bo'lsa). Navbatni tasdiqlaydi, shunchaki kashfiyot emas.  </Step>  <Step title="Oshxona yo'li">Agar siz KDS dan foydalansangiz, oshxona planshetida **oshxona yo‘nalishini** oching va paydo bo‘lguncha **Oshxonaga jo‘natish** sinovini tasdiqlang (yoki printerga ishoning — qarang: [Oshxona displeyi](/uz/pos/kitchen-kds#set-up-a-kitchen-device)).  </Step>  <Step title="Tezlik va zaxira">**≥10 Mbit/s** foydalanish mumkin bo'lgan internetni eng yuqori darajaga ko'ring. Menejer ularni faqat o'rnatuvchining telefonida emas, balki ularni topishi mumkin bo'lgan ISP hisob qaydnomangiz va yo'riqnoma administrator paroliga e'tibor bering.  </Step></Steps>
+
+## Router sozlamalari muhim
+
+| Sozlama | Tavsiya | Nima uchun |
+| --- | --- | --- |
+| **Mehmonlar tarmog'ini izolyatsiya qilish** | POS VLAN uchun o'chirilgan yoki POS | uchun mehmondan foydalanmang Planshet → printerni bloklaydi |
+| **AP mijoz izolyatsiyasi** | **O'chirilgan** POS SSID | Registrlarni printerlarni ko'rishni to'xtatadi |
+| **Ikki diapazonli boshqaruv** | Signal kuchli bo'lsa, planshetlar uchun **5 GHz** afzal; Arzon printer radiolari uchun 2,4 gigagertsli | Tomchilarni kamaytiradi |
+| **Kanal kengligi / tirbandligi** | Zich joylarda qattiq kanal | Kamroq sirli tashlab ketish |
+| **Asir portal** | **Yo'q** POS SSID | Fon sinxronizatsiyasini buzadi |
+| **planshetdagi VPN** | **O'chirilgan** xizmat vaqtida | Kechikish vaqtini qo'shadi; mahalliy bosib chiqarish yo'llarini buzadi |
+
+<Note>**Mobil uzilish:** 4G/5G router zahirasi provayderning qisqa muddatli uzilishlarini saqlaydi. Horyco naqd pulni oflayn sotishda navbatga qoʻyadi, lekin EPS va karta bilan kirish uchun siz qayta ulanganingizda hamon yuqori oqim internetiga ehtiyoj seziladi.</Note>
+
+## Qurilmani joylashtirish
+
+| Qurilma | Maslahat |
+| --- | --- |
+| **Registrning hisoblagichi** | APga ko'rish chizig'i; metall raf Faraday qafas oldini |
+| **Oshxona printeri** | Agar orqada Wi-Fi zaif bo'lsa, Ethernet; planshetlar bilan bir xil pastki tarmoq |
+| **KDS planshet** | Har doim quvvat bilan ta'minlangan maxsus o'rnatish; xodimlarni ko'rish bilan baham ko'rmang |
+| **Bir nechta AP** | Xuddi shu SSID, uzluksiz roum; planshetlar uzoq AP |ga yopishmasligini tekshiring
+
+## Status chipi — u o'zgarganda nima qilish kerak
+
+| Chip | Ma'nosi | Harakat |
+| --- | --- | --- |
+| **Onlayn** (yashil) | Sog'lom | Yo'q |
+| **Sinxronlash** (sariq) | Yuklash navbati | Kutib turing |
+| **Oflayn** (qizil) | Internet yo'q | Faqat naqd pulga; tuzatish Wi-Fi/ISP |
+| **Sinxronlash xatosi** (qizil) | Navbat tiqilib qoldi | **Havola qaytgandan so'ng to'liq yangilash**; qarang [Muammolarni bartaraf etish](/uz/help/nosozliklarni bartaraf etish) |
+
+## Eski menyu bloki (~24 soat oflayn)
+
+Agar registr taxminan **bir kun** ichida sinxronlanmasa, Horyco **To‘lovni bloklaydi** eskirgan mahsulotlarni sotishning oldini oladi. Tuzatish:
+
+1. Internetni tiklash
+2. **Sozlamalar → Umumiy → To‘liq yangilashni ishga tushirish**
+3. Qayta sotish
+
+Ko'p kunlik to'liq oflayn operatsiyani rejalashtirmang. [Oflayn rejimda ishlash](/uz/pos/offline) ga qarang.
+
+## Ko'p planshetli bir xil filial
+
+Bitta filialdagi bir nechta registrlar bulut orqali menyu va jadvallarni almashadi. Ularga kerak:
+
+- Kirish paytida tanlangan filial
+- **jonli** jadval yangilanishlari uchun ishonchli internet (oflayn tahrirlar ziddiyatli bo'lishi mumkin)
+- **Har bir qurilmada printerni sozlash** — administrator tomonidan sinxronlanmagan
+
+[Bir nechta qurilmalar](/uz/pos/offline#multiple-registers) ga qarang.
+
+## Outage o'yin kitobi (menejerlarga o'qing)
+
+1. **Naqd pul sotishni davom eting** — havola qaytib kelganda yuklashlar navbatda
+2. **Kartani boshqaring/EPS mehmonlarni naqd pulga o'tkazing** yoki cheklarni ochiq ushlab turing
+3. **Sinxronlash navbatini qo‘llab-quvvatlamasdan tozalamang** — **To‘liq yangilash** dan foydalaning
+4. **Oshxona:** agar internet provayderi ishlamay qolsa, lekin mahalliy Wi-Fi yoqilgan bo‘lsa ham printer LANda ishlaydi
+5. **Qayta tiklangandan so'ng:** kutilayotgan raqamlarning nolga tengligini tasdiqlang; uzoq davom etsa, X report ishga tushiring
+
+## Tegishli sahifalar
+
+<CardGroup cols={2}>  <Card title="Printerlar" href="/uz/hardware/printers">LAN/USB sozlamalari va AirPrint ogohlantirishlari.  </Card>  <Card title="Oflayn rejimda ishlaydi" href="/uz/pos/offline">Internetsiz nima ishlaydi.  </Card>  <Card title="Muammolarni bartaraf qilish; nosozliklarni TUZATISH" href="/uz/help/troubleshooting">Sinxronlash tiqilib qolgan, eskirgan menyu, chop etishda nosozliklar.  </Card>  <Card title="Konfiguratsiya retseptlari" href="/uz/hardware/configurations">Joy turi bo'yicha apparat sxemalari.  </Card></CardGroup>

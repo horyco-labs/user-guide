@@ -1,0 +1,216 @@
+---
+title: "Makbuzlar ve malileştirme"
+description: "Bir Horyco makbuzunda tam olarak neyin yazdırıldığını anlayın - kalemler, eklemeler, vergi, ipuçları ve şube yerel saati - DEMO / NOT-A-FISCAL filigranının ne anlama geldiğini, iade makbuzlarının nasıl çalıştığını ve resmi Soliq/OFD mali kaydının bugün nerede olduğunu öğrenin."
+---
+Bu sayfanın sonunda Horyco makbuzundaki her satırın tam olarak ne anlama geldiğini, bazı makbuzların neden **DEMO / NOT-A-FISCAL** başlığını taşıdığını, geri ödeme için iade makbuzunun nasıl yazdırılacağını ve resmi vergi dairesi malileştirmesi için neyin yolda olduğunu tam olarak öğreneceksiniz. Teknik altyapıya gerek yok.
+
+## Makbuzda ne yazdırılır
+
+Standart bir satış makbuzu, tanıdık bir sırayla yukarıdan aşağıya doğru düzenlenir. İşte her blok ve müşterinize ne söylediği.
+
+| Blok | Ne gösteriyor |
+| --- | --- |
+| **Başlık** | Şube adınız büyük ve kalın, en üstte. (Şube adresi ve telefon numarası altta, teşekkür satırının hemen üstünde yazılıdır.) |
+| **Ayrıntıları kontrol edin** | Çek numarası, personel ("Servis Yapan"), açılma ve yazdırılma saatleri ve yemek siparişi için masa numarası. |
+| **Öğeler** | Öğe başına bir satır: miktar, ad ve satır toplamı. Değiştiriciler ve eklemeler öğe adından sonra parantez içinde yazdırılır (örn. 'Latte (Yulaf sütü)'). Herhangi bir ürün notu, öğenin altına yazdırılır. |
+| **Toplamlar** | Ara toplam, ardından geçerli indirim, hizmet bedeli ve vergiler — ardından kalın **Toplam ödenecek**. Her satır yalnızca sıfırdan farklı olduğunda yazdırılır. |
+| **Ödeme** | Siparişin nasıl ödendiği - tutarla birlikte yöntem başına bir satır. Bölünmüş ödemelerin (örneğin, kısmen nakit, kısmen kart) her birinin kendi hattı vardır; kart satırları kart türünü gösterebilir ve elektronik ödemeler sağlayıcıyı gösterebilir. |
+| **Altbilgi** | Şube adresi ve telefon numarası (ayarlanmışsa) ve ardından bir teşekkür satırı. |
+
+Bilmeye değer birkaç ayrıntı:
+
+- **Eklemeler ve değiştiricilerin her ikisi de yazdırılır.** Bir misafir fazladan bir shot, sos veya meze eklerse bu seçenekler parantez içindeki öğe adının hemen ardından yazdırılır; örneğin, 'Cappuccino (Ekstra shot, Yulaf sütü)'. İsimlerine göre listelenirler; öğenin satır toplamı zaten herhangi bir ekstra ücreti içermektedir, dolayısıyla bireysel eklenti fiyatları ayrı bir satırda kalemlendirilmez.
+- **Bahşişler müşterinin ödediği toplam tutara eklenir.** Ödeme sırasında alınan bahşiş, tahsil edilen tutara yansıtıldığından makbuzun toplamları yansıtılır. Yazdırılan termal fatura bugün ucu kendi etiketli çizgisine çıkarmaz.
+- **Bölünmüş ve karışık ödemeler net bir şekilde yazdırılır.** Konuk kısmen nakit, kısmen kartla ödeme yaparsa, her yöntem kendi satırında yazdırılır. Kart ödemeleri ayrıca kart türünü (kişisel, kurumsal veya sosyal) gösterebilir ve elektronik ödemeler sağlayıcıyı gösterebilir.
+
+<Note>Makbuz etiketleri **Özbekçe (Latince)**, **Rusça** veya **İngilizce** olarak yazdırılabilir. Özbekçe-Latin yeni yazıcılar için varsayılan dildir. Dil, POS'taki yazıcı başına ayarlanır, dolayısıyla makbuzdaki kelimeler ("Toplam ödenmesi gereken", "Vergi", "Ödeme") seçtiğiniz kelimelerle eşleşir.</Note>
+
+### Makbuzun alınma zamanı şubeye bağlıdır
+
+Makbuzdaki her tarih ve saat (çekin açıldığı ve yazdırıldığı zaman), tabletin nerede olduğunu düşündüğüne veya siparişin nasıl senkronize edildiğine bakılmaksızın şubenizin yerel saatine göre (Taşkent saati, UTC+5) gösterilir. Hiçbir zaman bir zaman damgasını zihinsel olarak dönüştürmeniz gerekmez; yazdırılan şey mekanınızdaki duvar saatinin saatidir.
+
+### Makbuz vergisi
+
+Vergi, toplamlar bloğunda kendi satırı olarak yazdırılır, ancak yalnızca alınacak vergi olduğunda. Bir siparişte vergi uygulanmıyorsa, makbuzun temiz kalması için vergi satırı devre dışı bırakılır.
+
+Vergi oranınız tablette değil, yönetici kontrol panelinde bir kez ayarlanır. POS toplamlarına aktarılan oranı ayarlamak veya değiştirmek için **Kontrol Paneli → Ayarlar → Vergi** ([Ayarlar](/tr/admin/settings) bölümünde ele alınmıştır) konusuna bakın.
+
+<Tip>**Kafe sahipleri:** Vergi dahil fiyatlarla satış yapıyorsanız ve vergiyi ayrıntılarıyla belirtmiyorsanız, hiç vergi satırınız olmayabilir; bu beklenen bir durumdur. KDV'yi ayrı ayrı gösteren **tam hizmet veren restoranlar**, geçerli her çekte bir vergi satırı görecektir.</Tip>
+
+## DEMO / MALİ DEĞİL filigran
+
+Bu sayfada anlaşılması gereken en önemli şey budur, çünkü bu, yasanın doğru tarafında kalmakla ilgilidir.
+
+Makbuz yalnızca vergi dairesine kayıtlı olması ve resmi bir mali numara ve doğrulama kodu taşıması durumunda **yasal mali makbuz** sayılır. Terminaliniz vergi dairesine tamamen bağlanana kadar Horyco makbuzlarının resmi olduğunu iddia **etmez**. Bunun yerine, her makbuzun en üstüne net bir banner basar:
+
+```
+*** DEMO ***
+NOT A FISCAL RECEIPT
+FISKAL CHEK EMAS
+```
+
+Banner hem İngilizce hem de fatura dilinizde görünür, böylece kimse onu yanlış anlayamaz. Bu pankart mevcut olduğunda, makbuz satışın geçerli bir dahili kaydıdır - bir misafire nezaketen veya kendi kitaplarınız için vermek için son derece uygundur - ancak vergi dairesinin gerektirdiği resmi mali belge **değildir**.
+
+<Warning>**DEMO / MALİ DEĞİL** başlığını görürseniz, resmi vergi dairesi malileştirmesi o terminalde **henüz aktif değil** demektir. Bu makbuzları müşterilere veya denetçilere resmi mali makbuz olarak sunmayın. Aşağıdaki [Resmi malileştirmenin bugün geldiği nokta](#where-official-fiscalization-stands-today) konusuna bakın.</Warning>
+
+### Banner göründüğünde ve kaybolduğunda
+
+Afiş, POS'un dürüst olduğunu gösteriyor. Terminalin gerçek, vergiye kayıtlı bir makbuz düzenleyemediği durumlarda yazdırır; örneğin:
+
+- Şube için mali mod kapalıdır.
+- Mali mod açık ancak resmi vergi dairesi hizmetine (OFD/Soliq) bağlantı henüz gerçek kimlik bilgileriyle kurulmadı.
+
+Banner ancak terminal her satışı vergi dairesine gerçekten kaydettikten sonra kaybolur. Bu noktada makbuz bunun yerine resmi mali bloku taşır (daha sonra anlatılacaktır). Bugün, her nakliye yapısında resmi bağlantı hala beklemede olduğundan DEMO başlığının mevcut olmasını beklemelisiniz.
+
+### Gerçek bir mali makbuzun sağladığı katkılar
+
+Resmi malileştirme yayına girdikten sonra satış makbuzu, DEMO sürümünde olmayan bir mali blok kazanır:
+
+- Başlıkta şube **vergi mükellefi numarası** (INN / STIR) ve kayıtlı **mali modül seri numarası**.
+- Geçerli olduğu durumlarda ürün başına vergi ayrıntıları — **KDV oranı** ve ürünün resmi ürün kodu (**IKPU** veya **MXIK**).
+- Alt tarafa yakın bir **mali makbuz numarası** ve doğrulama **işareti**.
+- Müşterinin, makbuzu vergi dairesinden doğrulamak için tarayabileceği bir **QR kodu**.
+
+Bunların hiçbirini makbuz başına yapılandırmazsınız; bağlantı kurulduktan sonra otomatik olarak doldurulur.
+
+## İade (geri ödeme) makbuzları
+
+Bir satışın parasını iade ettiğinizde, Horyco eşleşen bir **iade makbuzu** yazdırır, böylece para iadesi tıpkı orijinal satış gibi belgelenir.
+
+<Steps>  <Step title="Geri ödemeyi işleme koy">**Siparişler → Ücretli** veya **Fiş geçmişi** üzerinden geri ödeme (bkz. [Geri ödemeler, iptaller ve telafiler](/tr/pos/refunds-voids)).  </Step>  <Step title="İade makbuzu otomatik olarak yazdırılır">Horyco iadeyi kaydeder ve yazıcınıza bir makbuz kuyruğa alır. Ayrı bir "yazdırma" adımına ihtiyacınız yoktur.  </Step>  <Step title="Müşteriye ver">Basılı iade makbuzunu iade kaydı olarak misafire verin.  </Step></Steps>
+
+İade makbuzu, birkaç farkla orijinal satış makbuzuna benzer:
+
+- Açıkça **İADE** olarak işaretlenmiştir (İADE / ВОЗВРАТ / QAYTARISH, makbuz diline bağlı olarak).
+- Altbilgide geri ödemenin **nedenini** gösterir.
+- İade edilen tutar makbuzdaki tutardır.
+- Orijinal satış DEMO (mali olmayan) makbuz ise, iade makbuzu aynı **DEMO / NOT-A-FISCAL** başlığını taşır. Resmi malileştirme yayınlandıktan sonra iade, kendi mali numarası ve QR koduyla resmi bir geri ödeme bileti olarak kaydedilir.
+
+## Faturayı yeniden yazdırma ve müşteriye gönderme
+
+Ödeme yapıldıktan sonra POS, **Makbuz** sayfasından makbuzu misafirinize ulaştırmak için birkaç yol sunar:
+
+| Seçenek | Ne işe yarar |
+| --- | --- |
+| **Yazdır** | Makbuzu bağlı termal yazıcınıza gönderir. |
+| **E-posta** | Makbuzu müşterinin girdiği adrese e-postayla gönderir. |
+| **SMS** | Makbuzu bir telefon numarasına kısa mesajla gönderir. |
+
+<Note>**SMS makbuz teslimi yakında gelecek.** E-posta ve SMS düğmeleri Makbuz sayfasında görünür ve bir adresi veya numarayı kabul eder, ancak kısa mesaj makbuzu gönderimi henüz yayınlanmayan bir arka uç adımına bağlıdır. Şimdilik **Yazdır**, konuklara faturalarını vermenin güvenilir yoludur.</Note>
+
+## Mali modu açma
+
+Mali ayarlar tablette POS ayarları altında bulunur.
+
+<Steps>  <Step title="POS Ayarlarını Aç">POS terminalindeki ayarlar panelini açın.  </Step>  <Step title="Mali sekmesine gidin">Ayarlar panelinde sol kenar çubuğundan **Mali Bilgiler**'i seçin.  </Step>  <Step title="Mali Etkinleştirmeyi Aç/Kapat">Satışları vergi dairesine kaydetmek için **Mali Etkinleştir** seçeneğini açın. Açık olduğunda, ülkeyi seçip **Bağlantıyı test et** komutunu çalıştırarak mali hizmet bağlantısını kontrol edebilirsiniz.  </Step></Steps>
+
+<Warning>**Mali Etkinleştir** seçeneğini açmak tek başına makbuzlarınızı yasal olarak mali hale getirmez**. Resmi vergi dairesi bağlantısı gerçek kimlik bilgileriyle yapılandırılana kadar POS, tasarım gereği **DEMO / NOT-A-FISCAL** başlığını yazdırmaya devam edecek, böylece asla sahte bir "resmi" makbuz düzenlemeyecektir. Yayına geçmek için gerekenleri aşağıya bakın.</Warning>
+
+<Tip>**Çoğu kahve dükkanı** şimdilik mali modu olduğu gibi bırakabilir ve konuklara (açıkça etiketlenmiş) DEMO makbuzunu verebilir veya basılı makbuzu tamamen atlayabilir. Resmi vergi makbuzu vermesi gereken **tam hizmet veren restoranlar**, halka açılmadan önce aşağıda yer alan malileştirmeyi planlamalıdır.</Tip>
+
+## Bugün resmi malileştirmenin geldiği nokta
+
+Horyco resmi malileştirme için uçtan uca oluşturulmuştur; satış kaydı, geri ödeme biletleri, mali numaralar, işaretler, QR kodları ve vergi dairesinin ihtiyaç duyduğu makbuz alanlarının tümü birbirine bağlanmıştır. Henüz açılmamış olan ise resmi vergi dairesi hizmetine canlı bağlantıdır.
+
+<Warning>**Gerçek Soliq/OFD mali gönderimi yakında gelecek.** Satışların ve iadelerin vergi dairesine canlı kaydı, terminaliniz için resmi **OFD kimlik bilgilerinin** sağlanmasını ve ürünlerinizin resmi mal kodlarının (IKPU / MXIK) doldurulmasını gerektirir. Bu yapılana kadar, Horyco kasıtlı olarak bunun yerine **DEMO / NOT-A-FISCAL** başlığını yazdırmaya devam eder. resmi görünen ancak kayıtlı olmayan makbuzların düzenlenmesi.</Warning>
+
+Resmi malileştirmeyi hayata geçirmek için ihtiyacınız olacak:
+
+- Terminaliniz için **OFD kimlik bilgileri** (mali katılım sırasında sağlanır).
+- Şubenizin **vergi mükellefi kimliğiniz** (INN/STIR) ve kayıtlı **mali modül seriniz**.
+- Her satırın kendi resmi kodunu taşıyabilmesi için menü öğelerinize ürün **ürün kodları** (IKPU / MXIK) girilir.
+
+Bunlar yerine oturduğunda DEMO başlığı kendiliğinden kaybolur ve makbuzlar tüm mali bloğun basılmasına başlar; kasadaki günlük iş akışınızda hiçbir değişiklik olmaz.
+
+---
+
+## Fiş geçmişi'dan yeniden yazdır
+
+Satıştan sonra **Fiş geçmişi** üzerinden mükerrer makbuzlar geliyor (ödeme başarısı ekranından değil):
+
+1. **Fiş geçmişi** sekmesi → çeki bulun (gerekiyorsa **Nakit** / **Kart** filtresini kullanın)
+2. Satıra → **Faturayı yeniden yazdır** veya **Mutfak kopyasını yeniden yazdır**'a dokunun
+3. **`orders:reprint`** iznini gerektirir
+
+Ödeme-başarı seçenekleri (**Yazdır**, **E-posta**, **SMS**) anında teslim içindir; **Fiş geçmişi** aynı gün veya hafta içinde "konuğun fişini kaybetmesi" içindir.
+
+<Warning>**E-posta** çevrimiçi ve senkronize olduğunda çalışır. **SMS** makbuz teslimi yakında başlayacak — **Yazdırma** ve **E-posta**'yı güvenilir olarak değerlendirin; SMS henüz gönderilemeyebilir.</Warning>
+
+---
+
+## Doğrulama kuralları
+
+| Eylem | Kural |
+| --- | --- |
+| E-posta makbuzu | Geçerli e-posta adresi gerekli |
+| SMS makbuzu | Geçerli E.164 telefonu (+998…) gereklidir |
+| Yeniden Bas | İzin `siparişleri:yeniden yazdırma`; makbuz yazıcısı atandı |
+| Mali baskı | Mali etkin ancak kimlik bilgileri eksik → hâlâ DEMO başlığı |
+
+E-posta/SMS gönderilmeden önce makbuz **ID**'nin sunucu tarafında mevcut olması gerekir — hâlâ çevrimdışı senkronizasyon yapılıyorsa, Horyco sizden kısa bir süre sonra yeniden denemenizi ister.
+
+---
+
+## Kenar kasaları
+
+<AccordionGroup>  <Accordion title="Kendi makbuz hattına bahşiş vermeyin">Bahşiş toplanan toplam tutara ve ödeme satırlarına dahildir; termal düzen bugün ayrı ayrı kopmuyor.  </Accordion>  <Accordion title="Makbuz üzerine öğeyi açın">Özel fiyatlı satırlar, kasada girilen adla normal öğeler gibi yazdırılır.  </Accordion>  <Accordion title="Kısmi geri ödemeden sonra iade makbuzu">İade makbuzu söz konusu işlem için iade edilen tutarı yansıtır; her belge için ayrı ayrı birden fazla kısmi iade yapılır.  </Accordion>  <Accordion title="Ödeme başarısının mutfak kopyası">Başarı ekranındaki **Mutfak kopyası** ekstra bir bilet yazdırır; orijinal mutfak bileti kaybolduğunda kullanışlıdır.  </Accordion>  <Accordion title="Makbuz dili POS kullanıcı arayüzünden farklıdır">Kullanıcı arayüzü dili **Ayarlar → Genel → Dil** şeklindedir. Makbuz etiketleri, makbuz/yazıcı yerel ayarlarına uygundur (Özbekçe-Latin varsayılanı).  </Accordion></AccordionGroup>
+
+---
+
+## Kim ne yapıyor (POV)
+
+### Kasiyer
+
+- Ödeme başarılı olduğunda **Yazdır** veya **Makbuz yok**
+- Fiş geçmişi'den 'orders:reprint' olmadan yeniden yazdırılamaz
+
+### Vites değiştirme lideri
+
+- Fişi kaybeden misafirler için yeniden basım
+- Konuklar "bu mali mi?" diye sorduğunda DEMO banner'ını onaylayın. - dürüstçe açıkla
+
+### Yönetici / sahip
+
+- **Mali Bilgiler** sekmesi: ilk katılım sırasında mali, test bağlantısını etkinleştirin
+- Canlı yayına geçmeden önce menüden IKPU/MXIK'i doldurun
+- Kanun gerektiriyorsa, halka açılmadan önce resmi mali planı planlayın
+
+---
+
+## Uçtan uca senaryolar
+
+### Senaryo A — Standart satış makbuzu (kasiyer)
+
+1. Sıfıra kadar öde → **Onayla**
+2. Otomatik yazdırma açıksa **Yazdırma** önceden seçilmiştir
+3. El kayması — mali durum canlı değilse konuk DEMO banner'ını görür
+
+### Senaryo B — Misafir daha sonra e-posta istiyor (vardiya lideri)
+
+1. **Fiş geçmişi** → kontrolü aç
+2. Tüm sürümlerde geçmişten e-postanın yeniden gönderilmesi için ayrıntılı bilgi mevcut değildir; ödeme başarılı olduğunda **E-posta** kullanın veya kağıdı yeniden yazdırın
+3. Tabletin çevrimiçi olmasını sağlayın
+
+### Senaryo C — Geri ödeme belgeleri (yönetici)
+
+1. İade işlemini PIN ile gerçekleştirin
+2. Otomatik makbuz kuyruklarını makbuz yazıcısına iade edin
+3. Misafir **REFUND** başlığını ve nedenini altbilgide alır
+
+### Senaryo D — Mali hayata geçiş hazırlığı (sahip)
+
+1. Yönetici: menü öğelerindeki ürün kodları
+2. POS **Ayarlar → Maliler** → Etkinleştir → **Bağlantıyı test et**
+3. Test satışı — kimlik bilgileri geçerli olduğunda banner kaybolmalıdır; QR ve mali numara baskısı
+
+### Senaryo E — Denetim dünün nakit biletlerini ister (yönetici)
+
+1. **Fiş geçmişi** → **Nakit** filtresi
+2. Sipariş numarasına göre kaydırın veya arayın
+3. Fiziksel kopya gerekiyorsa **yeniden yazdırın**
+
+---
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>  <Card title="Fiş geçmişi" href="/tr/pos/orders-and-receipts">Yeniden yazdırma, filtreler ve İade edilen çekler.  </Card>  <Card title="Terminal ayarları" href="/tr/pos/settings-terminal">Yazıcılar sekmesi ve Mali sekmesi.  </Card>  <Card title="Sipariş almak" href="/tr/pos/taking-orders">Bir çek oluşturun, öğeler ve eklemeler ekleyin, ödeme alın ve geri ödemeleri işleyin.  </Card>  <Card title="Giriş, PIN'ler ve vardiyalar" href="/tr/pos/login-shifts">Günü açıp kapatın, nakit parayla ilgilenin ve X ile Z report'larınızı okuyun.  </Card>  <Card title="Vergi ve masraflar ayarları" href="/tr/admin/settings">POS toplamlarına aktarılan vergi oranını ve hizmet ücretlerini ayarlayın.  </Card>  <Card title="Menü" href="/tr/admin/menu">Mali girişler için kullanılan ürünleri, değiştiricileri ve mal kodlarını yönetin.  </Card></CardGroup>

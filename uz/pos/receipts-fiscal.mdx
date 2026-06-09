@@ -1,0 +1,216 @@
+---
+title: "Kvitansiyalar va fiskalizatsiya"
+description: "Horyco kvitansiyasida nimalar chop etilishini aniq tushuning - elementlar, qo'shimchalar, soliqlar, maslahatlar va filialning mahalliy vaqti - DEMO / FISCAL EMAS suv belgisi nimani anglatishini, deklaratsiya kvitansiyasi qanday ishlashini va bugungi kunda rasmiy Soliq/OFD fiskal ro'yxatga olish qayerda ekanligini tushuning."
+---
+Ushbu sahifaning oxirida siz Horyco kvitansiyasidagi har bir satr nimani anglatishini, nima uchun baʼzi cheklarda **DEMO / FISCAL EMAS** banneri borligini, toʻlovni qaytarish uchun kvitansiyani qanday chop etish kerakligini va soliq idorasida rasmiy fiskalizatsiya uchun nimalar borligini aniq bilib olasiz. Hech qanday texnik ma'lumot kerak emas.
+
+## Kvitansiyada nima chop etiladi
+
+Standart sotuv kvitansiyasi yuqoridan pastgacha tanish tartibda joylashtiriladi. Mana, har bir blok va u mijozingizga nima deydi.
+
+| Blok | U nimani ko'rsatadi |
+| --- | --- |
+| **Sarlavha** | Sizning filialingiz nomi, eng yuqori qismida katta va qalin. (Filial manzili va telefon raqami pastda, rahmat satrining tepasida chop etiladi.) |
+| **Tafsilotlarni tekshiring** | Tekshiruv raqami, xodim ("Xizmat ko'rsatgan"), ochilgan va chop etilgan vaqtlar va ovqatlanish tartibi uchun stol raqami. |
+| **Elementlar** | Har bir element uchun bitta satr: miqdori, nomi va satr jami. Modifikatorlar va qo'shimchalar qavslar ichidagi ob'ekt nomidan keyin chop etiladi (masalan, "Latte (jo'xori suti)"). Har qanday element yozuvi element ostida chop etiladi. |
+| **Jami** | Jami oraliq, keyin har qanday chegirma, xizmat toʻlovi va soliq qoʻllaniladi — keyin qalin **Toʻlov toʻlovi**. Har bir satr faqat nolga teng bo'lmaganda chop etiladi. |
+| **To'lov** | Buyurtma qanday to'langan - har bir usul uchun bitta satr, miqdori bilan. Split to'lovlar (masalan, qisman naqd pul, qisman karta) har biri o'z liniyasini oladi; karta liniyalari karta turini va elektron to'lovlar provayderni ko'rsatishi mumkin. |
+| **Folotter** | Filial manzili va telefon raqami (agar o'rnatilgan bo'lsa), so'ngra rahmat chizig'i. |
+
+Bilishga arziydigan bir nechta tafsilotlar:
+
+- **Qoʻshimchalar va modifikatorlar ikkalasi ham chop etiladi.** Agar mehmon qoʻshimcha kadr, sous yoki yon tomon qoʻshsa, bu tanlovlar qavs ichidagi element nomidan keyin darhol chop etiladi — masalan, “Kappuchino (qoʻshimcha shot, joʻxori suti)”. Ular nomlari bilan sanab o'tilgan; ob'ektning jami qatori allaqachon qo'shimcha to'lovni o'z ichiga oladi, shuning uchun individual qo'shimcha narxlar alohida satrda belgilanmaydi.
+- **Maslahatlar mijoz to'lagan jami summaga yig'iladi.** To'lov vaqtida olingan pul yig'ilgan summaga undiriladi, shuning uchun kvitansiya jami uni aks ettiradi. Chop etilgan termal kvitansiya bugungi kunda uchini o'zining etiketli chizig'iga ajratmaydi.
+- **Split va aralash toʻlovlar aniq chop etiladi.** Agar mehmon qisman naqd va qisman karta toʻlasa, har bir usul oʻz qatorida chop etadi. Karta to'lovlari, shuningdek, karta turini (shaxsiy, korporativ yoki ijtimoiy) ko'rsatishi mumkin va elektron to'lovlar provayderni ko'rsatadi.
+
+<Note>Kvitansiya yorliqlari **o‘zbek (lotin)**, **rus** yoki **ingliz** tillarida chop etilishi mumkin. Yangi printerlar uchun oʻzbek-lotin tili standart hisoblanadi. Til POS-dagi har bir printer uchun o'rnatiladi, shuning uchun kvitansiyadagi so'zlar ("To'liq to'lov", "Soliq", "To'lov") siz tanlaganingizga mos keladi.</Note>
+
+### Kvitansiyadagi vaqt filial-mahalliy hisoblanadi
+
+Kvitansiyadagi har bir sana va vaqt — chek ochilgan va qachon chop etilgan — planshet qayerda bo‘lishidan yoki buyurtma qanday sinxronlanganidan qat’i nazar, filialingizning mahalliy vaqti bo‘yicha (Toshkent vaqti, UTC+5) ko‘rsatiladi. Siz hech qachon vaqt tamg'asini aqliy ravishda o'zgartirmasligingiz kerak; nima bosadi - bu sizning joyingizdagi devor soati vaqti.
+
+### Kvitansiyadagi soliq
+
+Soliq yig'indisi blokida o'z qatori sifatida chop etiladi, lekin faqat soliq bo'lganda olinadi. Agar buyurtmada soliq qo'llanilmagan bo'lsa, kvitansiya toza bo'lib qolishi uchun soliq chizig'i o'chiriladi.
+
+Soliq stavkangiz planshetda emas, balki administrator panelida bir marta o‘rnatiladi. POS yig‘indisiga tushadigan tarifni o‘rnatish yoki o‘zgartirish uchun **Boshqarish paneli → Sozlamalar → Soliq** ([Sozlamalar](/uz/admin/settings) bo‘limida ko‘rsatilgan) ga qarang.
+
+<Tip>**Kafe egalari:** agar siz soliqni hisobga olgan holda narxlarda sotsangiz va soliqni belgilamasangiz, sizda umuman soliq chegarasi bo'lmasligi mumkin - bu kutilmoqda. **QQS hisoblangan to‘liq xizmat ko‘rsatadigan restoranlar** har bir tegishli chekda soliq chizig‘ini ko‘radi.</Tip>
+
+## DEMO / FISCAL EMAS suv belgisi
+
+Bu sahifada tushunish kerak bo'lgan eng muhim narsa, chunki bu qonunning o'ng tomonida qolish haqida.
+
+Kvitansiya faqat soliq idorasida ro'yxatdan o'tgan va rasmiy fiskal raqami va tasdiqlash kodi bo'lsa, **yuridik fiskal kvitansiya** hisoblanadi. Terminalingiz soliq idorasiga toʻliq ulanmaguncha, Horyco oʻz kvitantsiyasini rasmiy deb koʻrsatmaydi. Buning o'rniga, u har bir chekning eng yuqori qismida aniq bannerni chop etadi:
+
+```
+*** DEMO ***
+NOT A FISCAL RECEIPT
+FISKAL CHEK EMAS
+```
+
+Banner ingliz tilida ham, kvitansiya tilingizda ham ko'rinadi, shuning uchun uni hech kim xato qilolmaydi. Ushbu banner mavjud bo'lganda, kvitansiya savdoning haqiqiy ichki yozuvidir - mehmonni xushmuomalalik sifatida topshirish yoki o'z kitoblaringiz uchun juda yaxshi - lekin bu soliq organi talab qiladigan rasmiy fiskal hujjat emas**.
+
+<Warning>Agar siz **DEMO / FISCAL EMAS** bannerini ko'rsangiz, soliq idorasining rasmiy fiskalizatsiyasi terminalda **hali faol emas**. Ushbu kvitansiyalarni mijozlar yoki auditorlarga rasmiy fiskal tushum sifatida taqdim qilmang. Quyida [Bugungi kunda rasmiy fiskalizatsiya qayerda turibdi](#where-official-fiscalization-stands-today) ga qarang.</Warning>
+
+### Banner ko'rsatilganda va u o'chib ketganda
+
+Banner - bu POS-ning halolligi. Terminal haqiqiy, soliq roʻyxatidan oʻtgan chekni bera olmasa, u chop etadi, masalan:
+
+- Filial uchun fiskal rejim o'chirilgan.
+- Fiskal rejim yoqilgan, lekin rasmiy soliq idorasi xizmatiga ulanish (OFD/Soliq) hali haqiqiy hisob maʼlumotlari bilan oʻrnatilmagan.
+
+Terminal har bir savdoni soliq idorasida ro'yxatdan o'tkazgandan keyingina banner yo'qoladi. O'sha paytda kvitansiya rasmiy fiskal blokni o'z ichiga oladi (keyingi tasvirlangan). Bugungi kunda har bir yuk tashishda rasmiy ulanish hali ham kutilmoqda, shuning uchun siz DEMO bannerining mavjudligini kutishingiz kerak.
+
+### Haqiqiy fiskal kvitansiya nimani qo'shadi
+
+Rasmiy fiskalizatsiya joriy etilgandan so'ng, sotuv kvitansiyasi DEMO versiyasida mavjud bo'lmagan fiskal blokga ega bo'ladi:
+
+- Sarlavhada **soliq to'lovchi ID** (INN / STIR) filiali va ro'yxatdan o'tgan **fiskal modul seriyasi**.
+- Har bir ob'ekt bo'yicha soliq tafsilotlari - **QQS stavkasi** va mahsulotning rasmiy tovar kodi (**IKPU** yoki **MXIK**).
+- Pastki qismida **fiskal kvitansiya raqami** va tasdiqlash **belgisi**.
+- **QR-kod** mijoz soliq organida kvitansiyani tekshirishi mumkin.
+
+Siz har bir kvitansiya uchun bularning hech birini sozlamaysiz - ulanish o'rnatilgandan so'ng u avtomatik ravishda to'ldiriladi.
+
+## Qaytish (to'lash) kvitansiyasi
+
+Savdoni qaytarib berganingizda, Horyco mos keladigan **qaytarilganlik kvitansiyasini** chop etadi, shuning uchun qaytarib berish xuddi asl sotuvdagi kabi hujjatlashtiriladi.
+
+<Steps>  <Step title="To'lovni qaytarishni qayta ishlash">Toʻlovni **Buyurtmalar → Toʻlangan** yoki **Cheklar tarixi** orqali qaytarish (qarang: [Toʻlovlarni qaytarish, bekor qilish va kompensatsiyalar](/uz/pos/refunds-voids)).  </Step>  <Step title="Qaytish kvitansiyasi avtomatik ravishda chop etiladi">Horyco qaytarishni qayd qiladi va kvitansiyani printeringizga navbatga qo'yadi. Sizga alohida "chop etish" bosqichi kerak emas.  </Step>  <Step title="Uni mijozga topshiring">Bosilgan qaytarilgan kvitansiyani mehmonga qaytarib berish to'g'risidagi yozuv sifatida bering.  </Step></Steps>
+
+Qaytarilgan kvitansiya bir nechta farqlar bilan asl sotilgan kvitansiyaga o'xshaydi:
+
+- Unda **QAYTA QAYT** (QAYTARISH / VOZVRAT / QAYTARISH, kvitansiya tiliga qarab) aniq belgilangan.
+- Altbilgida to'lovni qaytarishning **sababini** ko'rsatadi.
+- Qaytarilgan summa kvitansiyadagi raqamdir.
+- Agar asl sotuv DEMO (nofiskal) kvitansiya bo'lsa, qaytarib olish kvitansiyasi bir xil **DEMO / FISCAL EMAS** banneriga ega. Rasmiy fiskalizatsiya joriy etilgandan so'ng, deklaratsiya o'zining fiskal raqami va QR kodi bilan rasmiy pulni qaytarish chiptasi sifatida ro'yxatga olinadi.
+
+## Kvitansiyani qayta chop etish va mijozga yuborish
+
+To'lovdan so'ng, POS **Kvitansiya** varaqidagi mehmonga chekni olishning bir necha usullarini taklif qiladi:
+
+| Variant | Nima qiladi |
+| --- | --- |
+| **Chop etish** | Kvitansiyani ulangan termal printeringizga yuboradi. |
+| **Elektron pochta** | Kvitansiyani mijoz kiritgan manzilga elektron pochta orqali yuboradi. |
+| **SMS** | Kvitansiyani telefon raqamiga yuboradi. |
+
+<Note>**SMS kvitansiyasi tez orada keladi.** E-pochta va SMS tugmalari Kvitansiya varaqida paydo bo‘ladi va manzil yoki raqamni qabul qiladi, lekin matnli xabar kvitansiyasini yuborish hali ishga tushirilmagan orqa qism bosqichiga bog‘liq. Hozircha **Chop etish** mehmonga kvitansiyani berishning ishonchli usuli hisoblanadi.</Note>
+
+## Fiskal rejimni yoqish
+
+Fiskal sozlamalar planshetda, POS sozlamalari ostida ishlaydi.
+
+<Steps>  <Step title="POS sozlamalarini oching">POS terminalidagi sozlamalar panelini oching.  </Step>  <Step title=""Fiskal" yorlig'iga o'ting">Sozlamalar panelida chap yon panelda **Fiskal**-ni tanlang.  </Step>  <Step title=""Fiskalni yoqish" tugmasini bosing">Soliq organida savdolarni roʻyxatdan oʻtkazish uchun **Fiskalni yoqish** funksiyasini yoqing. Yoqilganda, siz mamlakatni tanlashingiz va fiskal xizmatga havolani tekshirish uchun **Test ulanish** ni ishga tushirishingiz mumkin.  </Step></Steps>
+
+<Warning>**Fiskalni yoqish** funksiyasini yoqish o‘z-o‘zidan kvitansiyalarni qonuniy fiskal qilmaydi. Rasmiy soliq idorasiga ulanish haqiqiy hisob ma'lumotlari bilan sozlanmaguncha, POS dizayn bo'yicha **DEMO / FISCAL NO ** bannerini chop etishda davom etadi, shuning uchun u hech qachon soxta "rasmiy" chekni bermaydi. Jonli efirga chiqish uchun nima talab qilinishini quyida koʻring.</Warning>
+
+<Tip>**Ko‘pchilik qahvaxonalar** fiskal rejimni hozircha qoldirib, mehmonlarga (aniq yorliqlangan) DEMO kvitansiyasini topshirishi yoki chop etilgan chekni butunlay o‘tkazib yuborishi mumkin. **Toʻliq xizmat koʻrsatadigan restoranlar** rasmiy soliq kvitansiyalarini chiqarishi kerak boʻlgan xizmatlar jamoatchilikka ochilishidan oldin quyida fiskalizatsiyani rejalashtirishi kerak.</Tip>
+
+## Rasmiy fiskalizatsiya bugungi kunda qayerda
+
+Horyco rasmiy fiskalizatsiya uchun uchdan-oyoq qurilgan — sotishni roʻyxatdan oʻtkazish, pulni qaytarish chiptalari, fiskal raqamlar, belgilar, QR kodlar va soliq idorasi talab qiladigan kvitansiya maydonlari simi ulangan. Rasmiy soliq xizmati xizmatiga jonli ulanish hali yoqilmagan.
+
+<Warning>**Haqiqiy Soliq/OFD fiskal taqdimoti tez orada.** Soliq organida sotuvlar va toʻlovlarni jonli roʻyxatdan oʻtkazish uchun terminalingiz uchun rasmiy **OFD hisobga olish maʼlumotlari** va mahsulotingizning rasmiy tovarlar kodlari (IKPU/MXIK) toʻldirilishi talab qilinadi. rasmiy ko‘rinishga ega, lekin ro‘yxatdan o‘tmagan kvitansiyalarni berish o‘rniga **DEMO / FISCAL EMAS** bannerini chop etishda davom etadi.</Warning>
+
+Rasmiy fiskalizatsiya bilan ishlash uchun sizga kerak bo'ladi:
+
+- Terminalingiz uchun **OFD hisob ma'lumotlari** (fiskal ishga tushirish vaqtida taqdim etiladi).
+- Sizning filialingiz **soliq to'lovchi ID** (INN / STIR) va ro'yxatdan o'tgan **fiskal modul seriyasi**.
+- Mahsulot **tovar kodlari** (IKPU / MXIK) menyuda to'ldiriladi, shuning uchun har bir satr o'zining rasmiy kodini ko'rsatishi mumkin.
+
+Ular o'rnatilgandan so'ng, DEMO banneri o'z-o'zidan yo'qoladi va kvitansiyalar to'liq fiskal blokni chop etishni boshlaydi - peshtaxtadagi kundalik ish oqimingiz o'zgarmaydi.
+
+---
+
+## Cheklar tarixi dan qayta chop etish
+
+Sotishdan keyin dublikat kvitansiya **Cheklar tarixi** dan keladi (toʻlov muvaffaqiyatli ekrani emas):
+
+1. **Cheklar tarixi** yorlig'i → chekni toping (agar kerak bo'lsa **Naqd pul** / **Karta** filtri)
+2. → **Kvitansiyani qayta chop etish** yoki **Oshxona nusxasini qayta chop etish** qatoriga teging.
+3. **`buyurtmalar:qayta chop etish`** ruxsatini talab qiladi
+
+To'lov-muvaffaqiyatli variantlar (**Chop etish**, **E-pochta**, **SMS**) darhol topshirish uchun; **Cheklar tarixi** oʻsha kun yoki haftaning kechroq “mehmon slipni yoʻqotib qoʻygani” uchun.
+
+<Warning>**Elektron pochta** onlayn va sinxronlanganda ishlaydi. **SMS** kvitansiyasi tez orada keladi — **Chop etish** va **E-pochta** ishonchli deb hisoblang; SMS hali yuborilmasligi mumkin.</Warning>
+
+---
+
+## Tasdiqlash qoidalari
+
+| Harakat | Qoida |
+| --- | --- |
+| Elektron pochta kvitansiyasi | Yaroqli elektron pochta manzili talab qilinadi |
+| SMS qabul | Yaroqli E.164 telefon (+998…) talab qilinadi |
+| Qayta chop etish | Ruxsat “buyurtmalar: qayta chop etish”; kvitansiya printeri tayinlangan |
+| Fiskal nashr | Fiskal yoqilgan, lekin hisobga olish maʼlumotlari yoʻq → hali ham DEMO banner |
+
+E-pochta/SMS yuborishdan oldin **ID** kvitansiyasi server tomonida bo‘lishi kerak — agar oflayn sinxronlash hali ham davom etsa, Horyco qisqa vaqt ichida qayta urinib ko‘rishingizni so‘raydi.
+
+---
+
+## Edge holatlari
+
+<AccordionGroup>  <Accordion title="O'z kvitansiya chizig'ida maslahat bermang">Maslahat yig'ilgan jami va to'lov liniyalariga kiritilgan; termal tartib bugungi kunda alohida uchib chiqmaydi.  </Accordion>  <Accordion title="Kvitansiyadagi elementni oching">Maxsus narxlardagi satrlar kassaga nomi kiritilgan oddiy narsalar kabi chop etiladi.  </Accordion>  <Accordion title="Qisman qaytarilgandan keyin to'lov kvitansiyasi">Qaytarilgan kvitansiya ushbu operatsiya uchun qaytarilgan summani aks ettiradi; har bir hujjatni alohida-alohida bir necha qisman qaytarish.  </Accordion>  <Accordion title="Muvaffaqiyatli to'lovdan oshxona nusxasi">Muvaffaqiyatli ekrandagi **Oshxona nusxasi** qo'shimcha chiptani chop etadi — agar asl oshxona chiptasi yo'qolgan bo'lsa foydali bo'ladi.  </Accordion>  <Accordion title="Kvitansiya tili POS UI dan farq qiladi">UI tili **Sozlamalar → Umumiy → Til**. Kvitansiya yorliqlari kvitansiya/printer tiliga mos keladi (o‘zbek-lotin standarti).  </Accordion></AccordionGroup>
+
+---
+
+## Kim nima qiladi (POV)
+
+### Kassir
+
+- **Chop etish** yoki **Kvitansiya yo‘q**
+- Cheklar tarixi dan “buyurtmalar: qayta chop etish”siz qayta chop etib bo‘lmaydi
+
+### Shift simi
+
+- Slipsni yo'qotgan mehmonlar uchun qayta chop etish
+- Mehmonlar “bu fiskalmi?” deb so‘raganda, DEMO bannerini tasdiqlang. — halol tushuntiring
+
+### Menejer / egasi
+
+- **Fiskal** yorlig'i: fiskalni yoqing, ishga tushganda ulanishni sinab ko'ring
+- Jonli efirga chiqishdan oldin menyuda IKPU/MXIK ni to'ldiring
+- Agar qonun talab qilsa, ommaviy ochilishdan oldin rasmiy fiskalni rejalashtirish
+
+---
+
+## Oxir-oqibat stsenariylar
+
+### A stsenariysi - standart savdo kvitansiyasi (kassir)
+
+1. Nolga to‘lash → **Tasdiqlash**
+2. Avtomatik chop etish yoqilgan bo'lsa, **Chop etish** oldindan tanlanadi
+3. Qo'l slipi - agar fiskal bo'lmasa, mehmon DEMO bannerini ko'radi
+
+### B stsenariysi - Mehmon keyinroq elektron pochta xabarini olishni istaydi (smena boshlig'i)
+
+1. **Cheklar tarixi** → chekni oching
+2. Barcha tuzilmalarda tarixdan elektron pochta orqali qayta jo‘natish uchun batafsil ma’lumot mavjud emas — to‘lov muvaffaqiyatli bo‘lganda **Email** yoki qog‘ozni qayta chop etishdan foydalaning.
+3. Planshetning onlayn rejimida ishlashiga ishonch hosil qiling
+
+### S stsenariysi - To'lovni qaytarish hujjatlari (menejer)
+
+1. Pulni PIN-kod orqali qaytarib oling
+2. Kvitansiyaning avtomatik navbatlarini kvitansiya printeriga qaytarish
+3. Mehmonga **REFUND** sarlavhasi va pastki qismda sabab ko‘rsatiladi
+
+### D stsenariysi - moliyaviy jonli tayyorgarlik (egasi)
+
+1. Admin: menyu bandlarida mahsulot kodlari
+2. POS **Sozlamalar → Fiskallar** → Yoqish → **Test ulanishi**
+3. Test sotuvi — hisob maʼlumotlari amal qilganda banner yoʻqolishi kerak; QR va fiskal raqamni chop etish
+
+### Stsenariy E - Audit kechagi naqd chiptalarni so'raydi (menejer)
+
+1. **Cheklar tarixi** → **Naqd pul** filtri
+2. Buyurtma raqami bo'yicha aylantiring yoki qidiring
+3. Agar jismoniy nusxa kerak bo'lsa, **qayta chop eting**
+
+---
+
+## Tegishli sahifalar
+
+<CardGroup cols={2}>  <Card title="Cheklar tarixi" href="/uz/pos/orders-and-receipts">Qayta chop etish, filtrlash va qaytarilgan cheklar.  </Card>  <Card title="Terminal sozlamalari" href="/uz/pos/settings-terminal">Printerlar va Fiskallar yorlig'i.  </Card>  <Card title="Buyurtmalarni qabul qilish" href="/uz/pos/taking-orders">Chek yarating, ob'ektlar va qo'shimchalar qo'shing, to'lovni qabul qiling va to'lovlarni qaytaring.  </Card>  <Card title="Kirish, PIN-kodlar va siljishlar" href="/uz/pos/login-shifts">Kunni oching va yoping, naqd pul bilan muomala qiling va X va Z reportlaringizni o'qing.  </Card>  <Card title="Soliq va toʻlovlar sozlamalari" href="/uz/admin/settings">Soliq stavkasini va POS jamiga tushadigan xizmat to'lovlarini belgilang.  </Card>  <Card title="Menyu" href="/uz/admin/menu">Fiskal tushumlar uchun ishlatiladigan mahsulotlar, modifikatorlar va tovarlar kodlarini boshqaring.  </Card></CardGroup>

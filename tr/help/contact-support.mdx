@@ -1,0 +1,115 @@
+---
+title: "Desteğe başvurun"
+description: "Horyco desteğine nasıl ulaşılır, hangi bilgilerin dahil edileceği ve acil hizmet sorunlarının, faturalandırma ve donanım kurulumuna karşı nasıl iletileceği."
+---
+Bu sayfanın sonunda Horyco ile verimli bir şekilde nasıl iletişim kuracağınızı öğreneceksiniz; böylece destek ekibi, sorununuzu üç e-posta turu yerine tek geçişte çözebilir.
+
+## Yazmadan önce
+
+1. [SSS](/tr/help/faq), [Sorun Giderme](/tr/help/troubleshooting) ve [Bilinen sınırlamalar](/tr/help/known-limitations)'ı kontrol edin. Raporların çoğu, geçici bir çözümle birlikte belgelenen ürün boşluklarıdır.
+2. Başarısız olan geri ödemeler için öncelikle [Geri ödeme sorunlarını giderme](/tr/help/troubleshooting#refunds-and-voids) bölümünü okuyun — Geçmişi kontrol et yerine **Siparişler → Ücretli** seçeneğini kullanın.
+3. İlk katılım ödemesi/personel sorunları için [İşe Alım SSS](/tr/getting-started/create-account#common-onboarding-pitfalls) sayfasına bakın.
+
+## Bize nasıl ulaşabilirsiniz?
+
+| Kanal | Şunun için en iyisi |
+| --- | --- |
+| **Uygulama içi / kontrol paneli desteği** | Horyco kullanıma sunmanızın sağladığı iletişim yolunu kullanın (yöneticideki sohbet, e-posta veya bilet bağlantısı) |
+| **E-posta** | Acil olmayan kurulum, faturalandırma, özellik soruları — ayrıntıları aşağıya ekleyin |
+| **Telefon / Telegram** | Sözleşmeniz veya kullanıma sunma işleminiz doğrudan bir hat içeriyorsa — **mesai saatlerinde hizmet kesintisi** |
+
+<Note>
+Tam telefon numaraları ve sohbet URL'leri bölgenize ve planınıza bağlıdır. Mevcut kişiler için **Kontrol Paneli → Abonelik**'i veya Horyco adresinden gelen hoş geldiniz e-postanızı kontrol edin.
+</Note>
+
+## Neler dahil edilmeli (kopyala-yapıştır şablonu)
+
+```
+Business name:
+Branch name:
+Your role (owner / manager / staff):
+
+App: Admin dashboard / POS (Windows / Android / iPad / macOS)
+App version (Ayarlar → General on POS, or footer in admin):
+
+Issue (one sentence):
+Steps to reproduce:
+1.
+2.
+3.
+
+Expected:
+Actual:
+
+When it started:
+Status chip (POS): Online / Syncing / Offline / Sync Error
+Internet: working in browser? Y/N
+
+For print/drawer issues:
+- Printer model & connection (LAN/USB/BT/AirPrint):
+- Test print worked? Y/N
+- Receipt/Mutfak role assigned? Y/N
+
+For payment/refund issues:
+- Order number:
+- Ödeme method:
+- Screen used (Siparişler vs Fiş geçmişi):
+
+Screenshot or photo if possible.
+```
+
+## Öncelik kılavuzu
+
+| Aciliyet | Örnekler | Ne Söylemeli |
+| --- | --- | --- |
+| **P0 — ticaret yapılamaz** | Tüm kayıtlar kilitlendi (abonelik), hiç kimse Ücret alamaz, nakit geri dönüşü olmadan toplam ISP kapalı | "Hizmet kapalı - satışlar yapılamıyor" + şube |
+| **P1 — bozulmuş** | Yazıcı kapalı, KDS boş, geri ödemeler başarısız, senkronizasyon kesintiden sonra takılı kaldı | "Bozulmuş - yalnızca nakit" + kullanımda geçici çözüm |
+| **P2 — kurulum** | İlk katılım bilgileri, taktik kitabı seçimi, donanım satın alma tavsiyesi | Normal kuyruk; iş türünü dahil edin |
+| **Faturalandırma** | Şerit yapılandırılmadı, plan değişikliği, fatura | **Kontrol Paneli → Abonelik** ekran görüntüsü + kiracı adı |
+
+<Warning>
+**Abonelik sona erdiğinde POS anında kilitlenir** — ek süre yoktur. Stripe bölgeniz için yapılandırıldığında yenileme **Abonelik** kapsamında kendi kendine yapılır; aksi takdirde ödeme yapmak ve erişimi geri yüklemek için destek ekibiyle iletişime geçin.
+</Warning>
+
+## Sizin için hangi destek mümkün olabilir?
+
+Bazı ayarlar henüz self-servis değildir; destek veya uygulama sorumlunuzun aşağıdakileri yapması gerekebilir:
+
+- Bir şube için **para çekmecesi vuruşunu** etkinleştirin
+- **mali / Soliq** dağıtım zaman çizelgesini onaylayın
+- Platformunuz için **yayınlanan POS yapılarını** netleştirin
+- **senkronizasyon kuyruğu** sorunlarından sonra erişimi geri yükleyin (kılavuz olmadan kuyruğu asla temizlemeyin)
+
+## Desteğin anında yapamayacağı şeyler
+
+| Talep | gerçeklik |
+| --- | --- |
+| "AirPrint'nin çalışmasını sağlayın" | LAN/USB kullanın ESC/POS — bkz. [Yazıcılar](/tr/hardware/printers) |
+| "Barkod taramayı bugün ekleyin" | Desteklenmiyor — [Barkod tarayıcı](/tr/help/known-limitations#barcode-scanner) |
+| "Bölünmüş ızgara/çubuk yazıcılar" | Çok istasyonlu yönlendirme çok yakında |
+| "Personel davetimi e-postayla gönder" | Sahibi şifreyi aktarıyor — [İlk katılım SSS](/tr/getting-started/create-account#common-onboarding-pitfalls) |
+| "Şimdi yasal mali makbuz" | Soliq/OFD beklemede — [Makbuzlar ve mali](/tr/pos/receipts-fiscal) |
+
+## Bizimle iletişime geçtikten sonra
+
+- **bilet veya konuşma kimliğini** not edin
+- Destek ekibi sizden talep etmedikçe uygulamayı yeniden yüklemeyin veya **Senkronizasyon kuyruğunu temizlemeyin**; önce **Tam yenilemeyi** deneyin
+- Donanım için, istenirse uzaktan teşhis için arızalı yazıcıyı açık tutun
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Sorun giderme" href="/tr/help/troubleshooting">
+    Yazıcılar, senkronizasyon, oturum açma, çekmece, KDS.
+  </Card>
+  <Card title="SSS" href="/tr/help/faq">
+    Konuya göre hızlı cevaplar.
+  </Card>
+  <Card title="Bilinen sınırlamalar" href="/tr/help/known-limitations">
+    Henüz yayında olmayan şey.
+  </Card>
+  <Card title="Abonelik ve faturalandırma" href="/tr/admin/subscription-billing">
+    Planlar, yenileme, lokavt.
+  </Card>
+</CardGroup>
+

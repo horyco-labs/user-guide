@@ -1,0 +1,348 @@
+---
+title: "Finans"
+description: "Paranızı tek bir yerde görün: finansal genel bakış, kasa oturumları ve çekmece mutabakatı, her ödeme ve işlem, geri ödemeler, bahşiş havuzu ve kayıtlı mali raporlar."
+---
+Finans alanı paraya göz kulak olduğunuz yerdir. Buradan gün boyunca gelirin geldiğini izleyebilir, kasa çekmecelerini açıp kapatabilir ve vardiya sonunda bunların mutabakatını yapabilir, her ödemeyi ve işlemi inceleyebilir, geri ödemeler yapabilir, bahşişleri personel arasında paylaştırabilir ve sonlandırabileceğiniz ve indirebileceğiniz tarihli raporları kaydedebilirsiniz. Bu sayfada her bir ekran ve bu ekranların arkasındaki günlük iş akışları anlatılmaktadır.
+
+## Nerede bulunur?
+
+Soldaki menüden **Kontrol Paneli → Finans**'ı açın. Finans ana ekranı **Finansal Genel Bakış**'tır; başlık numaralarınız ve grafiklerinizdir. Oradan dört hızlı erişim kartı (ve kenar çubuğu) sizi diğer ekranlara götürür:
+
+| Ekran | Ne için |
+| --- | --- |
+| Finansal Genel Bakış | Bir tarih aralığı için gelir, siparişler, ortalama kontrol ve grafikler |
+| Ödeme Oturumları | Kasa çekmecelerini açın, kapatın ve uzlaştırın |
+| İşlemler | Tam para defteri (nakit girişi/çıkışı, geri ödemeler, bakiyeler) |
+| Ödemeler | Geri ödemelerle birlikte alınan her ödeme |
+| İpuçları | İpuçlarını bir araya toplayın ve personele dağıtın |
+| Mali Raporlar | Tarihli raporlar oluşturun, sonlandırın ve indirin |
+
+<Note>
+Tek bir kasa çalıştıran küçük bir kafe, neredeyse tamamen **Ödeme Oturumları** (sabah çekmeceyi açın, geceleri kapatın ve sayın) ve **Finansal Genel Bakış** ile yaşayabilir. Ödemeler, İşlemler, İpuçları ve Raporlar ekranları, siz büyüdükçe veya birden fazla personel ve vardiya ile tam hizmet veren bir katı çalıştırdıkça daha kullanışlı hale gelir.
+</Note>
+
+## İzin kapıları
+
+Finans ekranlarında menüyü göstermek için herhangi bir şubedeki **`finance:view`** seçeneğini işaretleyin. Bireysel eylemler daha fazlasına ihtiyaç duyar:
+
+| İzin | Kilidi açar |
+| --- | --- |
+| 'finans:görünüm' | Genel bakış, ödeme/işlem listelerini okuyun |
+| 'finans:işlemler' | Ödemeler (API zorunlu kılındı) için **geri ödeme**, bazı vergi/fiyatlandırma yönetici değişiklikleri |
+| 'finans:nakit' | Açma/kapama **Ödeme Oturumlar**, kasa çekmecesi mutabakatı |
+| 'finans:raporlar' | **Finansal Raporlar** oluşturun/sonlandırın |
+
+<Warning>
+**Finans → Ödemeler**'yi açabildiğinizde tamamlanan ödemeler için **Geri Ödeme** düğmesi görünür, ancak hesabınızda söz konusu ödemeyle ilgili bir şubede **`finance:transactions`** olmadığı sürece sunucu geri ödemeyi reddeder. Varsayılan **Yönetici** rolünde genellikle yalnızca "finance:view" bulunur; yönetici panelinden geri ödeme yapan yöneticiler için açıkça **`finance:transactions`** ekleyin. POS tarafı geri ödemelerinde bunun yerine **`orders:refund`** / **`payments:refund`** kullanılır ([Refunds & voids](/tr/pos/refunds-voids)).
+</Warning>
+
+Canlı izin kataloğunda ayrı bir **`finance:refund`** izni yoktur; belgeler ve API örneklerinde bundan kısa yol olarak bahsedilebilir; **`finans:işlemler`** atayın.
+
+## Finansal Genel Bakış
+
+Genel bakış "nasıl yaptık?" sorusunu yanıtlıyor. herhangi bir tarih aralığı için. Sağ üstteki iki tarih seçiciyi kullanarak **başlangıç** ve **bitiş** tarihini ayarlayın; her sayı ve grafik eşleşecek şekilde güncellenir. Yaklaşık olarak geçen ayı göstererek açılıyor.
+
+Sayfanın üst kısmında altı başlık kartı gösteriliyor:
+
+| Kart | Ne anlama geliyor |
+| --- | --- |
+| Gelir | Tamamlanan ödemelerden toplanan para |
+| Giderler | Aşağıdaki nota bakın — bu şu anda tüm maliyetlerinizi değil, geri ödemeleri yansıtmaktadır |
+| Net Kâr | Gelir eksi yukarıdaki "Giderler" rakamı |
+| Kâr Marjı | Gelirin yüzdesi olarak Net Kâr |
+| Siparişler | Alınan ödeme sayısı |
+| Ortalama Kontrol | Ödeme başına ortalama tutar |
+
+Gelir ve Siparişler ayrıca aralığınızı kendisinden önceki dönemle karşılaştıran küçük bir değişiklik göstergesi (örneğin "+%8,4") gösterir.
+
+<Warning>
+**Giderler, Net Kâr ve Kâr Marjı henüz tam bir kâr ve zarar tablosu değildir.** Bugün "Giderler" yalnızca geri ödemeleri yansıtmaktadır; gıda maliyetini, işçilik/ücretleri, kirayı veya tedarikçi faturalarını içermemektedir. Net Kâr ve Kâr Marjını, gerçek kârınız olarak değil, kabaca gelir eksi geri ödeme rakamı olarak değerlendirin. Gerçek maliyete dayalı P&L (gıda ve işçilik maliyetleriyle birlikte) çok yakında geliyor. Şimdilik güvenilir başlık numaralarınız olarak **Gelir**, **Siparişler** ve **Ortalama Kontrol**'ü kullanın.
+</Warning>
+
+Kartların altında iki grafik vardır:
+
+- **Saatlik Gelir** — seçtiğiniz **bitiş tarihi** için saat başına bar, böylece günün yoğun ve sakin zamanlarını görebilirsiniz.
+- **Ödeme Yöntemleri** — paranızı nasıl ödendiğine (nakit, kart, Payme, Click, Uzum vb.) göre gösteren halka grafiği.
+
+Alt kısımdaki **Hızlı Erişim** bağlantıları sizi doğrudan Oturumlar, İşlemler, Ödeme'ler ve Raporlar'a yönlendirir.
+
+## Ödeme Oturumlar (para çekmeceleri)
+
+Ödeme oturumu, bir alım satım işlemi için bir nakit çekmecesidir; onu başlangıç ​​tutarındaki nakitle açarsınız, karşılığında satarsınız, sonra kapatır ve sayarsınız. Nakit paranızın dürüst kalmasını sağlayan ekran budur.
+
+### Bir oturum açın
+
+<Steps>
+  <Step title="Click Açık Oturum">
+Bu düğme Ödeme Oturumlar ekranının sağ üst köşesindedir.
+  </Step>
+  <Step title="Şubeyi seçin">
+Hangi konumun çekmecesini açacağınızı seçin.
+  </Step>
+  <Step title="Açılış Şamandırasına Girin">
+Bu, çekmeceyi başlattığınız nakittir (para üstü paranız). Tutarı yazın ve onaylayın.
+  </Step>
+</Steps>
+
+
+
+Oturum artık **Aktif Oturumlar** altında oturum numarasını, açılış akışını, ne kadar süredir açık olduğunu, şu ana kadarki toplam geliri ve sipariş sayısını gösteren bir kart olarak görünür.
+
+        <Note>
+    Kasiyerler normalde servis sırasında POS terminalindeki çekmeceyi açar ve kullanır. Bu Finans ekranı aynı oturumları yansıtır, böylece bir sahip veya yönetici bunları yönetici panelinden de açabilir, izleyebilir ve kapatabilir.
+    </Note>
+
+### Bir oturumu kapatın ve uzlaştırın
+
+Vardiya bittiğinde parayı sayar ve çekmeceyi kapatırsınız:
+
+<Steps>
+  <Step title="Click Aktif oturum kartını kapatın">
+**Aktif Oturumlar** altında açık oturumu bulun ve **Oturumu Kapat**'ı tıklayın.
+  </Step>
+  <Step title="Beklenen Nakiti Kontrol Edin">
+İletişim kutusunda **Beklenen Nakit** - sistemin çekmecede olması gerektiğini düşündüğü miktar (açılış tutarı artı nakit satışlar, eksi nakit iadeleri ve ödenen nakit) gösterilir.
+  </Step>
+  <Step title="Saydığınız Gerçek Nakit'i girin">
+Çekmeceden saydığınız gerçek tutarı yazın.
+  </Step>
+  <Step title="Tutarsızlığı İnceleyin">
+Sayımınız beklenenle eşleşmiyorsa renkli bir **Tutarsızlık** banner'ı farkı gösterir; süreniz bittiyse yeşil, kısaysanız kırmızı.
+  </Step>
+  <Step title="Not ekleyin ve onaylayın">
+Herhangi bir şeyi açıklamak için **Notlar** kutusunu kullanın (örneğin, "müşterinin değişikliğinin yuvarlanması") ve ardından kapatmayı onaylayın.
+  </Step>
+</Steps>
+
+
+
+<Tip>
+Açılış bolluğu yalnızca bir kez sayılır ve nakit iadeleri beklenen nakit miktarını otomatik olarak azaltır; dolayısıyla temiz bir sayım sıfır tutarsızlığa ulaşmalıdır. Aynı kayıtta veya kişide tekrarlanan bir eksiklik daha yakından incelenmeye değerdir.
+</Tip>
+
+### Kapalı oturum geçmişi
+
+Etkin kartların altındaki **Kapalı Oturumlar** tablosu vardiya bazında kaydınızdır. Her satırda oturum numarası, durum, açılış rakamı, toplam gelir, nakit ödemeler, kart ödemeleri, nakit farklılığı (sıfır olmadığında + veya – ile) ve ne zaman açıldığı gösterilir. Günün nakiti toplanmadığında bakılacak ilk yer burasıdır.
+
+## İşlemler
+
+İşlemler ekranı para defterinizdir; yalnızca satışlar için değil, paranın her hareketi için bir satırdır. **Kontrol Paneli → Finans → İşlemler**'i açın.
+
+Üstteki dört özet kartında **Toplam Gelir**, **Toplam Geri Ödemeler**, **Net Gelir** (gelir eksi geri ödemeler) ve seçtiğiniz tarihler için **İşlem Sayısı** gösterilir.
+
+Defteri şu şekilde filtreleyebilirsiniz:
+
+- **Tarih aralığı** (iki tarih seçici)
+- **Tür** — aşağıdaki tabloya bakın
+- **Ödeme yöntemi** — Nakit, Kart, Kredi, Banka Havalesi, Payme, Click veya Uzum
+- **Şube** — yalnızca birden fazla konumunuz olduğunda gösterilir
+
+Göreceğiniz işlem türleri şunlardır:
+
+| Tür | Neleri kaydeder |
+| --- | --- |
+| Nakit Girişi | Satış dışında kasaya eklenen nakit |
+| Nakit Çıkışı | Çekmeceden nakit çıkarıldı (ödeme) |
+| İade | Para müşteriye iade edildi |
+| Ayarlama | Manuel düzeltme |
+| Açılış Bakiyesi | Bir çekmece açıldığında kaydedilen şamandıra |
+| Kapanış Bakiyesi | Çekmece kapatıldığında kaydedilen tutar |
+
+Tabloda, gelen para yeşil renkte "+" ile, geri ödemeler ve para çekme işlemleri ise kırmızı "-" ile gösterilir; böylece giriş ve çıkışları bir bakışta tarayabilirsiniz.
+
+### CSV'ye aktar
+
+Click Mevcut filtrelerinizle (tarih, tür, yöntem, dal) eşleşen her işlemi bir e-tablo dosyası olarak indirmek için sağ üstteki **CSV'yi dışa aktar**. Rakamları bir muhasebeciye veya muhasebeciye vermek için kullanışlı olan kimlik, tarih, tür, ödeme yöntemi, tutar ve açıklamayı içerir.
+
+        <Note>
+    CSV dışa aktarımı bugün burada çalışıyor. Yönetici panelinin herhangi bir yerindeki daha geniş analiz aktarımlarının hâlâ oluşturulmakta olduğunu unutmayın. Şüphe duyduğunuzda, finans verileri için bu İşlemler aktarımını kullanın.
+    </Note>
+
+## Ödemeler
+
+Ödemeler ekranı, müşterinin gerçekte yaptığı her ödemeyi, ödediği siparişe bağlı olarak listeler ve **geri ödeme yaptığınız** yerdir. **Kontrol Paneli → Finans → Ödemeler**'yi açın.
+
+Dört özet kartında **Toplam Ödeme** (sayım), **Tamamlanan** tutarı, **Başarısız** tutarı ve aralığınız için **Ortalama Ödeme** gösterilir.
+
+Listeyi **tarih aralığı**, **durum** (Beklemede, Tamamlandı, Başarısız, Geri Ödeme yapıldı, İptal edildi), **ödeme yöntemi** (Nakit, Kart, Kredi, Payme, Click, Uzum) ve **şube** (birden fazla varsa)'ya göre filtreleyin.
+
+Her satırda ödeme numarası, bağlantılı sipariş numarası, tarih, tutar, yöntem, durum rozeti ve dahil edilen tüm tüyolar gösterilir. Tamamlanan ödemelerde **Geri Ödeme** düğmesi görünür.
+
+### Geri ödeme yapın
+
+<Steps>
+  <Step title="Ödemeyi bulun ve Geri Ödeme'ye tıklayın">
+Yalnızca **Tamamlanan** ödemeler iade edilebilir. Click **Geri ödeme** kendi satırında.
+  </Step>
+  <Step title="Tam veya Kısmi geri ödemeyi seçin">
+**Tam İade** tutarın tamamını döndürür. **Kısmi Geri Ödeme** daha küçük bir tutar yazmanıza olanak tanır (orijinal ödemeyi aşamaz).
+  </Step>
+  <Step title="Bir neden girin">
+Neden para iadesi yaptığınızı yazın; örneğin "yanlış ürün" veya "müşteri şikayeti". Bu kayıt altında tutuluyor.
+  </Step>
+  <Step title="Geri ödemeyi onaylayın">
+Click **Geri Ödemeyi Onayla**. Ödemenin durumu Geri ödendi olarak güncellenir.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    Yönetici iadesi sizin için defter tutma işlemini gerçekleştirir: defteri kebire bir geri ödeme **işlemini** ve nakit ödemeler için eşleşen bir nakit çekmecesi hareketini kaydeder. Bu, burada yaptığınız geri ödemelerin doğrudan İşlemler defterinize akması ve açık çekmecede beklenen nakit miktarını azaltması anlamına gelir; böylece vardiya sonu sayınız doğru kalır.
+    </Note>
+
+## İpuçları
+
+İpuçları ekranı, belirli bir süre boyunca toplanan bahşişleri bir araya toplar ve bunları personel arasında bölüştürür. **Kontrol Paneli → Finans → İpuçları**'nı açın.
+
+Öncelikle üstte bir **şube** ve bir **tarih aralığı** seçin; ipuçları konum başına bir araya toplandığından, herhangi bir geçmiş görünmeden önce bir şube seçmelisiniz.
+
+### Bahşiş havuzunu dağıtın
+
+<Steps>
+  <Step title="Click Dağıtım İpuçları">
+Düğme sağ üsttedir.
+  </Step>
+  <Step title="Şubeyi ve dönemi seçin">
+Bir araya getirdiğiniz ipuçlarının konumunu ve başlangıç ​​ve bitiş tarihlerini seçin.
+  </Step>
+  <Step title="Bir dağıtım yöntemi seçin">
+Aşağıdaki tabloya bakın.
+  </Step>
+  <Step title="Dağıt">
+Dağıtımı oluşturmayı onaylayın. Geçmiş tablosunda görünür.
+  </Step>
+</Steps>
+
+
+
+Mevcut bölme yöntemleri şunlardır:
+
+| Yöntem | Havuzu nasıl böler |
+| --- | --- |
+| Eşit Bölme | Toplam tutar personel arasında eşit olarak paylaştırılır |
+| Satışların Yüzdesi | Daha fazla satış talep eden personele daha büyük pay |
+| Çalışılan Saatlere Göre | Dönem içinde daha fazla saat çalışan personele daha büyük pay |
+
+Geçmiş tablosundaki her dağılım, tarihi, yöntemi, toplam tutarı ve çalışan sayısını gösterir. Click Çalışan bazında dökümü görmek için arka arkaya **ayrıntılar** - her kişinin adı ve aldıkları tam miktar.
+
+        <Note>
+    Bahşiş havuzu çoğunlukla tam hizmet meselesidir. Personelin kendi bahşişlerini sakladığı (veya hiçbir şekilde havuzda tutmayan) bir kontr-servis kafe bu ekranı tamamen görmezden gelebilir.
+    </Note>
+
+## Mali Raporlar
+
+Raporlar ekranı, tarihli bir mali özet oluşturmanıza, bunu kilitlemenize ("sonlandırmanıza") ve PDF olarak indirmenize olanak tanır. **Kontrol Paneli → Finans → Raporlar**'ı açın.
+
+### Bir rapor oluştur
+
+<Steps>
+  <Step title="Click Rapor Oluştur">
+Düğme sağ üsttedir.
+  </Step>
+  <Step title="Bir rapor türü seçin">
+**Günlük**, **Haftalık**, **Aylık** veya **Özel**'i seçin.
+  </Step>
+  <Step title="Dönemi ayarlayın">
+Rapor için bir **başlangıç** ve **bitiş** tarihi seçin.
+  </Step>
+  <Step title="Bir şube seçin (isteğe bağlı)">
+Birleşik bir rapor için **Tüm Şubeler**'de bırakın veya bir konum seçin.
+  </Step>
+  <Step title="Başlık ekleyin (isteğe bağlı)">
+Daha sonra kolayca bulunabilmesi için ona bir ad verin. Oluşturmak için oluşturun.
+  </Step>
+</Steps>
+
+
+
+Yeni raporlar **Taslak** olarak başlar. Tabloda her rapor başlığı, türü, dönemi, toplam geliri, toplam siparişleri, durumu ve oluşturulduğu tarihle birlikte listelenir.
+
+### Raporu sonlandırın veya silin
+
+- **Sonlandır**, sayıların değişmemesi için raporu kilitler; bir dönemdeki defterleri kapatmak için kullanışlıdır. **sonlandırma işlemi geri alınamayacağından** onaylamanız istenecektir.
+- Bir rapor **Sonlandırıldığında**, kayıtlarınız veya muhasebeciniz için raporu indirebilmeniz için bir **PDF** düğmesi görünür.
+- **Taslak** bir rapor (henüz sonlandırılmamış), yanlışlıkla oluşturulmuşsa çöp kutusu düğmesiyle **silinebilir**.
+
+<Tip>
+Rakamların kararlaştırıldığından emin olduğunuzda, yani günün çekmeceleri kapatılıp mutabakata varıldığında ve geri ödemeler yapıldıktan sonra bir dönemin raporunu sonlandırın. Hâlâ düzenleyebileceğiniz bir taslak; kesinleşmiş bir rapor, PDF olarak verebileceğiniz kalıcı bir kayıttır.
+</Tip>
+
+## Önce vergileri ve hizmet ücretlerini ayarlayın
+
+Bu Finans ekranlarındaki gelir rakamları, Finans'a değil, **Ayarlar** altında bulunan, yapılandırdığınız vergilere ve hizmet ücretlerine bağlıdır:
+
+- **Kontrol Paneli → Ayarlar → Vergi** — KDV veya satış vergisi oranınızı ve bunun menü fiyatlarınıza zaten dahil olup olmadığını ayarlayın.
+- **Kontrol Paneli → Ayarlar → Servis Ücretleri** — herhangi bir otomatik servis ücretini (örneğin, yemekli veya kalabalık parti siparişlerindeki yüzde) ayarlayın.
+
+Rakamlarınız yanlış görünüyorsa öncelikle bu iki ayarı kontrol edin. Tam açıklama için [Ayarlar](/tr/admin/settings) adresine bakın.
+
+<Warning>
+**Mali makbuzlar henüz yayında değil.** Horyco satış ve iade makbuzlarını yazdırır, ancak bunları henüz vergi dairesinin mali sistemine göndermez (Soliq / OFD) — gerçek mali entegrasyonun yakında geleceği ve kimlik bilgilerinin beklendiği anlamına gelir. Bu özellik açılıncaya kadar, makbuzlar mali belge değil olarak işaretlenir ve kayıtlı mali cihazınızı resmi mali makbuzlar için kullanmaya devam etmelisiniz.
+</Warning>
+
+## Kim ne yapıyor (POV)
+
+### Mal sahibi
+
+- Haftalık **Finansal Genel Bakış** İncelemeleri; **Raporları** tüm çekmeceler kapatıldıktan sonra sonlandırır
+- Yöneticilerin geri ödeme yapması durumunda yöneticilerin **`finans:işlemler`** almasını sağlar
+- Marj KPI'larına güvenmeden önce vergi ve hizmet ücretlerini [Ayarlar](/tr/admin/settings) bölümünde yapılandırır
+
+### Müdür
+
+- POS kullanılmadığında **Ödeme Oturumları** açar/kapatır (`finans:nakit`)
+- Konuk anlaşmazlıkları sonrasında Ödeme'lerden **geri ödeme** sorunları - belge nedeni alanı
+- Havuzlu evler için haftalık programda **Dağıtım İpuçları** çalıştırır
+
+### Muhasebeci
+
+- **İşlemler → Sahibin verdiği tarih aralığı için CSV'yi dışa aktar**
+- Gerçek kâr ve zarar maliyeti gönderilene kadar genel bakışta **Net Kâr**'ı göz ardı eder; yalnızca gelir ve geri ödeme toplamlarını kullanır
+
+## Senaryolar
+
+### Senaryo A — Gün sonu nakit mutabakatı
+
+1. **Finans → Ödeme Oturumlar** → Aktif oturumda **Kapanış**
+2. Çekmeceyi sayın → **Gerçek nakit** girin → **Tutarsızlık**'ı okuyun
+3. Yardım kuruluşunun değişmesi nedeniyle kısaysa **Notlar** ekleyin → onaylayın
+4. Her kayıt için tekrarlayın; kalıplar için **Kapalı Oturumlar** tablosunu kontrol edin
+
+### Senaryo B — Yanlış kart ücreti yöneticisi iadesi
+
+1. **Finans → Ödemeler** → tarihi/yöntemi filtrele → ödemeyi bul
+2. **Geri ödeme** → **Dolu** → "Yinelenen ödeme" nedeni → onayla
+3. **İşlemler** defterinin geri ödemeyi gösterdiğini doğrulayın; Nakit ödeme durumunda kasa çekmecesi beklentisi güncellemeleri
+
+### Senaryo C — Yönetici geri ödemesi engellendi (403)
+
+1. [Personel](/tr/admin/staff) öğesini açın → yöneticiyi düzenleyin → **`finans:işlemler`** ekleyin
+2. Geri ödemeyi yeniden deneyin — hâlâ engellenmişse ödeme şubesinin izin şubesiyle eşleştiğini onaylayın
+
+### Senaryo D — Muhasebeci için ay sonu PDF'si
+
+1. **Finans → Raporlar → Oluştur** → **Aylık** → şube **Tümü**
+2. Çekmeceler kapatılıp geri ödemeler girildikten sonra → **Sonlandır** → **PDF**
+
+## Kenar kasaları
+
+| Durum | Davranış |
+| --- | --- |
+| Kısmi geri ödeme | Ödeme, tamamen tersine çevrildiğinde İade edildi olarak görünebilir |
+| Genel bakışta giderler | Yalnızca geri ödemeler — yiyecek/işçilik/kira değil |
+| İpuçları ekranı | Geçmiş yüklenmeden önce şubenin seçilmesi gerekir |
+| POS'ta oturum açıldı | Yöneticide aynı oturum görünür — her iki yüzey de kapatılabilir |
+| Mali makbuzlar | Entegrasyon gerçekleşene kadar mali olmayan filigran |
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Kontrol paneline genel bakış" href="/tr/admin/dashboard">
+    Bir bakışta günlük rakamlarınız ve canlı satış grafiğiniz.
+  </Card>
+  <Card title="Ayarlar" href="/tr/admin/settings">
+    Vergiyi, hizmet ücretlerini, para birimini ve daha fazlasını yapılandırın.
+  </Card>
+</CardGroup>
+

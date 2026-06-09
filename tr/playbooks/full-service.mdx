@@ -1,0 +1,354 @@
+---
+title: "Full-service restaurant setup"
+description: "An opinionated, end-to-end playbook for opening a full-service restaurant on Horyco: branches and a floor plan, a menu with modifiers and courses, the kitchen display, tax and service charges, staff roles and PINs, recipes and inventory, and tips — in the order that actually works."
+---
+
+By the end of this playbook you'll have a full-service restaurant fully set up on Horyco — a floor plan your servers can tap, a menu that fires by course to the kitchen, the right taxes and service charges on every check, staff who can only do what their role allows, recipes that cost your dishes, and tips you can pool at the end of the night.
+
+This page is a **sequence**, not a reference. Each step links to the full how-to for that area; follow them in order and you won't double back. If you run a café rather than a full-service room, watch for the "Café shortcut" callouts — you can safely skip large chunks of this.
+
+<Note>
+This playbook assumes you've already created your account and signed in. If you haven't, start with [Create your account](/tr/getting-started/create-account) and come back here.
+</Note>
+
+## Who this is for
+
+A full-service restaurant has table service: guests sit down, a server opens a check, food fires to a kitchen in courses, and the table pays at the end. That's different from a counter café, where one person rings and makes the order and the guest pays up front.
+
+<Tip>
+**Café shortcut.** Most coffee shops can skip the floor plan, courses, the kitchen display, and recipes entirely. If that's you, do steps 1, 4, 5, and 8 below and you're open for business. The rest is there when you grow into it.
+</Tip>
+
+## The setup order at a glance
+
+<Steps>
+  <Step title="Branch and floor plan">
+Set your branch, then build halls and tables your servers will tap.
+  </Step>
+  <Step title="Menu, modifiers, and courses">
+Build the catalogue, add required choices and upsells, and plan your courses.
+  </Step>
+  <Step title="Tax and service charges">
+Set the rates that land on every check, including auto-gratuity.
+  </Step>
+  <Step title="Staff, roles, and PINs">
+Create roles, add your team, and hand out till PINs.
+  </Step>
+  <Step title="POS and the kitchen display">
+Install the POS, then set up the kitchen ticket or display screen.
+  </Step>
+  <Step title="Recipes and inventory">
+Cost your dishes and let sales deduct stock automatically.
+  </Step>
+  <Step title="A test service">
+Open a table, fire a course, take a payment, and check the numbers.
+  </Step>
+  <Step title="Tips at close">
+Pool and split the night's tips.
+  </Step>
+</Steps>
+
+
+
+---
+
+## Step 1 — Branch and floor plan
+
+Everything in Horyco hangs off a **branch** (a physical location). A single-restaurant operator has exactly one branch, and most of the per-branch choices below become invisible. If you run more than one location, set each one up the same way.
+
+### Set up your branch
+
+Open **Kontrol paneli → Branches**, confirm your location's name, address, and contact details, and set its **operating hours** under **Ayarlar → Operating hours**. See [Branches](/tr/admin/branches) and [Ayarlar](/tr/admin/settings) for the full walkthrough.
+
+Under **Ayarlar → Order types**, make sure **Dine-in** is switched on for the branch — that's what unlocks table service, courses, and the floor plan. You can also turn on Takeaway and Delivery here if you do them.
+
+### Build your halls
+
+A **hall** is a room or seating area — Main Dining, Patio, Bar, Floor 2. Open **Kontrol paneli → Halls** and add one hall per area.
+
+<Steps>
+  <Step title="Open Halls and add a hall">
+Go to **Kontrol paneli → Halls** and choose to create a hall.
+  </Step>
+  <Step title="Fill in the hall details">
+Give it a **name**, a short **description**, the **floor** it's on (1 for ground floor), and its total **seating capacity**. All four are required.
+  </Step>
+  <Step title="Save, then repeat for each room">
+Add a hall for every distinct area your servers work.
+  </Step>
+</Steps>
+
+
+
+### Lay out your tables
+
+Open a hall and choose **Floor plan**. This is a visual canvas where each table is a shape you can drag into position so the layout matches your real room.
+
+<Steps>
+  <Step title="Add a table">
+On the hall's floor plan, add a table and give it a **number**, a **seating capacity**, and a **shape**.
+  </Step>
+  <Step title="Pick the right shape">
+The shape is how the table appears on the plan — see the options below.
+  </Step>
+  <Step title="Drag it into place">
+Drag the table on the canvas to match where it sits in the room. You can rotate it too. Servers will recognise the layout instantly.
+  </Step>
+  <Step title="Repeat for every table, then print QR codes (optional)">
+Add all your tables. There's a **Generate QR** action on the floor plan: pick the tables you want and it downloads a ZIP of printable QR cards, one per table.
+  </Step>
+</Steps>
+
+
+
+| Table shape | Use it for |
+| --- | --- |
+| Round | Classic round tops |
+| Square | Two- and four-tops |
+| Rectangle | Long tables and banquettes |
+| Oval | Larger party tables |
+
+<Tip>
+**Café shortcut.** No table service? Skip halls and the floor plan completely. Counter cafés take every order as takeaway and never open a table.
+</Tip>
+
+        <Note>
+    **Table reservations are coming soon.** Horyco does not yet take or manage guest reservations or a waitlist. Halls, tables, and live table sessions (a server opening and closing a check on a table) all work today — but booking a table in advance is not built yet. Plan to manage reservations outside Horyco for now.
+    </Note>
+
+---
+
+## Step 2 — Menu, modifiers, and courses
+
+Your menu feeds the POS, the kitchen tickets, your reports, and (later) your recipes. Build it in **Kontrol paneli → Menu**. The full step-by-step lives in [Menu & catalog](/tr/admin/menu); here's the order and the full-service angle.
+
+<Steps>
+  <Step title="Create categories">
+Group the menu the way guests read it — Starters, Mains, Sides, Desserts, Wine, Cocktails.
+  </Step>
+  <Step title="Add products">
+Add each dish and drink with a price and a photo. Mark allergens here so they show on the POS and print on the kitchen ticket — see [Allergens](/tr/pos/allergens).
+  </Step>
+  <Step title="Add modifiers for required choices">
+Use modifiers for choices a guest must make — cook temperature on a steak, a side choice, a size. These print on the kitchen ticket so the line knows exactly what to make.
+  </Step>
+  <Step title="Add additions for upsells">
+Use additions for optional extras — an extra shot, add bacon, a sauce on the side.
+  </Step>
+  <Step title="Set branch overrides (multi-location only)">
+Different prices or availability per site live in branch overrides. Single-location restaurants ignore this.
+  </Step>
+</Steps>
+
+
+
+### Plan your courses
+
+Full-service kitchens fire food in **courses** so starters arrive before mains. In Horyco, courses are assigned to items **on the order at the POS**, not configured ahead of time on the menu — your server decides what's course 1, course 2, and so on while building the check, and then fires each course to the kitchen when the table is ready for it.
+
+There's nothing to switch on in the admin for this. You just need dine-in enabled (Step 1) and a kitchen ticket or display set up (Step 5). The fire-by-course buttons appear automatically on dine-in orders. See [Taking orders](/tr/pos/taking-orders) for how servers assign and servisleri mutfağa gönder.
+
+<Tip>
+**Café shortcut.** Cafés don't use courses. Counter orders fire to the kitchen all at once with a single **Send to Mutfak**.
+</Tip>
+
+---
+
+## Step 3 — Tax and service charges
+
+These are the rules that put the right total on every check. Set them once and they flow into the POS and onto receipts.
+
+### Tax
+
+Open **Ayarlar → Tax** and add a tax rate. For each tax you set:
+
+| Field | What it means |
+| --- | --- |
+| Name | What it's called on the receipt — for example "VAT" |
+| Rate | The percentage |
+| Tax included in price | When **on**, your menu prices already include the tax (the receipt shows it broken out). When **off**, the tax is added on top at checkout. |
+| Active | A toggle to turn the rate on or off without deleting it |
+
+You can hold more than one tax and switch each on or off independently. The full walkthrough is in [Ayarlar → Tax](/tr/admin/settings).
+
+<Warning>
+**Fiscal receipts are not live yet.** Horyco prints clear, itemised receipts today, but real fiscal submission to the tax authority (Soliq/OFD) is pending fiscal credentials and is not yet active. Until it is, printed receipts carry a "not a fiscal document" marker. Keep your existing fiscal process in place for now — see [Receipts & fiscal](/tr/pos/receipts-fiscal) for exactly what prints today.
+</Warning>
+
+### Service charges and auto-gratuity
+
+Open **Ayarlar → Service charges** to add fees that apply automatically — a service charge, an auto-gratuity, or a delivery fee. For each charge you set:
+
+| Field | What it means |
+| --- | --- |
+| Name | What it's called on the receipt — "Service charge," "Gratuity," "Delivery fee" |
+| Type | **Percentage** of the order, or a **fixed amount** |
+| Rate / Amount | The percentage, or the flat amount |
+| Applies to | **All orders**, **dine-in only**, or **delivery only** |
+| Active | Turn it on or off without deleting it |
+
+A typical full-service setup is one **percentage** service charge set to **dine-in only**, which is your auto-gratuity on table checks. A delivery operation adds a separate **delivery** charge set to **delivery only**.
+
+<Tip>
+**Café shortcut.** Most counter cafés add no service charge at all. If yours does, a single percentage charge applied to **all orders** is usually enough.
+</Tip>
+
+---
+
+## Step 4 — Staff, roles, and PINs
+
+Decide who can do what before anyone touches the till. Horyco gives every account a set of starter **roles** (Manager, Cashier, Waiter, and more) — you can use them as-is or tailor them. The full guide is in [Staff, roles & permissions](/tr/admin/staff).
+
+<Steps>
+  <Step title="Review or create roles">
+Open **Kontrol paneli → Staff → Roles**. Each role is a job template carrying a set of permissions, grouped by area (orders, menu, cash, customers, and so on). Edit the starter roles or add your own — for example a "Waiter" who can open tables and take orders but can't void or refund.
+  </Step>
+  <Step title="Add each employee">
+Under **Kontrol paneli → Staff**, add a person, then tick one or more **roles** and choose the **branches** they work. Someone can hold several roles and gets the combined permissions.
+  </Step>
+  <Step title="Set a POS PIN">
+Give each employee a PIN. That's how they log into the POS at the start of a shift — see [Login & shifts](/tr/pos/login-shifts).
+  </Step>
+  <Step title="Record pay rates (optional)">
+Enter each person's pay rate on the **Labor Kontrol paneli** so Horyco can track labor cost and labor percentage.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    Sensitive actions are gated. Voiding a fired item or issuing a refund requires a **manager PIN** and a reason, and discounts are limited to staff whose role allows them. Set this up by giving those permissions only to the roles that should have them.
+    </Note>
+
+<Note>
+**Shift scheduling is coming soon.** The **Staff → Scheduling** screen is a placeholder — shift planning isn't built yet. Roles, permissions, PINs, pay rates, and the labor dashboard all work today. Manage rotas outside Horyco for now.
+</Note>
+
+---
+
+## Step 5 — POS and the kitchen display
+
+### Install the POS
+
+Get the POS app onto your tablet and connect it to your branch. Walk through [Set up the POS terminal](/tr/getting-started/pos-setup) once per device.
+
+### Choose how the kitchen hears about orders
+
+Horyco gives you two ways to tell the kitchen what to make. Many kitchens use one; some use both.
+
+| Option | Best for | Set it up |
+| --- | --- | --- |
+| Printed kitchen ticket | A line cook who wants paper | [Printers](/tr/hardware/printers) |
+| Mutfak Display screen (KDS) | A busy line, or going paperless | [Mutfak display](/tr/pos/kitchen-kds#set-up-a-kitchen-device) |
+
+The Mutfak Display is a live board of tickets on a tablet or monitor in the kitchen. As food moves, your team taps each ticket from **new** to **started** to **ready** to **served**, and can **recall** a ticket that left too early. On dine-in orders, each course fires as its own ticket, so the kitchen sees "Course 1" land before "Course 2." Read [Mutfak display & tickets](/tr/pos/kitchen-kds) for running the board day to day.
+
+<Note>
+**Per-station routing is coming soon.** The Mutfak Display has a station filter bar (All, Grill, Prep, Pastry, Bar, Expo) that lets a cook narrow the board to their station on that screen. But Horyco does not yet **route** individual menu items to specific stations automatically — every ticket currently shows on every screen, and the filter is a manual view choice. If you want grill tickets on the grill screen only, you'll be filtering by hand for now. One shared display per kitchen works perfectly today.
+</Note>
+
+<Tip>
+**Café shortcut.** If the person taking the order also makes it, skip the kitchen ticket and the display entirely and go straight to payment.
+</Tip>
+
+---
+
+## Step 6 — Recipes and inventory
+
+This step makes your dishes cost themselves and lets sales deduct stock automatically. It's powerful but optional — you can open without it and add it later. The full guide is [Inventory & stock](/tr/admin/inventory).
+
+<Steps>
+  <Step title="Create a warehouse">
+Under **Kontrol paneli → Inventory**, add at least one warehouse — your kitchen store.
+  </Step>
+  <Step title="Add your inventory items">
+Add what you track the stock of — flour, beef, milk, wine. These are separate from the menu products you sell. Set unit conversions if you buy in one unit (a 1 kg bag) and use another (grams).
+  </Step>
+  <Step title="Record opening balances">
+Enter how much of each item you currently hold so stock counts start from the truth.
+  </Step>
+  <Step title="Write a recipe for each dish">
+A recipe (tech card) lists the ingredients in a menu product. Linking it does two things: it shows your true **food cost**, and it **deducts stock automatically** every time that dish sells.
+  </Step>
+</Steps>
+
+
+
+<Tip>
+**Café shortcut.** A small café can do the honest minimum: one warehouse, a few items, opening balances, and recipes only for the drinks you care about costing. Purchase orders, production, and formal counts are there when you grow.
+</Tip>
+
+---
+
+## Step 7 — A test service
+
+Before your first real shift, walk one order through end to end. This is the single best way to confirm everything you set up is wired together.
+
+<Steps>
+  <Step title="Log in with a PIN">
+On the POS, log in with a staff PIN and open the day's shift — see [Login & shifts](/tr/pos/login-shifts).
+  </Step>
+  <Step title="Open a table">
+From the tables screen, tap a table and start a session. You can also **transfer** or **swap** a session between tables if a party moves.
+  </Step>
+  <Step title="Build a check with courses">
+Add a starter as course 1 and a main as course 2, with a modifier or two. See [Taking orders](/tr/pos/taking-orders).
+  </Step>
+  <Step title="Fire course 1, then course 2">
+Tap **Fire course 1**. Confirm it lands on your kitchen ticket or display. Fire course 2 when you're ready.
+  </Step>
+  <Step title="Take payment and check the totals">
+Ödeme al the table and confirm the receipt shows your **tax**, your **service charge / auto-gratuity**, and any **tip** correctly. See [Ödemeler](/tr/pos/payments).
+  </Step>
+  <Step title="Confirm stock moved">
+If you wrote recipes, check that selling the dish reduced the right ingredients in [Inventory](/tr/admin/inventory).
+  </Step>
+</Steps>
+
+
+
+<Tip>
+If the totals look wrong, the fix is almost always in Step 3 — recheck your tax's "included in price" setting and your service charge's "applies to" choice.
+</Tip>
+
+---
+
+## Step 8 — Tips at close
+
+At the end of service, pool and split the night's tips. Open **Kontrol paneli → Finance → Tips**, pick a **branch** and a **date range**, and Horyco shows the tips collected so you can distribute them across staff. Tips are pooled per location, so you always choose a branch first. See [Finance](/tr/admin/finance) for the full tip-pooling workflow, and close and reconcile your cash drawer there too.
+
+<Tip>
+**Café shortcut.** A one-register café can live almost entirely in **Finance → Ödeme Sessions**: open the drawer in the morning, close and count it at night. The Tips screen becomes useful once you have several staff sharing a pool.
+</Tip>
+
+---
+
+## What's not ready yet
+
+So you can plan around them, here's everything this playbook flagged as still being built. None of these are blockers for opening — but don't build a process that depends on them yet.
+
+| Capability | Status | What to do for now |
+| --- | --- | --- |
+| Table reservations / waitlist | Coming soon | Manage bookings outside Horyco |
+| Per-station kitchen routing | Coming soon (filter exists; auto-routing doesn't) | Use one shared kitchen display, or filter by hand |
+| Fiscal submission (Soliq/OFD) | Pending credentials | Keep your existing fiscal process; receipts print a "not fiscal" marker |
+| Shift scheduling | Coming soon | Plan rotas outside Horyco |
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Menu & catalog" href="/tr/admin/menu">
+    Build categories, products, modifiers, and combos in detail.
+  </Card>
+  <Card title="Staff, roles & permissions" href="/tr/admin/staff">
+    Roles, PINs, pay rates, and the audit log.
+  </Card>
+  <Card title="Mutfak display & tickets" href="/tr/pos/kitchen-kds">
+    Run the live board and servisleri mutfağa gönder to the line.
+  </Card>
+  <Card title="Inventory & stock" href="/tr/admin/inventory">
+    Recipes, costing, counts, and automatic deduction.
+  </Card>
+</CardGroup>
+
+

@@ -1,0 +1,97 @@
+---
+title: "Qo'llab-quvvatlash xizmatiga murojaat qiling"
+description: "Horyco qo'llab-quvvatlash xizmatiga qanday erishish mumkin, qanday ma'lumotlarni kiritish kerak va shoshilinch xizmat muammolarini qanday oshirish va hisob-kitob va apparatni sozlash."
+---
+Ushbu sahifaning oxirida siz Horyco bilan qanday qilib samarali bogʻlanishni bilib olasiz — shuning uchun qoʻllab-quvvatlash xizmati muammoingizni uchta elektron pochta bosqichi oʻrniga bir marta hal qilishi mumkin.
+
+## Yozishdan oldin
+
+1. [FAQ](/uz/help/faq), [Muammolarni bartaraf etish](/uz/help/nosozliklarni bartaraf etish) va [Maʼlum cheklovlar](/uz/help/known-limimits) ni tekshiring — koʻplab hisobotlar vaqtinchalik yechim bilan hujjatlashtirilgan mahsulot boʻshliqlaridir.
+2. Toʻlovlar qaytarilmasa, avval [Toʻlovlarni qaytarish muammolarini bartaraf etish](/uz/help/troubleshooting#refunds-and-voids) boʻlimini oʻqing — Cheklar tarixi emas, **Buyurtmalar → Toʻlangan** dan foydalaning.
+3. Bortga kirish toʻlovi/xodimlar bilan bogʻliq muammolar uchun [Oʻtish haqida FAQ](/uz/getting-started/create-account#common-onboarding-pitfalls) ga qarang.
+
+## Biz bilan qanday bog'lanish mumkin
+
+| Kanal | | uchun eng yaxshisi
+| --- | --- |
+| **Ilova ichidagi / asboblar panelini qo'llab-quvvatlash** | Horyco taqdim etgan kontakt yoʻlidan foydalaning (chat, email yoki administratordagi chipta havolasi) |
+| **Elektron pochta** | Shoshilinch bo'lmagan sozlash, hisob-kitob, xususiyat savollari — quyida |
+| **Telefon / Telegram** | Agar shartnomangiz yoki ishga tushirish to'g'ridan-to'g'ri chiziqni o'z ichiga olsa — **ochiq soatlarda xizmat ko'rsatishni to'xtatish** |
+
+<Note>Aniq telefon raqamlari va chat URL manzillari mintaqangiz va rejangizga bog'liq. Joriy kontaktlar uchun **Boshqaruv paneli → Obuna** yoki Horyco dan xush kelibsiz elektron pochta manzilini tekshiring.</Note>
+
+## Nimani kiritish kerak (shablonni nusxalash va joylashtirish)
+
+```
+Business name:
+Branch name:
+Your role (owner / manager / staff):
+
+App: Admin dashboard / POS (Windows / Android / iPad / macOS)
+App version (Sozlamalar → General on POS, or footer in admin):
+
+Issue (one sentence):
+Steps to reproduce:
+1.
+2.
+3.
+
+Expected:
+Actual:
+
+When it started:
+Status chip (POS): Online / Syncing / Offline / Sync Error
+Internet: working in browser? Y/N
+
+For print/drawer issues:
+- Printer model & connection (LAN/USB/BT/AirPrint):
+- Test print worked? Y/N
+- Receipt/Oshxona role assigned? Y/N
+
+For payment/refund issues:
+- Order number:
+- To'lov method:
+- Screen used (Buyurtmalar vs Cheklar tarixi):
+
+Screenshot or photo if possible.
+```
+
+## Ustuvor qo'llanma
+
+| Shoshilinch | Misollar | Nima deyish kerak |
+| --- | --- | --- |
+| **P0 — savdo qila olmaydi** | Barcha registrlar qulflangan (obuna), hech kim to'lay olmaydi, naqd pul qaytarilmasdan jami internet provayderi ishlamayapti | "Xizmat o'chirilgan - savdo qo'ng'iroq qila olmaydi" + filial |
+| **P1 - buzilgan** | Printer o‘chirilgan, KDS bo‘sh, to‘lov qaytarilmadi, uzilishdan keyin sinxronlash qotib qoldi | "Buzilgan — faqat naqd pul" + foydalanishdagi vaqtinchalik yechim |
+| **P2 — sozlash** | Bortga kirish ma'lumotlari, o'yin kitobini tanlash, apparat sotib olish bo'yicha maslahatlar | Oddiy navbat; biznes turini o'z ichiga oladi |
+| **Hisob-kitob** | Stripe sozlanmagan, rejani o'zgartirish, faktura | **Boshqaruv paneli → Obuna** skrinshot + ijarachi nomi |
+
+<Warning>**Obuna muddati tugasa, POS darhol bloklanadi** — imtiyozli davr yo'q. Stripe mintaqangiz uchun sozlangan boʻlsa, yangilash **Obuna** ostida oʻz-oʻziga xizmat qiladi; aks holda to'lash va kirishni tiklash uchun qo'llab-quvvatlash xizmatiga murojaat qiling.</Warning>
+
+## Qanday yordam sizga yordam berishi mumkin
+
+Ba'zi sozlamalar hali o'z-o'ziga xizmat ko'rsatmaydi - qo'llab-quvvatlash yoki amalga oshirish bo'yicha bog'lanishingiz kerak bo'lishi mumkin:
+
+- Filial uchun **kassa tortmasini** yoqing
+- **fiskal / Soliq** o'rnatish vaqtini tasdiqlang
+- Platformangiz uchun **nashr qilingan POS tuzilmalarini** aniqlang
+- **Sinxronlash navbati** muammolaridan keyin kirishni tiklang (ko'rsatmasiz navbatni hech qachon tozalamang)
+
+## Nimani qo'llab-quvvatlash bir zumda qila olmaydi
+
+| So'rov | Haqiqat |
+| --- | --- |
+| "AirPrint ni ishlang" | LAN/USB ESC/POS dan foydalaning — qarang [Printerlar](/uz/hardware/printerlar) |
+| "Bugun shtrix-kod skanerlashni qo'shing" | Qo'llab-quvvatlanmaydi — [Shtrix-kod skaneri](/uz/help/malum-cheklashlar#barcode-scanner) |
+| "Split gril/bar printerlari" | Ko'p stantsiyali marshrutlash tez orada |
+| "Mening xodimlarim taklifini elektron pochta orqali yuboring" | Egasi parolni uzatadi — [O'rnatish haqida FAQ](/uz/getting-started/create-account#common-onboarding-pitfalls) |
+| "Hozir qonuniy fiskal kvitansiya" | Soliq/OFD kutilmoqda — [Kvitansiyalar va fiskal](/uz/pos/receipts-fiscal) |
+
+## Biz bilan bog'langaningizdan so'ng
+
+- **chipta yoki suhbat identifikatoriga** e'tibor bering
+- Ilovani qayta oʻrnatmang yoki **Sinxronlash navbatini oʻchirmang**, agar qoʻllab-quvvatlash soʻramasa — avval **Toʻliq yangilashni** sinab koʻring.
+- Uskuna uchun, agar so'ralsa, masofadan tashxis qo'yish uchun ishlamay qolgan printerni yoqilgan holda saqlang
+
+## Tegishli sahifalar
+
+<CardGroup cols={2}>  <Card title="Muammolarni bartaraf qilish; nosozliklarni TUZATISH" href="/uz/help/troubleshooting">Printerlar, sinxronlash, kirish, tortma, KDS.  </Card>  <Card title="TSS" href="/uz/help/faq">Mavzu bo'yicha tezkor javoblar.  </Card>  <Card title="Ma'lum cheklovlar" href="/uz/help/known-limitations">Nima hali jonli emas.  </Card>  <Card title="Obuna va hisob-kitob" href="/uz/admin/subscription-billing">Rejalar, yangilash, blokirovka.  </Card></CardGroup>

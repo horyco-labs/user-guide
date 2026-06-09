@@ -1,0 +1,189 @@
+---
+title: "Profile & account"
+description: "Update your admin profile photo, name, and phone; change your password; see your roles and permissions; and understand how employee invite links work."
+---
+
+Your **Profile** page is where you manage *your own* admin account — not the rest of the team (that's under [Staff](/tr/admin/staff)). Use it to upload a photo, fix your phone number, change your password, and see which roles and permissions you carry at each branch.
+
+## Where to find it
+
+**Kontrol paneli →** click your **name or avatar** at the bottom of the left sidebar → **Profile**.
+
+Or go directly to **Kontrol paneli → Profile** (`/dashboard/profile`).
+
+<Note>
+Every team member with admin access has their own profile. Owners edit staff records under **Staff → Employees**; this page is only for the signed-in user.
+</Note>
+
+## Profile photo
+
+The top card shows your current avatar and name.
+
+1. **Hover** the circular photo — an upload overlay appears
+2. Click and choose an image from your device
+3. Horyco uploads and saves automatically
+
+| Rule | Detail |
+| --- | --- |
+| Formats | JPEG, PNG, WEBP, or GIF |
+| Max size | 5 MB |
+| Display | Initials show as a fallback when no photo is set |
+
+Photos are stored against your employee record and appear anywhere Horyco shows staff avatars (including the POS PIN login grid, once your team has PINs).
+
+## Personal information
+
+Edit **Full name** (required) and **Phone** (required, validated as a real phone number). Click **Save changes** to update.
+
+Your phone is the primary identifier for admin and POS manager login — keep it accurate if you sign in on tablets with phone + password.
+
+## Account information (read-only)
+
+Below the editable fields, a summary card shows:
+
+| Section | What it tells you |
+| --- | --- |
+| **Roles** | Badge list of role templates assigned to you (Owner, Manager, …) |
+| **Permissions** | Collapsible list grouped by category (Menu, Siparişler, Finance, …) — your effective permission *names* |
+| **Account status** | Active or Inactive |
+| **Active branch** | Which branch Horyco treats as your current context |
+
+<Tip>
+If an action is blocked with “forbidden” or a button is missing, expand **Permissions** here and compare with [Admin basics — permissions](/tr/admin/admin-basics#permissions-overview). Ask an owner to adjust your per-branch set under **Staff → Employees**.
+</Tip>
+
+## Change your password
+
+The **Security** card lets you set a new password without leaving the admin panel.
+
+<Steps>
+  <Step title="Enter current password">
+Required — proves it's really you.
+  </Step>
+  <Step title="Enter new password">
+Minimum **6 characters** on the profile form.
+  </Step>
+  <Step title="Confirm new password">
+Must match the new password field.
+  </Step>
+  <Step title="Click Change password">
+On success, fields clear and a confirmation toast appears. Your existing sessions stay signed in.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    **Invite links use stricter rules.** When someone accepts a staff invite (below), they must set a password with at least **8 characters**, including uppercase, lowercase, and a digit. Day-to-day password changes on the Profile page only require 6+ characters.
+    </Note>
+
+## Branch assignments
+
+If you work at more than one location, a **Assigned branches** card lists each branch with its address. Your **active** branch is highlighted — it aligns with the sidebar branch selector for branch-scoped pages.
+
+## Employee invite flows
+
+There are three ways a new team member gets access. As an owner or manager, you'll use the first two; as a new hire, you'll experience the third.
+
+### Full create (multi-branch, custom permissions)
+
+**Staff → Employees → Create** — two-step wizard with roles, per-branch permissions, and optional password. After save, Horyco opens the **PIN** dialog. Best when someone works at multiple sites or needs different permissions per branch. See [Staff](/tr/admin/staff).
+
+### Invite link (recommended for self-service password)
+
+From **Staff → Employees**, open the **⋯** menu on a row → **Invite link**.
+
+1. Horyco generates a **one-time magic link** and shows **days remaining** before expiry
+2. **Copy** the link and send it by SMS, chat, or email
+3. The employee opens the link in a browser → lands on **`/invite?token=…`**
+4. They see your business name and set a password (8+ chars, mixed case, digit)
+5. On success they're signed in and sent through onboarding (or the dashboard)
+
+**Generate new link** invalidates the previous link immediately — use this if a link leaked or expired.
+
+### Quick invitation (single branch)
+
+**Staff → Invitations** — one form: name, phone, optional email, one branch, one role, optional password. Faster for a single-location hire. Confirmation shows a **temporary password** and applied permissions — copy and hand off securely.
+
+<Warning>
+Invite links and temporary passwords are secrets. Treat them like reset codes — don't post them in public group chats.
+</Warning>
+
+### What the invitee sees (video script beats)
+
+1. Open link → “Welcome to Horyco” card with **tenant name**
+2. Optional rows: contact phone, **days remaining** on the invite
+3. Password + confirm fields with requirement checklist
+4. **Activate account** → brief success → redirect into the product
+
+If the token is missing, expired, or already used, they see an **invalid invite** screen with a button to **Go to sign in**.
+
+## Who does what (POV)
+
+### Owner
+
+- Maintains own profile and password
+- Generates invite links and temporary passwords for new hires
+- Reviews own permission badges before auditing team roles
+
+### Manager
+
+- Updates own contact details and photo
+- Sends invite links for new floor staff if `staff:create` / edit rights were granted
+- Cannot change subscription or tenant-wide module toggles without `settings:edit`
+
+### Invited employee (first day)
+
+- Opens magic link on personal phone or store laptop
+- Sets password, completes onboarding steps
+- Later uses **Profile** for photo and password changes; POS PIN is separate ([Staff — PIN](/tr/admin/staff))
+
+## Scenarios
+
+### Scenario A — Manager forgot admin password
+
+1. Use **Forgot password** on the sign-in screen (same phone as profile)
+2. Or an owner resets via **Staff → Employees → Edit** (sets a new password)
+3. Manager signs in and updates to a private password under **Profile → Security**
+
+### Scenario B — New barista, single branch
+
+1. **Staff → Invitations** → pick branch + Barista role → **Invite**
+2. Copy temporary password from confirmation **or** use **Invite link** from Employees row instead
+3. Barista sets permanent password, owner generates **POS PIN** from Employees **⋯** menu
+
+### Scenario C — Photo won't upload
+
+1. Confirm file is under 5 MB and is a supported image type
+2. Retry on a stable connection — upload runs before save completes
+3. If error persists, try PNG/JPEG and check browser permissions for file access
+
+### Scenario D — “Permissions not found” on profile
+
+You may have branch access but no role templates attached yet. Owner should complete **Staff → Employees → Edit → Branches** and assign a role or explicit permissions.
+
+## Edge cases
+
+| Situation | Behavior |
+| --- | --- |
+| Inactive account | Profile loads but sign-in may be blocked — owner must **Activate** under Staff |
+| Email not on profile form | Email is set during employee create/edit, not on Profile today |
+| Invite completes while owner logged in elsewhere | Invitee gets their own session; no impact on owner |
+| Regenerated invite link | Old link stops working instantly |
+| PIN vs password | Password = admin/POS manager login; PIN = fast POS staff login — managed separately |
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Staff & permissions" href="/tr/admin/staff">
+    Add employees, roles, PINs, and labor settings.
+  </Card>
+  <Card title="Admin basics" href="/tr/admin/admin-basics">
+    Shell layout, shortcuts, modules, and permission model.
+  </Card>
+  <Card title="POS login & shifts" href="/tr/pos/login-shifts">
+    How staff use PINs and managers open sessions on the tablet.
+  </Card>
+</CardGroup>
+
+

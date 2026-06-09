@@ -1,0 +1,266 @@
+---
+title: "Multi-location chain setup"
+description: "An opinionated playbook for running 2–20 branches on one Horyco account: create locations, roll out a central menu, use branch overrides for airport pricing and local 86s, per-branch staff and hardware, and read reports by site."
+---
+
+By the end of this playbook you'll run **multiple branches** from one login: each location with its own **registers, hours, and staff**, a **central menu** with **branch overrides** where prices or availability differ, and a **rollout checklist** you repeat every time you open a new site. Hardware follows **[Recipe 4](/uz/hardware/configurations#recipe-4--multiple-branches)** — no special HQ till, just disciplined local setup.
+
+<Note>
+This is for **2–20 locations** sharing one brand menu. Franchisees with completely different brands need separate Horyco accounts — this playbook assumes one tenant, many branches.
+</Note>
+
+## Who this is for
+
+| Operator | Fit |
+| --- | --- |
+| **Coffee chain** — same drinks, different rents | ✅ overrides on price |
+| **Restaurant group** — 3–8 sites | ✅ |
+| **Food court + street + mall** | ✅ different availability per branch |
+| **Single site planning to grow** | Read now; implement overrides when branch #2 opens |
+
+## POV: operations Monday
+
+**HQ menu manager (dashboard)** publishes a new seasonal latte — all branches get it except **Airport**, where override price is +20%. **Branch manager (Tashkent centre)** 86s **Croissant** locally after a supplier miss. **Regional owner (dashboard)** switches branch filter on **Finance** to compare **Samarkand** vs **Bukhara** revenue.
+
+## The chain setup order
+
+<Steps>
+  <Step title="Create branches and baseline settings (dashboard)">
+    Address, hours, tax, currency per site.
+  </Step>
+  <Step title="Build the central menu (dashboard)">
+    One catalogue — no per-branch duplication.
+  </Step>
+  <Step title="Branch overrides — price and 86 (dashboard)">
+    Airport, mall, seasonal gaps.
+  </Step>
+  <Step title="Staff scoped to branches (dashboard)">
+    Who works where; PINs universal.
+  </Step>
+  <Step title="Hardware per branch — Recipe 4 (each site)">
+    Local printers, local registers.
+  </Step>
+  <Step title="Rollout checklist for branch N+1">
+    Repeatable opening script.
+  </Step>
+  <Step title="Reporting by branch (dashboard)">
+    Finance and Analitika views.
+  </Step>
+</Steps>
+
+## Step 1 — Branches as first-class locations
+
+Open **Boshqaruv paneli → Branches** → **Create** for each physical site.
+
+| Field | Why it matters per branch |
+| --- | --- |
+| **Name** | Shows on POS branch picker and receipts |
+| **Address** | Delivery radius planning (manual today) |
+| **Operating hours** | **Sozlamalar → Operating hours** per branch — mall vs street hours differ |
+| **Active** | Inactive branch hides from POS picker |
+
+<Steps>
+  <Step title="Create branch #1 (flagship)">
+    Complete onboarding defaults here first.
+  </Step>
+  <Step title="Clone mental model for #2, #3…">
+    Same menu — different hours and overrides, not duplicate products.
+  </Step>
+  <Step title="Verify tax and currency">
+    New branches may inherit wrong defaults — open **Sozlamalar** per branch after create. [Branches](/uz/admin/branches) · [Sozlamalar](/uz/admin/settings).
+  </Step>
+</Steps>
+
+<Warning>
+**Printer settings do not copy between branches or devices.** Budget setup time per register at every opening. [Hardware Recipe 4](/uz/hardware/configurations#recipe-4--multiple-branches) · [Known limitations](/uz/help/known-limitations#offline--multi-device).
+</Warning>
+
+## Step 2 — Central menu, not seven menus
+
+Build **one** menu in **Boshqaruv paneli → Menu** at tenant level:
+
+| Layer | Chain rule |
+| --- | --- |
+| **Categories** | Shared everywhere |
+| **Products & base prices** | "Street" or flagship price as default |
+| **Modifiers / additions** | Shared — change once, updates all branches after sync |
+| **Combos** | Shared if brand-wide promotions |
+
+<Tip>
+Name products for the **lowest common denominator** — if only one site sells a regional special, use a [branch override](#step-3--branch-overrides) to hide it elsewhere instead of maintaining a separate product.
+</Tip>
+
+### Scenario: new summer drink chain-wide
+
+1. **Products → Create** — **Cold cherry lemonade**, base price 18 000.
+2. Attach to **Cold drinks** category.
+3. All branches receive it on next POS sync.
+4. **Airport branch override** — price 22 000 (see Step 3).
+
+[Menu & catalog](/uz/admin/menu).
+
+## Step 3 — Branch overrides
+
+Overrides let one branch differ on **price** or **availability** without forking the whole menu.
+
+Open a product → **Branch overrides** (or the dedicated overrides section in [Menu](/uz/admin/menu#branch-specific-prices--availability-overrides)):
+
+| Override type | Chain example |
+| --- | --- |
+| **Price** | Mall rent: +10% on all **Hot drinks** via per-product override |
+| **Availability → Unavailable** | Airport ran out of **Croissant** — 86 at one branch only |
+| **Never carried** | **Samarkand** doesn't sell **Alcohol** category items — unavailable override on each |
+
+<Steps>
+  <Step title="Pick the branch">
+    Override applies to one site.
+  </Step>
+  <Step title="Set price OR availability">
+    Not both required — price for premium rent, availability for stockouts.
+  </Step>
+  <Step title="Save — POS syncs on refresh">
+    Staff at that branch see the override after menu pull.
+  </Step>
+</Steps>
+
+### POV: branch manager 86s locally
+
+Supplier missed morning delivery at **Chorsu** only:
+
+1. Admin on phone → product → branch override → **Chorsu** → unavailable.
+2. Other branches still sell.
+3. Restock tomorrow → remove override.
+
+<Tip>
+For **chain-wide** 86 (national supplier strike), flip product-level **Availability** off once — faster than per-branch overrides.
+</Tip>
+
+## Step 4 — Staff across branches
+
+**Boshqaruv paneli → Staff → Employees:**
+
+| Setting | Chain pattern |
+| --- | --- |
+| **Branches** | Tick every site the person may work |
+| **Roles** | Manager at home branch, Cashier elsewhere |
+| **PIN** | One PIN works at any assigned branch after online login on that device |
+
+Regional managers: **Manager** role on all branches they supervise.
+
+<Note>
+PIN login is **per device, first time online** — travelling staff must sign in once on each new register. [Working offline](/uz/pos/offline) · [Known limitations](/uz/help/known-limitations#offline--multi-device).
+</Note>
+
+## Step 5 — Hardware: Recipe 4 at every site
+
+Each branch runs its own **[Recipe 1, 2, or 3](/uz/hardware/configurations)** locally — there is no cloud printer manager.
+
+| Branch type | Typical recipe |
+| --- | --- |
+| **Kiosk / coffee window** | Recipe 1 — one device |
+| **Sit-down restaurant** | Recipe 2 or 3 |
+| **Flagship + high volume** | Recipe 3 — multiple registers, one shared kitchen printer per site |
+
+<Steps>
+  <Step title="Sign each register into the correct branch">
+    **Select branch** on POS login — critical; wrong branch loads wrong overrides.
+  </Step>
+  <Step title="Configure printers on that device">
+    Receipt at till, kitchen to shared back printer IP on **each** till that fires food.
+  </Step>
+  <Step title="Document printer IPs per branch">
+    Ops runbook — Horyco won't centralise this yet.
+  </Step>
+</Steps>
+
+[Multiple devices](/uz/pos/offline#multiple-registers) · [Printers](/uz/hardware/printers).
+
+<Warning>
+**Live multi-terminal sync is partial** — two registers editing the **same open table** simultaneously can collide. One till owns a table until paid. [Known limitations](/uz/help/known-limitations#offline--multi-device) · [Recipe 3 warning](/uz/hardware/configurations#recipe-3--several-registers-in-one-branch).
+</Warning>
+
+## Step 6 — New branch rollout checklist
+
+Copy this for every opening:
+
+<Steps>
+  <Step title="Admin: create branch + hours + order types">
+    Dine-in / takeaway / delivery per format.
+  </Step>
+  <Step title="Admin: confirm tax rate for jurisdiction">
+    Same tenant tax or branch-specific — verify totals on test sale.
+  </Step>
+  <Step title="Admin: assign staff to new branch">
+    At least one Manager, two Cashiers.
+  </Step>
+  <Step title="Admin: branch overrides">
+    Price list for premium rent; hide items not sold here.
+  </Step>
+  <Step title="Site: install POS, pick new branch">
+    Manager login.
+  </Step>
+  <Step title="Site: printers per Recipe 1/2/3">
+    Test receipt + kitchen.
+  </Step>
+  <Step title="Site: open payment session, test sale, Z report">
+    [First sale](/uz/getting-started/first-sale) · [Day-one checklist](/uz/playbooks/index#go-live-checklist).
+  </Step>
+  <Step title="HQ: verify branch appears in Finance filter">
+    Revenue isolated correctly.
+  </Step>
+</Steps>
+
+## Step 7 — Reporting by branch
+
+| Screen | Chain use |
+| --- | --- |
+| **Finance → branch selector** | Daily revenue per site |
+| **Analitika → Branches** | Compare average check across locations |
+| **Analitika → Channels** | Delivery mix differs mall vs street |
+| **To'lov sessions** | Per-branch till discipline |
+
+<Warning>
+**Analitika Branches / Categories pages may not appear in sidebar** — use direct routes or standard analytics. **Export** not wired. [Known limitations](/uz/help/known-limitations#admin--onboarding).
+</Warning>
+
+<Warning>
+**Net Profit is not true P&L** — compare **Revenue** and **Buyurtmalar** across branches until cost accounting ships. [Finance](/uz/admin/finance).
+</Warning>
+
+## What chains should plan around (limitations)
+
+| Topic | Status | Chain impact |
+| --- | --- | --- |
+| **Central printer management** | Not yet | Each device configured locally |
+| **Menu stale > 24h offline** | Hard block | Mall branches need daily sync |
+| **Fiscal per branch** | Coming soon | One fiscal credential story TBD |
+| **Reservations** | Coming soon | External waitlist per site |
+| **IKPU on products** | Not in form | Wait for fiscal phase |
+
+Full list: [Known limitations](/uz/help/known-limitations).
+
+## What to skip until scale demands it
+
+| Skip early | Add when |
+| --- | --- |
+| **Per-branch completely different menus** | Use overrides first; second brand = second account |
+| **Inventory per warehouse** | Ultra plan — when you centralise commissary |
+| **Multi-station kitchen routing** | When built — one kitchen printer per site today |
+| **Staff scheduling in Horyco** | Placeholder page — plan shifts externally |
+
+## You're live — what's next
+
+<CardGroup cols={2}>
+  <Card title="Branches" href="/uz/admin/branches">
+    Create and manage locations.
+  </Card>
+  <Card title="Menu branch overrides" href="/uz/admin/menu#branch-specific-prices--availability-overrides">
+    Price and availability per site.
+  </Card>
+  <Card title="Hardware Recipe 4" href="/uz/hardware/configurations#recipe-4--multiple-branches">
+    Multi-branch hardware pattern.
+  </Card>
+  <Card title="Known limitations" href="/uz/help/known-limitations">
+    Sync, fiscal, and analytics caveats.
+  </Card>
+</CardGroup>

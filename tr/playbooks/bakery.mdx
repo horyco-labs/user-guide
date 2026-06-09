@@ -1,0 +1,251 @@
+---
+title: "Bakery setup"
+description: "An opinionated playbook for a bakery that sells from a display case, runs a small café counter, and needs to track flour, butter, and daily bakes — early-morning shifts, retail plus drinks, and inventory that actually deducts when you sell."
+---
+
+By the end of this playbook your bakery will be set up for how most real shops run: a **retail counter** for loaves, pastries, and packaged goods; a **small café lane** for coffee and seated guests; **inventory** that tracks raw materials and deducts stock when items sell; and an **early-morning open** routine your bakers can repeat without calling the owner. It's written for a single-site bakery with one register — not a wholesale factory.
+
+<Note>
+This is a curated path, not a feature tour. Each linked page has the full detail — here we tell you **what to set up, in what order, and what to ignore**. If you open at 06:00 and only have forty minutes, do Steps 1 through 4 and start selling; add inventory depth and loyalty once the case is full.
+</Note>
+
+## Who this is for (and who it's not)
+
+| You are… | This playbook fits |
+| --- | --- |
+| A **display-case bakery** with a coffee counter and a few tables | ✅ |
+| A **retail + café hybrid** that sells whole cakes and single slices | ✅ |
+| A **wholesale-only** bakery shipping pallets to supermarkets | ❌ — use catering or multi-branch playbooks |
+| A **patisserie** inside a full-service restaurant | ❌ — start with [Full-service](/tr/playbooks/full-service) |
+
+## POV: three people, one morning
+
+**The owner (dashboard, night before)** builds the menu, turns on inventory, sets tax, and adds baker PINs. **The head baker (kitchen, 05:30)** does the first bake and may 86 items that didn't come out of the oven. **The counter cashier (POS, 06:00)** opens the payment session, rings retail and drinks, and prints one ticket for anything that still needs finishing in the back.
+
+<Warning>
+Inventory is on Horyco's **Ultra** plan. If **Kontrol paneli → Inventory** is locked, upgrade from **Kontrol paneli → Subscription** before you plan around stock tracking. See [Inventory](/tr/admin/inventory).
+</Warning>
+
+## The bakery setup order
+
+<Steps>
+  <Step title="Shape the menu — retail, café, and custom (dashboard)">
+Categories for the case, the coffee bar, and special orders.
+  </Step>
+  <Step title="Turn on inventory and wire recipes (dashboard)">
+Flour, butter, eggs — and what each sellable item costs you.
+  </Step>
+  <Step title="Set tax and order types (dashboard)">
+One rate; dine-in + takeaway for a hybrid shop.
+  </Step>
+  <Step title="One register, one printer (counter device)">
+[Recipe 1](/tr/hardware/configurations#recipe-1-one-device-café-style-cashier--kitchen-combined) — receipts and kitchen on one thermal printer.
+  </Step>
+  <Step title="Early-shift staff PINs (dashboard, then POS)">
+Bakers and cashiers clock in without your password.
+  </Step>
+  <Step title="Run the opening routine and first sale">
+Float, case count, ring a croissant and a latte.
+  </Step>
+  <Step title="Close with the one report that matters">
+Ödeme session reconcile and hourly revenue for rush planning.
+  </Step>
+</Steps>
+
+
+
+## Step 1 — A menu that matches the case and the counter
+
+Open **Kontrol paneli → Menu**. Bakeries confuse themselves when every item is treated like a made-to-order drink. Split the catalogue into how guests actually buy.
+
+### 1a. Categories that mirror your shop floor
+
+| Category | Holds | POS behaviour |
+| --- | --- | --- |
+| **Fresh today** | Croissants, rolls, danishes, slices from today's bake | Tap and pay — no modifiers |
+| **Bread & loaves** | Sourdough, baguette, baton — whole or half where you offer it | Optional **Choose size** modifier (Whole / Half) |
+| **Cakes & custom** | Whole cakes, celebration orders, pre-orders | Often **made to order** — use notes on the order |
+| **Café drinks** | Espresso, latte, tea | Reuse **Choose a size** and **Choose your milk** modifier groups from the [coffee shop playbook](/tr/playbooks/coffee-shop) |
+| **Retail / packaged** | Jam jars, cookie boxes, branded merch | Simple product + price; good inventory candidates |
+
+<Tip>
+Already have a printed price list? On **Products**, use the sparkle **AI import** button, upload clear photos of your case labels, and let Horyco draft items — then fix categories and prices before saving. See [Menu & catalog](/tr/admin/menu).
+</Tip>
+
+### 1b. Retail vs made-to-order
+
+| Sell style | How to build it | Example |
+| --- | --- | --- |
+| **Grab from case** | Product + price only | Pain au chocolat — tap once, pay |
+| **Choice before pay** | One **required modifier** group | Loaf: Whole 0 / Half −50% of price via option pricing |
+| **Finish in back** | Product + **Send to Mutfak** on POS | Custom cake pickup — ticket prints to the pastry bench |
+| **Café drink** | Product + size + milk modifiers | Oat latte, large |
+
+        <Note>
+    **Combos** (coffee + pastry bundle) are optional. Many bakeries price the pair in the guest's head and ring two items — only build a combo if you discount it and want one button.
+    </Note>
+
+### 1c. 86'ing what didn't bake
+
+When the last almond croissant sells, mark it out before the next guest waits at the case:
+
+1. **Fast (whole shop):** **Kontrol paneli → Menu → Products** → open the item → turn **Availability** off. It disappears from every till immediately after sync.
+2. **One branch only (chains):** Use a [branch override](/tr/admin/menu#branch-specific-prices--availability-overrides) — unavailable at this site, still on elsewhere.
+
+<Tip>
+Train the head baker to 86 from a phone browser on the admin panel during the morning rush if they don't have dashboard access on the counter tablet.
+</Tip>
+
+## Step 2 — Inventory for a bakery (not a factory)
+
+You don't need every flour sack on day one. Start with what runs out and what hurts when it's wrong.
+
+### Minimum viable inventory
+
+<Steps>
+  <Step title="Create one warehouse">
+**Kontrol paneli → Inventory → Warehouses → Add** — name it **Main storeroom**, attach your branch. See [Inventory → Warehouses](/tr/admin/inventory#warehouses).
+  </Step>
+  <Step title="Add raw materials">
+Flour (kg), butter (kg), eggs (pieces), milk (L), sugar (kg), yeast (g), paper bags (pieces). Set **min. stock** on flour and butter so alerts fire before the weekend bake.
+  </Step>
+  <Step title="Record opening balances">
+Enter what you physically have after this morning's delivery. Costs here drive your food-cost view later.
+  </Step>
+  <Step title="Write recipes for your top sellers (optional but worth it)">
+Link **Croissant** menu product → recipe with butter, flour, yeast per unit. When one sells on the POS, stock deducts automatically.
+  </Step>
+</Steps>
+
+
+
+| Scenario | What inventory gives you |
+| --- | --- |
+| **Saturday rush** | Low-stock alert on butter before you promise forty croissants |
+| **Owner asks "what did we make this week?"** | Movements log shows deductions per sellable item |
+| **Waste after close** | **Write-offs** for unsold day-olds — keeps counts honest |
+
+<Warning>
+**Stock export is not wired yet** — counts and movements are on-screen only. Don't plan a spreadsheet pipeline from the export button; see [Known limitations](/tr/help/known-limitations#admin--onboarding).
+</Warning>
+
+<Tip>
+**Skip production batches and purchase orders** until you've run a month on opening balances and recipes. They're powerful for a growing bakery — not for opening week.
+</Tip>
+
+## Step 3 — Tax and order types
+
+**Tax:** **Kontrol paneli → Ayarlar → Tax** — one VAT rate, or zero if you're not registered yet. Same guidance as the [coffee shop playbook](/tr/playbooks/coffee-shop#step-2--set-your-tax-or-confirm-you-have-none).
+
+**Order types:** **Ayarlar → Order types** for your branch:
+
+| Toggle | Bakery hybrid |
+| --- | --- |
+| **Dine-in** | On if you have a few tables and servers bring coffee |
+| **Takeaway** | On — most case sales are grab-and-go |
+| **Delivery** | Only if you run your own delivery; skip if it's aggregator-only for now |
+
+<Warning>
+**Fiscal receipts are not live yet.** Receipts print with a **NOT A FISCAL** marker until Soliq/OFD is connected. Keep your registered fiscal process for legal requirements. [Receipts & fiscal](/tr/pos/receipts-fiscal) · [Known limitations](/tr/help/known-limitations#legal--fiscal-uzbekistan).
+</Warning>
+
+## Step 4 — Hardware: one counter, one printer
+
+A bakery counter almost always matches **[Recipe 1 — one device, café style](/tr/hardware/configurations#recipe-1-one-device-café-style-cashier--kitchen-combined)**: one register, one 80mm thermal printer with **both** Receipt and Mutfak roles.
+
+<Steps>
+  <Step title="Install the POS on the counter PC">
+Windows build is the most reliable at launch. [Install & set up the POS app](/tr/getting-started/pos-setup).
+  </Step>
+  <Step title="Connect the printer (USB or same Wi-Fi)">
+**Ayarlar → Printers → Scan** → add → **80mm** → toggle **Receipt** and **Mutfak**. [Printers](/tr/hardware/printers).
+  </Step>
+  <Step title="Plug the cash drawer into the printer (optional)">
+Drawer kicks on cash pay if firmware supports it — may need manual open; see [Known limitations](/tr/help/known-limitations#payments-cash--refunds). [Cash drawer](/tr/hardware/printers#cash-drawer).
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    **Skip KDS** unless the pastry bench is far from the register — a kitchen ticket on the same printer is enough when one person often does both jobs. [Mutfak display](/tr/pos/kitchen-kds).
+    </Note>
+
+## Step 5 — Staff for early hours
+
+| Role | Typical permissions | PIN on POS |
+| --- | --- | --- |
+| **Manager / owner** | Everything | Manager login once per device |
+| **Cashier** | Ring sales, open session | Daily PIN |
+| **Baker** | Mutfak tickets, maybe 86 via admin | PIN if they also ring; otherwise kitchen-only via printed tickets |
+
+Add people in **Kontrol paneli → Staff**, assign roles and branch, then day staff use PINs on the POS. [Login, PINs & shifts](/tr/pos/login-shifts).
+
+<Warning>
+**Staff invite email/SMS is not sent automatically** — relay the temp password yourself. [Known limitations](/tr/help/known-limitations#admin--onboarding).
+</Warning>
+
+## Step 6 — The opening routine (scenario)
+
+**05:45 — Baker POV:** Case is filling. Last night's **sourdough** count was low — they 86 **Whole sourdough** in admin until the next bake finishes.
+
+**06:00 — Cashier POV:**
+
+<Steps>
+  <Step title="Clock in with PIN">
+First person of the day triggers **Open Ödeme Session** if none is open.
+  </Step>
+  <Step title="Enter the morning float">
+Count the till — coins for change, small notes. Type the amount (ignore `$` quick chips if your branch uses UZS — type manually). [Known limitations](/tr/help/known-limitations#pos-ux-caveats-train-staff).
+  </Step>
+  <Step title="First guest: case + coffee">
+Tap **Fresh today** → croissant. Tap **Café drinks** → latte → pick size and milk. **Takeaway** or **Dine-in** as appropriate. Cash → quick-cash chip → **Pay** → **Print**.
+  </Step>
+  <Step title="Custom order ticket">
+Pre-ordered cake: add **Celebration cake** product, tap **Send to Mutfak** so the pastry bench gets a slip even though payment may happen at pickup.
+  </Step>
+</Steps>
+
+
+
+## Step 7 — The reports you'll actually read
+
+| Report | Why a bakery cares |
+| --- | --- |
+| **Finance → Genel bakış → Hourly revenue** | Shows whether to staff heavier at 08:00 or 12:00 |
+| **Finance → Ödeme Sessions** | Nightly till reconcile — expected cash vs counted |
+| **Inventory → Alerts** | Butter and flour before the weekend |
+
+<Warning>
+**Net Profit in Finance is not true P&L yet** — expenses are refunds only, not ingredient cost or wages. Use **Revenue**, **Siparişler**, and inventory **stock value** until cost-based profit lands. [Known limitations](/tr/help/known-limitations) · [Finance](/tr/admin/finance).
+</Warning>
+
+## What a bakery can safely skip
+
+| Skip | Why |
+| --- | --- |
+| **Floor plan & halls** | Unless you run full table service — many bakeries are counter-first |
+| **Courses** | Full-service firing — not a case-and-counter shop |
+| **Service charges & tips** | Rare at a bakery counter |
+| **Branch overrides** | Single-site only |
+| **Multi-station kitchen routing** | One pastry bench, one printer — [coming soon](/tr/help/known-limitations#kitchen--printing) |
+| **Barcode scanner** | Not supported — tap or search items |
+
+## You're live — what's next
+
+<CardGroup cols={2}>
+  <Card title="Inventory" href="/tr/admin/inventory">
+    Deep dive on recipes, purchase orders, and counts.
+  </Card>
+  <Card title="Hardware Recipe 1" href="/tr/hardware/configurations#recipe-1-one-device-café-style-cashier--kitchen-combined">
+    One register + one dual-role printer.
+  </Card>
+  <Card title="Coffee shop playbook" href="/tr/playbooks/coffee-shop">
+    Size and milk modifiers for your café lane.
+  </Card>
+  <Card title="Known limitations" href="/tr/help/known-limitations">
+    Honest caveats for planning and staff training.
+  </Card>
+</CardGroup>
+
+

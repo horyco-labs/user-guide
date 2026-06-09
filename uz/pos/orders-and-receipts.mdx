@@ -1,0 +1,116 @@
+---
+title: "Buyurtmalar va kvitansiyalar"
+description: "Buyurtmalar panelida ochiq cheklarni kuzatib boring, “Tayyor”dan toʻlang, Check historydan eski kvitansiyalarni qayta chop eting va oʻng boʻlimda toʻlovni qaytaring – planshetda istalgan buyurtmani topish uchun bitta qoʻllanma."
+---
+Ikki POS yorlig'i turli savollarga javob beradi. **Buyurtmalar** **hozir** uchun — tayyor olib ketish uchun haq to'lang, qatorni tomosha qiling, tushlik pulini qaytaring. **Cheklar tarixi** **kvitansiya uchun** — mehmon yoʻqotgan qogʻozni qayta chop eting, bugungi naqd chiptalarni filtrlang. Xodimlarni bitta qoidaga o'rgating: **qayta chop etish → Cheklar tarixi. To'lovni qaytarish → Buyurtmalar → To'langan.**
+
+## Jonli buyurtmalar paneli
+
+POS-ning yuqori navigatsiyasida **Buyurtmalar** tugmasini bosing (**Jadvallar** va **Mijozlar** o'rtasida).
+
+<Note>**Buni kim ko'radi?** "Buyurtma: ko'rinish" yoki "oshxona: ko'rinish"ga ega bo'lganlar. Faqat oshxona xodimlari Buyurtmalarni **Uysiz** ko'rishlari mumkin — ular chiptalarni sotishni qo'ng'iroq qilmasdan kuzatib boradi.</Note>
+
+### Beshta yorliq
+
+Har bir buyurtma **aniq bitta** yorlig'ida joylashgan:
+
+| Tab | Bu yerda nima bor | Siz odatda… |
+| --- | --- | --- |
+| **Yangi** | Ochiq va **qisman to'langan** cheklar | Tozalangan aravani toping, bo'linishni tugating |
+| **Oshxonada** | Tayyorlash, pishirish | Tomosha chizig'i chuqurligi |
+| **Tayyor** | Tayyor, yuborildi | **To'lov** dovonda olib ketiladigan sumkalar |
+| **To'langan** | Bugun yakunlandi | **To'lovni qaytarish**, qayta chop etish, bekor |
+| **Bekor qilingan** | Bekor qilingan | Audit xatolari |
+
+### Uyga qaytmasdan quvvatlang
+
+1. **Buyurtmalar** → **Tayyor** (yoki **Yangi**)
+2. Buyurtma → **To‘ldirish** ga teging.
+3. To'liq to'lov
+
+Peshtaxtada beshta yukxalta o'tirganda ideal.
+
+### Qidiruv va filtrlar
+
+- **Qidiruv** (keng ekranlar): **joriy yorliqda** buyurtma raqami yoki jadval raqami
+- **Filtr belgisi**: sana oralig'i, kanal (ovqatlanish / olib ketish / yetkazib berish), to'lov holati
+
+### Toʻlovlarni qaytarish — Cheklar tarixi emas, balki toʻlanganidan foydalaning
+
+<Warning>**To‘lovni bu yerda qaytaring, Cheklar tarixi da emas.** **Buyurtmalar → To‘langan** ni oching, buyurtma ustiga bosing, so‘ng **To‘lovni qaytarish** yoki **Bekor** tugmasini bosing. Cheklar tarixi to'lovni qaytarib bermaslik mumkin (noto'g'ri ichki identifikator). Menejer PIN-kodi va “buyurtmalar: to‘lovni qaytarish” talab qilinadi.</Warning>
+
+| Harakat | Qayerda | Eslatmalar |
+| --- | --- | --- |
+| To'liq yoki qisman qaytarish | **Buyurtmalar → Pulli** | Asosiy yo'l |
+| Xuddi shu kuni bekor | **Buyurtmalar → Pulli** yoki toʻlov ekrani | Qarang: [Qaytarmalar va bekorliklar](/uz/pos/refunds-voids) |
+| Faqat qayta chop etish | Cheklar tarixi (pastda) | Bu yerdan qaytarilmaydi |
+| Oshxonadan oldin bekor qiling | **Admin → Buyurtmalar** | Bugun POS-da bekor qilish tugmasi yo'q |
+
+**Qisman toʻlanganmi?** **Yangi** buyurtmasisiz **Toʻlovsiz** — boʻlinish vaqti tugab qolgan boʻlishi mumkin (~15 daqiqa). Menejer **Admin → Moliya** ga aralashadi yoki xuddi shu terminalda yakunlaydi. [Muammolarni bartaraf etish — toʻlovlarni qaytarish](/uz/help/nosozliklarni bartaraf etish#refunds-and-voids) ga qarang.
+
+### va administrator buyurtmalari
+
+| | POS buyurtmalari | Admin buyurtmalari |
+| --- | --- | --- |
+| Qurilma | Poldagi planshet | Brauzer |
+| | uchun eng yaxshisi To'lov, to'lovni qaytarish, tezkor qidirish | Elementlarni tahrirlash, eksport qilish, bekor qilish |
+| Tarix | Bugungi faol + oxirgi | To'liq sahifalangan tarix |
+
+Ikkalasi ham bir xil ma'lumotlarni o'qiydi; onlayn bo'lganda sinxronlashni o'zgartiradi.
+
+---
+
+## Cheklar tarixi (kvitansiya arxivi)
+
+**Cheklar tarixi** (oʻngdagi oxirgi yorliq) ga teging.
+
+<Note>**Buni kim ko'radi?** Buyurtma qabul qilish yoki to'lov/moliyaviy ruxsatlar (`moliya:naqd`, `to'lovlar:ko'rish` va h.k.).</Note>
+
+### Filtrlar
+
+| Chip | Ko'rsatuvlar |
+| --- | --- |
+| **Hammasi** | Har bir chek |
+| **Naqd pul** | Naqd pul bilan |
+| **Karta** | Karta / EPS |
+| **Qaytgan** | Qaytarilgan yoki bekor qilingan |
+
+### Nima qila olasiz
+
+Qator → elementlar, jami va: batafsil jadvalga teging:
+
+| Harakat | Qachon |
+| --- | --- |
+| **Kvitansiyani qayta chop etish** | Mehmon yo‘qolgan slip — “buyurtmalar: qayta chop etish” |
+| **Oshxona nusxasini qayta chop etish** | Yo'qolgan oshxona slip da pass da |
+| **Fiskal** | Ko'rsatuvlar tez orada Soliq/OFD jonli efirga qadar |
+
+<Warning>**Cheklar tarixi** dan toʻlovni qaytarmang — **Buyurtmalar → Toʻlangan** (yuqorida) dan foydalaning. Bu yorliq faqat **qayta chop etish va qidirish** uchun.</Warning>
+
+### Umumiy stsenariylar
+
+**Mehmon kvitansiyasini yo‘qotdi:** Cheklar tarixi → **Hammasi** yoki **Karta** → oching → **Kvitansiyani qayta chop etish**.
+
+**Buxgalter naqd pul sliplarini xohlaydi:** Cheklar tarixi → **Naqd pul** → qayta chop etish yoki **X Report** ([Login & shifts](/uz/pos/login-shifts)) dan foydalanish.
+
+**Qaytishni kuzatish:** **Qaytgan** filtri → o‘zaro tekshirish **Administrator → Moliya → Tranzaksiyalar**.
+
+### Oflayn
+
+Cheklar tarixi mahalliy ma'lumotlar bazasini o'qiydi. Bu terminalning oflayn toʻlovlari shu yerda koʻrinadi; boshqa terminallarning tekshiruvlari sinxronlashdan keyin keladi.
+
+---
+
+## Tezkor ma'lumotnoma
+
+| Men kerak... | O'tish… |
+| --- | --- |
+| Tayyor buyurtmani zaryadlash | Buyurtmalar → **Tayyor** → To'lov |
+| Bitta tovarni qaytarish | Buyurtmalar → **To'langan** → To'lovni qaytarish |
+| Kechagi slipni qayta chop etish | **Cheklar tarixi** |
+| To'lanmagan buyurtmani bekor qilish | **Admin → Buyurtmalar** |
+| Buyurtma hamma joyda yo'q | Yangilash uchun torting; filialni tasdiqlash; qarang [Oflayn va sinxronlash](/uz/pos/offline) |
+
+## Keyingi nima
+
+<CardGroup cols={2}>  <Card title="To'lovlarni qaytarish va bekor qilish" href="/uz/pos/refunds-voids">To'liq va qisman, bekor va qaytarilgan to'lovlar, kompensatsiyalar.  </Card>  <Card title="To'lovlar" href="/uz/pos/payments">Naqd pul, karta, ajratilgan hisob-kitoblarni tiklash.  </Card>  <Card title="Admin: Buyurtmalar" href="/uz/admin/orders">Back-ofis tahrirlaydi va bekor qiladi.  </Card>  <Card title="Kvitansiyalar va fiskal" href="/uz/pos/receipts-fiscal">Slipda nima bor va fiskal holat.  </Card></CardGroup>p>

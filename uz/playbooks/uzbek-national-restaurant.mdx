@@ -1,0 +1,243 @@
+---
+title: "O'zbek milliy restorani setup"
+description: "An opinionated playbook for an O'zbek milliy taomlari-cuisine restaurant: the dedicated menu template, full-service lite with tables and courses, plov and lagman modifiers, tea and bread service, and kitchen setup for a split front-of-house and kitchen line."
+---
+
+By the end of this playbook you'll have a **national-cuisine room** running on Horyco: categories that match how guests read an Uzbek menu (soups, plov, mains, bread, tea), **table service lite** with halls and courses without over-building, **modifiers** for portion and spice, and **[Recipe 2–3](/uz/hardware/configurations)** hardware — cashier up front, kitchen printer or display in the back.
+
+<Note>
+This is **full-service lite** — you get tables, courses, and split kitchen tickets, but you skip heavy inventory, multi-station routing, and reservations until you need them. For a counter-only chaikhana, borrow [Coffee shop](/uz/playbooks/coffee-shop) and keep the menu sections from Step 1.
+</Note>
+
+## The national template (onboarding)
+
+When you register, Horyco can seed an **uzbek_national** menu template from the API — categories and starter items aligned to national cuisine.
+
+<Warning>
+The **uzbek_national** business type **may not appear** in the admin selector yet. If you don't see it at signup, choose **Restaurant** and either rename imported categories or follow the category map in Step 1 below. [Onboarding FAQ](/uz/getting-started/create-account#common-onboarding-pitfalls) · [Muassasa qo'llanmalari index](/uz/playbooks/index#business-types-in-onboarding).
+</Warning>
+
+## Who this is for
+
+| Venue | Fit |
+| --- | --- |
+| **Oshxona / milliy taom** with table service | ✅ |
+| **Family restaurant** — lunch plov rush, dinner mains | ✅ |
+| **Chaikhana** — tea and light bites, counter only | Partial — menu yes, skip Step 2 floor plan |
+| **Fast-food plov chain** | ❌ — [Fast food QSR](/uz/playbooks/fast-food-qsr) + [Multi-location](/uz/playbooks/multi-location-chain) |
+
+## POV: Sunday lunch rush
+
+**The owner** set categories and attached **Choose portion** to plov. **The waiter** opens **Table 12**, fires **First course** (soup, salad, non), holds mains, fires **Second course** when guests nod. **The kitchen** reads tickets on the back printer — one lane today because [multi-station routing is coming soon](/uz/help/known-limitations#kitchen--printing).
+
+## The setup order
+
+<Steps>
+  <Step title="Confirm or build the national menu (dashboard)">
+    Template categories, photos, allergens.
+  </Step>
+  <Step title="Branch, halls, and tables (dashboard)">
+    Full-service lite floor plan.
+  </Step>
+  <Step title="Modifiers — portion, spice, bread (dashboard)">
+    Required choices that must hit the kitchen ticket.
+  </Step>
+  <Step title="Tax and dine-in service charge (dashboard)">
+    VAT; optional percentage service on tables only.
+  </Step>
+  <Step title="Staff — waiter, cashier, manager (dashboard)">
+    PINs and role boundaries.
+  </Step>
+  <Step title="POS + kitchen printer — Recipe 2 (devices)">
+    Receipt front, kitchen back.
+  </Step>
+  <Step title="Test service — two courses, one payment">
+    Table → fire → pay → Z report.
+  </Step>
+</Steps>
+
+## Step 1 — Menu: national categories
+
+Open **Boshqaruv paneli → Menu**. Whether you started from the template or **Restaurant**, align the guest-facing board like this:
+
+| Category (UZ / EN) | Example products | Notes |
+| --- | --- | --- |
+| **Sho'rvalar / Soups** | Mastava, sho'rva, lagman | Lagman: **Choose noodle portion** modifier |
+| **Salatlar / Salads** | Achichuk, olivye | Allergens: onion, egg |
+| **Asosiy taomlar / Mains** | Tabaka, manti, dimlama | Manti: count modifier (3 / 5 pieces) |
+| **Osh / Plov** | Toshkent osh, qozon osh | **Choose portion** — standard / large |
+| **Non va nan / Bread** | Obi non, patyr | Often auto-added; can be separate product |
+| **Ichimliklar / Drinks** | Choy (tea), ayran, compot | Tea: **Choose style** (green / black) |
+| **Shirinliklar / Desserts** | Halva, fruits | Simple products |
+
+<Tip>
+**AI import** from a photographed menu works for Uzbek script and Russian side-by-side — verify prices and IKPU later when fiscal lands. [Menu & catalog](/uz/admin/menu).
+</Tip>
+
+### Modifiers that matter in national service
+
+| Modifier group | Required | Options (example) |
+| --- | --- | --- |
+| **Choose portion** | Yes on plov and some mains | Standard 0 / Large +15 000 |
+| **Choose spice** | No (default mild) | Mild / Medium / Hot |
+| **Manti count** | Yes on manti | 3 pieces / 5 pieces |
+| **Tea type** | Yes on choy | Green / Black |
+
+Use **additions** for paid extras: extra non, qaymoq, qo'shimcha go'sht.
+
+<Note>
+**Allergens** — mark dairy (suzma, qaymoq), gluten (non, lagman), nuts where applicable. They surface on POS and kitchen tickets. [Allergens](/uz/pos/allergens).
+</Note>
+
+## Step 2 — Full-service lite: branch and floor plan
+
+### Branch
+
+**Boshqaruv paneli → Branches** — name, address, **operating hours** (lunch 11:00–15:00, dinner 17:00–23:00 is typical). [Branches](/uz/admin/branches).
+
+### Order types
+
+**Sozlamalar → Order types:**
+
+| Type | National restaurant |
+| --- | --- |
+| **Dine-in** | **On** — core mode |
+| **Takeaway** | **On** — plov boxes, manti to go |
+| **Delivery** | Optional — own drivers only |
+
+### Halls and tables
+
+<Steps>
+  <Step title="Create halls">
+    **Main hall**, **VIP room**, **Terrace** if you have one. [Full-service Step 1](/uz/playbooks/full-service#step-1--branch-and-floor-plan).
+  </Step>
+  <Step title="Lay out tables on the floor plan">
+    Number to match physical tabs — servers recognise the map.
+  </Step>
+  <Step title="QR codes (optional)">
+    Generate from floor plan for guest ordering experiments — staff still run primary service on POS.
+  </Step>
+</Steps>
+
+<Note>
+**Reservations are coming soon** — use a phone book or Telegram for now. [Known limitations](/uz/help/known-limitations#tables--reservations).
+</Note>
+
+**Chaikhana shortcut:** No table service? Leave dine-in off, takeaway on, skip halls — ring at counter like [Coffee shop](/uz/playbooks/coffee-shop).
+
+## Step 3 — Tax and service charges
+
+**Sozlamalar → Tax** — VAT rate; toggle **tax included in price** to match how your menu is printed.
+
+**Sozlamalar → Service charges** — common pattern:
+
+| To'lash | Type | Applies to |
+| --- | --- | --- |
+| Service / xizmat haqi | 10–15% | **Dine-in only** |
+| Delivery fee | Fixed | **Delivery only** |
+
+<Tip>
+**Café shortcut inside the restaurant:** If the tea counter is quick-service, waiters can still use **Takeaway** for tea-only tickets — no table needed.
+</Tip>
+
+<Warning>
+**Fiscal receipts are not live yet** — Soliq/OFD submission pending. Keep existing fiscal compliance. [Receipts & fiscal](/uz/pos/receipts-fiscal) · [Known limitations](/uz/help/known-limitations#legal--fiscal-uzbekistan).
+</Warning>
+
+## Step 4 — Staff roles
+
+| Role | Permissions focus |
+| --- | --- |
+| **Waiter** | Open tables, add items, taomlarni oshxonaga yuborish — no void/refund |
+| **Cashier** | To'lovlar, close tables |
+| **Manager** | Voids, discounts, refunds, session close |
+
+**Boshqaruv paneli → Staff** → PINs for daily sign-in. [Staff & permissions](/uz/admin/staff).
+
+<Warning>
+**Refund from Cheklar tarixi may fail** — use **Buyurtmalar → Paid** in admin. [Refunds troubleshooting](/uz/help/troubleshooting#refunds-and-voids).
+</Warning>
+
+## Step 5 — Hardware: Recipe 2 or 3
+
+| Size | Recipe | Link |
+| --- | --- | --- |
+| **One register, separate kitchen** | Recipe 2 | [Cashier + kitchen printer](/uz/hardware/configurations#recipe-2--cashier-up-front-one-kitchen-printer-in-the-back) |
+| **Two registers, lunch rush** | Recipe 3 | [Several registers](/uz/hardware/configurations#recipe-3--several-registers-in-one-branch) |
+
+<Steps>
+  <Step title="Front: Receipt printer only">
+    Counter checkout and guest receipts.
+  </Step>
+  <Step title="Back: Oshxona printer or KDS">
+    **Send to Oshxona** and course fires land here. Prefer **printer** as primary — KDS is [partial](/uz/help/known-limitations#kitchen--printing).
+  </Step>
+  <Step title="Configure printers on each device">
+    Per-device setup — not synced from admin. [Printers](/uz/hardware/printers).
+  </Step>
+</Steps>
+
+<Note>
+**One kitchen lane only** — grill/bar/pastry split routing is coming soon. [Known limitations](/uz/help/known-limitations#kitchen--printing).
+</Note>
+
+## Step 6 — Test service scenario
+
+**Table 7 — family of four:**
+
+<Steps>
+  <Step title="Waiter opens Table 7">
+    Dine-in, seat count 4.
+  </Step>
+  <Step title="First course">
+    4× achichuk, 2× mastava, 1× non basket → assign **Course 1** → **Fire course 1**.
+  </Step>
+  <Step title="Second course">
+    2× Toshkent osh (large), 1× manti (5), 1× tabaka → **Course 2** → fire when cleared.
+  </Step>
+  <Step title="Tea">
+    4× choy — can ride with course 2 or separate fire.
+  </Step>
+  <Step title="To'lov">
+    Single check, cash or EPS, service charge if configured, print receipt.
+  </Step>
+</Steps>
+
+[Courses on POS](/uz/playbooks/full-service#plan-your-courses) · [Taking orders](/uz/pos/taking-orders) · [Taking payments](/uz/pos/payments).
+
+## Step 7 — Reports and optional inventory
+
+| Report | Use |
+| --- | --- |
+| **Hourly revenue** | Lunch plov peak vs dinner |
+| **Analitika → Channels** | Dine-in vs takeaway plov boxes |
+| **To'lov sessions** | Nightly till reconcile |
+
+**Inventory (Ultra)** — optional phase two: cost osh (rice, oil, meat), receive meat deliveries. [Inventory](/uz/admin/inventory). Skip opening week.
+
+## What full-service lite skips
+
+| Skip (for now) | Why |
+| --- | --- |
+| **Reservations** | Not live — [Known limitations](/uz/help/known-limitations) |
+| **Multi-station printers** | Single kitchen ticket |
+| **Recipes / full inventory** | Add after menu is stable |
+| **Branch overrides** | Single location |
+| **Tips pooling** | Enable when you take card tips — [Full-service Step 8](/uz/playbooks/full-service) |
+
+## You're live — what's next
+
+<CardGroup cols={2}>
+  <Card title="Full-service playbook" href="/uz/playbooks/full-service">
+    Go deeper on courses, tips, and inventory.
+  </Card>
+  <Card title="Hardware Recipe 2" href="/uz/hardware/configurations#recipe-2--cashier-up-front-one-kitchen-printer-in-the-back">
+    Front receipt + back kitchen.
+  </Card>
+  <Card title="Oshxona display" href="/uz/pos/kitchen-kds">
+    Screen board alongside paper.
+  </Card>
+  <Card title="Known limitations" href="/uz/help/known-limitations">
+    Fiscal, KDS, refunds, and multi-device edits.
+  </Card>
+</CardGroup>

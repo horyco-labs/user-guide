@@ -1,0 +1,316 @@
+---
+title: "Refunds, voids & comps"
+description: "Undo a charge the right way on the Horyco POS: refund all or part of a payment, void a same-day order, and remove (comp) an item that's already gone to the kitchen — each with a manager PIN, a reason, and an audit trail."
+---
+
+This page shows you how to reverse a charge cleanly when something goes wrong: refund a customer's money, void a whole order, or pull a dish off a check after it's already been sent to the kitchen. Every one of these actions is logged with who approved it and why, so your books and your team stay honest.
+
+## The three ways to undo a charge
+
+Picking the right tool matters — they touch the money and the order differently. Here's the short version:
+
+| Action | What it does | When you'd use it |
+| --- | --- | --- |
+| **Refund** | Gives money back on a payment that's already been taken. Can be the full amount or just part of it. The order stays in your history. | Customer was overcharged, sent the wrong dish, or wasn't happy with one item. |
+| **Void payment** | Cancels a payment as if it never happened — same business day only. | A charge was rung up by mistake, ran twice, or needs to be backed out before the day closes. |
+| **Void / comp an item** | Removes one line from an open check after it's been sent to the kitchen. | Mutfak made the wrong thing, a guest changed their mind, or you're comping a dish on the house. |
+
+<Note>
+**Refund vs. void:** a refund moves money back to the customer and leaves a record on the order. A void erases the charge entirely and is only allowed on the **same day** it was taken. If the payment is from a previous day, use a refund instead.
+</Note>
+
+## What every one of these needs
+
+All three actions are gated the same way, so once you've done one the others feel familiar:
+
+1. **A manager.** You pick the approving manager's name from a list of staff at this branch who have a PIN set.
+2. **A 4-digit PIN.** The manager types their personal PIN on the on-screen pad. This both proves who approved it and checks they actually have permission for this action.
+3. **A reason.** You tap a reason chip; if you pick **Other**, a box appears to type a short note.
+
+If the PIN is wrong, or that person doesn't have permission for this action, the screen shows an error and clears the PIN so you can try again. Nothing is changed until the PIN checks out.
+
+<Tip>
+Make sure your managers have a PIN set and the right permission before you open. PINs and permissions are managed in the admin dashboard under **Staff** (see [Staff & roles](/tr/admin/staff)). A staff member with no PIN won't appear in the manager list on these screens.
+</Tip>
+
+## Refund a payment (full or partial)
+
+Refunds start from your order history, so you can refund a check long after the customer has left — even on a later day.
+
+<Steps>
+  <Step title="Open the order">
+Go to the **Siparişler** screen, find the completed order, and tap it to open its detail sheet.
+  </Step>
+  <Step title="Tap Refund">
+On a completed order the detail sheet shows a **Refund** button (alongside **Void**). Tap it to open the full-screen refund flow.
+  </Step>
+  <Step title="Set the amount">
+The left side shows the **Original payment** and the **Refund amount**. It defaults to a full refund. To refund only part, use the number pad to type a smaller amount, or tap **Full refund** to snap back to the whole thing. You can't refund more than was paid.
+  </Step>
+  <Step title="Choose a reason">
+Tap one of the reason chips. If you pick **Other**, type a short note in the box that appears.
+  </Step>
+  <Step title="Approve with a manager PIN">
+On the right, pick the approving manager's name, then type their 4-digit PIN.
+  </Step>
+  <Step title="Confirm">
+Tap **Full Refund** or **Partial Refund** (the button names itself based on the amount). When it succeeds, the screen closes and the refund is recorded.
+  </Step>
+</Steps>
+
+
+
+### Refund reasons
+
+| Reason | Use it for |
+| --- | --- |
+| **Customer request** | The guest asked for their money back. |
+| **Wrong item** | They were charged for something they didn't get. |
+| **Quality issue** | A dish or drink wasn't up to standard. |
+| **Other** | Anything else — type a short note. |
+
+A refund is recorded as a separate "money out" entry against the order rather than erasing the original payment, so your history always shows both the original charge and the refund. Partial refunds can be repeated, but the system won't let the total refunded climb past what was originally paid.
+
+        <Note>
+    **Cash refunds and your drawer:** a cash refund reduces the cash the POS expects to find in the drawer at close, so your end-of-day count still balances. See [Login, PINs & shifts](/tr/pos/login-shifts) for the close-out routine.
+    </Note>
+
+<Warning>
+**Fiscal return receipts are coming soon.** When official fiscal receipts are switched on for your country, a refund will also file a fiscal **return** with the tax authority and print a return receipt. Live submission to the Uzbekistan fiscal service (Soliq/OFD) is pending account credentials and is not active yet. Until then the refund itself works fully and is recorded — only the official fiscal return filing is on hold. Receipts the POS prints today are clearly marked as **not a fiscal document**.
+</Warning>
+
+## Void a payment (same day only)
+
+A void backs a payment out completely. Because it changes the day's takings, it's only allowed on the same calendar day the payment was taken.
+
+<Steps>
+  <Step title="Open the order">
+From the **Siparişler** screen, tap the completed order you need to back out.
+  </Step>
+  <Step title="Tap Void">
+On the order detail sheet, tap **Void**. This opens the full-screen void flow for that payment.
+  </Step>
+  <Step title="If it's a previous-day payment">
+If the payment was taken on an earlier day, the screen shows **"Void not permitted"** and tells you the date it was processed. Close it and use a **Refund** instead.
+  </Step>
+  <Step title="Choose a reason">
+Tap a reason chip (or **Other** and type a note).
+  </Step>
+  <Step title="Approve with a manager PIN">
+Pick the manager's name and enter their 4-digit PIN.
+  </Step>
+  <Step title="Confirm">
+Tap **Void Ödeme**. The payment is marked voided and the order's paid status updates automatically.
+  </Step>
+</Steps>
+
+
+
+### Void reasons
+
+| Reason | Use it for |
+| --- | --- |
+| **Customer request** | The guest no longer wants the charge. |
+| **Duplicate charge** | The same payment was rung up twice. |
+| **Wrong item** | The check was wrong and the whole payment needs to come off. |
+| **Other** | Anything else — type a short note. |
+
+## Void or comp a sent item
+
+This one happens on the **open check**, not in order history. Once a line has been fired to the kitchen, your staff can't just swipe it away — removing it needs manager approval. This is also how you comp an item (take it off the bill on the house): you void the line and it leaves the check.
+
+<Steps>
+  <Step title="Try to remove the line">
+In the order panel, remove the item as usual (swipe or tap to delete). If the item has **already been sent to the kitchen**, the **Void Item** sheet slides up instead of removing it right away.
+  </Step>
+  <Step title="Check the item">
+The sheet shows the item name and its line total so you're sure you've got the right one.
+  </Step>
+  <Step title="Choose a reason">
+Tap a reason chip — **Customer request**, **Duplicate charge**, **Wrong item**, or **Other** (with a note).
+  </Step>
+  <Step title="Approve with a manager PIN">
+Pick the manager and enter their 4-digit PIN.
+  </Step>
+  <Step title="Tap Void">
+The line comes off the check, the order total recalculates, and the void is logged.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    **Items that haven't been sent yet** can be removed instantly by any staff member — no PIN, no reason. The manager approval only kicks in once a line has gone to the kitchen, because that's when it has real cost attached.
+    </Note>
+
+<Tip>
+**Comping a dish:** there's no separate "comp" button — voiding a sent item with a reason is how you take it off the bill on the house. The reason and the approving manager are saved, so a comp is never invisible.
+</Tip>
+
+## The audit trail
+
+Nothing here is silent. Every refund, void, and item comp records:
+
+- **Who approved it** — the manager whose PIN was used.
+- **The reason** — the chip you tapped, or your typed note.
+- **The amount and time** — what changed and exactly when.
+
+These records are saved on the tablet immediately and then synced up to your account, so they show up in your reports and survive even if the internet drops mid-shift. When the tablet reconnects, anything done offline is sent up automatically.
+
+## Café vs. full-service notes
+
+<AccordionGroup>
+  <Accordion title="Most coffee shops">
+You'll mostly use **refunds** (a remake or a regular who got overcharged) and the occasional **same-day void** for a double-tap on the card reader. Item-level voids rarely come up if drinks are made and handed over fast — there's usually nothing "sent to the kitchen" to comp.
+  </Accordion>
+  <Accordion title="Full-service restaurants">
+All three matter. Use **void/comp item** when the kitchen sends out the wrong dish or you're comping a course for a VIP, and keep **refunds** for after the guest has paid and left. Make sure every shift has at least one manager with a PIN and the right permission on the floor, so the line never stalls waiting for approval.
+  </Accordion>
+</AccordionGroup>
+
+
+---
+
+## Where to start a refund or void
+
+| Entry point | Best for |
+| --- | --- |
+| **Siparişler → Paid** tab | Shift-floor workflow — find today's closed check, tap row, **Refund** or **Void** |
+| **Fiş geçmişi** | Receipt archive — filter **Returned**, reprint, or open detail for audit |
+
+Both paths open the same full-screen refund or void flow. **Fiş geçmişi** is optimized for "guest wants a duplicate slip" and accountant lookups; **Siparişler → Paid** is optimized for "fix this check before the guest leaves."
+
+<Note>
+In-checkout payment void (before **Confirm**) is **not** this page — that's on the [payment screen](/tr/pos/payments) ledger with no manager PIN.
+</Note>
+
+---
+
+## Validation rules
+
+### Refund
+
+| Rule | Result |
+| --- | --- |
+| Amount ≤ 0 | Refund amount must be greater than zero |
+| Amount > original payment | Cannot exceed what was paid |
+| Cumulative partial refunds | Total refunded cannot exceed original payment amount |
+| Ödeme not completed | Cannot refund voided or non-completed payments |
+| Missing manager / PIN / reason | Submit button disabled until all three set |
+| Wrong PIN or permission | Error shown; PIN cleared |
+
+Partial refunds can be repeated until the original payment is fully refunded.
+
+### Void payment (same day)
+
+| Rule | Result |
+| --- | --- |
+| Ödeme from previous calendar day | **Void not permitted** screen with original date — use **Refund** |
+| Ödeme already voided | Cannot void again |
+| Missing manager / PIN / reason | Submit disabled |
+
+Same-day is judged by **calendar date on the tablet** when the payment was created.
+
+### Void / comp item
+
+| Rule | Result |
+| --- | --- |
+| Item not in cart anymore | Item is no longer in the cart |
+| Item not yet sent to kitchen | Deletes immediately — no PIN sheet |
+| Item already sent | **Void Item** sheet required |
+| Manager lacks void permission | Manager permission required |
+
+---
+
+## Edge cases
+
+<AccordionGroup>
+  <Accordion title="Refund after partial void">
+Void removes the payment entirely (same day). Refund assumes a completed payment still exists — pick the tool that matches what's on the check.
+  </Accordion>
+  <Accordion title="Cash refund and drawer">
+Cash refund reduces expected drawer cash at Z-close. Pull physical cash from drawer when handing money to the guest.
+  </Accordion>
+  <Accordion title="Offline refund or void">
+Saved locally and queued — uploads when reconnected. Audit trail intact on device immediately.
+  </Accordion>
+  <Accordion title="Quality issue reason on item void">
+Item void uses the same reason chips as payment void (Customer request, Duplicate charge, Wrong item, Other) — pick the closest; **Other** for comps.
+  </Accordion>
+  <Accordion title="Double-submit protection">
+While submitting, further taps ignored — "Void/Refund already in progress."
+  </Accordion>
+</AccordionGroup>
+
+
+---
+
+## Who does what (POV)
+
+### Cashier
+
+- Remove **unfired** wrong items freely
+- Start **Void Item** flow when kitchen already has the dish — then fetch manager
+- Cannot approve own voids/refunds
+
+### Shift lead / manager
+
+- Approve voids, refunds, and comps with personal PIN
+- Choose **Void** same-day vs **Refund** next-day
+- Review **Returned** filter in Fiş geçmişi during shift close
+
+### Owner
+
+- Ensure every shift has at least one manager with PIN + `orders:void` / `orders:refund`
+- Audit reasons in admin reports after sync
+
+---
+
+## End-to-end scenarios
+
+### Scenario A — Guest overcharged yesterday (manager)
+
+1. **Siparişler → Paid** or **Fiş geçmişi** → open check
+2. **Refund** → partial amount → reason **Wrong item**
+3. Manager PIN → **Partial Refund**
+4. Return receipt prints (DEMO banner until fiscal live)
+
+### Scenario B — Duplicate card tap same day (shift lead)
+
+1. Open paid order → **Void** (not Refund)
+2. Reason **Duplicate charge** → manager PIN
+3. Re-run payment correctly
+
+### Scenario C — Mutfak sent wrong dish (manager on floor)
+
+1. Cashier deletes line → **Void Item** sheet
+2. Manager approves → line off check
+3. Re-ring correct item if guest still wants it
+
+### Scenario D — Comp VIP dessert (manager)
+
+1. Void sent dessert line
+2. Reason **Other** → note "VIP comp"
+3. Check closes at reduced total — comp visible in audit
+
+### Scenario E — Cashier tries refund without permission
+
+1. **Refund** button hidden or PIN fails with permission error
+2. Owner adds `orders:refund` to shift lead role in admin
+
+---
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The manager I want isn't in the list">
+Only staff at this branch who have a PIN set appear as approvers. Set the person's PIN in the admin dashboard under **Staff** ([Staff & roles](/tr/admin/staff)), then reopen the screen.
+  </Accordion>
+  <Accordion title="The PIN is rejected even though it's correct">
+The PIN works for signing in but the action is still blocked? That manager likely doesn't have permission for refunds or voids. Permissions are set per role under **Staff** in the admin dashboard.
+  </Accordion>
+  <Accordion title="I can't swipe a sent item away">
+That's expected. Once a line is fired to the kitchen it can only leave the check through the **Void Item** sheet with a manager PIN. Items not yet sent can still be removed freely.
+  </Accordion>
+</AccordionGroup>
+

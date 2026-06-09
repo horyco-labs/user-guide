@@ -1,0 +1,382 @@
+---
+title: "Taking payments"
+description: "Close out an order on the Horyco POS: take cash with automatic change, card, or EPS (Click/Payme/Uzcard/Humo); split a bill by amount, item, or person; add a tip; read the totals; and hand over a receipt."
+---
+
+This page shows you how to take payment for an order on the Horyco POS terminal — cash with change calculated for you, card, or an electronic payment service like Click or Payme; how to split a bill among several people; how to add a tip; and how to give the customer a receipt at the end. By the time you finish, you'll know every button on the payment screen and which one to reach for.
+
+Before any of this works, the tablet needs an open cash drawer for the day and the staff member needs to be clocked in. If the **Pay** button isn't working, that's almost always why — see [Login, PINs & shifts](/tr/pos/login-shifts).
+
+<CardGroup cols={2}>
+  <Card title="Refunds & voids" href="/tr/pos/refunds-voids">
+    Full or partial refund, same-day void, comp an item.
+  </Card>
+  <Card title="Receipts & fiscal" href="/tr/pos/receipts-fiscal">
+    What's on the slip, reprint, fiscal status.
+  </Card>
+  <Card title="Siparişler & receipts" href="/tr/pos/orders-and-receipts">
+    Reprint vs refund — which tab to use.
+  </Card>
+  <Card title="Refunds not working?" href="/tr/help/troubleshooting#refunds-and-voids">
+    Wrong screen, PIN, or stuck partial payment.
+  </Card>
+</CardGroup>
+
+
+
+## Getting to the payment screen
+
+From an open order on the POS, tap to charge it. The header reads **Ödeme**, and the screen splits into two halves:
+
+- **Left side** — the order: the table or order type at the top, every item on the bill, any payments you've already taken, and the running totals at the bottom.
+- **Right side** — your workspace: the remaining balance, the **Cash / Card / EPS** picker, an amount field, a large number pad, and the **Pay** button.
+
+You take payment on the right, and watch the left side update as money comes in.
+
+## Reading the totals
+
+The bottom-left of the screen is your receipt math. Lines only appear when they apply, so a simple coffee order shows just two lines while a full-service check shows the whole stack.
+
+| Line | What it means | When it shows |
+| --- | --- | --- |
+| **Sub Total** | The price of the items before anything is added or taken off. | Always. |
+| **Discount** | Money taken off the bill, shown in green with a minus sign. | Only when a discount was applied to the order. |
+| **Tax** | Sales tax / VAT added to the bill. | Only when your tax rate is set and greater than zero. |
+| **Total** | The amount the customer owes — what you're collecting. | Always, in the brand colour. |
+
+<Note>
+Service charge and delivery fees are calculated into the order **Total** before you reach this screen — they're part of what the customer pays. The tax rate, service-charge rate, and delivery fee all come from your settings in the admin dashboard (**Kontrol paneli → Ayarlar → Tax** and **Service Charges**), so the POS always uses the same numbers your back office does.
+</Note>
+
+<Tip>
+Running a café with no tax registration and no service charge? Your payment screen will simply show **Sub Total** and **Total** — there's nothing to configure here and nothing to skip.
+</Tip>
+
+## The remaining balance and the amount field
+
+At the top of the right side, **Remaining** is the number that matters: it's what's still owed on this order. As you record each payment, it counts down. When it reaches zero, the order is paid.
+
+You type the amount you're collecting two ways, and they stay in sync:
+
+- The big **number pad** below the amount field — tap digits, the back-arrow to delete, and **C** to clear.
+- The amount field itself, if you have a hardware keyboard attached.
+
+Two shortcuts sit next to the Remaining figure:
+
+- **Fill** (the down-arrow) drops the full remaining balance into the amount field in one tap — the fastest way to take exact payment.
+- **Tip** (the piggy-bank icon) opens the tip dialog (covered below). It turns the brand colour once a tip is on the order.
+
+## Cash (with change)
+
+Cash is the default method — the **Cash** tab is already selected when the screen opens.
+
+<Steps>
+  <Step title="Enter what the customer hands you">
+Type the cash amount on the number pad. For exact payment, tap **Fill** instead.
+  </Step>
+  <Step title="Use a quick-cash shortcut (optional)">
+Above the number pad, Horyco shows a row of common notes that cover the bill — for example **20 000**, **50 000**, **100 000** — plus an **Exact** chip that matches the balance to the penny. Tap one instead of typing. The suggestions match your currency automatically.
+  </Step>
+  <Step title="Read the change">
+If the customer gives you more than the total, a **Change Due** line appears right under the amount field with the exact amount to hand back. You don't calculate anything.
+  </Step>
+  <Step title="Tap Pay">
+The payment is recorded, the remaining balance drops, and — on a connected receipt printer — the **cash drawer pops open** automatically so you can make change.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    The cash drawer only kicks open if a receipt printer with drawer support is connected and enabled for your branch. With no drawer attached, the payment still records normally — you just open your till by hand.
+    </Note>
+
+## Card
+
+Tap the **Card** tab, enter the amount (or tap **Fill**), then tap **Pay**. A **Select card type** dialog appears with three choices and a manual-entry option:
+
+| Choice | Use it for | What you enter |
+| --- | --- | --- |
+| **Personal card** | An ordinary customer bank card run on your terminal. | Nothing extra — tap to record. |
+| **Corporate card** | A business / company card. | Nothing extra — tap to record. |
+| **Social card** | A government social card (e.g. a benefits card). | First four and last four digits of the card, plus the **RRN / PPTID** reference from the terminal slip. |
+| **Manual entry** | Recording a card payment that was run on a separate, standalone terminal. Pick **Personal** or **Corporate** on this row. | First four and last four digits, and an optional **slip / ref** number. |
+
+For Personal and Corporate, Horyco records the card payment as soon as you choose the type. Social card and Manual entry open a short form first so you can capture the masked card number (only the first and last four digits are ever stored) and a reference.
+
+<Warning>
+Horyco records the card payment for your books and receipt; it does **not** charge the card itself. Run the card on your payment terminal as usual, then record it here. Manual entry never talks to a terminal at all — it's purely for logging a payment taken elsewhere.
+</Warning>
+
+## EPS — Click, Payme, Uzcard & Humo
+
+EPS (electronic payment services) covers the popular Uzbek wallets and card networks. The **EPS** tab sits to the right of Card.
+
+<Note>
+The EPS tab is **greyed out until online payments are enabled for your branch**. If you can't tap it, turn online payments on in your branch settings and it will become available.
+</Note>
+
+<Steps>
+  <Step title="Tap EPS and enter the amount">
+Select the **EPS** tab, type the amount or tap **Fill**, then tap **Pay**.
+  </Step>
+  <Step title="Pick the provider">
+The **EPS Ödeme** dialog shows **Click**, **Payme**, **Uzcard**, and **Humo**. Tap the one the customer used.
+  </Step>
+  <Step title="Enter the transaction reference">
+Type the provider's transaction ID — the reference shown in the Click/Payme app or on the terminal — into the **Transaction ID** field.
+  </Step>
+  <Step title="Tap Record EPS payment">
+The payment is logged against the order with the provider and reference attached, so it's easy to reconcile later.
+  </Step>
+</Steps>
+
+
+
+As with card, Horyco records the EPS payment for your records — the customer completes the actual transfer in their wallet app or on the terminal, and you enter the reference here.
+
+## Tips
+
+Tap the **Tip** (piggy-bank) icon next to the Remaining balance to open the **Tip** dialog. You can pick a preset percentage or enter your own:
+
+- **None**, **5%**, **10%**, **15%**, **20%** — calculated from the remaining balance on the order.
+- **Custom** — type any tip amount you like.
+
+The dialog shows a running line: **Tip: … • Total due: …** so you can see the new total. Tap **Save** to attach the tip.
+
+The tip is **added to what you collect** and **printed on the customer's receipt**. With cash, the change is worked out against the bill *plus* the tip, so a customer who tips and hands you a round note gets the correct change back automatically.
+
+<Tip>
+Tips matter most for full-service restaurants. A quick-service café that doesn't take tips can simply leave this at **None** and never open the dialog.
+</Tip>
+
+## Split payments
+
+When several people want to pay separately, or one bill is settled with two methods (say, part cash and part card), use split mode. Tap **Split mode** in the top-right of the left panel. Three split types appear:
+
+| Split type | How it divides the bill | Best for |
+| --- | --- | --- |
+| **Amount** | The whole order is one shared pool. Each person pays whatever amount they like until the balance hits zero. | "We'll just throw in some cash and put the rest on a card." |
+| **Item** | You tap items on the left to assign them to each person; everyone pays for what they ordered. | "I'll get my own; he's paying for his." |
+| **Person** | Horyco pre-fills each guest's share from how the order was entered, and splits any shared items evenly. | Full-service tables where seats were tracked. |
+
+A **Person** label / tab bar appears so you can add people (the **+** chip), switch between them, and remove one. In **Amount** mode an **Equal** shortcut pre-fills each share as the total divided by the number of people.
+
+<Steps>
+  <Step title="Choose a split type">
+Tap **Split mode**, then **Amount**, **Item**, or **Person**.
+  </Step>
+  <Step title="Set up the people">
+Add a person with **+**. For **Item**, tap each item on the left to assign it; for **Person**, the shares are already filled in.
+  </Step>
+  <Step title="Take each payment">
+Select a person, pick their method (Cash / Card / EPS), enter their amount — or tap **Fill** for their full share, or **Equal** to pre-fill an even split — and tap **Pay**. The person's contribution is logged in the ledger on the left.
+  </Step>
+  <Step title="Repeat until Remaining is zero">
+Move to the next person and repeat. The order is done when nothing is left owing.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    **Once you've recorded the first split payment, the split type locks** so the math can't shift mid-checkout. If you started the split wrong, tap **Reset** (top-right) to void the payments you've taken on this screen and start over.
+    </Note>
+
+<Warning>
+A split checkout has a **15-minute window**. A countdown bar appears across the top, warns you in the last two minutes, and if the window runs out before the bill is settled, the partial payments are cancelled and you start the split again. This is a safeguard against a half-finished split being left open on the terminal.
+</Warning>
+
+<Tip>
+**Person** mode is only available when the order was entered with guest/seat assignments — otherwise it's greyed out with a note telling you so. **Amount** is the everyday workhorse and is always available.
+</Tip>
+
+## Finishing the order & the receipt
+
+When the remaining balance reaches zero, the **Pay** button becomes **Confirm — close order**. Tap it to open the payment-success screen, which shows the amount paid, the method, and any change due. From here you choose how the customer gets their receipt:
+
+| Option | What it does |
+| --- | --- |
+| **Print** | Sends the receipt to your receipt printer. |
+| **Email** | Emails the receipt — enter the address. |
+| **SMS** | Texts the receipt — enter the phone number. |
+| **Mutfak copy** | Prints an extra copy for the kitchen. |
+| **Fiscal** | Prints with fiscal details — see the note below. |
+| **No Receipt** | Closes out with no printed or sent receipt. |
+
+You can pick more than one (for example, **Print** and **Email**). If you've turned on auto-print, **Print** is pre-selected for you. Tap the button at the bottom to finish and return to the POS, ready for the next order.
+
+<Note>
+Email and SMS receipts send after the sale syncs to Horyco's servers, so they need a working internet connection. If you tap them while still offline, Horyco tells you the receipt is still syncing — try again in a moment.
+</Note>
+
+<Warning>
+**Fiscal receipts are not yet live.** Horyco prints a clearly marked **demo / NOT-A-FISCAL** receipt until official fiscal submission (Soliq/OFD) is connected with your tax credentials. Treat printed receipts as order receipts, not legal fiscal documents, until your provider confirms fiscal is switched on for your account. Real fiscal printing is coming soon.
+</Warning>
+
+## Voids and refunds
+
+Made a mistake on a payment you just took? Each recorded payment in the left-side ledger can be **voided** before you finish. Refunds on already-completed orders, and voiding sent items, are handled separately and require a manager PIN — those flows are covered in their own guide. For everyday checkout, the **Reset** button on this screen is the quick way to clear payments you haven't confirmed yet.
+
+For setting your tax rate, service charge, and delivery fee, see your admin settings. To open the drawer, clock in, or read your X/Z reports, see [Login, PINs & shifts](/tr/pos/login-shifts).
+
+---
+
+## Loyalty and promo codes at checkout
+
+Above the payment method picker, staff with **`orders:discount`** see a **loyalty and promo** block:
+
+| Feature | How it works |
+| --- | --- |
+| **Customer search** | Attach or confirm the guest linked to this order |
+| **Loyalty balance** | Shows points/cashback; **Redeem** opens the redemption dialog |
+| **Promo code** | Type code → validate → discount applies to the order total |
+
+Promo validation needs **internet** — offline, codes won't validate. Removing an applied promo reverses the discount on the order.
+
+<Note>
+No discount permission? The entire block is hidden — not greyed out. Cashiers without `orders:discount` should ask a shift lead to apply promos or loyalty before payment.
+</Note>
+
+---
+
+## Validation rules
+
+### Before any payment records
+
+| Rule | Error / behaviour |
+| --- | --- |
+| Not clocked in | No active shift — **Pay** blocked |
+| Ödeme session closed | No open payment session |
+| Amount ≤ 0 | Amount must be greater than zero |
+| Card/EPS over remaining | Amount exceeds remaining balance |
+| EPS without provider | EPS provider is required |
+| EPS without transaction ID | EPS transaction ID is required |
+| Ödeme already processing | Ödeme already in progress — wait |
+
+**Cash** is special: you can enter **more than remaining** (customer's tender); change is calculated. **Card and EPS** cannot exceed what's still owed on the order portion.
+
+### Split mode
+
+| Rule | Detail |
+| --- | --- |
+| Max people | Up to **10** person buckets |
+| Type lock | After the **first recorded split payment**, you cannot switch Amount / Item / Person — use **Reset** to start over |
+| Timeout | **15 minutes** from first split payment; warning in last **2 minutes** |
+| Timeout expiry | Partial payments cancelled; **Timeout expired** panel — **Restart** or return to order |
+| Person mode | Requires guest numbers from order **Split** mode on the cart — otherwise greyed out |
+
+### Tips
+
+Tip presets calculate from the **remaining balance** at the time you open the dialog. Tip adds to what you collect; cash change includes tip in the math.
+
+---
+
+## In-checkout void vs post-checkout void
+
+Two different "void" moments — don't confuse them:
+
+| When | Where | PIN? | Effect |
+| --- | --- | --- | --- |
+| **During payment** (before Confirm) | Ödeme ledger on left — void icon on a row | No | Removes that tentative payment from the checkout; order still open |
+| **After order completed** (same day) | **Siparişler → Paid** → **Void** | Manager PIN | Erases payment as if never taken; same calendar day only |
+| **After order completed** (any day) | **Siparişler → Paid** → **Refund** | Manager PIN | Money back; order history kept |
+
+In-checkout void uses **Reset** to clear all recorded payments on the screen and unlock split mode again.
+
+---
+
+## Edge cases
+
+<AccordionGroup>
+  <Accordion title="EPS tab greyed out">
+Online payments not enabled for the branch in admin. Card and cash still work.
+  </Accordion>
+  <Accordion title="Split timed out mid-checkout">
+Order may show **partially paid** on **Siparişler → New**. Open it → finish remaining balance or manager resets payments from order detail.
+  </Accordion>
+  <Accordion title="Equal split leaves a few tiyin difference">
+Horyco uses a half-cent tolerance (0.005) for "fully paid" — tiny rounding gaps won't block **Confirm**.
+  </Accordion>
+  <Accordion title="Email receipt fails offline">
+Toast explains receipt will send after sync — use **Print** or retry when online.
+  </Accordion>
+  <Accordion title="Quick-cash chips don't match your currency">
+Chips adapt to branch currency scale (e.g. 20 000 / 50 000 UZS notes).
+  </Accordion>
+</AccordionGroup>
+
+
+---
+
+## Who does what (POV)
+
+### Cashier
+
+- **Fill → Pay** for exact cash; quick-cash chips during rush
+- Record card after running external terminal
+- Void a mistaken row on the payment ledger before **Confirm**
+- Cannot apply loyalty/promo without discount permission
+
+### Shift lead
+
+- Recover stalled **split** checkouts before timeout
+- Approve EPS references when cashier unsure of transaction ID format
+- Switch guest to cash during outage (EPS needs internet)
+
+### Manager
+
+- Post-close **Refund** / **Void** from **Siparişler → Paid**
+- Grant `orders:discount` and `payments:process` in admin
+- Reopen payment session if session-closed banner blocks the floor
+
+---
+
+## End-to-end scenarios
+
+### Scenario A — Exact cash, single guest
+
+1. **Ödeme al** → **Fill** → **Pay** → **Confirm**
+2. **Print** → done
+
+### Scenario B — Split bill, cash + card
+
+1. **Split mode** → **Amount** → add 2 people
+2. Person 1: **Cash** → **Equal** → **Pay**
+3. Person 2: **Card** → **Fill** → **Pay** → pick card type
+4. **Confirm** → receipt shows both methods
+
+### Scenario C — Loyalty redeem at payment
+
+1. Attach customer in loyalty block
+2. **Redeem** → choose points amount → discount applies
+3. **Fill** on reduced remaining → **Pay**
+
+### Scenario D — Wrong cash amount before confirm
+
+1. Tap void on the cash row in the left ledger
+2. Re-enter correct tender → **Pay**
+
+### Scenario E — Split timeout recovery
+
+1. Split started; guests walk away — timer hits zero
+2. **Restart** on timeout panel → re-enter split
+3. Or **Return to order** → add items if needed → **Ödeme al** again
+
+---
+
+## Quick reference
+
+| You want to… | Do this |
+| --- | --- |
+| Take exact payment fast | Tap **Fill**, then **Pay** |
+| Give change | Enter the cash tendered; read **Change Due**; tap **Pay** |
+| Use a common note | Tap a quick-cash chip (or **Exact**) above the number pad |
+| Record a card | **Card** → **Pay** → pick card type |
+| Record a wallet payment | **EPS** → **Pay** → pick provider → enter Transaction ID |
+| Add a tip | Tap the **Tip** icon → choose % or **Custom** → **Save** |
+| Split the bill | **Split mode** → **Amount / Item / Person** |
+| Undo a payment before finishing | Void it in the ledger, or tap **Reset** |
+| Finish | Pay the balance to zero → **Confirm** → choose receipt |
+
+For setting your tax rate, service charge, and delivery fee, see your admin settings. To open the drawer, clock in, or read your X/Z reports, see [Login, PINs & shifts](/tr/pos/login-shifts).

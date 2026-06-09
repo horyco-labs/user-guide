@@ -1,0 +1,149 @@
+---
+title: "Müşteriler, loyalty & promos"
+description: "Look up guests on the Müşteriler tab, attach them to orders, redeem loyalty points, and apply promo codes at payment — with the right permissions for cashiers and managers."
+---
+
+Regulars are worth remembering. Horyco lets you find a guest by name or phone, see their loyalty balance, attach them to today's order, redeem points or cashback at checkout, and type a promo code — all without leaving the POS. This page covers the **Müşteriler** tab and the **payment-screen** loyalty block (where most redemption happens during a rush).
+
+<Note>
+**Module requirement:** Müşteriler and loyalty need the **CRM** and **Loyalty** modules enabled in **Ayarlar → Modules**. If a module is off, the Müşteriler tab may show a lock in admin and loyalty controls stay hidden on the POS.
+</Note>
+
+## The Müşteriler tab
+
+Tap **Müşteriler** in the top navigation. The screen splits in two:
+
+| Side | What you see |
+| --- | --- |
+| **Left (search)** | Search box, results list, and **Quick add** for new guests |
+| **Right (detail)** | Selected guest's card and loyalty balance |
+
+### Search for a guest
+
+1. Type at least part of a **name** or **phone number** in the search box.
+2. Results appear as you type (up to 10 matches).
+3. Tap a row to select them — the right panel fills in with their profile.
+
+Search works against your branch's customer list. When offline, Horyco falls back to recently seen customers cached on the device.
+
+### Quick-add a new guest
+
+Tap **Quick add** (or the add icon in the search area) to open a short dialog:
+
+- **Name** (required)
+- **Phone** (optional but recommended for next visit)
+
+Save — the guest is created and selected immediately. They're now in your CRM for future visits.
+
+### What selecting a customer does
+
+Selecting a guest on the Müşteriler tab **highlights** them for the next order — it does not automatically attach them to a cart already in progress. Switch to **Ana sayfa**, build or open an order, and the attached guest carries through to payment.
+
+When you select someone, the right panel shows:
+
+- Name and phone
+- **Loyalty balance** — points and/or cashback available (loaded from the server)
+- A clear (**×**) button to deselect
+
+<Tip>
+**Café manager workflow:** Regular walks in → tap **Müşteriler** → search "Ali" → select → **Ana sayfa** → ring up their usual. At **Ödeme al**, loyalty is already linked.
+</Tip>
+
+## Attach a guest at payment (recommended during rush)
+
+You don't have to visit the Müşteriler tab during checkout. On the **payment screen**, the **Customer / Loyalty / Promo** section at the top lets you:
+
+1. Tap **Search customer** — same search sheet as the Müşteriler tab
+2. Confirm attachment — the guest's name appears in a green chip
+3. Tap **×** on the chip to detach before paying
+
+If the guest's name or phone was empty on a takeaway order, attaching a customer can **fill in** destination fields automatically.
+
+This is the primary path for **loyalty redemption** and **promo codes** because balances and codes apply to the order total on this screen.
+
+## Loyalty redemption
+
+When a guest with a balance is attached at payment:
+
+1. A **loyalty card** appears showing available points or cashback.
+2. Tap **Redeem** to open the redemption dialog.
+3. Choose how much to apply (within rules set in admin — see [Müşteriler & loyalty](/tr/admin/customers-loyalty)).
+4. Confirm — the discount reduces the order total before you take payment.
+
+The running total on the payment screen updates immediately.
+
+<Warning>
+**Permission required:** Loyalty redemption and promo codes need the **orders:discount** permission. Cashiers without it won't see Redeem or promo fields — ask your manager to apply the discount or adjust the role template.
+</Warning>
+
+## Promo codes
+
+Below the customer row on the payment screen:
+
+1. Type the promo code in the **Promo code** field.
+2. Tap **Apply**.
+3. If valid, an **Applied promo** banner shows the discount name and amount.
+4. Tap remove to clear the code before paying.
+
+Promo codes are created in the admin panel under **Müşteriler → Promo codes**. They can be percentage or fixed amount, with usage limits and date ranges.
+
+<Note>
+You can apply **both** loyalty redemption and a promo code on the same order when your loyalty rules allow stacking. If the code is rejected, read the error message — common causes are expired code, usage limit reached, or minimum order not met.
+</Note>
+
+## Permissions — who sees what
+
+| Action | Permission | Typical role |
+| --- | --- | --- |
+| Open Müşteriler tab | `customers:view` or order-taking permissions | Cashier, Waiter |
+| Quick-add customer | `customers:create` | Cashier, Manager |
+| Attach at payment | Order-taking permissions | Cashier |
+| Redeem loyalty / promo | `orders:discount` | Manager, Senior cashier |
+| View balance only | `customers:view` | Anyone with Müşteriler tab |
+
+Mutfak-only staff (no order-taking permissions) may see the **Siparişler** tab but not **Ana sayfa** or **Müşteriler** — see [POS roles & permissions](/tr/pos/roles-permissions).
+
+## Scenarios
+
+### Scenario: Stamp-card regular
+
+1. Guest says "use my points."
+2. At payment, tap **Search customer**, find them, tap **Redeem**.
+3. Apply maximum allowed points.
+4. Take payment on the reduced total.
+5. Points earned on this visit accrue per your loyalty program rules in admin.
+
+### Scenario: First-time guest with 10% promo flyer
+
+1. Ring up order normally.
+2. At payment, enter `WELCOME10` in promo field → **Apply**.
+3. Confirm discounted total → charge.
+
+### Scenario: Guest not in system yet
+
+1. **Müşteriler** tab → **Quick add** → name + phone.
+2. Build order on **Ana sayfa** → **Ödeme al**.
+3. Guest is saved for next visit; consider enrolling them in loyalty in admin.
+
+### Scenario: Offline visit
+
+Search may show only **recent** customers cached on the device. Quick-add still works locally and syncs when online. Loyalty balance may not load until connection returns — don't promise redemption offline unless you've seen their balance earlier in the visit.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Ödemeler" href="/tr/pos/payments">
+    Cash, card, split bill, and tips after discounts.
+  </Card>
+  <Card title="Admin: customers & loyalty" href="/tr/admin/customers-loyalty">
+    Set up programs, promo codes, and segments.
+  </Card>
+  <Card title="Taking orders" href="/tr/pos/taking-orders">
+    Build the cart before you attach a guest.
+  </Card>
+  <Card title="POS roles" href="/tr/pos/roles-permissions">
+    Which tabs each role sees.
+  </Card>
+</CardGroup>
+
+

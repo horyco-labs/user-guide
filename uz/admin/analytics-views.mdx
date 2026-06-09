@@ -1,0 +1,138 @@
+---
+title: "Maxsus tahliliy koʻrinishlar"
+description: "Koʻrinishlar yaratuvchisi yordamida oʻzingizning saqlangan tahliliy sahifalaringizni yarating: maʼlumotlar manbasini (Buyurtmalar, Mahsulotlar yoki Xodimlar) tanlang, vaqt davrini belgilang, filtrlar qoʻshing, ustunlar va saralashni tanlang va natijani qayta foydalanish mumkin boʻlgan koʻrinish sifatida saqlang."
+---
+Ushbu sahifa administrator panelida o'z tahlil ekranlaringizni qanday yaratishni ko'rsatadi. Standart hisobotlarga yopishib qolish o‘rniga, siz o‘zingizni qiziqtirgan bitta savolga javob beradigan saqlangan “ko‘rinish” yaratishingiz mumkin, masalan, “bu haftada bekor qilingan barcha buyurtmalar” yoki “bu oyning eng yaxshi mahsulotlari” – va istalgan vaqtda unga qaytishingiz mumkin. Har bir ko'rinish siz o'zingiz yaratgan jadvaldir: siz ma'lumotlarni, vaqt oralig'ini, filtrlarni, ustunlarni va qanday tartiblanganligini tanlaysiz.
+
+## Uni qayerdan topish mumkin
+
+Chap tarafdagi menyuda **Boshqaruv paneli → Analitika** ni oching, so‘ng Analitika guruhidagi **Ko‘rishlar** ga o‘ting (saqlangan ko‘rinishlar beshdan kam bo‘lsa, Analitika ostida yorliq sifatida ham ko‘rinadi). Ko‘rishlar ekrani “Tahlil ko‘rinishlarini yaratish va boshqarish” sarlavhasi bilan **Ko‘rishlar** deb nomlanadi. Bu erda siz yaratgan barcha ko'rinishlar kartalar sifatida ro'yxatga olinadi va siz yangisini boshlaysiz.
+
+<Note>Yuqori darajadagi alohida **Ko‘rishlar** menyu bandi yo‘q — ko‘rishlar **Analitics** ichida jonli. Agar Ko‘rishlar ko‘rinmasa, rejangizda saqlangan ko‘rinishlar (Asosiy daraja) bo‘lmasligi mumkin yoki sizga asboblar paneli uslubida moslashtirish uchun **dashboard_custom** / **analytics_full** huquqi kerak.</Note>
+
+<Note>Ko'rishlar tayyor hisobotlar ustidagi qo'shimcha qatlamdir. Agar standart [Boshqaruv paneli overview](/uz/admin/dashboard) allaqachon savolingizga javob bersa, ko'rinish yaratishingiz shart emas. Ko'pgina kafelar o'rnatilgan ekranlar bilan yaxshi ishlaydi - ko'rishlar siz tez-tez tekshiradigan takroriy savolingiz bo'lsa, eng foydali bo'ladi.</Note>
+
+## Ko'rinish qanday ishlaydi
+
+Har bir ko'rinish quyidagi tartibda tuzilgan uchta tanlovdan tuzilgan:
+
+1. **Maʼlumotlar manbai** — koʻrinish nima haqida. Siz uchtadan birini tanlaysiz: Buyurtmalar, Mahsulotlar yoki Xodimlar.
+2. **Vaqt davri** — maʼlumotlar qaysi kunlarni qamrab oladi, masalan, Bugun, Bu hafta yoki maxsus sana oraligʻi.
+3. **Ko‘rish qoidalari** — qatorlarni, siz ko‘rmoqchi bo‘lgan ustunlarni va jadval qanday tartiblanganligini toraytiruvchi filtrlar.
+
+Siz istalgan vaqtda ulardan birini o'zgartirishingiz va natijani saqlashingiz mumkin. Ko'rinishni ochganingizda har doim eng so'nggi raqamlarni ko'rsatadi - u muzlatilgan suratni emas, balki sozlamalaringizni eslab qoladi.
+
+## Ko'rinish yaratish
+
+<Steps><Step title="Ko'rishlar ekranini oching">**Boshqarish paneli → Analitika → Ko‘rishlar** ga o‘ting va yuqori o‘ng burchakdagi **Yaratish** tugmasini bosing. (Agar sizda hali koʻrishlar boʻlmasa, oʻrtada **Koʻrinish yaratish** tugmasi boʻlgan boʻsh ekranni koʻrasiz — u xuddi shu ishni bajaradi.)</Step>
+
+<Step title="Ma'lumot manbasini tanlang">Ma'lumotlar turini tanlashingizni so'ragan "Ko'rinish yaratish" nomli oyna ochiladi. Uchta kartadan birini tanlang:
+
+| Ma'lumotlar manbai | Bu nima haqida |
+| --- | --- |
+| **Buyurtmalar** | Shaxsiy buyurtmalar - ularning holati, miqdori va qanday to'langanligi |
+| **Mahsulotlar** | Mahsulot va toifalar bo'yicha sotish - buyurtmalar, daromadlar va jami |
+| **Xodimlar** | Jamoa a'zolarining ishlashi — buyurtmalar, daromadlar va o'rtacha tekshirish |
+
+Davom etish uchun Click karta. Quruvchi allaqachon to'ldirilgan boshlang'ich jadval bilan ochiladi.</Step>
+
+<Step title="Ko'rinishingizni nomlang">Quruvchining yuqori qismida katta sarlavhani bosing (u "Yangi ko'rinish" deb boshlanadi) va nomni kiriting, masalan, "Bekor qilingan buyurtmalar" yoki "Eng yaxshi sotuvchilar". Bundan tashqari, qisqacha tavsif qo'shish uchun ostidagi qatorni bosishingiz mumkin. Saqlashdan oldin ism talab qilinadi.</Step>
+
+<Step title="Vaqt davri, filtrlar va ustunlarni o'rnating">Ma'lumotlarni shakllantirish uchun asboblar panelidan foydalaning (quyidagi bo'limlarda keltirilgan), so'ngra uning ostidagi jadval yangilanishini kuzatib boring.</Step>
+
+<Step title="Saqlash">Click **Yaratish** yuqori o‘ng burchakda. Sizning yangi ko'rinishingiz saqlanadi va o'z sahifasida ochiladi. Bundan buyon u Ko'rishlar ekranida karta sifatida paydo bo'ladi.</Step></Steps>
+
+## Vaqt davrini tanlang
+
+Asboblar panelining chap tomonida **davr selektor** joylashgan. Jadval qaysi sanalarni qamrab olishini nazorat qiladi. Yangi ko'rinish **So'nggi 7 kun** da boshlanadi.
+
+| Davr | U nimani qamrab oladi |
+| --- | --- |
+| Bugun | Bugungacha |
+| Kecha | Kecha hammasi |
+| Bu hafta | Joriy hafta |
+| O'tgan hafta | O'tgan hafta |
+| Oxirgi 7 kun | Oxirgi yetti kun |
+| Bu oy | Joriy oy |
+| O'tgan oy | O'tgan oy |
+| Oxirgi 30 kun | Oxirgi o'ttiz kun |
+| Oxirgi 90 kun | Oxirgi to'qson kun |
+| Bu yil | Joriy yil hozirgacha |
+| Maxsus | O'zingiz tanlagan sana oralig'i |
+
+## Filtrlar qo'shing
+
+Filtrlar jadvalni faqat kerakli qatorlargacha qisqartiradi. Davr selektori yonidagi **Filtr** tugmasini bosing (uning ortiqcha belgisi bor). Kichik menyuda ma'lumotlar manbangiz uchun mavjud filtrlar ro'yxati keltirilgan. Click qo'shish uchun bitta; u asboblar paneli ostida chip sifatida paydo bo'ladi va jadval darhol yangilanadi. Filtrni olib tashlash uchun uning chipidagi kichik **×** tugmasini bosing. Agar sizda bir nechta filtr mavjud bo'lsa, ularni bir marta bosish bilan olib tashlash uchun **Hammasini tozalash** tugmasi paydo bo'ladi.
+
+### Buyurtmalar uchun filtrlar
+
+Buyurtmalar ma'lumotlar manbai sizga eng ko'p filtrlash quvvatini beradi. Uning to‘rtta filtridan **Holat** filtri bugungi kunda to‘liq ishlayotgani:
+
+| Filtr | Bu qanday ishlaydi |
+| --- | --- |
+| **Holat** | Bir yoki bir nechta buyurtma holatini tanlang: Kutilmoqda, Tayyorlanmoqda, Tayyor, Tugallangan yoki Bekor qilingan — toʻliq ishlaydi |
+| **To'lov usuli** | Naqd pul, karta, Payme va Click roʻyxati bor, lekin u hali jadvalni toraytirmaydi |
+| **Sana** | Qatorlarni sana oralig‘i bilan cheklaydi — diapazonga kirish uchun hali qalqib chiquvchi oyna yo‘q |
+| **Miqdor** | Satrlarni jami buyurtma bo'yicha cheklaydi — raqamni kiritish uchun qalqib chiquvchi oyna hali yo'q |
+
+**Holat** uchun filtr chipini bosing va nazorat ro‘yxatini oching va saqlamoqchi bo‘lgan qiymatlarni belgilang — masalan, faqat bekor qilingan buyurtmalarni ko‘rish uchun “Bekor qilingan” belgisini qo‘ying. Keyin chip sizning tanlovingizni ko'rsatadi (masalan, "Holat: Bekor qilingan" yoki bir nechtasini tanlaganingizda "Holat: 2 tanlangan").
+
+<Note>Hozirda faqat **Holat** filtri Buyurtmalar jadvalini toraytiradi. **To'lov usuli** filtri nazorat roʻyxatini koʻrsatadi, lekin hali qatorlarga taʼsir qilmaydi, **Sana** va **Miqdor** filtrlarida esa aniq diapazon yoki raqamni kiritish uchun qalqib chiquvchi oyna hali yoʻq. Amalda, sanalarni boshqarish uchun **vaqt ** selektoridan va muayyan buyurtma holatlariga e'tibor qaratish uchun **Holat** filtridan foydalaning; Tez orada yanada boy Buyurtmalarni filtrlash boshlanadi.</Note>
+
+### Mahsulotlar va xodimlar uchun filtrlar
+
+Mahsulotlar manbasi Turkum, Daromad va Buyurtmalar filtrlarini taklif qiladi; Xodimlar manbasi rol va daromad filtrlarini taklif qiladi. Bular jadvalni toraytiradi, lekin ularning tanlanadigan qiymat roʻyxatlari hali toʻldirilmagan, shuning uchun ular bugun cheklangan.
+
+<Note>Mahsulotlar va xodimlar koʻrishlari uchun natijalarga eʼtibor qaratishning eng ishonchli usuli bu filtrlardan koʻra **vaqt**, **saralash** tanlovi va **ustun** tanlashdir. Richer Products and Personal filtrlash tez orada boshlanadi.</Note>
+
+## Ustunlar, saralash va guruhlashni tanlang
+
+Displey sozlamalarini ochish uchun asboblar panelining o'ng tomonidagi **Display** tugmasini bosing. Bu erda siz stol qanday ko'rinishini hal qilasiz.
+
+### Saralash
+
+**Sart** ostida saralash uchun maydonni tanlang va **pasayish** (avval eng yuqori) va **ko‘tarilish** (avval eng past) o‘rtasida almashish uchun yonidagi o‘q tugmasini bosing. Mavjud saralash maydonlari ma'lumotlar manbasiga bog'liq - masalan, Buyurtmalar Daromad yoki Buyurtmalar bo'yicha, Mahsulotlar esa Miqdor va Ulashish bo'yicha saralashi mumkin.
+
+### Guruhlash
+
+**Guruhlash** ostida siz **soat, kun, hafta yoki oy**ni tanlashingiz yoki **Guruhlashsiz** rejimida qoldirishingiz mumkin. Buyurtmalar uchun soatlik opsiya taklif etiladi; Mahsulotlar va xodimlar kun, hafta va oy taklif qiladi.
+
+<Note>Guruhlash tanlovi sizning ko'rinishingiz bilan saqlanadi, lekin Ko'rishlar yaratuvchisi jadvalni vaqt oralig'i bo'yicha hali to'ldirmaydi - bu erda tanlagan narsangizdan qat'i nazar, jadval hali ham alohida qatorlarni ko'rsatadi. Tez orada "soat bo'yicha" / "kun bo'yicha" yig'ilgan jadvallar keladi. Hozircha **vaqt ** selektori va **saralash** ma'lumotlarni shakllantirishning ishonchli usullari hisoblanadi.</Note>
+
+### Ustunlar
+
+**Ko'rsatilgan ustunlar** ostida siz ko'rmoqchi bo'lgan ustunlarga belgi qo'ying va yo'qlarini olib tashlang. Jadval siz borgan sari yangilanadi. Har bir ma'lumot manbai o'z to'plamiga ega:
+
+- **Buyurtmalar:** ID, Buyurtma raqami, Sana, Miqdor, Status, To'lov usuli, Filial, Mijoz, Tovarlar
+- **Mahsulotlar:** Nomi, Buyurtmalari, Daromadlari, ulushi
+- ** Xodimlar: ** Ism, Buyurtmalar, Daromad, O'rtacha chek, ulush
+
+## Ko'rinishingizni o'qing va qayta foydalaning
+
+Asboblar paneli ostidagi jadval siz oʻrnatgan barcha narsalar asosida 50 tagacha jonli maʼlumotlar qatorini koʻrsatadi. Miqdorlar valyutangizda, sanalar mahalliy formatda ko'rsatiladi va buyurtma holatlari kichik yorliqli tabletkalar sifatida ko'rinadi.
+
+Saqlanganingizdan so'ng, sizning ko'rinishingiz **Ko'rishlar** ekranidagi karta bo'ladi. Karta ko'rinish nomini, uning ma'lumotlar manbasini va uni yaratgan sanani ko'rsatadi. Click ko'rinishni ochish uchun karta; u har doim joriy ma'lumotlar bilan qayta hisoblab chiqadi, shuning uchun "Bekor qilingan buyurtmalar, bu hafta" ko'rinishi uni har safar ochganingizda aniq bo'ladi.
+
+<Note>Ko'rinish o'z ma'lumotlarini **jadval** sifatida ko'rsatadi. Diagrammalar va o‘rnatilgan eksport tugmasi hali Ko‘rinishlar yaratuvchisiga kirmaydi — raqamlarni chiqarish uchun ularni ekrandagi jadvaldan o‘qing. Tez orada diagramma namoyish etiladi.</Note>
+
+## Ko'rinishni tahrirlash yoki o'chirish
+
+Saqlangan ko'rinishni o'zgartirish uchun uni Ko'rishlar ekranidan oching va davr, filtrlar, ustunlar yoki saralashni sozlang. O'zgartirish kiritishingiz bilan **Saqlash** va **Bekor qilish** tugmalari yuqori o'ng burchakda paydo bo'ladi. Click Oʻzgarishlarni saqlab qolish uchun **Saqlash** yoki ularni bekor qilish va Koʻrishlar roʻyxatiga qaytish uchun **Bekor qilish** tugmasini bosing.
+
+Ko'rinishni o'chirish uchun sizda ikkita variant mavjud:
+
+- **Ko‘rishlar** ekranida ko‘rinish kartasining yuqori o‘ng tomonidagi kichik **axlat** belgisini bosing.
+- Ochiq ko'rinishda Saqlash tugmasi yonidagi **axlat** belgisini bosing.
+
+Ko'rinishni o'chirish uni butunlay yo'q qiladi; bu sizning haqiqiy buyurtmalaringiz, mahsulotlaringiz yoki savdo ma'lumotlaringizga ta'sir qilmaydi.
+
+<Warning>Ko‘rinishni o‘chirishni ortga qaytarib bo‘lmaydi. Ko'rinishni sozlash (uning filtrlari, ustunlari va saralash) yo'qolgan, ammo siz har doim bir xil sozlamalar bilan yangisini yaratishingiz mumkin.</Warning>
+
+## Kafe va to'liq xizmat ko'rsatish bo'yicha maslahatlar
+
+- **Kafelar:** Sana yoki miqdor bo‘yicha saralangan yagona Buyurtmalar ko‘rinishi, davr bugun yoki shu haftaga o‘rnatiladi, odatda kunlik iste’molni kuzatishingiz kerak bo‘ladi. Hisoblagichni bir yoki ikki kishi boshqarsa, Xodimlar manbasini e'tiborsiz qoldirishingiz mumkin.
+- **Toʻliq xizmat koʻrsatadigan restoranlar:** Har bir savol uchun alohida koʻrinishlar yarating — chiqindi va boʻsh joylarni koʻrish uchun Bekor qilingan holatga filtrlangan bitta Buyurtmalar koʻrinishi va serverlarni solishtirish uchun Oʻrtacha tekshirish boʻyicha tartiblangan bitta Xodimlar koʻrinishi. Daromad bo'yicha saralangan mahsulotlar ko'rinishi keyingi menyu yangilanishi uchun menyu g'oliblari va ortda qolganlarni aniqlashga yordam beradi.
+
+## Tegishli sahifalar
+
+<CardGroup cols={2}><Card title="Boshqaruv paneliga umumiy nuqtai" href="/uz/admin/dashboard">O'z qarashlaringizni yaratishni boshlashdan oldin tayyor kundalik raqamlar va jadvallar.</Card><Card title="Menyu" href="/uz/admin/menu">Mahsulotlar koʻrinishida koʻrsatiladigan mahsulotlar va toifalarni boshqaring.</Card><Card title="Xodimlar" href="/uz/admin/staff">Xodimlar koʻrinishida oʻlchangan jamoa aʼzolarini boshqaring.</Card><Card title="Filiallar" href="/uz/admin/branches">Maʼlumotlaringiz boʻyicha solishtirishingiz mumkin boʻlgan joylarni sozlang.</Card></CardGroup>

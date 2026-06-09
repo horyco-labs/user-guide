@@ -1,0 +1,103 @@
+---
+title: "Bilinen sınırlamalar ve çok yakında"
+description: "Horyco'nin henüz ne yapmadığını, uyarılarla nelerin işe yaradığını ve bunun yerine ne kullanılacağını gösteren dürüst bir liste; böylece kurulumunuzu planlayabilir ve sürprizlerle karşılaşmadan personelinizi eğitebilirsiniz."
+---
+Horyco kafeler ve tam hizmet veren restoranlar için kapsamlı bir özellik seti sunuyor ancak yol haritasındaki tüm özellikler henüz yayında değil. Bu sayfa **kısmi, yakında gelecek veya bozuk olan her şeyi** tek bir yerde toplar. Donanımı planlarken, personeli eğitirken veya Horyco'nin bugünkü mekanınıza uygun olup olmadığına karar verirken bunu kullanın.
+
+<Warning>Bu sayfa, lansman-hedef şubeleri itibarıyla ürünü yansıtır. Büyük güncellemelerden sonra yeniden kontrol edin; buradaki öğeler düzeltildiğinde tam kılavuzlara dönüşmelidir.</Warning>
+
+## Yasal ve mali (Özbekistan)
+
+| Konu | Durum | Bugün ne yapmalı |
+| --- | --- | --- |
+| **Soliq / OFD mali gönderim** | **Çok yakında** — makbuzlar yazdırılıyor ancak işaretleniyor **NOT A FISCAL RECEIPT** | Yasal olarak gerekli makbuzlar için kayıtlı mali cihazınızı saklayın |
+| **Menüdeki IKPU / MXIK ürün kodları** | Henüz menü formunda değil | Mali yayına geçilene kadar gerekli değil |
+| **Fiş geçmişi'deki mali düğme** | "Çok yakında" tostunu gösterir | Personelinize buna güvenmeleri için eğitim vermeyin |
+
+Bkz. [Makbuzlar ve mali](/tr/pos/receipts-fiscal) ve [Finans](/tr/admin/finance).
+
+## Mutfak ve baskı
+
+| Konu | Durum | Bugün ne yapmalı |
+| --- | --- | --- |
+| **Çok istasyonlu yönlendirme** (ızgara/bar/pasta yazıcıları) | **Çok yakında** — sipariş başına bir mutfak bileti | **Tek bir mutfak yazıcısı** veya paylaşılan bir KDS |
+| **Dijital KDS güvenilirliği** | **Kısmi** — birincil olarak mutfak **yazıcısını** tercih edin | Bkz. [Mutfak ve biletler](/tr/pos/kitchen-kds); POS navigasyonunda **Mutfak**'a dokunun |
+| **Mutfak bileti sipariş numarası** | Bazı yollarda dahili kimlik görüntülenebilir | Siparişleri POS sipariş numarasına göre sözlü olarak çağırma |
+| **Etiket yazıcıları** | POS yazıcı rollerinde değil | POS'tan etiket baskısı yok |
+| **AirPrint / bazı BT yazıcıları** | Keşfedilebilir ancak yazdırılamaz | Mümkün olduğunda TCP/USB ESC/POS kullanın |
+
+## Masalar ve rezervasyonlar
+
+| Konu | Durum | Bugün ne yapmalı |
+| --- | --- | --- |
+| **Masa rezervasyonları** | **Çok yakında** — Rezerve durumu mevcut ancak rezervasyon kullanıcı arayüzü yok | Harici rezervasyon defterini kullan |
+| **Tablo oturumu zorla kapat** | Ödenmemiş siparişler mevcut olduğunda onay ile çalışır | Yöneticileri sonuçlar konusunda eğitin |
+
+## Ödemeler, nakit para ve geri ödemeler
+
+| Konu | Durum | Bugün ne yapmalı |
+| --- | --- | --- |
+| **Ödeme anında kasa çekmecesi otomatik açılır** | **Kısmi** — şube **para çekmecesi** etkinleştirildiğinde ve kullanıma hazır bir makbuz yazıcısı yapılandırıldığında açılır | Şube ayarlarında etkinleştirin; çekmece vuruşlu ESC/POS yazıcıyı kullanın; aksi takdirde manuel olarak açın |
+| **Fiş geçmişi'den geri ödeme** | **Başarısız olabilir** — **Siparişler → Ücretli** kullanın | [Sorun giderme — geri ödemeler](/tr/help/troubleshooting#refunds-and-voids) |
+| **POS'tan siparişi iptal et** | **POS kullanıcı arayüzü yok** — **yönetici Siparişlerinden** iptal edin | Yönetici iş akışı |
+| **Kısmen ödenen sıkışmış siparişler** | Ayrıntı sayfası hiçbir eylem göstermeyebilir | Bölünmüş zaman aşımından kaçının; yönetici müdahalesi |
+| **Entegre kart terminalleri** | Kasiyer tarafından girilen kart/yalnızca EPS | Terminale entegre değil, POS'ta onayı girin |
+
+## Çevrimdışı ve çoklu cihaz
+
+| Konu | Durum | Bugün ne yapmalı |
+| --- | --- | --- |
+| **Tamamen çevrimdışı işlem günü** | **Kısmi** — çevrimdışı satış yapın, ancak oturum açık, yeni PIN girişi, para iadesi, kapatma için ağ gerekebilir | Açma/kapama için bağlantıyı planlayın |
+| **Yeni personel için çevrimdışı PIN** | Bu cihazda hiç çevrimiçi oturum açmadıysanız **desteklenmiyor** | İlk giriş çevrimiçi olmalıdır |
+| **Canlı çoklu terminal senkronizasyonu** | **Kısmi** — diğer terminalleri anında göremeyebilir | Tekrarlanan siparişlerden önce bağlı terminalde doğrulama yapın |
+| **Menü eski > 24 saat çevrimdışı** | **Sert blok** — şarj edilemiyor | Çevrimiçiyken tam yenileme |
+| **Yazıcı yapılandırması** | **Cihaz başına** — yönetici tarafından senkronize edilmedi | Her tableti manuel olarak yapılandırın |
+
+## Yönetici ve katılım
+
+| Konu | Durum | Bugün ne yapmalı |
+| --- | --- | --- |
+| **İlk katılım ödeme adımı** | Payme/Click kimlik bilgileri kalıcı olmayabilir | İlk katılımdan sonra **Ayarlar → Entegrasyonlar** bölümünde ağ geçitlerini yapılandırın |
+| **Personel davet e-postası/SMS** | **Otomatik olarak gönderilmez** | Sahibi geçici şifreyi manuel olarak aktarıyor |
+| **Ülkeler** | Kayıt sınırlı (ör. UZ, ABD) | Diğer bölgeler için destek ekibiyle iletişime geçin |
+| **Analitik Kategorileri / Şubeler / Müşteri sayfaları** | **Plan-geçitli** — aboneliğiniz gerekli katmanı içerdiğinde **Analitik** altında görünür (BASIC'te Kategoriler; PRO'da Müşteriler; ULTRA'da Şubeler) | Planı yükseltin veya daha düşük katmanlarda Satış/Ürünler ekranlarını kullanın |
+| **Analitik'i dışa aktarma düğmesi** | **Kısmi** — CSV dışa aktarımı çoğu analiz ekranında çalışır; bazı görünümler henüz dışa aktarma olanağı sunmayabilir | Görüntülediğiniz ekranda **Dışa Aktar** seçeneğini kullanın; [Finans raporları](/tr/admin/finance) sayfasına geri dön |
+| **Personel planlama sayfası** | Yer Tutucu | Plan Horyco dışında değişiyor |
+| **Envanter / stok ihracatı** | Düğme etkin değil | Yalnızca ekranda |
+| **Yöneticide müşteri durumu değişikliği** | Filtre mevcut; ayrıntı salt okunur olabilir | Gerekirse API/destek yoluyla durum değişiklikleri |
+
+## Donanım desteklenmiyor
+
+| Cihaz | Durum |
+| --- | --- |
+| **Barkod tarayıcı** | Desteklenmiyor — bunun yerine öğeleri arayın/dokunun (aşağıya bakın) |
+| **Müşteri direği ekranı** | Desteklenmiyor |
+| **Üçüncü mutfak yazıcısı rolü** | Yalnızca Makbuz + Mutfak rolleri |
+
+### Barkod tarayıcı {#barcode-scanner}
+
+**Barkod tarayıcıları bugün POS'ta desteklenmemektedir.** Eşleştirme ekranı yok, sepete tarama akışı yok ve odaklanılan alana rakam yazan USB "klavye takozu" tarayıcılar **tahmin edilemez**; rakamlar aramaya (yanlış eşleşme) veya ödeme tuş takımına (yanlış tutar) düşebilir.
+
+**Bunun yerine şunu kullanın:** favorilere dokunun, kategorilere göz atın veya **ürün adına göre arama yapın**. Öğeleri personelin söylediği şekilde adlandırın ("yulaf latte büyük") - arama, SKU'larla değil adlarla eşleşir.
+
+Bu sayfadan bu sınırlama kaldırılana kadar Horyco entegrasyonu bekleyen tarayıcı donanımını satın almayın.
+
+## POS UX uyarıları (personeli eğitin)
+
+| Konu | Geçici Çözüm |
+| --- | --- |
+| **Oturum eylemleri** (Nakit yönetimi, X report) | **Uzun basın** üst çubuktaki yeşil kaydırma çipine — görünür bir düğme değil |
+| **KDS özel tablette** | Yönetici oturum açın → üst gezinme bölümünde **Mutfak**'a dokunun → cihazı gemide bırakın tüm servisler |
+| **Şamandıralı hızlı talaşların açılması** | Şube para biriminden bağımsız olarak "$" simgesi görüntülenebilir; gerekirse tutarı manuel olarak yazın |
+| **Dar ekranlarda gizli arama** | Tableti döndürün veya kategoriye göz atmayı kullanın |
+
+## Bugün ne işe yarıyor (bağlam açısından)
+
+- Tek siteli kafe: menü, siparişler, ödemeler, makbuzlar, vardiyalar, temel analizler
+- Tam hizmet: tablolar, kurslar, kişiye göre bölünmüş, bahşişler, servis ücretleri
+- Çoklu şube: şube seçimi, şube başına personel ve vardiyalar
+- Yönetici: menü oluşturucu, personel/RBAC, finans oturumları, envanter (modüllü)
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>  <Card title="Sorun giderme" href="/tr/help/troubleshooting">Yaygın hatalar için adım adım düzeltmeler.  </Card>  <Card title="SSS" href="/tr/help/faq">Hızlı cevaplar.  </Card>  <Card title="Mekan rehberleri" href="/tr/playbooks/index">Mekanınız için doğru taktik kitabını seçin.  </Card>  <Card title="Donanım yapılandırmaları" href="/tr/hardware/configurations">Hangi kurulum tarifi size uyuyor?  </Card></CardGroup>

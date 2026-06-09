@@ -1,0 +1,127 @@
+---
+title: "Önerilen ekipman"
+description: "Horyco için dürüst donanım satın alma kılavuzu — günümüzde üretimde neyin işe yaradığı, nelerden kaçınılması gerektiği ve mekan boyutuna göre tipik paketler."
+---
+Bu sayfanın sonunda, genel bir POS kataloğu değil, Horyco'nin başlangıçtaki davranışıyla eşleşen bir alışveriş listesine sahip olacaksınız.
+
+<Warning>
+Satın almadan önce [Bilinen sınırlamalara](/tr/help/known-limitations) göre doğrulayın. Bu sayfa, başlatma hedefi davranışını yansıtır; Büyük uygulama güncellemelerinden sonra yeniden kontrol edin.
+</Warning>
+
+## Kayıtlar (bir birincil yol seçin)
+
+| Seviye | Donanım | Ne zaman |
+| --- | --- | --- |
+| **En iyi şekilde test edilmiştir** | Windows 10/11 dokunmatik ekranlı bilgisayar, 15"+, 8 GB RAM | Sabit sayaç, tam hizmet, birincil kasa |
+| **İyi** | Android tablet 10"+, son işletim sistemi, her zaman takılı | APK yayınlandığında kompakt sayaç |
+| **Yayınlandığı zaman** | iPad 10. nesil+ montajlı | Estetik sayaç; Yalnızca LAN yazdırma |
+| **Üretimden kaçının** | Montaj parçası olmayan tüketici dizüstü bilgisayarları, birincil olarak telefonlar | Çok küçük; dar görünüm alanlarında gizli arama |
+
+İndirme yolu: [Platform kurulum kılavuzları](/tr/getting-started/pos-setup#by-platform).
+
+## Yazıcılar (en önemli aksesuar)
+
+**80 mm termal ESC/POS** yazıcılar satın alın; ofis mürekkep püskürtmeli yazıcılar, etiket yazıcıları veya "yalnızca AirPrint" ev aygıtları değil.
+
+| Rol | Özel | Bağlantı önceliği |
+| --- | --- | --- |
+| **Makbuz** | 80 mm, otomatik kesici, ESC/POS | **Ethernet veya Wi-Fi LAN** > USB > Bluetooth (yalnızca Android) |
+| **Mutfak** | Aynı özellik, evin arka tarafında | **LAN** şiddetle tercih ediliyor — zayıf mutfak Wi-Fi biletleri öldürüyor |
+| **İkisi de bir arada** | Tek yazıcı, her iki rol | Kafe Tarifi 1 — [Yapılandırmalar](/tr/hardware/configurations) |
+
+**Kaçınmak:**
+
+- AirPrint-canlı satış testi olmadan yalnızca keşif — [sessiz arıza](/tr/hardware/printers#airprint-and-ipp-silent-failures)
+- Alan kısıtlı olmadığı sürece 58 mm — Horyco'da varsayılan 80 mm'dir
+- Yalnızca IPP yoluyla PDF'yi kabul eden yazıcılar
+
+**Markalar:** Epson TM-T serisi, Star Micronics TSP, Bixolon SRP, Xprinter XP-80 — LAN bağlantı noktasına sahip herhangi bir ESC/POS uygundur; kayıtta sürücü kurulumu yok.
+
+## Para çekmecesi
+
+| Özel | Notlar |
+| --- | --- |
+| **Arayüz** | RJ11/RJ12'den **makbuz yazıcısına** çekmece bağlantı noktası |
+| **Gerilim** | Yazıcı özelliklerini eşleştirin (genellikle 24V veya 12V — yazıcı kılavuzu) |
+| **Anahtar** | 3 konumlu — tren **elektronik** orta konum |
+
+Nakit satışta yazıcı kesmeye başladığında çekmece açılıyor — **uygulamanın başlatılması tüm yapılarda etkinleşmeyebilir**. Açılış gününden önce gerçek nakit satışla test edin. Bkz. [Nakit çekmecesi](/tr/hardware/printers#cash-drawer).
+
+## Mutfak ekranı (isteğe bağlı)
+
+| Ürün | Notlar |
+| --- | --- |
+| Yedek tablet veya küçük bilgisayar | Aynı POS uygulaması, mutfak rotası |
+| Montaj + her zaman açık güç | Mutfak yağı — kullanım örneği |
+| **Ayrıca mutfak yazıcısı da satın alın** | KDS birincil yangın için tek başına yeterince güvenilir değildir — [Mutfak ekranı](/tr/pos/kitchen-kds#set-up-a-kitchen-device) |
+
+## Ağ
+
+| Ürün | Notlar |
+| --- | --- |
+| Ticari düzeyde yönlendirici | POS SSID'de istemci izolasyonu **kapalı** |
+| AP kaplama tezgahı + mutfak | Veya mutfak yazıcısına Ethernet çalıştırma |
+| İsteğe bağlı 4G yük devretme | İSS uyarılarını kaydeder — bkz. [Ağ kontrol listesi](/tr/hardware/network-checklist) |
+
+## Desteklenmiyor — henüz Horyco karşılığında satın almayın
+
+| Cihaz | Durum |
+| --- | --- |
+| **Barkod tarayıcı** | Entegre değil — [Barkod tarayıcı](/tr/help/known-limitations#barcode-scanner) |
+| **Müşteri direği ekranı** | Desteklenmiyor |
+| **Entegre kart terminali** | Kasiyer tarafından girilen kart/yalnızca EPS |
+| **Etiket yazıcısı rolü** | POS'ta değil |
+| **Üçüncü mutfak yazıcısı rolü** | Sadece Fiş + Mutfak |
+
+## Mekana göre paketler
+
+### Tek kafe (Tarif 1)
+
+- 1× Windows dokunmatik ekranlı PC veya Android tablet
+- 1× 80mm LAN/USB termal yazıcı (Fiş + Mutfak)
+- 1× para çekmecesi (isteğe bağlı)
+- Sağlam karşı kapsama alanına sahip yönlendirici
+
+### Tezgah + arka mutfak (Tarif 2)
+
+- 1× kayıt
+- 2× 80mm termikler (Fiş önü, Mutfak arkası)
+- Makbuz yazıcısında 1 × çekmece
+- Wi-Fi zayıfsa Ethernet'ten mutfak yazıcısına
+
+### Tam hizmet çoklu işleme (Tarif 3)
+
+- 2+ kayıt (Windows birincil)
+- Kasa başına makbuz yazıcısı
+- 1× paylaşımlı mutfak yazıcısı veya KDS + **yedek mutfak yazıcısı**
+- Güçlü Wi-Fi veya kablolu arka ofis
+
+## Ön satın alma test komut dosyası (videoya hazır)
+
+1. POS'u hedef platforma yükleyin
+2. Yazıcıyı **Tara** yoluyla ekleyin — yalnızca AirPrint değil
+3. Makbuz + Mutfak rollerini atayın
+4. Test baskısı + **canlı nakit satış** makbuzu
+5. Mutfağa Gönder — kağıt üzerinde bilet
+6. Para çekmecesi satışta açılır (veya manuel anahtar planı belgelenir)
+7. Çevrimdışı 5 dakika — nakit satış hala geçerli
+
+Herhangi bir adımda başarısız olun → açılış gününden önce donanımı değiştirin.
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Yapılandırma tarifleri" href="/tr/hardware/configurations">
+    Cihazlar mekan türüne göre nasıl bağlanır?
+  </Card>
+  <Card title="Yazıcılar" href="/tr/hardware/printers">
+    Eşleştirme, roller, sorun giderme.
+  </Card>
+  <Card title="Platform kurulum kılavuzları" href="/tr/getting-started/pos-setup#by-platform">
+    Windows, Android, iPad, macOS.
+  </Card>
+  <Card title="Desteğe başvurun" href="/tr/help/contact-support">
+    Bölgenizin yayınlanmış yapıları hakkında bilgi alın.
+  </Card>
+</CardGroup>
+

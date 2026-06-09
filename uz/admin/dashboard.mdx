@@ -1,0 +1,197 @@
+---
+title: "Boshqaruv paneliga umumiy nuqtai"
+description: "Restoraningizning kunlik raqamlarini bir qarashda oʻqing: daromad, buyurtmalar, oʻrtacha chek va yangi mijozlar, shuningdek, jonli savdo jadvali va tezkor koʻrinishdagi vidjetlar."
+---
+Ushbu sahifaning oxirida siz administrator panelidagi har bir KPI, diagramma va vidjetni qanday o'qishni va o'z savollaringizga javob berish uchun vaqt davri yoki filialni o'zgartirishni bilib olasiz.
+
+Boshqaruv paneli - bu administrator paneliga kirganingizdan so'ng ko'radigan birinchi ekran. Bir qarashda u sizning biznesingiz hozir qanday ketayotganini aytadi: qancha pul tushganingiz, qancha buyurtma olganingiz, o'rtacha chekingiz qancha va qancha yangi mijozlar orttirganingiz. Ushbu sahifada har bir raqam va diagramma nimani anglatishini va o'z savollaringizga javob berish uchun ko'rinishni qanday o'zgartirish kerakligini tushuntiradi.
+
+<Note>**Chuqur Analitika bilan bir xil emas.** Umumiy ko‘rinish sizning kunlik pulsingizdir; batafsil hisobotlar yon paneldagi **Tahlil** ostida mavjud. Administrator tartibi, yorliqlar yoki ikkita filial tanlovchisiga yangimisiz? [Admin asoslari](/uz/admin/admin-asos) yoki [Profilingiz](/uz/admin/profile-account) ni oʻqing.</Note>
+
+## Uni qayerdan topish mumkin
+
+Tizimga kirganingizdan so'ng siz avtomatik ravishda boshqaruv paneliga tushasiz. Istalgan joydan unga qaytish uchun chap tarafdagi menyuda **Boshqaruv paneli → Umumiy ko'rinish** ni oching. Ekran **Umumiy ko'rinish** sarlavhasi ostida "Umumiy biznes ma'lumotlari" sarlavhasi bilan.
+
+## Nimani ko'rayotganingizni tanlang
+
+Sahifaning yuqori qismidagi ikkita boshqaruv elementi ularning ostidagi hamma narsaning qamrovini belgilaydi: vaqt davri va filial. Bitta yoki barcha KPI kartalarini, diagrammani va vidjetlarni birgalikda yangilang.
+
+### Vaqt davrini tanlang
+
+Davr tugmalari yuqori chap tomonda joylashgan. Boshqaruv paneli sukut bo'yicha **Bugun** da ochiladi.
+
+| Tugma | U nimani ko'rsatadi |
+| --- | --- |
+| Bugun | Bugungi kungacha sotuvlar |
+| Kecha | Kecha hammasi |
+| Hafta | Joriy hafta |
+| Oy | Joriy oy |
+| Maxsus (taqvim) | Siz tanlagan har qanday sana oralig'i |
+
+Oʻz diapazoningizni tanlash uchun **taqvim** tugmasini bosing, ikki oylik kalendarda boshlanish va tugash sanasini tanlang, soʻng **Ilova** tugmasini bosing. Kelgusi sanalarni tanlay olmaysiz. Qaytadan boshlash uchun **Bekor qilish** tugmasini bosing.
+
+<Tip>Taqqoslash avtomatik tarzda amalga oshiriladi. "Bugun" ga qaraganingizda, har bir raqam o'zidan oldingi davr bilan taqqoslanadi va karta sizning yuqori yoki past ekanligingizni ko'rsatadi. Taqqoslashni o'zingiz o'rnatishingiz shart emas.</Tip>
+
+### Filialni tanlang
+
+Davr tugmalari yonida **Branch** selektori joylashgan. Butun biznesingizni birlashgan holda koʻrish uchun uni **Barcha filiallar** da qoldiring yoki faqat shu joyga eʼtibor qaratish uchun bitta joyni tanlang.
+
+<Note>Ko'pgina bir joyda joylashgan kafelar bu yerda faqat bitta filialni ko'radi va buni "Barcha filiallar" da qoldirishi mumkin. Bir saytni boshqasi bilan taqqoslaydigan ko'p joylashuvli restoranlar uchun selektor eng muhim hisoblanadi.</Note>
+
+Ushbu **boshqaruv panelidagi filial filtri** **yon paneldagi filial selektoridan** mustaqil (u har doim zallar, ish soatlari va har bir filial modullari uchun bitta filialni tanlaydi). Birini oʻzgartirish ikkinchisini oʻzgartirmaydi — qarang [Admin asoslari — ikkita filial tanlash](/uz/admin/admin-basics#two-different-branch-selectors).
+
+### Bu yerga tez o'ting
+
+Administrator panelidagi istalgan joydan Umumiy ko'rinish ochish uchun **⌘K** / **Ctrl+K**, keyin **D** (yoki “Boshqarish paneli”ni kiriting) tugmasini bosing.
+
+## KPI kartalari
+
+Boshqaruv elementlari ostida sizning eng muhim raqamlaringizni ko'rsatadigan to'rtta karta mavjud. Qutidan tashqari ular:
+
+| Karta | U nimani o'lchaydi |
+| --- | --- |
+| Daromad | Tanlangan davrda olingan jami pul |
+| Buyurtmalar | Joylashtirilgan buyurtmalar soni |
+| O'rtacha tekshirish | Daromad buyurtmalar bo'yicha bo'lingan - sizning odatiy chipta o'lchamingiz |
+| Yangi mijozlar | Birinchi marta mehmonlar davrida qo'lga kiritdi |
+
+Har bir karta uchta narsani ko'rsatadi:
+
+1. **Sarlavha raqami** — siz tanlagan davr uchun qiymat.
+2. **Trend nishoni** — yuqoriga strelka (yashil), pastga strelka (qizil) yoki tekis chiziq (kulrang) va foizli kichik tabletka. Bu joriy davrni oldingi davr bilan taqqoslaydi, shuning uchun Daromaddagi "+12%" oldingi taqqoslanadigan davrga nisbatan 12% ko'proq daromad olganingizni anglatadi.
+3. **Mini trend chizig‘i** (sparkline) — burchakdagi kichik grafik, bu raqam davr bo‘ylab qanday harakat qilganini ko‘rsatadi.
+
+<Note>Asosiy grafik uchun tanlagan kartada mini trend chizig'i paydo bo'ladi (pastga qarang). Click boshqa karta va trend chizig'i sizning tanlovingizga mos keladi. Asboblar panelining oldingi versiyalari bu erda tasodifiy, dekorativ squiggle chizilgan; bu olib tashlandi, shuning uchun siz hozir ko'rayotgan chiziq sizning haqiqiy savdo harakatingizni aks ettiradi.</Note>
+
+### Grafikni bir marta bosish bilan almashtiring
+
+Click har qanday KPI kartasi ostidagi katta diagrammani o'sha ko'rsatkich uchun o'zini qayta chizish uchun. Masalan, **Buyurtmalar** tugmasini bosing va jadval vaqt o'tishi bilan daromaddan buyurtmalar soniga o'tadi. Siz tanlagan karta rangli hoshiya bilan ajratilgan.
+
+<AccordionGroup>  <Accordion title="Yana qanday KPI ko'rsatishim mumkin?">To'rtta standartdan tashqari, tizim **Qaytgan mijozlar**, **Maslahatlar**, **To'lovlarni qaytarish** va **Bekor qilish**larni ham kuzatib boradi. Agar rejangiz asboblar panelini moslashtirishni o‘z ichiga olsa, ularni kartalaringizga almashtirishingiz mumkin — quyida [Boshqaruv panelini sozlash](#customizing-your-dashboard) ga qarang.  </Accordion></AccordionGroup>
+
+## Asosiy savdo jadvali
+
+Sahifaning o'rtasida joylashgan katta diagramma tanlangan vaqt oralig'ida tanlangan KPI kartangizdagi metrikani ko'rsatadi. Jadvalning yuqorisida siz umumiy davrni va kartalardagi kabi yuqoriga/pastga foiz nishonini ko'rasiz.
+
+Maʼlumotlarning guruhlanishini oʻzgartirish uchun diagrammaning yuqori oʻng burchagidagi **Soat/Kun/Hafta** tugmasidan foydalaning:
+
+- **Soat** **Bugun** yoki **Kecha** uchun tabiiy tanlovdir — kun davomida band va sokin vaqtlaringizni ko'ring.
+- **Kunlar** **Hafta** yoki **Oy** ko‘rinishiga mos keladi.
+- **Hafta** uzoqroq diapazonni haftalik barlarga aylantiradi.
+
+Agar siz tanlagan davr uchun hech qanday faoliyat bo'lmasa, diagrammada bo'sh panjara o'rniga qisqa "ma'lumot yo'q" xabari ko'rsatiladi. Bu yangi filialda yoki yopiq kunda kutilmoqda.
+
+## Tez ko'rinadigan vidjetlar
+
+Grafik ostida sizning savdolaringizni turli burchaklar bo'yicha buzadigan kichikroq kartalar mavjud. Odatiy bo'lib siz quyidagilarni ko'rasiz:
+
+| Vidjet | Bu sizga nima deydi |
+| --- | --- |
+| Eng yaxshi mahsulotlar | Davrdagi daromadlar bo'yicha eng ko'p sotilgan menyularingiz |
+| To'lov usullari | Sotish naqd pul, karta va boshqa tenderlar bo'yicha qanday taqsimlanadi |
+| Kanalni ajratish | Buyurtmalar qayerdan kelgan (masalan, ovqatlanish va olib ketish) |
+| Xodimlar reytingi | Savdo bo'yicha sizning eng yaxshi xodimlaringiz qo'ng'iroq qildi |
+
+Har bir vidjet yuqorida siz tanlagan davr va filialni hurmat qiladi, shuning uchun sana oralig'ini o'zgartirish ularni ham yangilaydi. Agar vidjet yuklana olmasa (masalan, qisqa ulanish hiqichoqlari), u qayta urinish tugmasini ko'rsatadi.
+
+<Note>Vidjetlar kutubxonasi shuningdek, **Soatlik taqsimot** (band soatlarning issiqlik xaritasi), **Maqsadning borishi** va **Ogohlantirishlar**ni ham o‘z ichiga oladi, ular siz qo‘shganingizda jonli ma’lumotlarni ko‘rsatadi. Yana bir nechtasi — **Oxirgi buyurtmalar**, **Mijoz segmentlari** va **Filiallarni taqqoslash** — asboblar paneli dizaynining bir qismi bo‘lib, lekin hali ham tayyor bo‘lib, ma’lumotlar o‘rniga “Tez orada” to‘ldiruvchisini ko‘rsatadi. Yuqoridagi to'rtta standart vidjet bugungi kunda to'liq ishlaydi.</Note>
+
+### Tahririyatdagi vidjet sathlari
+
+Boshqaruv panelini sozlaganingizda, mavjud vidjetlar **Maʼlumotlar** (roʻyxatlar va boʻlinishlar) va **Tahlillar** (issiqlik xaritalari, maqsadlar, ogohlantirishlar) ga boʻlinadi:
+
+| Vidjet | Bugun jonli maʼlumot? |
+| --- | --- |
+| Eng yaxshi mahsulotlar | Ha |
+| To'lov usullari | Ha |
+| Kanalni ajratish | Ha |
+| Xodimlar reytingi | Ha |
+| Soatlik taqsimot | Ha |
+| Maqsad taraqqiyoti | Ha |
+| Ogohlantirishlar | Ha |
+| Oxirgi buyurtmalar | Tez orada to'ldiruvchi |
+| Mijoz segmentlari | Tez orada to'ldiruvchi |
+| Filiallarni taqqoslash | Tez orada to'ldiruvchi |
+
+Moslashtirish muharriri tanlovchidan tugallanmagan uchta vidjetni **yashiradi** — siz tasodifan bo‘sh karta qo‘sha olmaysiz. Agar eski tartib hali ham ularga havola bo'lsa, plitkada qulf belgisi va "Tez orada keladi" ko'rsatiladi.
+
+## Boshqaruv panelini sozlash
+
+Agar rejangiz uni o'z ichiga olgan bo'lsa, boshqaruv panelini restoraningizni qanday boshqarishingizga mos ravishda o'zgartirishingiz mumkin. Umumiy ko'rinish sahifaning yuqori oʻng tomoniga qarang:
+
+- **Sozlash** tugmasi sizga moslashtirish mavjudligini bildiradi.
+- Kulrang **PRO** tugmasi bu xususiyat yuqoriroq rejaning bir qismi ekanligini bildiradi.
+
+<Steps>  <Step title="Tahrirlovchini oching">Click Vizual muharrirga kirish uchun **Moslashtiring**.  </Step>  <Step title="Kartalaringizni, diagrammangizni va vidjetlaringizni sozlang">To'rtta kartangizda qaysi KPI ko'rinishini tanlang, standart diagramma ko'rsatkichini va guruhlashni o'rnating va qaysi vidjetlarni ko'rsatishni tanlang.  </Step>  <Step title="Saqlash">Click **Saqlash**. Sizning tartibingiz eslab qoladi va asboblar panelini har ochganingizda shu tarzda yuklanadi.  </Step></Steps>
+
+<Warning>Boshqaruv panelini sozlash pulli xususiyatdir. Agar siz to'g'ri rejasiz maxsus tartibni saqlashga harakat qilsangiz, PRO-da moslashtirish mavjudligi haqida xabarni ko'rasiz. Uni qulfdan chiqarish uchun [obuna rejalaringiz](/uz/admin/subscription-billing) sahifasiga tashrif buyuring. Busiz, jamoangizdagi hamma yuqoridagi barcha raqamlar bilan standart tartibni ko'radi.</Warning>
+
+Obunangizga **`dashboard_custom`** (PRO va undan yuqori) **yoki** **`analytics_full`** (ULTRA) kirsa, moslashtirish qulfdan chiqariladi. Sarlavhada siz kirish imkoniga ega bo'lganingizda faol **Sozlash** tugmasi ko'rsatiladi; aks holda kulrang **PRO** nishoni paydo bo'ladi.
+
+Tahrirlovchida uchta yorliq mavjud: **KPI kartalari** (to'rtta ko'rinadigan ko'rsatkichni tanlang), **Asosiy diagramma** (standart ko'rsatkich va soat/kun/hafta guruhlash) va **Vidjetlar** (qo'shish, olib tashlash, qayta tartiblash uchun sudrab borish). Saqlash butun ijarachi uchun tartibingizni saqlab qoladi.
+
+## Boshqaruv panelidan kim foydalanadi (POV)
+
+### Egasi
+
+- **Bugun** har kuni ertalab **Barcha filiallarda** ochiladi, daromad va o'rtacha tekshirish trend nishonlarini skanerlaydi
+- saytga tashrif buyurishdan oldin bitta filialga o'tadi; promo-hafta davomida **To'lovlarni qaytarish** yoki **Maslahat** KPIlarni belgilash uchun PRO+ da **Moslash**-dan foydalanadi
+- KPI pasayganda [Finance](/uz/admin/finance) yoki [Analitika](/uz/admin/analytics) boʻyicha maʼlumotlarni oʻrganing
+
+### Menejer
+
+- Bir kunlik fokus: **Bugun** + ularning filiali, **Buyurtmalar** grafikdagi tushlik shoshilishini ko‘rish uchun KPI bosildi
+- tartibni kamdan-kam hollarda sozlaydi — standart sozlamalardan foydalanadi; BASIC rejasida moslashtirish tugmasi bo'lmasligi mumkin
+- Kim eng ko'p sotilganini aniqlash uchun **Xodimlar reytingi** vidjetidan foydalanadi (mehnat narxi bilan bir xil emas — qarang [Xodimlar — Mehnat](/uz/admin/staff))
+
+### Bek-ofis / buxgalter
+
+- Oy oxiri uchun **Maxsus** sana diapazonini, **Barcha filiallar**, eksportni faqat umumiy ko‘rinish uchun emas, balki [Moliya → Tranzaksiyalar](/uz/admin/finance) dan o‘rnatadi.
+- Umumiy ko'rinish **Xarajatlar** KPIlarni faqat yo'nalish sifatida ko'rib chiqadi - to'liq P&L hali bu erda emas
+
+## Ssenariylar
+
+### A stsenariysi - dushanba kuni ertalab sog'lig'ini tekshirish (egasi)
+
+1. Tizimga kiring → Umumiy ko'rinish, **Bugun** allaqachon tanlangan
+2. To'rtta KPI kartasini skanerlang - **Buyurtmalar**dagi qizil pastga o'q?
+3. Click **Buyurtmalar** kartasi → diagramma soat bo‘yicha buyurtmalar soniga o‘tadi
+4. Grafik guruhlashni **Soat** → nuqta 11:00 slumpga o‘tkazing
+5. **Eng yaxshi mahsulotlar** vidjetini oching → [Menyu](/uz/admin/menu) sahifasida hali ham mavjud boʻlgan eng yaxshi sotuvchini tasdiqlang.
+
+### B stsenariysi - Ikki joyni solishtiring (ko'p saytli)
+
+1. Belgilangan davr **Hafta**
+2. Filial → **Shahar markazi** → eslatma daromadi
+3. Filial → **Mall** → daromad va o‘rtacha chekni solishtiring
+4. Egalar yig'ilishida kompaniya jami uchun **Barcha filiallar** ga qayting
+
+### S stsenariysi - Og'ir etkazib berish haftasiga moslashtiring (PRO+)
+
+1. Click **Moslashtiring** → **KPI kartalari** → **Yangi mijozlar**ni **Qaytib kelayotgan mijozlar** bilan almashtiring
+2. **Vidjetlar** → **Soatlik taqsimot** va **Ogohlantirishlar** qo‘shing
+3. **Saqlash** → hisobingizdagi barcha administrator foydalanuvchilari uchun tartib yuklaydi
+
+### D stsenariysi - Diagrammada "ma'lumotlar yo'q" ko'rsatilgan
+
+1. **kelajak** maxsus sanani tanlamaganingizni tasdiqlang
+2. Siz yopilgan kuni **Kecha** ni sinab ko'ring — bo'sh kutilmoqda
+3. Tugallanmagan buyurtmalarsiz yangi filial → bir xil; [First sale](/uz/getting-started/first-sale) dan sinov savdosini o'tkazing
+
+## Edge holatlari
+
+| Vaziyat | Nima kutish kerak |
+| --- | --- |
+| CRM moduli o'chirilgan | **Yangi mijozlar** KPI mehmonlar buyurtma qilgan taqdirda ham nolga teng bo'lishi mumkin — profillar CRM | kerak
+| Qisman API xatosi | KPI yoki diagrammada **Qayta urinish** bilan qizil banner; vidjetlar o'zlarining qayta urinishlarini ko'rsatadi |
+| Tahrirlash rejimi | **Sozlash** ga kirish jonli KPI yangilanishini saqlash yoki bekor qilmaguningizcha toʻxtatib turadi |
+| KPI kartasida Sparkline | Mini chiziq **tanlangan diagramma metrikasi** kartasi | uchun real harakatni aks ettiradi
+| Taqqoslash foizlari | Avtomatik va oldingi taqqoslanadigan davr - sozlanmaydi |
+
+## Agar raqamlar yuklanmasa
+
+Agar ulanish muammosi ma'lumotlarni yuklashni to'xtatsa, **Qayta urinish** tugmasi bilan qizil banner paydo bo'ladi. Qayta urinish uchun Click. Muammo davom etsa, internet ulanishingizni tekshiring va sahifani yangilang.
+
+## Keyingi nima
+
+<CardGroup cols={2}>  <Card title="Administrator asoslari" href="/uz/admin/admin-basics">Qisqa klavishlar, tarmoq tanlagichlari, modullar va ruxsatlar.  </Card>  <Card title="Chuqurroq tahlil" href="/uz/admin/analytics">Batafsil savdo, mahsulot, xodimlar va mijozlar hisobotlariga umumiy nuqtai nazardan o'ting.  </Card>  <Card title="Moliya va hisobotlar" href="/uz/admin/finance">Toʻlovlar, tranzaksiyalar, maslahatlar va moliyaviy hisobotlarni bir joyda koʻring.  </Card></CardGroup>

@@ -1,0 +1,324 @@
+---
+title: "Personel, roller ve izinler"
+description: "Çalışan ekleyin, roller ve şube başına izinler atayın, POS PIN'lerini dağıtın, işçilik maliyeti için ödeme oranlarını belirleyin ve denetim günlüğünde kimin neyi değiştirdiğini inceleyin."
+---
+Bu sayfa Horyco'de ekibinizi oluşturma konusunda size yol gösterir: her çalışanı ekleme, ne yapmalarına izin verildiğini seçme, kasada oturum açmaları için onlara bir PIN verme, işçilik maliyetini takip edebilmeniz için ödeme oranlarını kaydetme ve kimin neyi değiştirdiğini görmek için denetim günlüğünü kontrol etme. Buradaki her şey soldaki menüdeki **Kontrol Paneli → Personel** altında bulunur.
+
+## Nerede bulunur?
+
+Soldaki menüden **Personel**'i açtığınızda şu sayfaları göreceksiniz:
+
+| Sayfa | Ne için |
+| --- | --- |
+| Çalışanlar | Ekip listeniz — kişileri ekleyin, düzenleyin, PIN'leri dağıtın ve bağlantıları davet edin |
+| Roller | İş şablonları (Yönetici, Kasiyer, Garson…) ve her birinin taşıdığı izinler |
+| Davetiyeler | Bir kişiyi tek bir şubeye geçici parolayla eklemenin tek formlu hızlı yolu |
+| Emek Kontrol Paneli | Ödeme oranlarını ayarlayın ve saatleri, işçilik maliyetini ve işçilik yüzdesini görün |
+| Denetim Günlüğü | İşletmenizdeki oluşturma, düzenleme ve silme işlemlerinin geçmişi |
+| Planlama | Vardiya planlaması (aşağıdaki nota bakın – bu hala inşa ediliyor) |
+
+<Note>
+**Personel** menüsü herhangi bir şubede **`personel:görüntüleme`** izinlerini içeren herkes için görünür; bu menüyü göremiyorsanız sahibinden bu izni vermesini isteyin. **Personel** bölümünün tamamı **`staff_management` modülü** içine sarılmıştır: eğer bu modül **Ayarlar → Modüller** altında kapatılırsa, her Personel URL'sinde ekip listeniz yerine bir "modülü etkinleştir" sayfası gösterilir. **Zamanlama** ayrıca kendi modül anahtarı olarak geçişlidir ve hala çok yakında yer tutucudur.
+</Note>
+
+## Modül ve izin kapıları
+
+| Kapı | Neleri engeller |
+| --- | --- |
+| **`staff_management` modülü** (kiracı geçişi) | Tüm `/dashboard/staff/*` sayfaları — çalışanlar, roller, davetler, işçilik, denetim günlüğü |
+| **`personel:görüntüleme`** izni | **Personel** öğesi kenar çubuğunda gizlendi |
+| **`zamanlama` modülü** | **Personel → Planlama** menü girişi (kilit veya yakında geleceğini gösterir) |
+| **`zamanlama:görüntüleme`** izni | Zamanlama menüsü girişi izinsiz gizlendi |
+
+Envanter veya CRM'den farklı olarak **personel yönetiminin plan yetkisi yoktur**; tüm planlara dahildir ancak Ayarlar'dan **devre dışı bırakılabilir**. Çoğu işletme bunu açık bırakır.
+
+<Warning>
+**personel_yönetimi**'ni kapatmak, rolleri ve davetleri kullanıcı arayüzünden yönetme yeteneğinizi gizler. Mevcut POS PIN girişleri, siz bireyleri devre dışı bırakana kadar çalışmaya devam edebilir; etkisini anlamadığınız sürece modülü devre dışı bırakmayın.
+</Warning>
+
+## Roller ve izinler birbirine nasıl uyar?
+
+Horyco iki fikri ayrı tutar, böylece kontrol sizde kalır:
+
+- **Rol** yeniden kullanılabilir bir iş şablonudur — "Kasiyer", "Garson", "Yönetici". Bir dizi izin taşır. Bir kişiyi eklediğinizde bir rol (veya birkaç tane) seçersiniz ve bu role sahip olan herkes aynı temel çizgiyi devralır.
+- **Şube başına izin seti**, o kişinin **belirli bir konumda** gerçekte yapabileceği şeydir. Birisini bir şubeye atadığınızda, orada tam olarak hangi izinlerin geçerli olacağına siz karar verirsiniz. Aynı kişi, amiral geminizde geniş haklara sahipken, ikinci bir bölgede daha dar haklara sahip olabilir.
+
+Roller yalnızca işletmenize aittir. Aşağıdaki şablonlar, hesabınız için ilk kurulum sırasında oluşturulur ve eklediğiniz veya düzenlediğiniz herhangi bir rol size özel kalır; başka hiç kimsenin restoranı bunları görmez veya paylaşmaz.
+
+### Başlangıç ​​rolü şablonları
+
+Hesabınız kurulduğunda, Horyco hemen kullanabileceğiniz veya zevkinize göre değiştirebileceğiniz standart bir rol seti oluşturur. İşte her birinin yapmak için tasarlandığı şey:
+
+| Rol | | Yapabilir |
+| --- | --- | --- |
+| Sahibi | Siz / işletme sahibi | Her şey, hiçbir kısıtlama olmadan |
+| Yönetici | Kat veya genel müdür | Tam menü ve siparişler, personeli görüntüleme ve düzenleme, rol şablonlarını, nakit yönetimini, müşterileri, raporları, vardiyaları ve tabloları yönetme; finans ve şubeleri görüntüle |
+| Kasiyer | Operatöre kadar | Menüyü görüntüleyin, sipariş alın ve düzenleyin, indirim uygulayın, vardiyaları açın/kapatın/görüntüleyin, nakit yönetimi yapın, müşterileri görüntüleyin ve oluşturun, masaları görüntüleyin ve misafirleri oturtun |
+| Garson | Masa servisi | Menüyü görüntüleyin, siparişleri alın ve düzenleyin, müşterileri görüntüleyin, masaları görüntüleyin ve masa oturumlarını yönetin |
+| Sunucu | Evin önündeki karşılayıcı | Masaları görüntüleyin ve misafirleri oturtun, müşterileri görüntüleyin ve oluşturun, siparişleri görüntüleyin |
+| Aşçı | Mutfak hattı | Menüyü görüntüleyin ve siparişleri görüntüleyin |
+| Barista | Kahve barı | Menüyü görüntüleyin, siparişleri görüntüleyin ve sipariş oluşturun |
+| Kurye | Teslimat sürücüsü | Siparişleri görüntüleyin ve müşterileri görüntüleyin |
+| Envanter Yöneticisi | Stok kontrolü | Envanteri görüntüleyin, yönetin, ayarlayın ve onaylayın; menüyü görüntüle; envanter raporlarını görüntüle |
+
+<Tip>
+**Kafe ve tam hizmet karşılaştırması.** Bir kahve dükkanının genellikle yalnızca **Sahibi**, **Barista** ve belki **Yönetici**'ye ihtiyacı vardır; gerisini görmezden gelebilirsiniz. Tam hizmet veren bir restoranda **Yönetici**, **Garson**, **Ev Sahibi**, **Kasiyer** ve **Aşçı** kullanılır. Kullanılmayan şablonların hiçbir zararı yoktur; sadece onları atama.
+</Tip>
+
+## Bir çalışan ekleyin
+
+Bir ekip üyesi eklemenin ana yolu budur. Bu iki adımlı bir formdur ve sonunda Horyco POS PIN'lerini oluşturmayı önerir.
+
+<Steps>
+  <Step title="Ekle formunu açın">
+**Personel → Çalışanlar**'a gidin ve **Oluştur**'a (sağ üst) tıklayın.
+  </Step>
+  <Step title="Temel bilgileri doldurun">
+1. Adımda kişinin ayrıntıları toplanır:
+
+    - **Fotoğraf** (isteğe bağlı)
+    - **Tam ad** (gerekli)
+    - **Telefon** (gerekli) — bu şekilde tanımlanacaklar
+    - **E-posta** (isteğe bağlı)
+    - **Şifre** (gerekli) — yönetici/POS oturum açma işlemi için oturum açma şifreleri
+    - **Doğum tarihi** ve **İşe alınma tarihi** (isteğe bağlı)
+    - **Notlar** (isteğe bağlı)
+
+    Click **Sonraki** devam etmek için. Gerekli herhangi bir şey eksikse alan vurgulanır.
+  </Step>
+  <Step title="Rolleri, dalları ve izinleri seçin">
+Adım 2'nin iki bölümü vardır:
+
+    - **Rol seçin** — bir veya daha fazla rol şablonunu işaretleyin. Bir kişi çeşitli roller üstlenebilir; birleşik izinleri alırlar. Her rol kaç izin taşıdığını gösterir.
+    - **Şubeler ve izinler** — Bu kişinin çalıştığı her şubenin anahtarını açın. Bir şubeyi açtığınızda, bir izin düzenleyicisi açılır, böylece **o şubede** yapabileceklerini tam olarak ayarlayabilirsiniz. Daha sonra yeniden açmak için şubenin yanındaki **İzinler** düğmesini kullanın.
+  </Step>
+  <Step title="Yaratmak">
+Click **Oluştur**. Çalışan kaydedilir ve otomatik olarak bir **PIN** iletişim kutusu açılır, böylece kasa kodunu hemen oluşturabilirsiniz (aşağıya bakın).
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    Personel ekleme işlemini tamamlayabilmeniz için en az bir şubenin kurulması gerekir. Henüz bir tane oluşturmadıysanız, bunu ilk önce [Şubeler](/tr/admin/branches) altında yapın.
+    </Note>
+
+## Bir çalışana POS PIN'i verin
+
+PIN, bir personelin POS terminalinde şifre girmeden hızlı bir şekilde oturum açmasına olanak tanır. Çalışanı oluşturduktan hemen sonra veya daha sonra istediğiniz zaman bir tane oluşturabilirsiniz.
+
+<Steps>
+  <Step title="PIN iletişim kutusunu aç">
+**Personel → Çalışanlar**'dan, kişinin satırındaki **⋯** menüsünü tıklayın ve **PIN Oluştur**'u seçin (bu iletişim kutusu, siz birini oluşturduktan hemen sonra otomatik olarak görünür).
+  </Step>
+  <Step title="Oluştur onu">
+Click **Oluştur**. Horyco o kişi için 4 haneli bir PIN oluşturur.
+  </Step>
+  <Step title="Şimdi kaydedin; yalnızca bir kez gösterilir">
+PIN bir kez görünür. Ortaya çıkarmak için **göz** simgesini, kopyalamak için **Kopyala** düğmesini kullanın. Daha sonra bunu çalışanla şahsen, SMS yoluyla veya telefonla paylaşın. İletişim kutusunu kapatmak için **PIN'i kaydettim** seçeneğini işaretleyin.
+  </Step>
+</Steps>
+
+
+
+<Warning>
+Güvenlik nedeniyle PIN **yalnızca bir kez** görüntülenir ve bir daha asla gösterilmez. Kaybolursa menüyü açın ve yeni bir tane oluşturun; eski kod çalışmayı durdurur. PIN'lerin geçerliliği 30 gün sonra otomatik olarak sona ereceğinden, bunları düzenli aralıklarla yeniden oluşturacaksınız.
+</Warning>
+
+## Davet bağlantısı gönder
+
+Kendiniz bir şifre belirlemek yerine, çalışana kendi kurulumunu tamamlaması için özel bir bağlantı gönderebilirsiniz.
+
+1. Çalışanın satırında **⋯** menüsünü açın ve **Bağlantıyı davet et** seçeneğini seçin.
+2. Horyco tek seferlik bir bağlantı oluşturur ve kaç gün geçerli kaldığını gösterir.
+3. Click **kopyala** simgesini tıklayın ve bağlantıyı çalışana gönderin.
+4. Yenisine mi ihtiyacınız var? Click **Yeni bağlantı oluştur** — önceki bağlantı çalışmayı durdurur.
+
+## Hızlı davet (tek şube)
+
+**Personel → Davetiyeler** sayfası, **tek** bir şubeye birisini eklemek için daha hızlı, tek biçimli bir alternatiftir. Adı, telefonu, isteğe bağlı e-posta adresini girin, bir şube ve rol seçin, isteğe bağlı olarak bir şifre belirleyin ve **Davet Et**'i tıklayın. Horyco çalışanı oluşturur ve **geçici şifre** ile rolden uygulanan izinleri içeren bir onay kartı gösterir; bunları kopyalayın ve yeni işe alınan kişiye iletin.
+
+        <Note>
+    Birisi birden fazla şubede çalışıyorsa veya konum başına farklı izinlere ihtiyaç duyuyorsa Çalışanlar sayfasındaki **Oluştur** akışının tamamını kullanın. Hızlı bir tek şube eklemek için **Davetiyeler**'i kullanın.
+    </Note>
+
+## Birisini düzenleyin, devre dışı bırakın veya kaldırın
+
+Herhangi bir çalışan satırındaki **⋯** menüsünden şunları yapabilirsiniz:
+
+| Eylem | Ne işe yarar |
+| --- | --- |
+| Düzenle | Sekmeli bir iletişim kutusu açar: **Bilgi** (kişisel ayrıntılar), **Şubeler** (şube ataması ve şube başına izinler) ve **PIN** (kodlarını yönetin) |
+| PIN Oluştur | Yeni bir POS kodu oluşturur (yukarıya bakın) |
+| Davet bağlantısı | Kurulum bağlantısını oluşturur veya yeniler |
+| Etkinleştir / Devre Dışı Bırak | Kaydı silmeden POS/yönetici erişimini kapatır; sezonluk veya işten ayrılmış bir çalışan için iyidir. Devre Dışı Bırak, o anda aktif olan bir kişiyi devre dışı bırakır; Etkinleştir bunları tekrar açar |
+| Sil | Çalışan kaydını kaldırır |
+
+<Tip>
+Birisi ayrıldığında **Sil** yerine **Devre Dışı Bırak**'ı tercih edin. Devre dışı bırakmak, raporlarınız için geçmişlerini (satışlar, vardiyalar) olduğu gibi tutar ve erişimi anında engeller. İşletmenizi korumak için Horyco, sahip düzeyindeki son yöneticinizi kaldırmanıza izin vermez.
+</Tip>
+
+## Rol şablonlarını yönet
+
+Başlangıç ​​rolleri çalışma şeklinize uymuyorsa, bunları düzenleyin veya **Personel → Roller** üzerinden kendi rollerinizi oluşturun.
+
+<Steps>
+  <Step title="Rolleri Aç">
+**Personel → Roller**'e gidin. Her rolün açıklamasını ve kaç izne sahip olduğunu gösteren bir rozeti göreceksiniz.
+  </Step>
+  <Step title="Oluşturun veya düzenleyin">
+Click Yeni bir rol için **oluşturun** veya bir rolü düzenlemek için **kalem** simgesini kullanın. Ona bir **ad**, isteğe bağlı bir **açıklama** ve bir **sıralama düzeni** verin (listelerde nerede görüneceğini kontrol eder).
+  </Step>
+  <Step title="İzinleri seç">
+İzinler alana göre gruplandırılır (menü, siparişler, finans, müşteriler, envanter vb.). Grubun tamamını tek seferde seçmek veya temizlemek için bireysel izinleri işaretleyin veya grubun üst onay kutusunu kullanın.
+  </Step>
+  <Step title="Kaydetmek">
+Rolü kaydedin. Bir sonraki çalışan eklediğinizde veya düzenlediğinizde hemen kullanılabilir.
+  </Step>
+</Steps>
+
+
+
+Bir rolü kaldırmak için **çöp kutusu** simgesini tıklayın ve onaylayın. Bir rolün izinlerini değiştirmek, o rolü elinde bulunduran herkesin yapabileceklerini değiştirir; bu nedenle paylaşılan rolleri dikkatli bir şekilde düzenleyin.
+
+        <Note>
+    Bir rol **temel** verir, ancak bir kişi için gerçekte geçerli olan izinler, onları atadığınızda **dal başına** ayarlanır (yukarıdaki "Bir çalışan ekleme" konusuna bakın). Rolü başlangıç ​​noktası olarak ve şube başına belirleneni o konum için son söz olarak düşünün.
+    </Note>
+
+## Ödeme oranları ve işçilik maliyeti
+
+Ödeme oranının kaydedilmesi, Horyco her vardiyanın maliyetini hesaplamanıza olanak tanır, böylece emeği satışların yüzdesi olarak görebilirsiniz. Bu, **Personel → İşgücü Panelinde** yer almaktadır.
+
+### Bir ödeme oranı belirleyin
+
+<Steps>
+  <Step title="İşçi Kontrol Panelini açın">
+**Personel → Çalışma Paneli**'ne gidin ve üst kısımdan bir **şube** ve **tarih aralığı** seçin.
+  </Step>
+  <Step title="Çalışan Ücret Oranları tablosunu bulun">
+O şubeye atanan herkesi mevcut saat ücreti, fazla mesai ücreti ve fazla mesai eşiğiyle birlikte listeler.
+  </Step>
+  <Step title="Oranı ayarlayın">
+Click Bir kişiyi **düzenleyin** ve şunu girin:
+
+    - **Saatlik ücret** (gerekli) — vardiya başına işçilik maliyetini hesaplamak için kullanılır
+    - **Fazla mesai ücreti** (isteğe bağlı) — boş bırakırsanız varsayılan olarak saatlik ücretin 1,5 katı olur
+    - **Fazla mesai eşiği** (isteğe bağlı) — fazla mesai oranı devreye girmeden önce vardiyada çalışılan saat sayısı; varsayılan 8 saattir
+
+    Click **Tasarruf oranı**.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    İşgücü maliyeti çalışılan saatlere göre hesaplanır, dolayısıyla personelin POS'ta vardiyalarını açıp kapamasına bağlıdır. Birisi **belirlenmiş bir oran** yoksa, maaşı "Belirlenmedi" olarak görünür ve bu kişi, işgücü maliyeti rakamlarına katkıda bulunmaz.
+    </Note>
+
+### İşçilik rakamlarını okuyun
+
+Bir şube ve tarih aralığı seçildikten sonra kontrol panelinde başlık kartları ve çalışan bazında bir döküm gösterilir:
+
+| Kart | Ne anlama geliyor |
+| --- | --- |
+| Toplam İşçilik Maliyeti | Çalışma saatlerine ve maaş oranlarına göre döneme ait toplam ücretler |
+| Gelir | Aynı şube ve döneme ait satışlar |
+| İşgücü % | Gelir payı olarak işgücü maliyeti — yeşil "Hedefte" veya kırmızı "Hedefin üzerinde" rozeti, hedefinizin içinde olup olmadığınızı gösterir |
+| Vardiyalar | Çalışılan vardiya sayısı |
+
+Kartların altında her çalışan için vardiyaları, saatleri, işçilik maliyetini, geliri, siparişleri ve saat başına ortalama maliyeti gösteren bir tablo bulunur.
+
+<Tip>
+İşgücü yüzdesi en çok izlenen restoran rakamlarından biridir. Rozet kırmızıya dönerse, yaptığınız satışlar için hedefinizin izin verdiğinden daha fazlasını personele harcıyorsunuz demektir; bu, planlamayı sıkılaştırmanın bir işaretidir. Çoğu küçük kafe, oranları bir kez ayarlayabilir ve bu haftalık listeye göz atabilir.
+</Tip>
+
+## Denetim günlüğü
+
+**Personel → Denetim Günlüğü** sayfası, işletmenizdeki eylemlerin oluşturulmasını, düzenlenmesini ve silinmesini kaydeder; böylece kimin neyi, ne zaman değiştirdiğini görebilirsiniz. Her giriş şunları gösterir:
+
+| Sütun | Size ne söylüyor |
+| --- | --- |
+| Zaman | Değişiklik ne zaman gerçekleşti |
+| Eylem | Bir şeyin oluşturulmuş, güncellenmiş veya silinmiş olup olmadığı |
+| Varlık | Ne değiştirildi (ve referansı) |
+| Kullanıcı | Değişikliği kimin yaptığı veya otomatik işlemler için "Sistem" |
+| Değiştirilen alanlar | Hangi alanlar etkilendi |
+
+Geçmiş sayfalarında gezinmek için **Önceki / Sonraki** düğmelerini kullanın. "Bu menü öğesini kim kaldırdı?" sorusunu yanıtlamanız gerektiğinde başvuracağınız yer burasıdır. veya "bu fiyat ne zaman değişti?"
+
+## Planlama
+
+<Warning>
+**Çok yakında.** **Personel** altında bir **Zamanlama** sayfası mevcuttur, ancak vardiya planlaması henüz oluşturulmamıştır; açıldığında "çok yakında" yer tutucusu görünür. Şimdilik plan Horyco dışında değişiyor. İşgücü maliyeti ve saatleri hâlâ POS'ta açık ve kapalı olan vardiya personeli tarafından takip ediliyor, dolayısıyla İşgücü Kontrol Paneli zamanlayıcı olmadan çalışıyor.
+</Warning>
+
+## Kim ne yapıyor (POV)
+
+### Mal sahibi
+
+- Roller oluşturur, şube başına izinler atar, davet bağlantıları gönderir, ödeme oranlarını belirler
+- En az bir etkin sahip hesabını tutar — Horyco son sahip düzeyindeki yöneticinin silinmesini engeller
+- Yönetici Finans'tan geri ödeme yapması gereken yöneticilere **`finance:transactions`** ekler (varsayılan Yönetici şablonuna dahil değildir)
+- Silinmeleri ve stok sayımlarını onaylayan yöneticiler için **`envanter:onaylama`** ekler
+
+### Müdür
+
+- Çalışanları **Davetler** yoluyla veya `personel:oluşturma' verilmişse tam **Oluştur** aracılığıyla ekler
+- PIN'ler ve davet bağlantıları oluşturur; Ayrılanlar için **Sil** yerine **Devre Dışı Bırak**'ı tercih ediyor
+- Rolleri dikkatli bir şekilde düzenler; değişiklikler bu rolü üstlenen herkes için geçerlidir
+- Menü veya fiyat değişikliklerini izlemek için **Denetim günlüğünü** kullanır
+
+### İK / bordro memuru
+
+- **Yalnızca Çalışma Paneli**: saatlik oranları ayarlayın, maaş bordrosu için zihinsel notları dışa aktarın (henüz dışa aktarma düğmesi yok; ekranda okuyun)
+- Açıkça "personel:yönet" izni verilmediği sürece Rollere erişim yok / düzenleme
+
+## Senaryolar
+
+### Senaryo A — Bir kasiyer kiralayın (tek şube)
+
+1. **Personel → Davetiyeler** → ad, telefon, şube, **Kasiyer** rolü
+2. Onaydan **geçici şifreyi** kopyalayın → işe alınana teslim edin
+3. **Personel → Çalışanlar** → **⋯** → **POS için PIN oluştur**
+4. İsteğe bağlı: **Davet bağlantısı** yerine kendi şifrelerini seçmeleri için ([Profil ve hesap — davetler](/tr/admin/profile-account))
+
+### Senaryo B — Kat yöneticisinin yönetici geri ödemesine ihtiyacı var
+
+1. **Personel → Roller** → Yönetici rolünün eksik olduğunu onaylayın **`finans:işlemler`**
+2. **Çalışanlar** → yöneticiyi düzenle → **Şubeler** → şubeleri için **`finance:transactions`** iznini ekleyin (veya özel bir rol oluşturun)
+3. Artık **Finans → Ödemeler → Geri Ödeme** (API kontrolü) işlemini tamamlayabilirler.
+
+### Senaryo C — Mevsimlik işçi işten ayrılıyor
+
+1. **Çalışanlar** → **⋯** → **Devre Dışı Bırak** (satış geçmişini tutar)
+2. GDPR/politika gerektirmediği sürece silmeyin**; silme işlemi geçmiş personel sıralama bağlarını bozar
+3. PIN'i yeniden oluşturmak gereksizdir; devre dışı bırakılan personel oturum açamaz
+
+### Senaryo D — “Fiyatı kim değiştirdi?”
+
+1. **Personel → Denetim günlüğü**
+2. Girişleri sayfalar halinde tarayın — **Varlık** (ürün) ve **Kullanıcı**'ya göre zihinsel olarak filtreleyin
+3. [Menü](/tr/admin/menu) düzenleme geçmişi ile zamanı çapraz kontrol edin
+
+## Kenar kasaları
+
+| Durum | Davranış |
+| --- | --- |
+| Şube yok | **Çalışan oluştur**, [Şubeler](/tr/admin/branches) en az bir |
+| Davet bağlantısının süresi doldu | **Bağlantıyı davet et** iletişim kutusundan yenile — eski URL hemen kaybolur |
+| PIN kayboldu | Yeni PIN oluştur — eski kod çalışmayı durdurur; **bir kez** gösterildi |
+| PIN yaşı | PIN'lerin geçerliliği **30 gün** sonra sona erer — proaktif olarak yeniden oluşturun |
+| Çoklu roller | İzinler **birleştirme** — dal başına kırpmadan önce atanan tüm rol şablonlarının birleştirilmesi |
+| Son sahibi sil | Hata nedeniyle engellendi — önce sahipliği aktarın |
+
+## Sırada ne var
+
+<CardGroup cols={2}>
+  <Card title="Şubeler ve lokasyonlar" href="/tr/admin/branches">
+    Personel atadığınız şubeleri ve konum bazında izinlerini ayarlayın.
+  </Card>
+  <Card title="Menü ve ürünler" href="/tr/admin/menu">
+    Kasiyerlerinizin, garsonlarınızın ve mutfağınızın çalışacağı menüyü oluşturun.
+  </Card>
+</CardGroup>
+

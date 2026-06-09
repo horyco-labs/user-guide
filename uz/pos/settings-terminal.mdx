@@ -1,0 +1,219 @@
+---
+title: "Terminal settings"
+description: "Open the POS settings modal from the gear icon: theme, interface language, printer roles, sync recovery, branch info, and fiscal options — what each tab does and who should touch it."
+---
+
+Every tablet has local preferences and recovery tools that don't live in the admin dashboard. Tap the **gear icon** in the POS top navigation bar to open the **Sozlamalar** modal — a side-by-side panel with **General**, **Printers**, and (when enabled) **Fiscals** in the left sidebar. Nothing here logs you out of the company; staff can open it during a shift without disrupting the till.
+
+<Note>
+**Who uses this?** Cashiers rarely need Sozlamalar except when a receipt won't print. **Shift leads and managers** set up printers on day one, switch language for bilingual staff, and run **Full refresh** after an outage. **Owners** confirm branch ID and app version when support asks for diagnostics.
+</Note>
+
+## Open the settings modal
+
+1. From any POS tab (**Asosiy**, **Stollar**, **Buyurtmalar**, etc.), tap the **gear icon** next to the clock and shift chip.
+2. The modal opens at **900×640** with a sidebar on the left and the active tab's content on the right.
+3. Tap **Close** (×) in the top-right corner when finished — you return to exactly where you were.
+
+<Tip>
+Sozlamalar is **not** the same as **Log out from company** on the PIN screen. The gear icon only changes this tablet's appearance, printers, and sync — it does not disconnect the device from your branch.
+</Tip>
+
+## General tab
+
+The **General** tab is the everyday maintenance screen: look, language, sync recovery, and diagnostics.
+
+### Theme
+
+Three choices in a segmented control:
+
+| Option | Effect |
+| --- | --- |
+| **Light** | Light backgrounds everywhere on the POS |
+| **Dark** | Dark backgrounds (default for many venues) |
+| **System** | Follows the tablet's OS light/dark setting |
+
+The choice saves on the device immediately. It affects the POS interface only — not what prints on receipts (receipt language is separate; see [Receipts & fiscalization](/uz/pos/receipts-fiscal)).
+
+### Language
+
+Sets the **POS interface language** — button labels, tab names, error toasts, and settings text.
+
+| Choice | Interface |
+| --- | --- |
+| **System default** | Follows the tablet OS locale |
+| **English** | Full English UI |
+| **Русский** | Russian UI |
+| **Oʻzbekcha** | Uzbek (Latin) UI |
+
+This is independent of receipt language. A Russian-speaking cashier can run the UI in Russian while receipts print in Uzbek-Latin for guests.
+
+### Full refresh
+
+**Run full refresh** drains the local sync queue, then re-pulls fresh data from the server:
+
+1. Draining sync queue
+2. Menu
+3. Stollar & halls
+4. Cash session
+5. Shift
+6. Mijozlar
+
+A progress dialog shows each step and **cannot be dismissed** until the run finishes or errors. On success it closes automatically after two seconds.
+
+<Warning>
+Full refresh **requires internet**. If you're still offline, fix Wi-Fi first — the queue often drains on its own once you're back. See [Working offline](/uz/pos/offline).
+</Warning>
+
+**When to use it:**
+
+- Yellow **Sync slow** or red **Sync error / Sync stuck** banner won't clear after the connection is solid
+- Menu or table list looks wrong compared to admin
+- Support asks you to "refresh the terminal"
+
+### Sync queue (when visible)
+
+The **Sync queue** card appears **only when something is stuck** — pending or failed events that haven't reached the server. A healthy tablet never shows this card.
+
+When it appears, you'll see **Clear sync queue (N)** with a short explanation.
+
+<Warning>
+**Clear sync queue permanently discards local changes that never uploaded.** Use only as a last resort when support confirms those changes cannot be recovered. Prefer **Full refresh** first.
+</Warning>
+
+### Branch info
+
+Read-only context for support calls:
+
+- **Branch ID**
+- **Branch name**
+- **Staff ID** (who is currently clocked in)
+
+If you're not clocked in as staff, staff ID may show **-**.
+
+### About
+
+Shows **App name**, **Version (build)**, **Company**, and **Environment** (production vs staging). Useful when reporting bugs or confirming you're on the latest build.
+
+---
+
+## Printers tab
+
+Configure thermal printers for this terminal. Horyco supports two **roles**:
+
+| Role | Prints |
+| --- | --- |
+| **Receipt** | Customer receipts, cash-drawer kick (if supported) |
+| **Oshxona** | Oshxona tickets when you fire an order or course |
+
+**One printer can hold both roles** — common in small cafés with a single shared printer behind the counter.
+
+### Active assignments summary
+
+At the top, a card shows which printer (if any) currently holds each role. **Not assigned** means nothing is configured for that role — receipts or kitchen tickets simply won't print until you assign one.
+
+### Scan for printers
+
+Tap **Scan for printers** to:
+
+1. Force-refresh online/offline status for known printers
+2. Open the **discovery sheet** to find network printers on your LAN
+
+Add a discovered printer, then assign roles on its row.
+
+### Each printer row
+
+| Control | What it does |
+| --- | --- |
+| **Status dot** | Green = online, grey ring = probing, amber = offline |
+| **Test print** | Sends a test page (disabled when offline) |
+| **Remove** | Deletes this printer from the terminal (confirmation required) |
+| **Receipt / Oshxona chips** | Toggle role assignment; only one printer holds each role at a time — reassigning moves the role |
+| **58mm / 80mm** | Paper width for formatting |
+
+Connection types show in the subtitle: **Network** (IP address), **USB**, or **Bluetooth**.
+
+<Tip>
+**Manager day-one setup:** Scan → add receipt printer → toggle **Receipt** → test print → repeat for kitchen if you have a second printer. See [Printer setup](/uz/hardware/printers) for network and USB wiring.
+</Tip>
+
+<Note>
+Printer reachability is probed every ~10 seconds while this tab is open. If a printer shows offline but prints fine, check that the tablet and printer are on the **same Wi-Fi** — the POS talks to the printer locally, not through the cloud.
+</Note>
+
+---
+
+## Fiscals tab
+
+Visible only when fiscal features are enabled in the app build. Controls official tax registration — separate from everyday theme and printer setup.
+
+| Setting | Purpose |
+| --- | --- |
+| **Enable Fiscal** | Turn fiscal registration on for this terminal |
+| **Country** | Fiscal jurisdiction |
+| **Test connection** | Verify link to the tax-office service (OFD/Soliq) |
+
+<Warning>
+Turning **Enable Fiscal** on does **not** make receipts legally fiscal until real OFD credentials and product goods codes are provisioned. Until then, receipts keep the **DEMO / NOT-A-FISCAL** banner. Full detail in [Receipts & fiscalization](/uz/pos/receipts-fiscal).
+</Warning>
+
+---
+
+## Role-based scenarios
+
+### Cashier — "Receipt didn't print"
+
+1. Gear → **Printers**
+2. Check **Receipt** role is assigned and the status dot is green
+3. Tap **Test print**
+4. If offline, fix printer Wi-Fi or power — payment still records; reprint from [Cheklar tarixi](/uz/pos/orders-and-receipts) once printing works
+
+### Shift lead — "Menu prices look wrong after admin change"
+
+1. Confirm internet is up
+2. Gear → **General** → **Run full refresh**
+3. Wait for all steps to complete
+4. Retry the order — **To'lash** should reflect current prices
+
+### Manager — "Tablet stuck syncing after outage"
+
+1. Confirm Wi-Fi is solid (not captive portal)
+2. **Full refresh** first
+3. If **Sync queue** card appears and count won't drop, contact support before **Clear sync queue**
+4. Note **Branch ID** and **Version** from **About** for the support ticket
+
+### Owner — "Bilingual floor team"
+
+- Set interface **Language** per device (Russian at bar, Uzbek at counter) — each tablet remembers its own choice
+- Receipt language follows printer/receipt settings, not UI language
+
+---
+
+## Validation and edge cases
+
+| Situation | What happens |
+| --- | --- |
+| Full refresh while offline | Fails at drain/refresh — fix connection and retry |
+| Remove last receipt printer | To'lovlar still work; no auto-print until a new receipt printer is assigned |
+| Assign both roles to one printer | Supported — one device prints receipts and kitchen tickets |
+| Sozlamalar during active split payment | Safe — settings modal is independent of the payment screen |
+| Fiscals tab missing | Fiscal feature flag off in this build — fiscal onboarding not yet available for your account |
+
+---
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Working offline" href="/uz/pos/offline">
+    Banner meanings, full refresh, and clear queue in context.
+  </Card>
+  <Card title="Receipts & fiscal" href="/uz/pos/receipts-fiscal">
+    What prints, DEMO banner, and fiscal go-live.
+  </Card>
+  <Card title="Printer setup" href="/uz/hardware/printers">
+    Hardware wiring, network, and multi-device layout.
+  </Card>
+  <Card title="Roles & permissions" href="/uz/pos/roles-permissions">
+    Who can reprint, refund, and open settings-adjacent actions.
+  </Card>
+</CardGroup>

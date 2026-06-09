@@ -1,0 +1,239 @@
+---
+title: "Yazıcılar"
+description: "Bir Horyco kaydıyla bir makbuz veya mutfak yazıcısını eşleştirin, bir test baskısı çalıştırın ve mutfak biletleri yerine müşteri makbuzlarını hangi yazıcının yazdıracağını atayın."
+---
+Bu sayfanın sonunda kayıt defterinizle eşleştirilmiş bir termal yazıcınız olacak, bir test baskısı ile çalıştığını doğrulayacak ve Horyco'e müşteri makbuzlarını mı, mutfak biletlerini mi yoksa her ikisini birden mi yazdıracağını söyleyeceksiniz.
+
+Yazıcılar **her kayıtta yerel olarak**, tarayıcınızdaki yönetici panelinden değil, doğrudan POS uygulamasından kurulur. Birden fazla kaydınız varsa, yazıcıyı her birine kurarsınız. Bunun için web kontrol panelinde yapılandırılacak hiçbir şey yoktur.
+
+<Note>
+Tek bir kahve dükkanı, **hem** hem makbuzları hem de mutfak biletlerini yazan 80 mm'lik bir termal yazıcıyı çalıştırabilir; bu, en yaygın kafe kurulumudur ve iyi çalışır. Tam hizmet veren bir restoran, genellikle kasada makbuz için bir yazıcı, mutfakta ise biletler için ikinci bir yazıcı kullanır.
+</Note>
+
+## Yazıcı ayarlarının geçerli olduğu yer
+
+Kayıtta POS uygulamasını açın ve POS ekranının üst çubuğundaki **dişli / ayarlar simgesine** dokunun. Ayarlar paneli solda bir kenar çubuğuyla açılır — **Genel**, **Yazıcılar** ve **Mali Bilgiler**. **Yazıcılar**'a dokunun.
+
+Yazıcılar ekranı üç bölümden oluşur:
+
+- Üstte hangi yazıcının **Fiş** ve hangisinin **Mutfak** yaptığını gösteren **Aktif atamalar** kartı.
+- Yeni donanım bulup eklemek için **Yazıcıları tara** düğmesi.
+- Her biri kendi kontrollerine sahip olan, önceden eklediğiniz yazıcıların listesi.
+
+## Ne tür yazıcılar çalışır
+
+Horyco standart **termal makbuz yazıcılarına** yazdırır — ısıya duyarlı kağıt rulolarına yazdıran ve her makbuzu yırtan veya otomatik olarak kesen küçük yazıcılar. Her iki yaygın kağıt boyutunu da destekler:
+
+| Kağıt genişliği | Tipik kullanım |
+|---|---|
+| **80mm** | Makbuzlar ve mutfak biletleri için standart. Çoğu sayaç yazıcısı. Varsayılan. |
+| **58mm** | Küçük veya taşınabilir yazıcılarda yaygın olan daha dar rulolar. |
+
+Yazıcının kasanıza nasıl bağlandığına ilişkin olarak bugün çalışan bağlantılar şunlardır:
+
+| Bağlantı | Nasıl bağlanır | Şunun için iyi: |
+|---|---|---|
+| **Ağ (Wi-Fi veya Ethernet)** | Yazıcı, kayıt cihazıyla aynı Wi-Fi / ağ üzerindedir | Kasadan uzakta bir mutfak yazıcısı da dahil olmak üzere ağınızın herhangi bir yerinde bulunan bir yazıcı. En esnek ve en iyi test edilmiş yol. |
+| **USB** | Kabloyla doğrudan kasaya takılı | Sayaç makbuz yazıcısı gibi kasanın hemen yanında bulunan bir yazıcı. |
+| **Bluetooth** | Bluetooth üzerinden kayıtla eşleştirildi | Ağ bağlantı noktası olmayan, taşınabilir veya kompakt bir yazıcı. Android kayıtlarında en iyisi. |
+
+<Note>
+**En güvenilir kurulum için Wi-Fi/ağ veya USB'yi tercih edin.** Bunlar en yaygın olarak test edilen bağlantılardır. Bluetooth ve IPP/AirPrint yazıcılar da desteklenir; ancak bilinmesi gereken birkaç sınır vardır:
+
+- **Bluetooth** yazdırma **Android** kayıtlarda çalışır. iPad/iOS, Windows ve macOS kayıtlarında, yazıcıyı bunun yerine Wi-Fi/ağ veya USB üzerinden bağlayın.
+  - **IPP / AirPrint**, IPP özellikli termal yazıcılarda çalışır. Yalnızca PDF belgelerini kabul eden bazı tüketici "AirPrint" ev yazıcıları desteklenmez; ağ veya USB üzerinden standart bir termal POS yazıcısı kullanın.
+
+Bir yazıcı yalnızca Bluetooth veya AirPrint sunuyorsa ve çalışacağından emin değilseniz, yazıcıyı ağınıza yerleştirin veya canlı hizmet için güvenmeden önce destek birimiyle iletişime geçin.
+</Note>
+
+<Tip>
+Modern termal yazıcıların çoğu kutudan çıktığı gibi çalışır çünkü Horyco ortak ESC/POS yazıcı dilini konuşur ve makbuzları resim olarak işler, böylece Kiril ve Latince metinler ucuz yazıcılarda bile doğru şekilde yazdırılır. Kayıtta sürücü kurulumuna gerek yoktur.
+</Tip>
+
+## Bir yazıcıyı eşleştirin
+
+<Steps>
+  <Step title="Önce yazıcıyı bağlayın">
+Yazıcıyı açın ve kullanılacağı şekilde bağlayın: **USB** kablosuyla kayıt defterine takın veya kayıt cihazıyla **aynı Wi-Fi / ağa** bağlayın. Bir ağ yazıcısının bulunabilmesi için kayıt defterinden ulaşılabilir olması gerekir.
+  </Step>
+  <Step title="Ayarlar → Yazıcılar'ı açın ve Yazıcıları tara'ya dokunun">
+Horyco ağınızı ve bağlı cihazlarınızı aynı anda arar ve bulduğu her şeyi listeler. Bu birkaç saniye sürer. Tekrar taramak için **yenile** simgesine dokunabilirsiniz.
+  </Step>
+  <Step title="Yazıcınızda Ekle'ye dokunun">
+Bulunan her yazıcının adı ve adresi gösterilir. İstediğinizin yanındaki **Ekle**'ye dokunun. Bir onay görüntülenir ve yazıcı aşağıdaki listenize düşer.
+  </Step>
+  <Step title="Kağıt genişliğini ayarlayın">
+Yeni yazıcının satırında, gerçekte kullandığı kağıt rulosunu eşleştirmek için **58mm / 80mm** geçişini kullanın. Bunu doğru yapmak, faturaların çok geniş veya çok dar yazdırılmasını önler.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    **Hiçbir şey bulunamadı mı?** Yazıcının açık olduğundan ve ağ yazıcısı için kayıt defteriyle **aynı Wi-Fi** üzerinde olduğundan (ayrı bir konuk ağı değil) emin olun. Ardından tekrar taramak için **yenile**'ye dokunun. Taramadan önce USB yazıcıların takılması gerekir.
+    </Note>
+
+## Makbuz ve mutfak rollerini atayın
+
+Yazıcı, siz ona ne yazdıracağını söyleyene kadar hiçbir şey yapmaz. Her yazıcı satırında iki geçiş çipi bulunur:
+
+| Rol | Ne yazdırıyor |
+|---|---|
+| **Makbuz** | Ödeme sırasında müşterinin makbuzu. |
+| **Mutfak** | Mutfağa sipariş gönderildiğinde mutfak fişi. |
+
+Söz konusu yazıcı için bu rolü açmak veya kapatmak için bir çipe dokunun. Üstteki **Etkin atamalar** kartı her zaman hangi rolün o anda hangi yazıcıya ait olduğunu gösterir.
+
+<Steps>
+  <Step title="Makbuz yazıcısını seçin">
+Tezgahınızdaki yazıcıda **Makbuz** çipine dokunarak vurgulanmasını sağlayın. Bu yazıcı artık müşteri makbuzlarını yazdırıyor.
+  </Step>
+  <Step title="Mutfak yazıcısını seçin">
+Mutfağınızdaki yazıcıda **Mutfak** çipine dokunun. Bu yazıcı artık mutfak biletlerini basıyor.
+  </Step>
+  <Step title="Veya her ikisi için de bir yazıcı kullanın (kafe)">
+Tek bir yazıcıyla aynı satırda **hem** Makbuz ve Mutfak'ı açın. Daha sonra bir yazıcı makbuzları ve mutfak biletlerini yönetir. Çoğu kahve dükkanı tam olarak bunu yapar.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    **Her rolü aynı anda yalnızca bir yazıcı üstlenebilir.** İkinci bir yazıcı için **Makbuz**'u açarsanız, Horyco Makbuz'u daha önce bulunan yazıcıdan otomatik olarak temizler; rol bölünmek yerine taşınır. Aynı şey Mutfak için de geçerli.
+    </Note>
+
+<Warning>
+**Mutfağı istasyonlara bölmek henüz mümkün değildir.** Horyco tüm siparişi Mutfak rolüne atanan *tek* yazıcıya yazdırır. Şu anda ızgara öğelerini bir ızgara yazıcısına ve çubuk öğelerini bir çubuk yazıcıya ayrı istasyonlardan göndermenin bir yolu yoktur; bu çok istasyonlu yönlendirme daha sonra gelecektir. Tek bir kombine mutfak yazıcısı (veya mutfak ekranı) günümüzde desteklenen kurulumdur.
+</Warning>
+
+## Bir deneme baskısı çalıştırın
+
+Yoğun bir servis öncesinde her zaman yazıcının çalıştığını doğrulayın.
+
+<Steps>
+  <Step title="Durum noktasını kontrol edin">
+Her yazıcı satırının solunda küçük bir nokta bulunur: **yeşil** kayıt cihazının bu satıra ulaşabileceği anlamına gelir, **gri halka** henüz kontrol edilmediği anlamına gelir ve **sarı** nokta kayıt cihazının şu anda ona erişemediği anlamına gelir. Kırmızı/sarı rengi durumu genellikle yazıcının kapalı olduğu, kağıdının bittiği veya ağ bağlantısının olmadığı anlamına gelir.
+  </Step>
+  <Step title="Yazıcı (test baskısı) simgesine dokunun">
+Yazıcı satırında **yazıcı simgesine** dokunun. Horyco kısa bir test sayfasını sıraya koyar ve bir onay gösterir. Test simgesi yalnızca yazıcı ulaşılabilir olarak göründüğünde etkindir.
+  </Step>
+  <Step title="Kağıdı kontrol edin">
+Küçük bir test makbuzunun birkaç saniye içinde yazdırılması gerekir. Eğer öyleyse, yazıcı hazırdır. Hiçbir şey çıkmazsa aşağıdaki sorun gidermeye bakın.
+  </Step>
+</Steps>
+
+
+
+## Yazıcıyı kaldırın
+
+Bir yazıcıyı kullanmayı durdurmak için satırındaki **çöp kutusu / sil** simgesine dokunun ve onaylayın. Bu onu yalnızca bu kayıttan kaldırır. Bir role sahip olan bir yazıcının kaldırılması o rolü de temizler; hala ihtiyacınız varsa rolü başka bir yazıcıya atamayı unutmayın.
+
+## AirPrint ve IPP sessiz hataları
+
+Horyco **yazıcı taraması** sırasında bazı **AirPrint** ve **IPP** yazıcılarını **keşfedebilir**. Bu, makbuzları güvenilir bir şekilde yazdıracakları anlamına **değildir**.
+
+| Ne görüyorsun | Aslında ne oluyor |
+| --- | --- |
+| Yazıcı yeşil noktayla eklendi | Kayıt ana bilgisayara ulaştı — iş yine de başarısız olabilir |
+| Test baskısı "sıraya alındı" ancak **kağıt yok** | Yazıcı, ESC/POS raster değil, PDF/AirPrint belgeleri bekliyor |
+| Canlı satış — **makbuz yok, hata yok** | Sessiz başarısızlık; satış hala Horyco'da tamamlandı |
+| Banner **Gönderildi — yazdırma onaylanamadı** | İş gönderildi; yazıcı onaylamadı |
+
+**Neden:** Üretim POS makbuzları **ESC/POS resim baytı** olarak işlenir. Tüketici mürekkep püskürtmeli/lazer AirPrint yazıcılar ve bazı yalnızca IPP aygıtları bu formatı kabul etmez. Asla kağıt olarak ortaya çıkmayan keşif ve hatta kuyruk işlerini kabul edebilirler.
+
+<Warning>
+**Servisi yalnızca AirPrint donanımı üzerinde çalıştırmayın.** **Wi-Fi/LAN, Ethernet veya USB** üzerinde **termal ESC/POS** yazıcı kullanın. Emin değilseniz, açmadan önce yalnızca test-baskı düğmesini değil, **canlı nakit satış testi** yapın.
+</Warning>
+
+<Steps>
+  <Step title="AirPrint zaten bir kez başarısız olduysa">
+**Ayarlar → Yazıcılar**'dan yazıcıyı kaldırın, bir LAN/USB termal yazıcı ekleyin, roller atayın, gerçek satışla test edin.
+  </Step>
+  <Step title="Bir IPP termal tutmanız gerekiyorsa">
+Modelin IPP üzerinden ESC/POS özellikli olduğunu doğrulayın (ev ofis yazıcısı değil). Kiril alfabesini bir deneme baskısında test edin; bozuk metin, yanlış sürücü yolu anlamına gelir.
+  </Step>
+  <Step title="Bluetooth Android olmayanlarda">
+Aynı sorun sınıfı — Windows, iPad, macOS üzerinde ağ/USB kullanın.
+  </Step>
+</Steps>
+
+
+
+Bkz. [Sorun Giderme — AirPrint](/tr/help/troubleshooting#airprint-and-ipp-printers) ve [Önerilen ekipman](/tr/hardware/recommended-equipment).
+
+## Para çekmecesi {#para çekmecesi}
+
+Çekmece tablete **takılmaz** — **makbuz yazıcısına** (arkadaki RJ11 bağlantı noktası, telefon jakı gibi) bağlanır. Horyco **nakit** ödeme aldığınızda, **makbuz** rolüne atanmış yazıcı aracılığıyla bir darbe göndererek onu açar.
+
+        <Note>
+    Nakit paranız yoksa bu bölümü atlayın. Nakit parası olan çoğu kahve dükkanı bir çekmece ister; Yalnızca kart kullanan birçok kafede bu yoktur.
+    </Note>
+
+<Steps>
+  <Step title="Makbuz yazıcısına giden tel çekmecesi">
+Çekmece kablosunu yazıcının **DK / Çekmece** bağlantı noktasına takın. Fiziksel anahtarı kilitli değil, **elektronik açık** konumda (orta) tutun.
+  </Step>
+  <Step title="Makbuz rolü ata">
+**Ayarlar → Yazıcılar** → Çekmecenin bağlı olduğu yazıcıdaki **Makbuz** çipi. Test baskısı = yeşil nokta = ulaşılabilir.
+  </Step>
+  <Step title="Şubede çekmecenin etkinleştirilmiş olması gerekir">
+Kurulum sırasında şube başına otomatik açılma etkinleştirilir. **Henüz uygulama içi geçiş yok** — Peşin satışlar çekmeceyi açmazsa destek ekibiyle iletişime geçin.
+  </Step>
+</Steps>
+
+
+
+| Durum | Çekmece açılıyor mu? |
+| --- | --- |
+| **Nakit** ödeme | Evet (kablolu + etkinse) |
+| Kart / EPS (Click, Payme, vb.) | Hayır — kasıtlı |
+| Nakit kısımla bölün | Evet |
+| Makbuz yazıcısı yok veya kablo takılı değil | Hayır (hata gösterilmiyor) |
+
+<Warning>
+**Uygulama tarafından tetiklenen tekme tüm yapılarda etkinleşmeyebilir.** Yazıcı yazdırıyor ancak çekmece kapalı kalıyorsa, darbe, fatura kesiminde **yazıcı ürün yazılımına** bağlı olabilir; manuel olarak açın veya tekme özellikli bir yazıcı kullanın. Bkz. [Bilinen sınırlamalar](/tr/help/known-limitations).
+</Warning>
+
+**Açılmıyor mu?** **Makbuz** yazıcısındaki (1) kabloyu, (2) anahtarın kilitli olmadığını, (3) yazıcının çevrimiçi olduğunu, (4) şube çekmecesinin etkin olduğunu kontrol edin. Ayrı bir "çekmeceyi aç" düğmesi mevcut değildir; satışlar arasında fiziksel anahtarı kullanın.
+
+## Sorun Giderme
+
+<AccordionGroup>
+  <Accordion title="Tarama hiçbir şey bulamıyor">
+Yazıcının açık olduğunu doğrulayın. Ağ yazıcısı için, kayıt cihazıyla **aynı Wi-Fi** üzerinde olduğundan emin olun; konuk ağda veya farklı bir erişim noktasında değil. USB için taramadan önce takın. Ardından tekrar taramak için **yenile**'ye dokunun.
+  </Accordion>
+  <Accordion title="Yazıcı çevrimdışı görünüyor (sarı nokta)">
+Kayıt şu anda ona ulaşamıyor. Gücü, kağıdı ve ağ/USB bağlantısını kontrol edin. Geri döndüğünde nokta birkaç saniye içinde yeşile döner; daha erken yenilemek için Yazıcılar ekranını yeniden açmanız veya **Yazıcıları tara** seçeneğine dokunmanız gerekebilir.
+  </Accordion>
+  <Accordion title="Deneme baskısı hiçbir zaman çıkmıyor">
+Rulonun yüklendiğini, kapağın kapalı olduğunu ve kağıt genişliği düğmesinin (58 mm / 80 mm) gerçek ruloyla eşleştiğini kontrol edin. Durum noktasının yeşil olduğunu doğrulayın. Yazıcı **Bluetooth** üzerinden Android olmayan bir kayıt üzerinden bağlanırsa veya **AirPrintyalnızca** tüketici yazıcısıysa, yazdırmayabilir; onu en iyi test edilen bağlantılar olan **Wi-Fi/ağ** veya **USB** konumuna taşıyın.
+  </Accordion>
+  <Accordion title="Makbuzlar yazdırılıyor ancak mutfak biletleri basılmıyor (veya tam tersi)">
+**Ayarlar → Yazıcılar**'ı açın ve **Etkin atamalar** kartını kontrol edin. Yazıcıda **Makbuz** çipinin ve yazıcıda **Mutfak** çipinin açık olduğundan emin olun. Yalnızca bir yazıcınız varsa, o satırdaki **her iki** çipi de açın.
+  </Accordion>
+  <Accordion title="Metin bozuk veya makbuz yanlış genişlikte">
+**58mm / 80mm** geçişini yazıcınızın gerçekte kullandığı kağıt rulosuyla eşleşecek şekilde ayarlayın ve ardından başka bir deneme baskısı yapın.
+  </Accordion>
+  <Accordion title="Bir kayıtta yazıcı kurdum ancak diğer kayıt onu göremiyor">
+Yazıcı kurulumu **kayıt başına** yapılır. Her kayıt kendi yazıcı listesini tutar; her birinde eşleştirme ve rol atamasını tekrarlayın.
+  </Accordion>
+</AccordionGroup>
+
+
+## Sırada ne var
+
+<CardGroup cols={2}>
+  <Card title="Makbuzlar ve mali" href="/tr/pos/receipts-fiscal">
+    Makbuzda ne yazdırılır ve mali makbuzlar nasıl çalışır?
+  </Card>
+  <Card title="Ödeme al" href="/tr/pos/payments">
+    Ödeme sırasında nakit, kart ve çevrimiçi ödemeler.
+  </Card>
+  <Card title="Sipariş al" href="/tr/pos/taking-orders">
+    Eşyaları çalın ve mutfağa bilet gönderin.
+  </Card>
+  <Card title="POS uygulamasını yükleyin ve ayarlayın" href="/tr/getting-started/pos-setup">
+    Uygulamayı kayıt defterinize alın ve oturum açın.
+  </Card>
+</CardGroup>
+

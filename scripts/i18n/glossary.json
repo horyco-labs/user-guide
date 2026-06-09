@@ -1,0 +1,158 @@
+{
+  "forbidden": {
+    "Paymeнц": {
+      "ru": "Платежи",
+      "note": "MT corruption when Payme is protected"
+    },
+    "Paymeнц и": {
+      "ru": "Платежи и"
+    },
+    "Зарядить": {
+      "ru": "Оплатить"
+    },
+    "зарядить": {
+      "ru": "оплатить"
+    },
+    "огненные блюда": {
+      "ru": "отправить блюда на кухню"
+    },
+    "огненные курсы": {
+      "ru": "отправить подачи на кухню"
+    },
+    "Узбекский гражданин": {
+      "ru": "Узбекская национальная кухня"
+    },
+    "Проверить историю": {
+      "ru": "История чеков"
+    },
+    "Типичная пьеса": {
+      "ru": "Типичный сценарий"
+    },
+    "Самоуверенная": {
+      "ru": "Практическое"
+    },
+    "Самоуверенный": {
+      "ru": "Практическое"
+    },
+    "#two- Different-branch-selectors": {
+      "all": "#two-different-branch-selectors"
+    },
+    "#two- different-branch-selectors": {
+      "all": "#two-different-branch-selectors"
+    },
+    "Самоуверенное": { "ru": "Практическое" },
+    "Учебники": { "ru": "Сценарии для заведений" },
+    "Учебник по": { "ru": "Сценарий для" },
+    "ты ничего не нажимаешь": { "ru": "вам ничего не нужно нажимать" },
+    "скидки, скидки и скидки": { "ru": "скидки" },
+    "**Заряд**": { "ru": "**Оплатить**" },
+    "**Зарядка**": { "ru": "**Оплата**" },
+    "**Зарядите**": { "ru": "**Оплатите**" },
+    "«Заряд выделен": { "ru": "«Оплата неактивна" },
+    "Зарядка без": { "ru": "Оплата без" },
+    "| Заряд |": { "ru": "| Оплатить |" },
+    "Zarjlash": { "uz": "To'lash" },
+    "**Zarjlash**": { "uz": "**To'lash**" },
+    "Zarj qilish": { "uz": "To'lash" },
+    "yong'in kurslarini": { "uz": "taomlarni oshxonaga yuborish" },
+    "yong'in kurslari": { "uz": "taomlarni oshxonaga yuborish" },
+    "orqali yong'in": { "uz": "orqali yuborish" },
+    "birlamchi yong'in": { "uz": "birlamchi yuborish" }
+  },
+  "terms": {
+    "Charge": {
+      "ru": "Оплатить",
+      "uz": "To'lash",
+      "tr": "Ödeme al"
+    },
+    "Check history": {
+      "ru": "История чеков",
+      "uz": "Cheklar tarixi",
+      "tr": "Fiş geçmişi"
+    },
+    "Overview": {
+      "ru": "Обзор",
+      "uz": "Umumiy ko'rinish",
+      "tr": "Genel bakış"
+    },
+    "Payments": {
+      "ru": "Платежи",
+      "uz": "To'lovlar",
+      "tr": "Ödemeler"
+    },
+    "Payment": {
+      "ru": "Оплата",
+      "uz": "To'lov",
+      "tr": "Ödeme"
+    },
+    "Uzbek national restaurant": {
+      "ru": "Узбекская национальная кухня",
+      "uz": "O'zbek milliy restorani",
+      "tr": "Özbek ulusal restoranı"
+    },
+    "Uzbek national": {
+      "ru": "Узбекская национальная кухня",
+      "uz": "O'zbek milliy taomlari",
+      "tr": "Özbek ulusal mutfağı"
+    },
+    "fire courses": {
+      "ru": "отправить подачи на кухню",
+      "uz": "taomlarni oshxonaga yuborish",
+      "tr": "servisleri mutfağa gönder"
+    },
+    "Home": {
+      "ru": "Главная",
+      "uz": "Asosiy",
+      "tr": "Ana sayfa"
+    },
+    "Tables": {
+      "ru": "Столы",
+      "uz": "Stollar",
+      "tr": "Masalar"
+    },
+    "Orders": {
+      "ru": "Заказы",
+      "uz": "Buyurtmalar",
+      "tr": "Siparişler"
+    },
+    "Customers": {
+      "ru": "Клиенты",
+      "uz": "Mijozlar",
+      "tr": "Müşteriler"
+    },
+    "Kitchen": {
+      "ru": "Кухня",
+      "uz": "Oshxona",
+      "tr": "Mutfak"
+    },
+    "Settings": {
+      "ru": "Настройки",
+      "uz": "Sozlamalar",
+      "tr": "Ayarlar"
+    },
+    "Dashboard": {
+      "ru": "Панель управления",
+      "uz": "Boshqaruv paneli",
+      "tr": "Kontrol paneli"
+    },
+    "Analytics": {
+      "ru": "Аналитика",
+      "uz": "Analitika",
+      "tr": "Analitik"
+    },
+    "Playbooks": {
+      "ru": "Сценарии для заведений",
+      "uz": "Muassasa qo'llanmalari",
+      "tr": "Mekân rehberleri"
+    },
+    "Playbook": {
+      "ru": "Сценарий",
+      "uz": "Qo'llanma",
+      "tr": "Rehber"
+    },
+    "Check History": {
+      "ru": "История чеков",
+      "uz": "Cheklar tarixi"
+    }
+  }
+}
