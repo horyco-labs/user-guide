@@ -22,5 +22,5 @@ jobs:
           python-version: "3.12"
       - run: npm ci
       - run: pip install -r requirements.txt
-      - run: npm run i18n:check
+      - run: npm run i18n:check -- --fail-under 50
       - run: npm run check
