@@ -1,176 +1,150 @@
 ---
 title: "Buyurtmalar"
-description: "Monitor live orders across your branches, advance them through the kitchen, fix mistakes, change payment status, and search completed history — all from the admin dashboard without touching the POS."
+description: "Filiallaringiz boʻylab jonli buyurtmalarni kuzatib boring, ularni oshxonada oldinga siljiting, xatolarni tuzating, toʻlov holatini oʻzgartiring va tugallangan tarixni qidiring – barchasi POS-ga tegmasdan boshqaruv panelidan."
 ---
+**Buyurtmalar** bo'limi Horyco orqali amalga oshiriladigan har bir tekshiruv uchun sizning orqa ofisingizning buyruq markazidir - u POS-planshetda ochilganmi, veb-menyu orqali joylashtirilganmi yoki Telegramdan olinganmi. Menejerlar va egalar undan hozir nima bo'layotganini ko'rish, oshxona sekin ishlayotganida buyurtmani oldinga siljitish, mehmon to'lashdan oldin noto'g'ri narsani tuzatish va bahs uchun o'tgan haftaning cheklarini olish uchun foydalanadi.
 
-The **Buyurtmalar** section is your back-office command centre for every check that runs through Horyco — whether it was rung up on a POS tablet, placed through your web menu, or received from Telegram. Managers and owners use it to see what's happening right now, step an order forward when the kitchen is slow, fix a wrong item before the guest pays, and pull up last week's receipts for a dispute.
+<Note>**Bu sahifadan kim foydalanishi kerak?** **buyurtmalar:ko‘rish** ruxsatiga ega (yoki undan yuqoriroq) egalari va menejerlari. Kassirlar odatda POS-da ishlaydi; Ularga administrator Buyurtmalar ekrani faqat siz ofisdan nosozliklarni bartaraf qilayotganingizda yoki oldingizda kassasiz yetkazib berish markazini ishga tushirganda kerak bo‘ladi.</Note>
 
-<Note>
-**Who should use this page?** Owners and managers with the **orders:view** permission (or higher). Cashiers normally work on the POS; they only need the admin Buyurtmalar screen when you're troubleshooting from the office or running a delivery hub without a till in front of you.
-</Note>
+## Uni qayerdan topish mumkin
 
-## Where to find it
+Chapdagi menyuda **Boshqaruv paneli → Buyurtmalar**-ni oching. Siz **Faol Buyurtmalar**-ga tushasiz — davom etayotgan tekshiruvlar kartalari toʻplami, birinchi navbatda eng yangi.
 
-Open **Boshqaruv paneli → Buyurtmalar** in the left-hand menu. You'll land on **Active Buyurtmalar** — a card grid of in-progress checks, newest first.
+Buyurtmalar ostida ikkita kichik sahifa mavjud:
 
-Two sub-pages live under Buyurtmalar:
-
-| Page | Path | What it's for |
+| Sahifa | Yo'l | Bu nima uchun |
 | --- | --- | --- |
-| **Active Buyurtmalar** | Boshqaruv paneli → Buyurtmalar | Everything that isn't finished yet — from just-created to ready for pickup |
-| **Order History** | Boshqaruv paneli → Buyurtmalar → History | Completed orders only, defaulting to the last 7 days |
+| **Faol buyurtmalar** | Boshqaruv paneli → Buyurtmalar | Hali tugallanmagan hamma narsa - yangi yaratilganidan tortib olishga tayyor |
+| **Buyurtma tarixi** | Boshqaruv paneli → Buyurtmalar → Tarix | Faqat yakunlangan buyurtmalar, sukut bo'yicha oxirgi 7 kun |
 
-Click any order card (or row in History) to open the full **Order detail** page.
+Click toʻliq **Buyurtma tafsilotlari** sahifasini ochish uchun istalgan buyurtma kartasi (yoki Tarixdagi qator).
 
-## Active Buyurtmalar at a glance
+## Bir qarashda faol buyurtmalar
 
-The Active Buyurtmalar screen shows each open order as a card with:
+Faol buyurtmalar ekrani har bir ochiq buyurtmani karta sifatida ko'rsatadi:
 
-- **Order number** and short item summary (first three lines, then "+N more")
-- **Status badge** — where the order is in its lifecycle
-- **To'lov badge** — Paid, Not paid, or Partially paid
-- **Source** — where the order came from (POS, Web App, Telegram, Aggregator)
-- **Delivery type** — Table (dine-in), Pickup (takeaway), or Delivery
-- **Total** and **time created**
+- **Buyurtma raqami** va mahsulotning qisqacha tavsifi (birinchi uchta qator, keyin "+N" ko'proq)
+- **Holat nishoni** — bu yerda buyurtma oʻz hayotiy siklida
+- **To'lov nishoni** — Toʻlangan, toʻlanmagan yoki qisman toʻlangan
+- **Manba** — buyurtma qayerdan kelgan (POS, veb-ilova, Telegram, Aggregator)
+- **Etkazib berish turi** — Stol (ovqatlanish), olib ketish (olib ketish) yoki yetkazib berish
+- **Jami** va **yaratilgan vaqt**
 
-### Filter and sort
+### Filtrlang va tartiblang
 
-Use the filter bar at the top to narrow the grid. Filters combine (AND logic) and reset to page 1 when you change one:
+To'rni toraytirish uchun yuqoridagi filtr panelidan foydalaning. Filtrlar (VA mantiq) birlashadi va birini o'zgartirganingizda 1-sahifaga tiklanadi:
 
-| Filter | Options | When to use it |
+| Filtr | Variantlar | Qachon foydalanish kerak |
 | --- | --- | --- |
-| **Status** | Created, Preparing, Cooking, Ready, Sent, Completed, Cancelled, Refunded | Focus on one kitchen stage or find stuck orders |
-| **To'lov** | Paid, Not paid, Partially paid | Find checks still open on the till |
-| **Source** | POS, Web App, Telegram, Aggregator | Separate floor orders from online channels |
-| **Delivery type** | Table, Pickup, Delivery | Dine-in vs takeaway vs delivery ops |
-| **Date range** | Custom from/to | Busy weekends, event nights |
-| **Branch** | Your locations | Multi-site managers |
+| **Holat** | Yaratilgan, tayyorlanmoqda, pishirilmoqda, tayyor, yuborilgan, tugallangan, bekor qilingan, pul qaytarilgan | Bir oshxona bosqichiga e'tibor qarating yoki tiqilib qolgan buyurtmalarni toping |
+| **To'lov** | To'langan, To'lanmagan, Qisman to'langan | |gacha ochiq cheklarni toping
+| **Manba** | POS, veb-ilova, Telegram, Aggregator | Onlayn kanallardan alohida qavat buyurtmalari |
+| **Etkazib berish turi** | Stol, olib ketish, yetkazib berish | Ovqatlanish va olib ketish va yetkazib berish operatsiyalari |
+| **Sana oralig'i** | dan/dan |ga moslashtirilgan Band dam olish kunlari, tadbirlar kechalari |
+| **Filial** | Joylaringiz | Ko'p sayt menejerlari |
 
-Horyco remembers your last filter choices in the browser, so returning tomorrow keeps your setup.
+Horyco brauzerdagi oxirgi filtr tanlovlaringizni eslab qoladi, shuning uchun ertaga qaytib kelsangiz, sozlamalaringiz saqlanib qoladi.
 
-<Tip>
-**Manager morning routine:** Filter **To'lov → Not paid** and **Status → Ready or Sent** to see checks waiting for pickup or payment without walking the floor.
-</Tip>
+<Tip>**Menejerning ertalabki tartibi:** Filtrni **To'lov → Toʻlanmagan** va **Holat → Tayyor yoki Yuborilgan** ni bosib, olib ketish yoki toʻlovni kutayotgan cheklarni koʻrish mumkin.</Tip>
 
-## Order statuses — what they mean
+## Buyurtma holatlari - ular nimani anglatadi
 
-Buyurtmalar move through a fixed lifecycle. The admin panel only offers **valid next steps** for each status — you can't skip stages.
+Buyurtmalar qat'iy hayot aylanishi bo'ylab harakatlanadi. Administrator paneli har bir holat uchun faqat **keyingi qadamlarni** to‘g‘ri keladi — bosqichlarni o‘tkazib yuborish mumkin emas.
 
-| Status | Meaning | Typical next action |
+| Holati | Ma'nosi | Odatdagi keyingi harakat |
 | --- | --- | --- |
-| **Created** | Order exists; kitchen may not have started | Start Preparing |
-| **Preparing** | Oshxona acknowledged / prep started | Start Cooking |
-| **Cooking** | Actively on the line | Mark Ready |
-| **Ready** | Food at the pass / waiting for guest | Send (out for delivery) or Complete |
-| **Sent** | Handed off (delivery driver, runner) | Complete |
-| **Completed** | Closed and paid | — (moves to History) |
-| **Cancelled** | Voided before completion | — |
-| **Refunded** | Money returned after completion | — |
+| **Yaratilgan** | Buyurtma mavjud; oshxona boshlanmagan bo'lishi mumkin | Tayyorlashni boshlang |
+| **Tayyorlash** | Oshxona tan olingan / tayyorgarlik boshlandi | Ovqat pishirishni boshlang |
+| **Pazandachilik** | Faol liniyada | Tayyor deb belgilash |
+| **Tayyor** | Dovondagi ovqat / mehmon kutish | Yuborish (etkazib berish uchun) yoki To'liq |
+| **Yuborildi** | Taslim qilingan (etkazib berish haydovchisi, yuguruvchi) | To'liq |
+| **Tugallandi** | Yopiq va to'langan | — (Tarixga o'tadi) |
+| **Bekor qilingan** | Tugallanishidan oldin bekor qilingan | — |
+| **To'lov qaytarildi** | Tugallangandan keyin pul qaytarildi | — |
 
-<Note>
-Status names on the POS **Buyurtmalar** tab use slightly different groupings (New, In Oshxona, Ready, Paid). The admin panel shows the precise backend status. Both views reflect the same order.
-</Note>
+<Note>POS **Buyurtmalar** oynasidagi holat nomlari biroz boshqacha guruhlardan foydalanadi (Yangi, Oshxonada, Tayyor, Pulli). Administrator paneli aniq backend holatini ko'rsatadi. Ikkala qarash ham bir xil tartibni aks ettiradi.</Note>
 
-## Order detail — full control
+## Buyurtma detali - to'liq nazorat
 
-Click an order to open its detail page. Everything you can do from here:
+Click uning batafsil sahifasini ochish uchun buyurtma. Bu yerdan hamma narsani qilishingiz mumkin:
 
-### Header and quick actions
+### Sarlavha va tezkor harakatlar
 
-The top shows order number, order code, status, payment status, source, and delivery type. **Action buttons** offer only the transitions valid for the current status — for example, **Mark Ready** when the order is Cooking.
+Yuqorida buyurtma raqami, buyurtma kodi, holati, to'lov holati, manba va yetkazib berish turi ko'rsatilgan. **Harakat tugmalari** faqat joriy holat uchun amal qiladigan o‘tishlarni taklif qiladi — masalan, buyurtma pishirish vaqtida **Tayyor belgilang**.
 
-**Cancel** is always available as a separate destructive action with a confirmation dialog.
+**Bekor qilish** har doim tasdiqlash dialogi bilan alohida halokatli harakat sifatida mavjud.
 
-### Line items
+### Qator elementlari
 
-Each row shows product name, quantity, unit price, modifiers, additions, and line total. From here a manager can:
+Har bir qatorda mahsulot nomi, miqdori, birlik narxi, modifikatorlar, qo'shimchalar va qatorlar jami ko'rsatilgan. Bu yerdan menejer:
 
-- **Add item** — search the menu and append a product (same catalog as the POS)
-- **Edit quantity** — fix a wrong count
-- **Edit notes** — update kitchen or customer notes on a line
-- **Remove item** — drop a line before the guest pays
+- **Element qo‘shish** — menyudan qidiring va mahsulotni qo‘shing (POS katalogi bilan bir xil katalog)
+- **Miqdorni tahrirlash** — noto'g'ri hisoblashni tuzatish
+- **Eslatmalarni tahrirlash** — oshxona yoki mijozlar qaydlarini qatorda yangilash
+- **Elementni o'chirish** — mehmon to'lashdan oldin qatorni tashlang
 
-Every change is logged in the modification history (audit trail).
+Har bir o'zgarish o'zgartirishlar tarixida qayd etiladi (audit izi).
 
-### Financial breakdown
+### Moliyaviy buzilish
 
-| Field | Meaning |
+| Maydon | Ma'nosi |
 | --- | --- |
-| Subtotal | Sum of items before discounts |
-| Discount | Any order-level or loyalty discount |
-| Service charge | Branch service charge if configured |
-| Tax | Tax calculated from branch settings |
-| **Total** | What the guest owes |
+| Oraliq jami | Chegirmalar oldidan tovarlar yig'indisi |
+| Chegirma | Har qanday buyurtma darajasidagi yoki sodiqlik chegirmasi |
+| Xizmat haqi | Agar sozlangan bo'lsa, filial xizmati to'lovi |
+| Soliq | Filial sozlamalaridan hisoblangan soliq |
+| **Jami** | Mehmonning qarzi |
 
-### To'lov status
+### To'lov holati
 
-Use **Change To'lov** to mark an order Paid, Not paid, or Partially paid — useful when a guest paid cash at the counter but the POS still shows open, or when you're reconciling a phone order.
+Buyurtmani Toʻlangan, Toʻlanmagan yoki Qisman toʻlangan deb belgilash uchun **Change To'lov** tugmasidan foydalaning — mehmon peshtaxtada naqd pul toʻlagan boʻlsa, lekin POS hali ham ochiq koʻrinsa yoki telefon buyurtmasini solishtirayotganda foydali boʻladi.
 
-<Warning>
-Changing payment status in admin does **not** take money on a card terminal or open the cash drawer. It updates Horyco's records only. The actual tender still happens on the POS or your payment gateway.
-</Warning>
+<Warning>Administratorda toʻlov holatini oʻzgartirish karta terminalida pul olish yoki kassa tortmasini ochish **emas**. U faqat Horyco yozuvlarini yangilaydi. Haqiqiy tender hali ham POS yoki to'lov shlyuzingizda bo'lib o'tadi.</Warning>
 
-### Customer, table, and timestamps
+### Mijoz, jadval va vaqt belgilari
 
-The **Information** card shows linked customer, table number, branch, guest count, and delivery type. **Timestamps** record created time, estimated ready, actual ready, and completed — handy for SLA disputes on delivery orders.
+**Ma'lumot** kartasi bog'langan mijoz, jadval raqami, filial, mehmonlar soni va yetkazib berish turini ko'rsatadi. **Vaqt belgilari** yaratilgan vaqtni qayd etadi, taxminiy tayyor, amalda tayyor va tugallangan — yetkazib berish buyurtmalari bo‘yicha SLA bahslari uchun qulay.
 
-## Order History
+## Buyurtma tarixi
 
-Switch to **Order History** for finished business. This table:
+Tayyor biznes uchun **Buyurtmalar tarixi** ga o‘ting. Ushbu jadval:
 
-- Shows **Completed** orders only (cancelled and refunded live in Active Buyurtmalar with those status filters)
-- Defaults to the **last 7 days**
-- Supports branch filter and the same status/payment/source filters as Active Buyurtmalar
-- Opens the same detail page when you click a row
+- Faqat **Bajarilgan** buyurtmalarini ko'rsatadi (o'sha holat filtrlari bilan Faol Buyurtmalarda jonli ravishda bekor qilinadi va qaytariladi)
+- Standart **oxirgi 7 kun** uchun
+- Faol buyurtmalar kabi filial filtrini va bir xil holat/to'lov/manba filtrlarini qo'llab-quvvatlaydi
+- Qatorni bosganingizda bir xil tafsilotlar sahifasini ochadi
 
-<Tip>
-**End-of-week audit:** Set date range to Mon–Sun, filter **Source → Web App**, and spot-check totals against your delivery partner statements.
-</Tip>
+<Tip>**Hafta oxiri auditi:** Sana oralig‘ini dushanbadan yakshanbagacha o‘rnating, **Manba → Web ilovasini** filtrlang va yetkazib berish bo‘yicha hamkor bayonotlariga nisbatan jami aniqlikni tekshiring.</Tip>
 
-## Scenarios by role
+## Rol bo'yicha stsenariylar
 
-### Restaurant owner
+### Restoran egasi
 
-- Review **Active Buyurtmalar** during service without leaving the office
-- Compare **Channels** analytics with order **Source** filters to see if Telegram is worth the effort
-- Use History to settle a guest complaint ("we were charged twice on Tuesday")
+- Ofisdan chiqmasdan xizmat ko'rsatish vaqtida **Faol Buyurtmalarni** ko'rib chiqing
+- Telegram harakatga arziydimi yoki yo'qligini bilish uchun **Kanallar** tahlilini **Manba** filtrlari bilan solishtiring.
+- Mehmon shikoyatini hal qilish uchun tarixdan foydalaning ("seshanba kuni bizdan ikki marta to'lov olingan")
 
-### Café manager
+### Kafe menejeri
 
-- Advance **Ready** takeaway orders when the barista is heads-down on the machine
-- Cancel a duplicate web order before the kitchen fires it
-- Add a forgotten pastry to an open check from the detail page
+- Barista mashinada bo'lganda, **Tayyor** olib ketish buyurtmalarini oldindan olish mumkin.
+- Oshxona ishdan oldin dublikat veb-buyurtmani bekor qiling
+- Tafsilotlar sahifasidan ochiq chekga unutilgan pishiriqni qo'shing
 
-### Staff with limited admin access
+### Cheklangan administrator ruxsatiga ega xodimlar
 
-If your role includes **orders:view** only, you can browse and read detail but action buttons may be hidden. **orders:edit** is required to change items; **orders:cancel** to cancel. Your administrator sets this under **Staff → Roles**.
+Agar rolingiz faqat **buyurtmalar:ko‘rish** bo‘lsa, siz tafsilotlarni ko‘rib chiqishingiz va o‘qishingiz mumkin, lekin amal tugmalari yashirin bo‘lishi mumkin. **buyurtmalar:tahrir** elementlarni o'zgartirish uchun talab qilinadi; **buyurtmalar:bekor qilish** bekor qilish. Administratoringiz buni **Xodimlar → Rollar** ostida o'rnatadi.
 
-## Buyurtmalar from other channels
+## Boshqa kanallardan buyurtmalar
 
-| Source | What it means | What to watch for |
+| Manba | Bu nimani anglatadi | Nimani tomosha qilish kerak |
 | --- | --- | --- |
-| **POS** | Rung up on your tablet | Default for dine-in and counter |
-| **Web App** | Guest ordered via your online menu | May arrive unpaid — filter To'lov → Not paid |
-| **Telegram** | Order placed through your Telegram bot | Same payment vigilance as web |
-| **Aggregator** | Third-party delivery platform | Reconcile totals against partner reports |
+| **POS** | Planshetingizda jiringladi | Ovqatlanish va peshtaxta | uchun birlamchi
+| **Veb ilova** | Mehmon sizning onlayn menyu orqali buyurtma qilingan | Toʻlovsiz kelishi mumkin — filtr To'lov → Toʻlanmagan |
+| **Telegram** | Buyurtma Telegram botingiz orqali amalga oshiriladi | Veb | kabi bir xil to'lov hushyorligi
+| **Agregator** | Uchinchi tomon yetkazib berish platformasi | Jamiyatni hamkor hisobotlari bilan solishtirish |
 
-<Note>
-Online orders follow the same status lifecycle. A manager can advance them through the kitchen from admin if you run a delivery kitchen without a POS at the pass.
-</Note>
+<Note>Onlayn buyurtmalar bir xil holatning hayot aylanishiga amal qiladi. Agar siz dovonda POSsiz yetkazib berish oshxonasini boshqarsangiz, menejer ularni administratordan oshxona orqali o'tkazishi mumkin.</Note>
 
-## What's next
+## Keyingi nima
 
-<CardGroup cols={2}>
-  <Card title="Finance & payments" href="/uz/admin/finance">
-    Sessions, refunds, and transaction history after orders complete.
-  </Card>
-  <Card title="POS Buyurtmalar tab" href="/uz/pos/orders-and-receipts">
-    How floor staff see the same orders on the tablet.
-  </Card>
-  <Card title="Custom analytics views" href="/uz/admin/analytics-views">
-    Build a saved "cancelled orders this week" view.
-  </Card>
-  <Card title="Troubleshooting refunds" href="/uz/help/troubleshooting#refunds-and-voids">
-    When voids and refunds fail from Cheklar tarixi on the POS.
-  </Card>
-</CardGroup>
+<CardGroup cols={2}>  <Card title="Moliya va to'lovlar" href="/uz/admin/finance">Buyurtmalar tugagandan so'ng sessiyalar, to'lovlar va tranzaksiya tarixi.  </Card>  <Card title="POS buyurtmalari yorlig'i" href="/uz/pos/orders-and-receipts">Qanday qilib qavat xodimlari planshetda bir xil buyurtmalarni ko'rishadi.  </Card>  <Card title="Maxsus tahliliy koʻrinishlar" href="/uz/admin/analytics-views">Saqlangan "bu hafta bekor qilingan buyurtmalar" ko'rinishini yarating.  </Card>  <Card title="To'lovlarni qaytarish bilan bog'liq muammolarni bartaraf etish" href="/uz/help/troubleshooting#refunds-and-voids">POS-dagi Tekshirish tarixidan bekor qilish va pulni qaytarish muvaffaqiyatsiz tugagach.  </Card></CardGroup>
