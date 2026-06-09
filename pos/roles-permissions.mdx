@@ -3,25 +3,25 @@ title: "POS roles & permissions"
 description: "Which POS tabs and actions each role sees — cashier, waiter, manager, kitchen — and how admin role templates map to the tablet."
 ---
 
-Not everyone on your team should see every tab. Horyco hides POS navigation based on **permissions** assigned in the admin panel. This page maps roles to tabs and critical actions so owners can configure staff confidently and cashiers know why a button is missing.
+Not everyone on your team should see every tab. Horyco hides POS navigation based on **roles** you assign in the admin panel. This page maps roles to tabs and critical actions so owners can configure staff confidently and cashiers know why a button is missing.
 
-## POS tabs and required access
+## POS tabs by role
 
-| Tab | Who typically sees it | Permission logic |
+| Tab | Who typically sees it | Why it might be hidden |
 | --- | --- | --- |
-| **Home** | Cashiers, waiters, managers | Order-taking permissions (`orders:create`, `orders:edit`, etc.) |
-| **Tables** | Waiters, managers | Table permissions **or** order-taking |
-| **Orders** | Floor staff, kitchen | `orders:view` **or** kitchen permissions |
-| **Customers** | Front-of-house with CRM | Customer permissions **or** order-taking |
-| **Check history** | Cashiers, managers | Order-taking **or** payment/finance permissions |
+| **Home** | Cashiers, waiters, managers | Staff without order-taking access (e.g. kitchen-only) |
+| **Tables** | Waiters, managers | Cashiers and kitchen-only roles |
+| **Orders** | Floor staff, kitchen | Rarely hidden — kitchen and managers need the order board |
+| **Customers** | Front-of-house with CRM | Kitchen-only staff; roles without customer lookup |
+| **Check history** | Cashiers, managers | Waiters and kitchen-only staff |
 
 <Note>
-If a staff member's permission list is **empty** (some legacy manager tokens), **all tabs show**. The server still enforces actions — empty list is a fallback, not a security model. Assign explicit roles for production staff.
+If a staff member has **no role assigned** (some legacy accounts), **all tabs show** as a fallback. The server still enforces actions — assign explicit roles (Cashier, Waiter, Manager, Kitchen) for production staff.
 </Note>
 
 ## Kitchen-only staff
 
-Staff with **kitchen:view** but **without** order-taking permissions:
+Staff on the **Cook / Kitchen** template (kitchen display access without order-taking):
 
 - ✅ **Orders** tab (In Kitchen, Ready)
 - ❌ **Home** (cannot ring up sales)
@@ -29,18 +29,18 @@ Staff with **kitchen:view** but **without** order-taking permissions:
 
 Mount a kitchen tablet on the **Orders** tab or open the [Kitchen display](/pos/kitchen-kds) route full-screen.
 
-## Critical actions by permission
+## Critical actions by role
 
-| Action | Permission | Without it |
+| Action | Who can do it | Without access |
 | --- | --- | --- |
-| Ring up items | `orders:create` | No Home tab |
-| Apply discount / promo / loyalty | `orders:discount` | Discount icon and loyalty redeem hidden |
-| Open item (custom price) | Manager PIN gate + typically `orders:edit` | PIN prompt |
-| Void completed payment | `orders:void` + manager PIN | Blocked |
-| Refund | `orders:refund` + manager PIN | Blocked |
-| Reprint receipt | `orders:reprint` | Check history reprint hidden |
-| Manage tables | `tables:manage`, `tables:sessions` | View-only or no Tables tab |
-| Process payment | `payments:process` | Charge disabled |
+| Ring up items | Cashier, Waiter, Manager | No **Home** tab |
+| Apply discount / promo / loyalty | Manager (or roles with discount rights) | Discount and loyalty redeem hidden |
+| Open item (custom price) | Manager PIN required | PIN prompt blocks the sale |
+| Void completed payment | Manager | Blocked |
+| Refund | Manager | Blocked — use **Orders → Paid** with manager present |
+| Reprint receipt | Cashier, Manager | Reprint hidden in Check history |
+| Manage tables | Waiter, Manager | View-only or no **Tables** tab |
+| Process payment (**Charge**) | Cashier, Manager | **Charge** button disabled |
 
 ## Default role templates (admin)
 
@@ -56,9 +56,9 @@ Configured under **Staff → Roles**. Templates are starting points — customiz
 
 See [Staff management](/admin/staff) for PIN setup and invite flow.
 
-## Manager PIN vs permissions
+## Manager PIN vs roles
 
-Some actions ask for a **manager PIN** even when the cashier has permission — for example **open item**. The PIN identifies which manager approved the override. Train managers not to share PINs.
+Some actions ask for a **manager PIN** even when the cashier's role allows them — for example **open item**. The PIN identifies which manager approved the override. Train managers not to share PINs.
 
 ## Switch User
 
@@ -68,11 +68,11 @@ The **Switch user** control in the top bar (avatar area) clocks out the current 
 
 ### "I don't see Customers"
 
-Your role lacks `customers:view` and order-taking permissions. Manager adds customer permissions or assigns Cashier/Waiter template.
+Your role is kitchen-only or lacks customer lookup. Manager assigns **Cashier** or **Waiter** template, or adds customer permissions in **Staff → Roles**.
 
 ### "Charge is greyed out"
 
-Usually not permissions — **no clock-in** or **no payment session**. Tooltip on the button says which. See [Login & shifts](/pos/login-shifts).
+Usually not a role issue — **no clock-in** or **no payment session**. Tooltip on the button says which. See [Login & shifts](/pos/login-shifts).
 
 ### "Kitchen iPad shows Orders but blank Home"
 

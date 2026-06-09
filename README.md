@@ -31,11 +31,54 @@ One-off without installing dependencies:
 npx mintlify@latest dev
 ```
 
+## Languages
+
+The guide ships in **English** (canonical, repo root), **Russian** (`ru/`), **Uzbek** (`uz/`), and **Turkish** (`tr/`). Mintlify language switcher is configured in [`docs.json`](docs.json).
+
+| Locale | Folder | Product alignment |
+| --- | --- | --- |
+| `en` | `*.mdx` at root | POS + Admin |
+| `ru` | `ru/` | POS + Admin |
+| `uz` | `uz/` | POS + Admin (primary market) |
+| `tr` | `tr/` | Guide only (product has no `tr` yet) |
+
 ## Validate before publishing
 
 ```bash
-npm run check   # broken internal links
+pip install -r requirements.txt
+npm run i18n:check   # locale parity + glossary violations
+npm run check        # broken internal links
 ```
+
+## Translation quality policy
+
+**Do not trust batch machine translation alone.** Google Translate via `batch-translate.py` produces drafts only — it can leave English scaffolds, mistranslate POS terms (`Charge` → «Зарядить», `Zarj`), and miss product UI labels.
+
+| Gate | Command | What it proves |
+| --- | --- | --- |
+| **Completeness** | `npm run i18n:check` | No English body / missing locale files (strict heuristics) |
+| **Deep quality** | `npm run i18n:audit` | Glossary violations, ARB term alignment, writes `scripts/i18n/audit-report.json` |
+| **Source of truth for UI labels** | `app_*.arb` + `npm run i18n:extract-glossary` | POS tab names, Charge, Check history match the live app |
+
+**Trusted workflow:**
+
+1. Edit English `.mdx` (canonical).
+2. Run `npm run i18n:missing -- --lang ru,uz,tr` — MT **draft** only.
+3. Run `npm run i18n:glossary` — fix known bad patterns.
+4. Run `npm run i18n:check` — must pass (no English scaffolds).
+5. Run `npm run i18n:audit` — review `audit-report.json`; fix **major** issues manually.
+6. **Human review** required for POS + help (see `_issues-found.md` § i18n) before calling a locale production-ready.
+
+When unsure of a term, check [product ARB files](../horyco-pos/lib/l10n/) or Uzbek/Russian hospitality POS usage (e.g. *buyurtma*, *to'lov*, *oshxona*, *chek* — not literal MT of English jargon).
+
+## i18n workflow (when editing English pages)
+
+1. Edit the English `.mdx` at the repo root.
+2. Propagate drafts: `npm run i18n:missing -- --lang ru,uz,tr` then `npm run i18n:glossary`.
+3. Validate: `npm run i18n:check` → `npm run i18n:audit` → `npm run check`.
+4. New pages: `npm run i18n:scaffold` then `npm run i18n:nav`.
+
+Scripts: [`scripts/`](scripts/). Glossary: [`scripts/i18n/glossary.json`](scripts/i18n/glossary.json).
 
 ## Publish to docs.horyco.com
 
@@ -80,11 +123,11 @@ horyco-user-guide/
 
 ## Contributing
 
-1. Edit `.mdx` in plain language; ground claims in the current product code.
-2. Run `npm run check` before opening a PR.
+1. Edit English `.mdx` in plain language; ground claims in the current product code.
+2. Run `npm run i18n:missing`, `npm run i18n:check`, and `npm run check` before opening a PR.
 3. Update [changelog.mdx](changelog.mdx) for user-visible doc or product changes.
 4. Product gaps still open → note in `_issues-found.md` and [known-limitations.mdx](help/known-limitations.mdx).
 
 ## Status
 
-**v3 (2026-06-08)** — ~50 pages, journey-based navigation, Horyco brand theme, contextual AI menu, public-deploy ready.
+**v5 i18n (2026-06-08)** — 52 pages × 4 locales (`en`, `ru`, `uz`, `tr`); automated translation pipeline + CI i18n gate.

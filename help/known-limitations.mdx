@@ -40,7 +40,7 @@ See [Receipts & fiscal](/pos/receipts-fiscal) and [Finance](/admin/finance).
 
 | Topic | Status | What to do today |
 | --- | --- | --- |
-| **Cash drawer auto-open on payment** | **Not app-triggered** — only if printer firmware kicks on cut | Open drawer manually or use kick-capable printer |
+| **Cash drawer auto-open on payment** | **Partial** — opens when branch **cash drawer** is enabled and a kick-capable receipt printer is configured | Enable in branch settings; use ESC/POS printer with drawer kick; otherwise open manually |
 | **Refund from Check history** | **May fail** — use **Orders → Paid** | [Troubleshooting — refunds](/help/troubleshooting#refunds-and-voids) |
 | **Cancel order from POS** | **No POS UI** — cancel from **admin Orders** | Manager workflow |
 | **Partially paid stuck orders** | Detail sheet may show no actions | Avoid split timeout; manager intervention |
@@ -63,8 +63,8 @@ See [Receipts & fiscal](/pos/receipts-fiscal) and [Finance](/admin/finance).
 | **Onboarding payment step** | May not persist Payme/Click credentials | Configure gateways in **Settings → Integrations** after onboarding |
 | **Staff invite email/SMS** | **Not sent automatically** | Owner relays temp password manually |
 | **Countries** | Registration limited (e.g. UZ, US) | Contact support for other regions |
-| **Analytics Categories / Branches / Customers pages** | Routes exist but **may not appear in sidebar** | Use direct URLs or standard analytics screens |
-| **Analytics export button** | Not wired | Read on screen or use Finance reports |
+| **Analytics Categories / Branches / Customers pages** | **Plan-gated** — appear under **Analytics** when your subscription includes the required tier (Categories on BASIC; Customers on PRO; Branches on ULTRA) | Upgrade plan or use Sales/Products screens on lower tiers |
+| **Analytics export button** | **Partial** — CSV export works on most analytics screens; some views may not offer export yet | Use **Export** on the screen you're viewing; fall back to [Finance reports](/admin/finance) |
 | **Staff scheduling page** | Placeholder | Plan shifts outside Horyco |
 | **Inventory / stock export** | Button inactive | On-screen only |
 | **Customer status change in admin** | Filter exists; detail may be read-only | Status changes via API/support if needed |
