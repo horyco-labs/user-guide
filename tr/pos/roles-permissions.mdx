@@ -1,0 +1,80 @@
+---
+title: "POS rolleri ve izinleri"
+description: "Her rolün hangi POS sekmelerini ve eylemlerini (kasiyer, garson, yönetici, mutfak) gördüğü ve yönetici rolü şablonlarının tabletle nasıl eşleştiği."
+---
+Ekibinizdeki herkes her sekmeyi görmemelidir. Horyco yönetici panelinde atadığınız **rollere** göre POS navigasyonunu gizler. Bu sayfa, rolleri sekmelere ve kritik eylemlere eşler, böylece sahipler personeli güvenle yapılandırabilir ve kasiyerler bir düğmenin neden eksik olduğunu bilir.
+
+## Role göre POS sekmeleri
+
+| Sekme | Genellikle kimler görür | Neden gizlenmiş olabilir |
+| --- | --- | --- |
+| **Ana sayfa** | Kasiyerler, garsonlar, yöneticiler | Sipariş alma erişimi olmayan personel (örn. yalnızca mutfak) |
+| **Tablolar** | Garsonlar, yöneticiler | Kasiyerler ve sadece mutfak rolleri |
+| **Siparişler** | Kat personeli, mutfak | Nadiren gizlenir — mutfak ve yöneticilerin sipariş panosuna ihtiyacı vardır |
+| **Müşteriler** | CRM ile evin önü | Yalnızca mutfak personeli; müşteri arama gerektirmeyen roller |
+| **Fiş geçmişi** | Kasiyerler, yöneticiler | Garsonlar ve sadece mutfak personeli |
+
+<Note>Bir personele **hiçbir rol atanmamışsa** (bazı eski hesaplar), **tüm sekmeler yedek olarak gösterilir**. Sunucu yine de eylemleri zorunlu kılıyor; üretim personeli için açık roller (Kasiyer, Garson, Yönetici, Mutfak) atayın.</Note>
+
+## Yalnızca mutfak personeli
+
+**Aşçı / Mutfak** şablonundaki personel (sipariş almadan mutfak vitrinine erişim):
+
+- ✅ **Siparişler** sekmesi (Mutfakta, Hazır)
+- ❌ **Ana Sayfa** (satışlar başlatılamaz)
+- ❌ **Tablolar**, **Müşteriler**, **Fiş geçmişi** (genellikle)
+
+**Siparişler** sekmesine bir mutfak tableti ekleyin veya [Mutfak ekranı](/tr/pos/kitchen-kds) rotasını tam ekran açın.
+
+## Role göre kritik eylemler
+
+| Eylem | Kim yapabilir | Erişim yok |
+| --- | --- | --- |
+| Öğeleri çal | Kasiyer, Garson, Yönetici | Hayır **Ana Sayfa** sekmesi |
+| İndirim / promosyon / sadakat uygulayın | Yönetici (veya indirim haklarına sahip roller) | İndirim ve bağlılıktan yararlanma gizli |
+| Ürünü aç (özel fiyat) | Yönetici PIN'i gerekli | PIN istemi satışı engelliyor |
+| Tamamlanan ödemeyi geçersiz kıl | Yönetici | Engellendi |
+| İade | Yönetici | Engellendi — Yönetici mevcutken **Siparişler → Ücretli** seçeneğini kullanın |
+| Makbuzu yeniden yazdır | Kasiyer, Yönetici | Yeniden yazdırma Fiş geçmişi'da gizlendi |
+| Tabloları yönet | Garson, Yönetici | Salt görüntüleme veya **Tablolar** sekmesi yok |
+| Ödeme işlemini gerçekleştirin (**Ücret**) | Kasiyer, Yönetici | **Şarj** düğmesi devre dışı |
+
+## Varsayılan rol şablonları (yönetici)
+
+**Personel → Roller** altında yapılandırılmıştır. Şablonlar başlangıç ​​noktalarıdır; çalışan başına özelleştirin.
+
+| Şablon | POS profili | Yönetici erişimi |
+| --- | --- | --- |
+| **Sahip** | Tüm sekmeler, tüm eylemler | Tam kontrol paneli |
+| **Yönetici** | Tüm sekmeler, iptaller/geri ödemeler/indirimler | Çoğu bölüm; abonelik değişebilir |
+| **Kasiyer** | Ana Sayfa, Siparişler, Müşteriler, Fiş geçmişi | Genellikle yok veya salt okunur |
+| **Garson** | Ana Sayfa, Masalar, Siparişler | Genellikle hiçbiri |
+| **Aşçı / Mutfak** | Siparişler (mutfak görünümü) | Yok |
+
+PIN kurulumu ve davet akışı için [Personel yönetimi](/tr/admin/staff) adresine bakın.
+
+## Yönetici PIN'i ve roller
+
+Bazı işlemler, kasiyerin rolü izin verdiğinde bile **yönetici PIN'i** ister; örneğin **açık ürün**. PIN, geçersiz kılmayı hangi yöneticinin onayladığını tanımlar. Yöneticileri PIN'leri paylaşmamaları konusunda eğitin.
+
+## Kullanıcıyı Değiştir
+
+Üst çubuktaki (avatar alanı) **Kullanıcı değiştir** kontrolü, mevcut personelin süresini kapatır ve tabletin şirketteki oturumunu kapatmadan**PIN ekranına geri döner. Aktarımlar için kullanın; Vardiya değişiklikleri için **Şirketten çıkış yap** seçeneğini kullanmayın.
+
+## Senaryolar
+
+### "Müşterileri göremiyorum"
+
+Rolünüz yalnızca mutfakla ilgilidir veya müşteri arama özelliği yoktur. Yönetici **Kasiyer** veya **Garson** şablonunu atar veya **Personel → Roller**'e müşteri izinleri ekler.
+
+### "Şarj gri renkte görünüyor"
+
+Genellikle bir rol sorunu değildir — **giriş saati yok** veya **ödeme oturumu yok**. Düğmedeki araç ipucu hangisi olduğunu söylüyor. Bkz. [Giriş ve vardiyalar](/tr/pos/login-shifts).
+
+### "Mutfak iPad Siparişleri gösteriyor ancak Ana Sayfa boş"
+
+Mutfak rolü için doğru. Görüntüleme modunu kullanıyorsanız mutfak yolu üzerinden KDS'ı açın.
+
+## Sırada ne var
+
+<CardGroup cols={2}>  <Card title="Personel (yönetici)" href="/tr/admin/staff">Roller, PIN'ler, davetler.  </Card>  <Card title="Giriş ve vardiyalar" href="/tr/pos/login-shifts">Giriş ve oturumlar.  </Card>  <Card title="Müşteriler ve sadakat" href="/tr/pos/customers-loyalty">CRM sekmesi ve ödeme kullanımı.  </Card>  <Card title="Yönetici temelleri" href="/tr/admin/admin-basics">Modül kilitleri, kenar çubuğu ve komut paleti.  </Card></CardGroup>

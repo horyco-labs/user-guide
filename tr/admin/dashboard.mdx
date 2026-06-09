@@ -1,0 +1,197 @@
+---
+title: "Kontrol paneline genel bakış"
+description: "Restoranınızın günlük rakamlarını bir bakışta okuyun: gelir, siparişler, ortalama çek ve yeni müşteriler, ayrıca canlı satış grafiği ve hızlı görünüm widget'ları."
+---
+Bu sayfanın sonunda, yönetici kontrol panelindeki her KPI'yi, grafiği ve widget'ı nasıl okuyacağınızı ve kendi sorularınızı yanıtlamak için zaman dilimini veya dalını nasıl değiştireceğinizi öğreneceksiniz.
+
+Kontrol paneli, yönetici paneline giriş yaptıktan sonra gördüğünüz ilk ekrandır. Tek bakışta işletmenizin şu anda nasıl gittiğini anlatır: ne kadar para geldi, kaç sipariş aldınız, ortalama çekiniz ne kadar ve kaç yeni müşteri kazandınız. Bu sayfada her sayının ve grafiğin ne anlama geldiği ve kendi sorularınızı yanıtlamak için görünümü nasıl değiştirebileceğiniz açıklanmaktadır.
+
+<Note>**Derin Analitik ile aynı şey değildir.** Genel bakış günlük nabzınızdır; ayrıntılı raporlar kenar çubuğundaki **Analitik** altında bulunur. Yönetici düzeninde, kısayollarda veya iki dal seçicide yeni misiniz? [Yönetici temelleri](/tr/admin/admin-basics) veya [Profiliniz](/tr/admin/profile-account) bölümünü okuyun.</Note>
+
+## Nerede bulunur?
+
+Giriş yaptıktan sonra otomatik olarak kontrol paneline gidersiniz. Herhangi bir yerden geri dönmek için soldaki menüden **Kontrol Paneli → Genel bakış**'i açın. Ekran **Genel bakış** başlığını taşır ve "Genel işletme bilgileri" alt başlığını taşır.
+
+## Neye baktığınızı seçin
+
+Sayfanın üst kısmındaki iki kontrol, altlarındaki her şeyin kapsamını belirler: dönem ve şube. Birini değiştirin ve tüm KPI kartlarını, grafiği ve widget'ları birlikte güncelleyin.
+
+### Bir zaman dilimi seçin
+
+Dönem düğmeleri sol üstte bulunur. Kontrol paneli varsayılan olarak **Bugün**'de açılır.
+
+| Düğme | Ne gösteriyor |
+| --- | --- |
+| Bugün | Bugün şu ana kadarki satışlar |
+| Dün | Dünün tamamı |
+| Hafta | Bu hafta |
+| Ay | İçinde bulunduğumuz ay |
+| Özel (takvim) | Seçtiğiniz herhangi bir tarih aralığı |
+
+Kendi aralığınızı seçmek için **takvim** düğmesini tıklayın, iki aylık takvimde bir başlangıç ​​ve bitiş tarihi seçin ve ardından **Uygula**'yı tıklayın. Gelecekteki tarihleri ​​seçemezsiniz. Baştan başlamak için **İptal**'i tıklayın.
+
+<Tip>Karşılaştırmalar otomatiktir. "Bugün"e baktığınızda, her sayı kendisinden önceki aynı dönemle karşılaştırılır ve kart, iyi mi kötü mü olduğunuzu gösterir. Karşılaştırmayı kendiniz ayarlamanıza gerek yok.</Tip>
+
+### Bir şube seç
+
+Dönem düğmelerinin yanında **Şube** seçici bulunur. İşletmenizin tamamını bir arada görmek için bu seçeneği **Tüm şubeler** olarak bırakın veya yalnızca bir tanesine odaklanmak için tek bir konum seçin.
+
+<Note>Tek konumlu kafelerin çoğu burada yalnızca bir şube görür ve bunu "Tüm şubeler"de bırakabilir. Seçici, bir siteyi diğeriyle karşılaştıran çok konumlu restoranlar için en önemli husustur.</Note>
+
+Bu **pano şube filtresi** **kenar çubuğu şube seçicisinden** bağımsızdır (Salonlar, çalışma saatleri ve şube başına modüller için her zaman tek bir şube seçer). Birini değiştirmek diğerini değiştirmez — bkz. [Temel Yönetici Bilgileri — iki dal seçici](/tr/admin/admin-basics#two-different-branch-selectors).
+
+### Hızlıca buraya atlayın
+
+Yönetici panelinde herhangi bir yerden Genel bakış'ı açmak için **⌘K** / **Ctrl+K** tuşlarına basın, ardından **D** (veya "Gösterge Paneli" yazın)
+
+## KPI kartları
+
+Kontrollerin hemen altında en önemli numaralarınızı gösteren dört kart bulunur. Kutunun dışında bunlar:
+
+| Kart | Neyi ölçer |
+| --- | --- |
+| Gelir | Seçilen dönemde alınan toplam para |
+| Siparişler | Verilen siparişlerin sayısı |
+| Ortalama çek | Gelirin siparişlere bölünmesi — tipik bilet boyutunuz |
+| Yeni müşteriler | Bu dönemde ilk kez gelen konuklar |
+
+Her kart üç şeyi gösterir:
+
+1. **Başlık numarası** — seçtiğiniz dönemin değeri.
+2. **Trend rozeti** — Yukarı ok (yeşil), aşağı ok (kırmızı) veya düz çizgi (gri) ve yüzde içeren küçük bir hap. Bu, mevcut dönemi bir önceki dönemle karşılaştırır; dolayısıyla Gelirdeki "+%12", önceki karşılaştırılabilir döneme göre %12 daha fazla kazandığınız anlamına gelir.
+3. **Mini trend çizgisi** (mini çizgi) — köşede sayının dönem boyunca nasıl hareket ettiğini izleyen küçük bir grafik.
+
+<Note>Ana grafik için seçtiğiniz kartta mini trend çizgisi görünür (aşağıya bakın). Click farklı bir kart ve trend çizgisi seçiminizi takip eder. Kontrol panelinin önceki versiyonları burada rastgele, dekoratif bir dalgalı çizgi çiziyordu; bu kaldırıldı, yani şimdi gördüğünüz çizgi gerçek satış hareketinizi yansıtıyor.</Note>
+
+### Grafiği tek tıklamayla değiştirin
+
+Click altındaki büyük grafiğin kendisini o metrik için yeniden çizmesini sağlayacak herhangi bir KPI kartı. Örneğin, **Siparişler**'i tıkladığınızda grafik zaman içinde gelirden sipariş sayınıza geçer. Seçtiğiniz kart renkli bir kenarlıkla vurgulanır.
+
+<AccordionGroup>  <Accordion title="Başka hangi KPI'ları gösterebilirim?">Sistem, dört varsayılanın ötesinde **Geri Gelen Müşteriler**, **İpuçları**, **Geri Ödemeler** ve **İptaller**'i de izler. Planınız kontrol paneli özelleştirmesini içeriyorsa bunları kartlarınıza değiştirebilirsiniz — aşağıdaki [Kontrol panelinizi özelleştirme](#customizing-your-dashboard) konusuna bakın.  </Accordion></AccordionGroup>
+
+## Ana satış tablosu
+
+Sayfanın ortasındaki büyük grafik, seçilen KPI kartınızdan seçilen zaman dilimi boyunca metriği gösterir. Grafiğin üzerinde dönem toplamını ve kartlardakiyle aynı yukarı/aşağı yüzde rozetini göreceksiniz.
+
+Verilerin gruplanma şeklini değiştirmek için grafiğin sağ üst köşesindeki **Saat / Gün / Hafta** geçişini kullanın:
+
+- **Saatler**, **Bugün** veya **Dün** için doğal seçimdir; gün içindeki yoğun ve sessiz zamanlarınızı görün.
+- **Günler**, **Hafta** veya **Ay** görünümüne uygundur.
+- **Hafta** daha uzun bir aralığı haftalık çubuklara kaydırır.
+
+Seçtiğiniz dönemde herhangi bir etkinlik yoksa grafikte boş bir tablo yerine kısa bir "veri yok" mesajı görüntülenir. Yepyeni bir şubede veya kapalı bir günde bu beklenir.
+
+## Hızlı görünüm widget'ları
+
+Grafiğin altında satışlarınızı farklı açılardan ayıran daha küçük kartlar bulunmaktadır. Varsayılan olarak şunu göreceksiniz:
+
+| Widget | Size ne söylüyor |
+| --- | --- |
+| En iyi ürünler | Dönemin gelirine göre en çok satan menü öğeleriniz |
+| Ödeme yöntemleri | Satışlar nakit, kart ve diğer tekliflere göre nasıl bölünüyor |
+| Kanal bölünmüş | Siparişlerin nereden geldiği (örneğin, akşam yemeği vs. paket servisi) |
+| Personel sıralaması | Aradıkları satış sayısına göre üst düzey personeliniz |
+
+Her widget, üstte seçtiğiniz döneme ve şubeye uyar, dolayısıyla tarih aralığını değiştirmek onları da günceller. Bir widget yüklenemezse (örneğin kısa bir bağlantı kesintisi), yeniden dene düğmesi görüntülenir.
+
+<Note>Widget kitaplığı ayrıca **Saatlik döküm** (yoğun saatlerin ısı haritası), **Hedef ilerlemesi** ve eklediğinizde canlı verileri gösteren **Uyarılar** içerir. Diğer birkaçı (**Son siparişler**, **Müşteri segmentleri** ve **Şube karşılaştırması**) kontrol panelinin tasarımının bir parçasıdır ancak henüz tamamlanma aşamasındadır ve veri yerine "Çok yakında" yer tutucusunu görüntüler. Yukarıdaki dört varsayılan widget bugün tamamen çalışıyor.</Note>
+
+### Düzenleyicideki widget katmanları
+
+Kontrol panelini özelleştirdiğinizde, mevcut widget'lar **Veri** (listeler ve bölümler) ve **Analitik** (ısı haritaları, hedefler, uyarılar) olarak gruplanır:
+
+| Widget | Bugün canlı veriler var mı? |
+| --- | --- |
+| En iyi ürünler | Evet |
+| Ödeme yöntemleri | Evet |
+| Kanal bölünmüş | Evet |
+| Personel sıralaması | Evet |
+| Saatlik döküm | Evet |
+| Hedef ilerlemesi | Evet |
+| Uyarılar | Evet |
+| Son siparişler | Çok yakında yer tutucu |
+| Müşteri segmentleri | Çok yakında yer tutucu |
+| Şube karşılaştırması | Çok yakında yer tutucu |
+
+Özelleştirme düzenleyicisi, tamamlanmamış üç widget'ı seçiciden **gizler**; yanlışlıkla boş bir kart eklemezsiniz. Eski bir düzen hâlâ bunlara referans veriyorsa kutucukta bir kilit simgesi ve "Çok yakında" gösterilir.
+
+## Kontrol panelinizi özelleştirme
+
+Planınız bunu içeriyorsa, kontrol panelini restoranınızı yönetme şeklinize uyacak şekilde yeniden düzenleyebilirsiniz. Genel bakış sayfasının sağ üst köşesine bakın:
+
+- **Özelleştir** düğmesi, özelleştirmenin kullanılabileceği anlamına gelir.
+- Gri renkli **PRO** düğmesi, bu özelliğin daha yüksek bir planın parçası olduğu anlamına gelir.
+
+<Steps>  <Step title="Düzenleyiciyi aç">Click Görsel düzenleyiciye girmek için **Özelleştir**.  </Step>  <Step title="Kartlarınızı, grafiğinizi ve widget'larınızı ayarlayın">Dört kartınızda hangi KPI'ların görüneceğini seçin, varsayılan grafik ölçüsünü ve gruplandırmayı ayarlayın ve hangi widget'ların görüntüleneceğini seçin.  </Step>  <Step title="Kaydetmek">Click **Kaydet**. Düzeniniz hatırlanır ve kontrol panelini her açtığınızda bu şekilde yüklenir.  </Step></Steps>
+
+<Warning>Kontrol paneli özelleştirmesi ücretli bir özelliktir. Doğru plan olmadan özel bir düzeni kaydetmeye çalışırsanız özelleştirmenin PRO'da mevcut olduğunu belirten bir mesaj görürsünüz. Kilidini açmak için [abonelik planlarınız](/tr/admin/subscription-billing) adresini ziyaret edin. Bu olmadan, ekibinizdeki herkes yukarıdaki sayıların yer aldığı standart düzeni görmeye devam eder.</Warning>
+
+Aboneliğiniz **`dashboard_custom`** (PRO ve üstü) **veya** **`analytics_full`** (ULTRA) içerdiğinde özelleştirmenin kilidi açılır. Erişiminiz olduğunda başlıkta etkin bir **Özelleştir** düğmesi gösterilir; aksi halde gri bir **PRO** işareti görünür.
+
+Düzenleyicinin üç sekmesi vardır: **KPI Kartları** (dört görünür ölçüm seçin), **Ana Grafik** (varsayılan ölçüm ve Saat/Gün/Hafta gruplaması) ve **Widget'lar** (ekleme, kaldırma, yeniden sıralamak için sürükleme). Kaydet, tüm kiracı için düzeninizi sürdürür.
+
+## Kontrol panelini kimler kullanıyor (POV)
+
+### Mal sahibi
+
+- **Bugün** her sabah **Tüm şubelerde** açılır, geliri tarar ve trend rozetlerini ortalama olarak kontrol eder
+- Saha ziyaretinden önce bir şubeye geçiş; Promosyon haftasında **Geri Ödemeler** veya **İpuçları** KPI'larını sabitlemek için PRO+'da **Özelleştirme**'yi kullanır
+- Bir KPI düştüğünde [Finans](/tr/admin/finance) veya [Analitik](/tr/admin/analytics) konularını ayrıntılı olarak inceler
+
+### Müdür
+
+- Aynı günün odağı: **Bugün** + şubeleri, **Siparişler** KPI'sı tıklandığında öğle yemeği telaşını grafikte görebilirsiniz
+- Düzeni nadiren özelleştirir; varsayılanları kullanır; BASIC planında Özelleştir düğmesi olmayabilir
+- En çok satışı kimin aradığını tespit etmek için **Personel sıralaması** widget'ını kullanır (işgücü maliyetiyle aynı şey değildir - bkz. [Personel — İşgücü](/tr/admin/staff))
+
+### Arka ofis / muhasebeci
+
+- Yalnızca genel bakış yerine, ay sonu için **Özel** tarih aralığını, **Tüm şubeleri**, dışa aktarmaları [Finans → İşlemler](/tr/admin/finance) üzerinden ayarlar
+- Genel bakış **Giderler** KPI'larını yalnızca yönlendirici olarak ele alır — tam P&L henüz burada değil
+
+## Senaryolar
+
+### Senaryo A — Pazartesi sabahı sağlık kontrolü (sahip)
+
+1. Oturum açın → Genel bakış tarihinde açılır, **Bugün** zaten seçilmiştir
+2. Dört KPI kartını tarayın — **Siparişler** üzerindeki kırmızı aşağı ok?
+3. Click **Siparişler** kartı → grafik, saat bazında sipariş sayısına geçiş yapar
+4. Grafik gruplandırmasını **Saat** olarak değiştirin → 11:00'deki düşüşü tespit edin
+5. **En iyi ürünler** widget'ını açın → en çok satanın hala [Menü](/tr/admin/menu)'de mevcut olduğunu onaylayın
+
+### Senaryo B — İki konumu karşılaştırın (çoklu tesis)
+
+1. Dönemi ayarlayın **Hafta**
+2. Şube → **Şehir Merkezi** → Senet geliri
+3. Şube → **Alışveriş Merkezi** → geliri ve ortalama çeki karşılaştırın
+4. Sahipler toplantısında şirket toplamı için **Tüm şubelere** dönün
+
+### Senaryo C — Teslimatın yoğun olduğu bir hafta için özelleştirme (PRO+)
+
+1. Click **Özelleştir** → **KPI Kartları** → **Yeni müşterileri** **Geri gelen müşteriler** ile değiştirin
+2. **Widget'lar** → **Saatlik döküm** ve **Uyarılar**'ı ekleyin
+3. **Kaydet** → hesabınızdaki tüm yönetici kullanıcılar için düzen yükleniyor
+
+### Senaryo D — Grafik "veri yok" gösteriyor
+
+1. **gelecekteki** özel bir tarihi seçmediğinizi doğrulayın
+2. Kapalı olduğunuz bir günde **Dün**'ü deneyin; boş olması bekleniyor
+3. Henüz tamamlanmış siparişi olmayan yeni şube → aynı; [İlk satıştan](/tr/getting-started/first-sale) deneme satışı yapın
+
+## Kenar kasaları
+
+| Durum | Ne bekleniyor |
+| --- | --- |
+| CRM modülü kapalı | **Yeni müşteriler** Misafirler sipariş verse bile KPI sıfır olarak okunabilir — profillerin CRM'ye ihtiyacı vardır |
+| Kısmi API hatası | KPI veya grafikte **Yeniden Dene** yazan kırmızı bayrak; widget'lar kendi yeniden denemelerini gösterir |
+| Düzenleme modu | **Özelleştir** girildiğinde, siz kaydedene veya iptal edene kadar canlı KPI yenilemesi duraklatılır |
+| KPI kartındaki mini grafik | Mini çizgi, **seçili grafik metriği** kartı için gerçek hareketi yansıtır |
+| Karşılaştırma yüzdeleri | Otomatik ve önceki karşılaştırılabilir dönem karşılaştırması — yapılandırılamaz |
+
+## Numaralar yüklenmezse
+
+Bir bağlantı sorunu verilerin yüklenmesini durdurursa **Yeniden Dene** düğmesinin bulunduğu kırmızı bir başlık görünür. Click tekrar denemek için. Sorun devam ederse internet bağlantınızı kontrol edip sayfayı yenileyin.
+
+## Sırada ne var
+
+<CardGroup cols={2}>  <Card title="Yönetici temelleri" href="/tr/admin/admin-basics">Kısayollar, dal seçiciler, modüller ve izinler.  </Card>  <Card title="Daha derin analizler" href="/tr/admin/analytics">Genel bakışın ötesine geçerek ayrıntılı satış, ürün, personel ve müşteri raporlarına ulaşın.  </Card>  <Card title="Finans ve raporlar" href="/tr/admin/finance">Ödemeleri, işlemleri, ipuçlarını ve mali raporları tek bir yerde görün.  </Card></CardGroup>

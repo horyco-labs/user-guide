@@ -1,0 +1,158 @@
+---
+title: "Giriş, PIN'ler ve vardiyalar"
+description: "Yönetici olarak oturum açın, personelin PIN ile giriş yapmasına izin verin, o gün için kasa çekmecesini açıp kapatın, ödenen/ödenenleri kaydedin ve X ve Z report'larınızı okuyun — Horyco POS'taki tam açma-kapama rutini."
+---
+Bu sayfa, Horyco POS terminalindeki günlük açma-kapama rutini boyunca size yol gösterir: bir yönetici tableti imzalar, personel kişisel bir PIN ile giriş yapar, günün para çekmecesini bir başlangıç ​​değişkeniyle açarsınız, nakit giriş ve çıkışını yönetirsiniz, istediğiniz zaman bir ara okuma yaparsınız ve günü sayılan bir nakit mutabakatı ile kapatırsınız. Sonunda hangi ekranın ne yaptığını ve bunu kimin yapabileceğini tam olarak bileceksiniz.
+
+<CardGroup cols={2}>  <Card title="Kim hangi sekmeleri görüyor?" href="/tr/pos/roles-permissions">Kasiyer vs yönetici vs mutfak — tabletteki izinler.  </Card>  <Card title="POS ayarları (dişli simgesi)" href="/tr/pos/settings-terminal">Bu cihazdaki tema, dil, yazıcılar, senkronizasyon kuyruğu.  </Card></CardGroup>
+
+## Kim ve nasıl oturum açar?
+
+İki ayrı oturum açma işlemi vardır ve farklı işler yaparlar:
+
+| Oturum aç | Kim kullanıyor | Neyin kilidini açar |
+| --- | --- | --- |
+| **Yönetici girişi** | Tabletin kurulumunun sahibi veya yöneticisi | Tableti şirketinize bağlar ve şubeyi seçer. Bunu cihaz başlatıldığında bir kez yaparsınız (veya birisi tablette şirket oturumunu kapattıktan sonra). |
+| **Personel PIN'i** | Her ekip üyesi, tüm gün | Kimin emir aldığını ve nakit parayla ilgilendiğini tanımlar. Personel fotoğraflarına dokunuyor ve bir PIN yazıyor; hızlı, şifre yok. |
+
+Kısaca: Bir yönetici tableti doğru şubeye yerleştirir ve ardından tablet PIN ekranında kalır, böylece personel tüm vardiya boyunca telefon numarası ve şifreyi tekrar girmeden gelip gidebilir.
+
+## Adım 1 — Yönetici girişi
+
+Yönetici girişi, yeni bir tabletteki ilk ekrandır. Bölünmüş bir ekran; solda bir oturum açma formu, sağda bir fotoğraf.
+
+<Steps>  <Step title="Telefon numaranızı girin">Ülke, Özbekistan'a (**+998**) önceden ayarlanmıştır. 9 haneli cep telefonu numaranızı yazın, örneğin '90 123 45 67'.  </Step>  <Step title="Şifrenizi girin">Bu, Horyco yönetici kontrol paneli için kullandığınız şifrenin aynısıdır. Göstermek veya gizlemek için göz simgesine dokunun. Unuttun mu? Horyco yönetici kontrol panelinden şifrenizi sıfırlayın, ardından tablette yenisiyle oturum açın.  </Step>  <Step title="Oturum Aç'a dokunun">Tablet şirket hesabınıza bağlanır.  </Step></Steps>
+
+<Note>Çok sayıda başarısız denemeden sonra giriş kısa bir soğuma süresi için kilitlenir ve ne kadar beklenmesi gerektiğini gösterir. Bu bir güvenlik özelliğidir; zamanlayıcının bitmesini bekleyin ve tekrar deneyin.</Note>
+
+### Şubenizi seçin
+
+Şirketinizin birden fazla şubesi varsa oturum açtıktan sonra **Şube seç** ekranını görürsünüz. Her şubenin adı, adresi ve küçük bir nokta gösterilir; yeşil, aktif olduğu anlamına gelir. Bu tabletin ait olduğu dalda **Seç**'e dokunun.
+
+Bu aynı zamanda Horyco'nin o gün için kasa çekmecesinin zaten açık olup olmadığını kontrol ettiği andır. Değilse, **Ödeme Oturumunu Aç** iletişim kutusu tam burada görünür, böylece herhangi biri sipariş almadan önce günün akışını başlatabilirsiniz. (Aşağıdaki [Adım 3](#step-3-open-the-day-starting-float)'e bakın.)
+
+<Tip>Tek mekanlı kafe mi? Genellikle dal seçiciyi tamamen atlayıp doğrudan oturumu açmaya gidersiniz. Çoğu kahve dükkanı tableti bir kez kurar ve cihaz sıfırlanana kadar yönetici oturum açma işlemine bir daha asla dokunmaz.</Tip>
+
+## Adım 2 — Personel PIN'iyle oturum açma ve giriş yapma
+
+Tablet bir dalın üzerine konulduğunda tüm gün **PIN ekranında** kalır. Burası personelin kendi vardiyası için giriş yaptığı yerdir.
+
+<Steps>  <Step title="Fotoğrafınıza dokunun">Ekranda bir sıra personel avatarı dolaşıyor. Sizinkine dokunun. (Avatarında küçük bir kilit rozeti bulunan birine henüz bir PIN verilmemiştir; PIN'leri yönetici kontrol panelinde personel yönetimi altında ayarlayın.)  </Step>  <Step title="PIN'inizi yazın">Üzerinde adınızın ve fotoğrafınızın bulunduğu bir sayısal tuş takımı görünür. PIN'inize dokunun; siz ilerledikçe noktalar dolar. Yanlış bir PIN, tekrar deneyebilmeniz için noktaları sallar. Farklı bir kişiyi seçmek için **Geri**'ye dokunun.  </Step>  <Step title="Saat girişi">PIN'inizle oturum açtığınızda vardiyanız başlar. Vardiyanız henüz etkin değilse POS tüm ekranı karartır ve ortada bir **Giriş saati** kartı gösterir; siz giriş yapana kadar arkasındaki hiçbir şeye dokunulamaz. Vardiyanızı başlatmak ve kasanın kilidini açmak için **Giriş saati**'ne dokunun.  </Step></Steps>
+
+PIN ekranının üst kısmında her zaman şirketinizin ve şubenizin adı, ayrıca köşede **Şirketten çıkış yap** düğmesi gösterilir. Bu düğme yalnızca tabletin şirketle olan bağlantısını gerçekten kesmek istediğinizde kullanılır (önce onay ister) - birbirleri arasında geçiş yapan personel bunu **kullanmamalıdır**. Kasayı bir iş arkadaşına vermek için kendi avatarına ve PIN'ine dokunmanız yeterli.
+
+<Note>PIN ekranında **hiçbir ödeme oturumu açık değil** yazan sarı renkli bir banner görünüyorsa, kasa personeli gösterebilir ancak henüz ödeme alamamaktadır. Bir yöneticinin ilk önce günün oturumunu açması gerekir - 3. Adım'a bakın. Tekrarlanan PIN ekranı kilitleme koruması, yönetici girişiyle aynı şekilde çalışır: çok fazla yanlış PIN, kısa bir soğumayı tetikler.</Note>
+
+### Zaman aşımına uğruyor
+
+Vardiyanız bittiğinde POS'tan ayrılın. Horyco önce bir **inceleme** iletişim kutusu gösterir, böylece onaylamadan önce vardiyanızı kontrol edebilirsiniz:
+
+- Ne kadar süre görevde kaldınız (vardiya süreniz)
+- Kaç siparişle ilgilendiniz?
+- Toplam geliriniz **nakit** ve **kart** olarak bölünmüştür
+
+Numaraları inceleyin ve ardından **Clock out**'u onaylayın. Bu sizin kişisel vardiya özetinizdir; para çekmecesini tüm gün boyunca kapatmaz**. Bu ayrı bir yönetici adımıdır (5. Adım).
+
+## Adım 3 — Günü açın (kayan noktayla başlayarak)
+
+Herhangi birinin satış yapabilmesi için şubenin açık bir **ödeme oturumuna** ihtiyacı var — Horyco'nin "para çekmecesi bugün iş için açık" anlamına gelen adı. **Ödeme Oturumunu Aç** iletişim kutusu otomatik olarak doğru zamanda görüntülenir: bir yönetici şubeyi seçtiğinde ve henüz hiçbir oturum açık olmadığında veya ilk kişi gün için zaman ayarlamaya çalıştığında.
+
+<Steps>  <Step title="Açılış şamandırasına girin">Günün başında çekmecede bulunan parayı yazın. Hızlı miktarda fiş görünebilir (örneğin 100, 200, 300, 500) — alanı hızlı bir şekilde doldurmak için birine dokunun. Çipler pazarınıza uymuyorsa tutarları şubenizin para birimi cinsinden girin.  </Step>  <Step title="Not ekleyin (isteğe bağlı)">Örneğin, "sabah çekmecesi sayımı" veya bunu kimin saydığı.  </Step>  <Step title="Oturumu Aç'a dokunun">Çekmece artık açıktır ve personel sipariş alabilir.  </Step></Steps>
+
+<Tip>Sayılacak fiziksel bir şamandıra yok mu? Sıfır kayan noktayla açmak için **Atla**'ya dokunun. Daha sonra yatırılan nakitleri Nakit yönetiminden kaydedebilirsiniz. Ancak açılışta dürüstçe saymak, gün sonu nakit çekinizi doğru kılan şeydir, bu nedenle 20 saniyeye değer.</Tip>
+
+<Note>Açılış şamandırası çekmecenin başlangıç ​​noktasıdır; satış olarak ** sayılmaz** ve gelirinizi şişirmez **. Kapanışta, Horyco *beklenen* nakdinizi (değişken + nakit satışlar − nakit iadeleri − ödenen + ödenen) gerçekte saydığınız nakitle karşılaştırır. 5. Adıma bakın.</Note>
+
+Giriş yaptığınızda, POS'un üst çubuğunda bir **vardiya durumu çipi** görünür - örneğin **08:15'ten beri · 2 saat 15 dakikadan beri**. Şube ödeme oturum numarasını değil, **kişisel vardiyanızı** takip eder. **Zaman aşımı** için ona dokunun; Önce bir vardiya özeti alacaksınız.
+
+### Oturum işlemleri (yöneticiler)
+
+Nakit yönetimi, X report ve Z kapatma görünür bir düğme üzerinde **değildir**. **Oturum eylem sayfasını** açmak için ödeme oturumu açıkken yeşil vardiya çipine **uzun basın**, ardından **Nakit Yönetimi**, **X Raporu** veya akışı kapat'ı seçin.
+
+<Note>Hiçbir ödeme oturumu açık değilse uzun basmak hiçbir şey yapmaz; önce günün oturumunu açın (3. Adım). O zamana kadar PIN ekranında sarı renkli **ödeme oturumu yok** banner'ı görüntülenebilir.</Note>
+
+## 4. Adım — Gün içinde nakit giriş ve çıkışı (ödenmiş / ödenmiş)
+
+Para bazen satış olmayan nedenlerle çekmeceye girer veya çıkar - para üstü eklemek, teslimat sürücüsüne nakit ödeme yapmak, küçük para çekmek. Gün sonu sayınızın dengede kalması için bunları kaydedin. **Seans eylemleri sayfasını açmak için **vardiya çipine uzun basın**, ardından **Nakit Yönetimi** ("Ödendi / ödendi") seçeneğini seçin.
+
+**Nakit Yönetimi** ekranında:
+
+<Steps>  <Step title="Türü seçin">**Ödendi** (para çekmeceye gidiyor) veya **Ödendi** (para çekmeceden çıkıyor) seçeneğine dokunun.  </Step>  <Step title="Tutarı girin">Sıfırdan büyük herhangi bir miktar.  </Step>  <Step title="Bir neden ekleyin">Ödenen için bir neden **gerekli** (örneğin, "küçük nakit çekme") ve Ödenen için isteğe bağlıdır (örneğin, "fon yüklemesini değiştir").  </Step>  <Step title="Kaydet'e dokunun">Düğmede **Ödenen Kayıt** veya **Ödenen Kayıt** yazar. Kaydedilen hareketler aşağıdaki **Son hareketler** listesinde görünür; en yenisi önde olacak şekilde, nakit girişi için yeşil **+** ve nakit çıkışı için sarı **−** ile.  </Step></Steps>
+
+Her ödenen ve ödenen çekmece toplamı beklenen çekmece toplamını otomatik olarak ayarlar, böylece günün ilerleyen saatlerindeki kapanış sayınız yine aynı hizada kalır.
+
+<Note>Nakit hareketlerini yalnızca seans açıkken kaydedebilirsiniz. Hiçbir oturum açık değilse, bu ekran size önce bir oturum açmanızı söyler.</Note>
+
+## Adım 4½ — X report (ara okuma, kapanma yok)
+
+Hiçbir şeyi kapatmadan, örneğin vardiya değişikliğinden önce veya sadece günün nasıl geçtiğini görmek için vardiya ortasında bir anlık görüntü mü istiyorsunuz? **Vardiya çipine uzun basın** → oturum eylemleri → **X Raporu** ("Geçici nakit okuma — kapatma yok").
+
+X report **salt okunur**. Oturumu kapatmaz ve istediğiniz kadar çalıştırıp yazdırabilirsiniz. Mevcut açık oturum için şunu gösterir:
+
+| Ne göreceksiniz | Anlamı |
+| --- | --- |
+| **Açılış Şamandırası** | Seans başlattığınız nakit |
+| **Beklenen Nakit** | Şu anda çekmecede ne olmalı (değişken + peşin satışlar – geri ödemeler – ödenmiş + ödenmiş) |
+| **Toplam Gelir / Siparişler / Ortalama Kontrol** | Bu oturuma kadarki satışlar |
+| **Net Gelir** | İndirimler sonrası gelir (indirim toplamı bunun altında gösterilir) |
+| **İpuçları** | Bu oturumda toplanan ipuçları |
+| **Ödemeler dökümü** | Satışlar nakit, kart ve çevrimiçi satışlara nasıl bölünüyor |
+| **Personel performansı** | Bu oturumda herkesin katkısı |
+| **En iyi ürünler** | Şu ana kadar en çok satan ürünler |
+
+Üst kısımdaki banner size bunun **geçici bir okuma oturumu hala açık** olduğunu hatırlatır. Numaraları güncellemek için **Yenile**'ye, makbuz yazıcınıza göndermek için **X Raporu Yazdır**'a dokunun.
+
+<Tip>X report vardiya değişiminde yöneticinin arkadaşıdır: bir okuma yapın, bir sonraki yöneticiye verin ve günün hangi aşamada olduğuna dair basılı bir anlık görüntü elde edin.</Tip>
+
+## Adım 5 — Günü kapatın (Z report: gerçek dalgalanma ve varyans)
+
+Günün sonunda bir yönetici oturumu kapatır ve çekmeceyi sayar. Bu, resmi gün sonu raporu olan **Z report**'ı üretir. Kapanış iki bölümde gerçekleşir: Nakdi sayın (mutabakat), ardından raporu gözden geçirip yazdırın.
+
+### Nakit sayın (mutabakat)
+
+**Nakit Mutabakatı** ekranı, her banknot ve madeni para birimini, en yüksek değer başta olmak üzere listeler. Her biri için kaç tane saydığınızı girmek üzere **−** ve **+** düğmelerini kullanın. Siz ilerledikçe, Horyco devam eden bir **Toplam sayılan** ve canlı bir **fark başlığı** sayar:
+
+- **Beklenen** — sistemin çekmecede olması gerektiğini söylediği şey
+- **Sayıldı** — aslında saydığınız şey
+- Sonuç, renk kodlu:
+
+| Sonuç | Anlamı | Renk |
+| --- | --- | --- |
+| **Tam** | Sayılan maçlar bekleniyor — dengedesiniz | Yeşil |
+| **Bitti** | Beklenenden fazlasını saydınız | Sarı |
+| **Kısa** | Beklenenden daha az saydınız | Kırmızı |
+
+Herhangi bir farkı açıklamak için **Kapanış notları** ekleyin (fazla veya eksik olduğunuzda önerilir). Kapatmadan önce, Horyco aynı zamanda hala **aktif siparişler** açıksa veya **personelin hala giriş yapmış** olması durumunda da sizi uyarır; oturum kapatıldığında bu personelin çalışma saatleri otomatik olarak kapatılır.
+
+Hazır olduğunuzda **Oturumu Kapat ve Uzlaştır**'a dokunun.
+
+<Warning>Seans kapanışı o çekmece için işlem gününün sonudur. Önce tüm çeklerin ödendiğinden ve çekmecenin tamamen sayıldığından emin olun; bu ekrandaki uyarılar hala açık olan her şeyi işaretler.</Warning>
+
+### Z report (Gün Sonu Raporu)'nu okuyun
+
+Kapattıktan sonra **Gün Sonu Raporu** otomatik olarak açılır. Bu sizin Z report'ınızdır — kapalı oturumun kalıcı kaydı. Şunu gösterir:
+
+- Oturuma ait **Toplam Gelir**, **Siparişler** ve **Ortalama Kontrol**
+- **Net Gelir** (indirimlerden sonra) ve **İpuçları**
+- Nakit, kart ve çevrimiçi **Ödemeler dökümü**
+- Oturumda çalışan herkes için **personel performansı**
+- **En çok satılan ürünler**
+
+Kayıtlarınız için yazdırmak üzere **Raporu Yazdır**'a dokunun, ardından tableti bir sonraki güne hazır şekilde PIN ekranına döndürmek için **Bitti**'ye dokunun.
+
+<Note>Mutabakat sırasında gerçek çekmeceyi saydığınız için Z report yalnızca bir tahmin değil, **gerçek değişkenlik ve varyansınızı** yansıtır. Açılış şamandırası, her nakit satış ve geri ödeme ve her ödenen/ödenenlerin tümü, uzlaştığınız beklenen rakamı besler.</Note>
+
+## Kafe vs. tam hizmet: ne fark var
+
+- **Kafe / kahve dükkanı.** Bir tablet, bir çekmece, bir avuç personel. Yönetici girişini bir kez ayarlayacak, her sabah fiili kasa akışıyla bir oturum açacak (veya nakitsiz çalışıyorsanız **Atla**) ve gece hızlı bir sayımla kapatacaksınız. Nakit girişi/çıkışı nadirdir; çoğunlukla değişiklik kontörleri kullanılır.
+- **Tam hizmet veren restoran.** Daha fazla PIN, daha fazla vardiya değişikliği ve daha ağır nakit işlemleri bekliyoruz. Her yönetici tesliminde **X report** kullanın, nakit çekmeceden her çıktığında **ödenenleri** kaydedin (sürücüler, tedarikçi COD, küçük kasa) ve kapanışta aktif siparişler uyarısını göz önünde bulundurun, böylece masalar hala sekmeler çalıştırırken mutabakata varmazsınız.
+
+<Warning>**Çok yakında — resmi mali makbuzlar.** Horyco kendi kayıtlarınız ve nakit kontrolünüz için satışları, X'i ve Z report'leri yazdırır. Özbekistan vergi dairesine gönderim (Soliq/OFD) **henüz yayınlanmadı** — mali kimlik bilgileri ve yapılandırma bekleniyor. O zamana kadar bu raporları resmi mali makbuzlar olarak değil, operasyonel belgeler olarak ele alın. Mali gönderim etkinleştirilmeden önce yazdırılan makbuzlar buna göre işaretlenir.</Warning>
+
+## Hızlı sorun giderme
+
+<AccordionGroup>  <Accordion title="Bir personelin avatarı bir kilitle soluklaştırılıyor; içeri giremiyorlar">Henüz bir PIN'leri yok. Personel yönetimi altındaki yönetici kontrol panelinde bir tane ayarlayın, ardından PIN ekranında görünecektir.  </Accordion>  <Accordion title="PIN ekranı hiçbir ödeme oturumunun açık olmadığını söylüyor">Yöneticinin öncelikle günün oturumunu açması gerekir (3. Adım). Kasa personeli gösterebilir ancak o zamana kadar ödeme alamaz.  </Accordion>  <Accordion title="Saat girişi engellendi / Ekran, Saat girişi kartıyla karartıldı">Bu normaldir; sadece henüz başlamadınız. **Giriş saati**'ne dokunun. Açık oturum yoksa, aynı adımda kayan noktayı ayarlayabilmeniz için Ödeme Oturumu Aç iletişim kutusu görüntülenir.  </Accordion>  <Accordion title="Yanlış denemelerden sonra giriş kilitlendi">Tekrarlanan yanlış girişlerden sonra kısa bir soğuma için hem yönetici girişi hem de personel PIN kilidi. Ekranda gösterilen zamanlayıcıyı bekleyin ve tekrar deneyin.  </Accordion>  <Accordion title="Nakit Yönetimi açık oturum olmadığını söylüyor">Yalnızca oturum açıkken ödenen/ödenilenleri kaydedebilirsiniz. Önce günün oturumunu açın (3. Adım).  </Accordion></AccordionGroup>
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>  <Card title="POS tabletini kurma" href="/tr/getting-started/pos-setup">Terminali ilk gününüzden önce kurun ve bağlayın.  </Card>  <Card title="İlk satışınız" href="/tr/getting-started/first-sale">Sipariş oluşturun, ödeme alın ve makbuz yazdırın.  </Card>  <Card title="Ödeme al" href="/tr/pos/payments">Ödeme sırasında nakit, kart, bozuk para ve bahşişler.  </Card>  <Card title="Personeli ve PIN'leri yönetin" href="/tr/admin/staff">Ekip üyelerini ekleyin ve oturum açma PIN'lerini ayarlayın.  </Card></CardGroup>

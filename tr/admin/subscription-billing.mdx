@@ -1,0 +1,187 @@
+---
+title: "Subscription & billing"
+description: "See your current plan, turn modules and add-ons on or off, pay by card, download invoices, and understand what happens if your subscription lapses."
+---
+
+This page shows you how to check your plan, switch features on or off, pay for Horyco with a card, find your invoices, and avoid the lockout that happens when a subscription isn't paid. Everything here lives under **Kontrol paneli → Subscription** in the left-hand menu.
+
+## Where to find it
+
+Open **Subscription** in the left menu. It lands on the **Subscription** overview, and from there you reach two more screens:
+
+| Screen | How to reach it | What it's for |
+| --- | --- | --- |
+| Subscription (overview) | The **Subscription** menu item | Your current plan, status, next renewal date, and which modules are switched on |
+| Module Catalog | The **Available Plans** button on the overview | Compare plans and turn individual features (modules, add-ons, integrations) on or off |
+| Billing | The **Billing** link on the overview | Your payment summary and a list of invoices you can download |
+
+<Note>
+You'll only see and be able to change billing if your role includes subscription permissions. Most owners and general managers have this; cashiers and kitchen staff usually don't.
+</Note>
+
+## Genel bakış: your plan at a glance
+
+The Genel bakış screen is the first thing you see. It answers the questions you ask most often:
+
+- **Current plan** — the plan name, its monthly price, and a colored status badge (see the status table below). If you're on a free trial, you'll also see when the trial ends and how many days are left.
+- **Billing period** — the total for this period and the date of your next renewal, with a countdown of days remaining.
+- **Modules** — how many features you currently have switched on, and how many are still in trial.
+
+Lower down, a **Usage** section and a list of your **active modules** show what each switched-on feature is and whether it's running on a paid basis or still inside a free trial.
+
+From the top-right of this screen, the **Available Plans** button takes you to the Module Catalog screen, where you make changes.
+
+### What each status means
+
+The badge next to your plan tells you exactly where you stand.
+
+| Status | What it means | Can you keep working? |
+| --- | --- | --- |
+| Trial | You're inside a free trial period | Yes, until the trial end date |
+| Active | Paid and current | Yes |
+| Past Due | A payment failed | No — renew to restore access |
+| Suspended | Access paused for non-payment | No — renew to restore access |
+| Canceled | The subscription has ended | No — re-subscribe to restore access |
+
+<Warning>
+There is **no grace period** for access. The moment a trial ends without payment, or a subscription becomes Past Due, Suspended, or Canceled, the rest of Horyco locks until you pay. See [What happens if your subscription lapses](#what-happens-if-your-subscription-lapses) below.
+</Warning>
+
+## Module Catalog: turn features on and off
+
+Open the **Module Catalog** screen (the **Available Plans** button on the overview, at `Subscription → Plans`). This screen has two parts: an **Available Plans** section at the top and a module catalog below.
+
+### Choosing a plan
+
+At the top, under **Available Plans**, you'll see the plans side by side. Each card shows the plan name, its price (monthly or yearly, matching your current billing cycle), and a checklist of what's included. Your current plan is marked with a badge.
+
+To move to a different plan:
+
+<Steps>
+  <Step title="Find the plan you want">
+Read the feature checklist on each card so you know what you're getting.
+  </Step>
+  <Step title="Click the button on that plan">
+A free plan switches over right away with **Change Plan**. A paid plan shows **Upgrade / Pay** and opens a secure card payment window (covered below).
+  </Step>
+  <Step title="Confirm">
+Once payment goes through, the new plan and its features become available within a moment or two.
+  </Step>
+</Steps>
+
+
+
+### Modules, add-ons, and integrations
+
+Below the plans, the catalog is split into three tabs:
+
+| Tab | What's in it |
+| --- | --- |
+| Core | The essential features that come with your plan |
+| Add-ons | Extra paid capabilities you can switch on (for example inventory or loyalty extras) |
+| Integrations | Connections to outside services |
+
+Each catalog card shows the feature's name, a short description, its monthly price, and the buttons you can use:
+
+- **Activate** — turn on a free module immediately.
+- **Start free trial** (shown as "X days free") — try a paid module at no cost for the trial window. Available only when the module offers a trial.
+- **Upgrade / Pay** — turn on a paid module by entering a card.
+- **Deactivate** — turn a module back off. Core modules can't be deactivated, since your plan depends on them.
+
+If a module shows a small lock icon and no button, it isn't available to you yet — the card lists the reason (for example, it needs another module switched on first, shown as "Requires: …").
+
+<Tip>
+**Café vs. full-service.** A coffee shop can usually run on a lean set of core modules and skip most add-ons. A full-service restaurant tends to switch on more — table-related features, deeper inventory, and loyalty. Start small; you can switch modules on later as you grow.
+</Tip>
+
+## Paying by card
+
+Horyco collects card payments securely through Stripe. When you choose a paid plan or a paid module, a **Complete payment** window opens with a card entry form.
+
+<Steps>
+  <Step title="Click Upgrade / Pay">
+Do this on the plan or module you want. The payment window opens and prepares a secure checkout.
+  </Step>
+  <Step title="Enter your card details">
+Type your card number, expiry, and security code into the embedded card form.
+  </Step>
+  <Step title="Click Pay now">
+The button shows "Processing…" while it works. You'll see a confirmation message, and the window closes once the payment is accepted.
+  </Step>
+  <Step title="Wait a moment for it to apply">
+Your plan and modules update on their own shortly after payment. If you don't see the change immediately, refresh the page.
+  </Step>
+</Steps>
+
+
+
+If a card is declined or something goes wrong, the window shows the reason and lets you try again or cancel.
+
+        <Note>
+    **Free plans and free modules don't need a card.** They switch on instantly with **Change Plan** or **Activate** — no payment window appears.
+    </Note>
+
+<Warning>
+**Card payments require Stripe to be set up by Horyco for your region.** Card checkout is available only where Horyco bills through Stripe. If it isn't configured, the payment window shows a clear "Stripe is not configured" message instead of a card form, and no charge is taken. If you expect to pay by card but see that message, contact Horyco support so they can finish the setup for your account.
+</Warning>
+
+## Billing: your payments and invoices
+
+Open **Billing** (`Subscription → Billing`) to review what you've paid and to download invoices.
+
+At the top, three summary cards show:
+
+- **Total Paid** — everything you've paid so far.
+- **Ödemeler Count** — how many payments have been made.
+- **Last Ödeme** — the date of your most recent payment.
+
+Below that, the **Invoices** table lists each invoice with its number, the period it covers, the amount, the due date, and a status badge (Draft, Open, Paid, or Void). When an invoice has a PDF available, a download button appears at the end of its row — click it to open or save the PDF. If there are several pages of invoices, use the arrows at the bottom to move between them.
+
+<Note>
+If you've never been billed yet (for example, you're still on a free trial), the invoices list will be empty. That's normal — invoices appear after your first paid period.
+</Note>
+
+## What happens if your subscription lapses
+
+Horyco keeps a hard paywall around the parts of the system you use to run service. If your subscription isn't usable — that is, your trial has ended without payment, or your status is Past Due, Suspended, or Canceled — then:
+
+- **The POS app and the rest of the Admin dashboard are blocked.** Staff can't ring up sales, and you can't open menu, orders, staff, finance, or other admin screens. The system returns a clear message telling you the subscription has expired or isn't active.
+- **The Subscription screens stay open.** The Subscription overview, Module Catalog, and Billing screens remain reachable on purpose, so you can renew and unlock everything again.
+
+To get back to work, go to **Subscription → Plans**, pick or renew your plan, and pay. Access is restored as soon as the payment is confirmed.
+
+<Warning>
+There is no buffer or grace window once a subscription lapses — access stops immediately. To avoid surprise lockouts during service, renew before your trial ends or before your renewal date, which you can see on the Genel bakış screen.
+</Warning>
+
+<Tip>
+Keep an eye on the **Next Renewal** date and the trial countdown on the Genel bakış screen. If you ever see a Past Due badge, treat it as urgent: update your card and pay before your next busy shift.
+</Tip>
+
+## Frequently asked
+
+<AccordionGroup>
+  <Accordion title="Can I cancel my subscription from here?">
+Self-service cancellation isn't available on these screens yet. To stop or change your subscription, contact Horyco support. Switching to a free plan from the **Module Catalog** screen is available where one is offered.
+  </Accordion>
+  <Accordion title="Can I pay by Payme, Click, cash, or bank transfer?">
+Card payment through Stripe is the self-service option built into these screens today. Other payment arrangements are handled with Horyco directly rather than from this page.
+  </Accordion>
+  <Accordion title="Why don't I see the Subscription menu?">
+Your role probably doesn't include subscription permissions. Ask your owner or admin to grant them, or have them make the change. See [Staff, roles & permissions](/tr/admin/staff).
+  </Accordion>
+</AccordionGroup>
+
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Ayarlar & configuration" href="/tr/admin/settings">
+    Switch optional modules on or off and connect online payment providers for your customers' orders.
+  </Card>
+  <Card title="Staff, roles & permissions" href="/tr/admin/staff">
+    Control who is allowed to view and change billing.
+  </Card>
+</CardGroup>
+
+

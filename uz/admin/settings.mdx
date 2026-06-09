@@ -1,0 +1,273 @@
+---
+title: "Sozlamalar va konfiguratsiya"
+description: "Restoraningiz ishlaydigan qoidalarni sozlang: soliqlar, xizmat toʻlovlari, qaysi buyurtma turlarini qabul qilishingiz, ish soatlari, brending, ixtiyoriy modullar va onlayn toʻlov integratsiyasi."
+---
+Sozlamalar bu yerda restoraningiz aslida qanday ishlashiga mos kelish uchun Horyco sozlang. Bu yerdan siz har bir kvitansiyaga tushadigan raqamlarni (soliq va xizmat toʻlovlari) boshqarasiz, ovqatlanish, olib ketish yoki yetkazib berishni hal qilasiz, ish vaqtlarini belgilashingiz, brendingizni bezashingiz, ixtiyoriy funksiyalarni yoqish va oʻchirish hamda onlayn toʻlov provayderlarini ulashingiz mumkin. Ushbu sahifa har bir sozlamalar ekranida oddiy tilda yuradi.
+
+<Note>** Navigatsiya boʻlinishi: ** Yon paneldagi **Sozlamalar** ochilishi baʼzi sahifalar uchun **chap yorliqlar rayini** koʻrsatadi, lekin **Soliq**, **Xizmat toʻlovlari**, **Ish soatlari** va **Obuna** **alohida yoʻnalishlar** boʻlib, asosiy Sozlamalar pastki menyusi orqali bogʻlangan – ular **ray orqali chiqadi. Quyidagi [Sozlamalar tartibi](#settings-layout-tabs-vs-standalone-pages) ga qarang.</Note>
+
+## Sozlamalar tartibi: yorliqlar va mustaqil sahifalar
+
+### Yorliqli Sozlamalar qobig'i ichida
+
+Ushbu sahifalar orasida harakat qilganingizda umumiy sarlavha va **chap vertikal varaqlar** bo‘ladi:
+
+| Tab yorlig'i | URL | Eslatmalar |
+| --- | --- | --- |
+| Brendlash | `/boshqaruv paneli/sozlamalar` | Standart qo'nish — brend nomi, logotip, valyuta |
+| Modullar | `/boshqaruv paneli/sozlamalar/modullar` | Reja eshiklari + yoqish/o‘chirish tugmalari |
+| Xususiyatlar | `/boshqaruv paneli/sozlamalar/xususiyatlar` | Kichikroq xususiyat bayroqlari |
+| Integratsiyalar | `/boshqaruv paneli/sozlamalar/integratsiyalar` | Payme, Click |
+| Buyurtma turlari | `/boshqaruv paneli/sozlamalar/buyurtma turlari` | Yon paneldagi filial uchun |
+
+**Brending** shuningdek, qo‘shimcha pastki sahifa o‘ramiga ega **`/boshqaruv paneli/settings/brending`** dublikat yozuviga ega — indeks marshruti bilan bir xil shakl.
+
+### Mustaqil sozlamalar sahifalari (yorliqlar paneli yo'q)
+
+Yon panel pastki menyusidagi **Sozlamalar** orqali, lekin yorliqlar tartibidan **tashqarida** bog‘langan:
+
+| Sahifa | URL | Nima uchun mustaqil |
+| --- | --- | --- |
+| Soliq | `/boshqaruv paneli/sozlamalar/tax` | Moliya - qo'shni; to'liq kenglikdagi shakl |
+| Xizmat to'lovlari | `/boshqaruv paneli/sozlamalar/xizmat to'lovlari` | Xuddi shu |
+| Ish vaqti | `/boshqaruv paneli/sozlamalar/ish vaqti` | **Yon panel selektori** |dan foydalanadi
+| Obuna | `/boshqaruv paneli/obuna` | Billing portali — alohida ilova boʻlimi |
+
+<Tip>**Ish vaqti** navigatsiyada ikki marta paydo bo‘ladi — **Filiallar** va **Sozlamalar** ostida. Ikkalasi ham bir xil filiallar jadvalini tahrir qiladi; qaysi birini birinchi ochganingizdan foydalaning.</Tip>
+
+## Sozlamalarni qayerdan topish mumkin
+
+Chapdagi menyuning pastki qismidagi **Sozlamalar**-ni oching. Ichkarida siz ushbu ekranlarni topasiz:
+
+| Ekran | Nimani boshqaradi |
+| --- | --- |
+| Umumiy / Brendlash | Brend nomi, logotip, ranglar, aloqa ma'lumotlari va valyuta (**Umumiy** va **Brending** menyu yozuvlari bir xil ekranni ochadi) |
+| Modullar | Siz yoqishingiz yoki o'chirishingiz mumkin bo'lgan katta imkoniyatlar (inventarizatsiya, yetkazib berish, sodiqlik va boshqalar) |
+| Xususiyatlar | Shaxsiy xatti-harakatlar uchun kichikroq yoqish/o'chirish tugmalari |
+| Integratsiyalar | Onlayn to'lov provayderlari (Payme, Click) |
+| Buyurtma turlari | Har bir filial tushlik qiladimi, olib ketish, yetkazib berish |
+| Ish vaqti | Har bir filial uchun ochilish vaqtlari va dam olish kunlari |
+| Soliq | Bir yoki bir nechta soliq stavkalari va ular qanday qo'llanilishi |
+| Xizmat to'lovlari | Xizmat yoki yetkazib berish toʻlovi kabi qoʻshimcha toʻlovlar |
+| Obuna | Sizning rejangiz va hisob-kitoblaringiz |
+
+<Note>Aksariyat sozlamalar har bir **ijarachi** (sizning butun biznesingiz) uchun saqlanadi. Bir nechta — **Buyurtma turlari** va **Ish vaqti** — har bir **filial** uchun saqlanadi, shuning uchun siz avval filialni tanlaysiz. Bitta joyda joylashgan kafelar faqat bitta filialga ega, shuning uchun ular uchun bu ko'rinmaydi.</Note>
+
+## Soliq
+
+Uni **Sozlamalar → Soliq** ostida toping. Bu ekranda soliq stavkalari saqlanadi. Siz qancha kerak bo'lsa, shuncha yaratishingiz mumkin; Ularning har birining nomi, foizi va sizning narxlaringizda allaqachon pishirilganligini ko'rsatadigan sozlamalar mavjud.
+
+### Soliq stavkasini qo'shing
+
+<Steps>  <Step title="Soliq ekranini oching va qo'shish tugmasini bosing">Click **Soliq yaratish** (yuqori o‘ngda). Kichik shakl ochiladi.  </Step>  <Step title="Soliqni nomlang">"QQS" yoki "Sotuv solig'i" kabi aniq nom kiriting. Bu nom kvitansiyalar va hisobotlarda ko'rsatilishi mumkin.  </Step>  <Step title="Tarifni kiriting">Foizni kiriting (masalan, “12”). Maydon 100% bilan chegaralangan va o'nli kasrlarni qabul qiladi.  </Step>  <Step title="Inklyuziv yoki eksklyuzivni tanlang">Soliq qanday harakat qilishini sozlash uchun **Narxga kiritilgan soliq** tugmasidan foydalaning (quyida tushuntirilgan).  </Step>  <Step title="Saqlash">Click **Saqlash**. Yangi soliq ro'yxatda paydo bo'ladi va darhol faol bo'ladi.  </Step></Steps>
+
+### Inklyuziv va eksklyuziv — muhim tanlov
+
+Ushbu kalit soliq sizning menyu narxlaringizning *ustiga qo'shiladimi yoki *allaqachon ichida*mi, qaror qiladi.
+
+| Sozlama | Bu nimani anglatadi | 12% da 100 ta elementga misol |
+| --- | --- | --- |
+| Eksklyuziv (o'chirish) | Yuqoriga soliq qo'shiladi. Mehmon sizning narxingizni **plyus** soliq to'laydi. | Mehmon 112 to'laydi; 12 - soliq. |
+| Inklyuziv (yoqish) | Soliq allaqachon koʻrsatilgan narxda. Horyco narxning qanchasi soliq ekanligini aniqlaydi. | Mehmon 100 to'laydi; uning taxminan 10,71 qismi soliq hisoblanadi. |
+
+<Tip>Narxlarni qanday e'lon qilganingizga mos keladiganini tanlang. Agar sizning menyu narxlaringiz mehmon to'laydigan yakuniy narx bo'lsa, **inklyuziv** ni tanlang. Agar kassaga soliq qo'shsangiz, **eksklyuziv** ni tanlang. "Hammasi in" menyu narxlarini ko'rsatadigan aksariyat kafe va restoranlar inklyuzivdan foydalanadi.</Tip>
+
+### Mavjud soliqlarni boshqarish
+
+Roʻyxatdagi har bir soliq nomi, stavkasi, inklyuziv/eksklyuziv nishoni va **Faol** kalitini koʻrsatadi.
+
+- **Faol kalit bilan soliqni yoqing yoki oʻchiring** — agar soliqni oʻchirmasdan toʻxtatib turish kerak boʻlsa, qulay.
+- **Qalam belgisi bilan soliqni tahrirlang** uning nomini, stavkasini yoki inklyuziv sozlamalarini o'zgartirish.
+- **O'chirish** soliqni axlat qutisi belgisi bilan. Sizdan tasdiqlash so'raladi.
+
+<Note>Ko'pgina kichik kafelarga faqat bitta soliq stavkasi kerak (yoki mahalliy qoidalarga qarab yo'q). To'liq xizmat ko'rsatadigan restoranlar ba'zan bir nechta ishlaydi — Horyco bir nechtasini to'plash imkonini beradi va barcha faol tariflarni buyurtmaga qo'llaydi.</Note>
+
+## Xizmat to'lovlari
+
+Uni **Sozlamalar → Xizmat to‘lovlari** bo‘limidan toping. Xizmat toʻlovi buyurtmaga qoʻshiladigan qoʻshimcha toʻlovdir, masalan, ovqatlanish uchun toʻlov yoki yetkazib berish toʻlovi. Soliqlar kabi, siz bir nechta yaratishingiz va har birini yoqishingiz yoki o'chirishingiz mumkin.
+
+### Xizmat toʻlovini qoʻshing
+
+<Steps>  <Step title="Click Xizmat haqini yarating">Tugma ekranning yuqori o'ng tomonida joylashgan.  </Step>  <Step title="Unga nom bering">Masalan, "Xizmat to'lovi" yoki "Etkazib berish to'lovi".  </Step>  <Step title="Turni tanlang">**Foiz** (buyurtmaning ulushi) yoki **Qatilgan miqdor** (bir tekis summa) ni tanlang. Tarif maydoni mos keladigan tarzda o'zgaradi - u foiz uchun "%" yoki belgilangan pul miqdorini ko'rsatadi.  </Step>  <Step title="Narx yoki miqdorni kiriting">Masalan, 10% xizmat toʻlovi uchun “10” yoki qatʼiy toʻlov evaziga tekis raqam.  </Step>  <Step title="Qaerda qo'llanilishini tanlang">To'lovni cheklash uchun **Qo'llaniladi** dan foydalaning (quyidagi jadvalga qarang).  </Step>  <Step title="Saqlash">Click **Saqlash**. Zaryad darhol faollashadi.  </Step></Steps>
+
+### Xizmat to'lovi qo'llaniladigan joyda
+
+| Variant | To'lov qo'shiladi ... |
+| --- | --- |
+| Barcha buyurtmalar | Har bir buyurtma, turidan qat'iy nazar |
+| Ovqatlanish | Faqat buyurtmalar | ichida yeyiladi
+| Yetkazib berish | Faqat yetkazib berish buyurtmalari |
+
+Ro'yxatdagi har bir qatorda nom, turi, stavkasi, qayerda qo'llanilishi va **Faol** kaliti ko'rsatilgan. Tahrirlash uchun qalamdan va o'chirish uchun axlat qutisi belgisidan foydalaning (tasdiqlash bilan).
+
+<Note>**Kafelar:** ko'pgina qahvaxonalar xizmat to'lovlarini butunlay o'tkazib yuborishi mumkin. **To‘liq xizmat ko‘rsatadigan restoranlar:** ovqatlanish uchun to‘lov bu yerda klassik tarzda qo‘llaniladi — uni “Oshxonada” qilib qo‘ying, shuning uchun olib ketish va yetkazib berish buyurtmalari uchun haq olinmaydi.</Note>
+
+## Buyurtma turlari
+
+Uni **Sozlamalar → Buyurtma turlari** ostida toping. Ushbu ekran filial buyurtmalarni qanday qabul qilishini hal qiladi. Avval filialni tanlang (filial selektori yordamida), keyin uchta kartani almashtiring:
+
+| Buyurtma turi | Undan | uchun foydalaning
+| --- | --- |
+| Ovqatlanish | Mehmonlar stolda ovqatlanish |
+| Olib ketish | Mehmonlarni yig'ish va ketish |
+| Yetkazib berish | Buyurtmalar mijozning manziliga yuboriladi |
+
+Filial taklif qilgan narsaga mos keladigan kalitlarni aylantiring, so'ng **Saqlash** tugmasini bosing.
+
+<Warning>Siz **uchalasini** o‘chirib bo‘lmaydi — filial kamida bitta buyurtma turini qabul qilishi kerak. Agar siz hamma narsani o'chirib qo'ysangiz, ekran sizni ogohlantiradi va kamida bittasini qayta yoqmaguningizcha Saqlash tugmasi qulflangan qoladi.</Warning>
+
+<Note>Faqat olib ketiladigan kofe kioski faqat **Takeaway** funksiyasini yoqishi mumkin. Yetkazib berishni ham amalga oshiradigan to'liq xizmat ko'rsatadigan restoran uchtasini ham ta'minlaydi. Bu tanlovlar sizning xodimlaringiz buyurtmani qo'ng'iroq qilganda ko'rishlarini belgilaydi.</Note>
+
+## Ish vaqti
+
+Uni **Sozlamalar → Ish vaqti** bo‘limidan toping (u **Filiallar** menyusidan ham bog‘langan). Ish vaqti **har bir filial uchun** belgilangan, shuning uchun avval filialni tanlang. Ekran ikki qismdan iborat: haftalik soatlar va bayramlar.
+
+### Haftalik soatlaringizni belgilang
+
+Haftaning har kuni uchun siz **Yopiq** belgilash katakchasi va ochiq/yopish vaqti bilan qatorni ko'rasiz:
+
+<Steps>  <Step title="Yopiq kunlarni belgilang">Filial ochilmagan kun uchun **Yopiq** belgisini qo'ying. Uning vaqt maydonlari yo'qoladi.  </Step>  <Step title="Ochilish va yopish vaqtini belgilang">Ochiq kunlar uchun vaqt tanlagichlari yordamida **ochiq** va **yopish** vaqtlarini belgilang. Yangi qatorlar standarti 09:00–22:00.  </Step>  <Step title="Saqlash">Click pastki qismidagi **Saqlash** tugmasi. Saqlanganda tasdiqlash paydo bo'ladi.  </Step></Steps>
+
+### Bayramlar va maxsus kunlar
+
+Haftalik ish soatlari ostida **Bayramlar va maxsus kunlar**, bir martalik yopilish yoki maxsus soatlar (davlat bayrami, xususiy tadbir, erta yopish) uchun.
+
+<Steps>  <Step title="Click Bayram qo'shing">Kichik dialog oynasi ochiladi.  </Step>  <Step title="Sanani tanlang va unga nom bering">Kalendarni **sana** tanlang va unga “Yangi yil kuni” kabi nom bering.  </Step>  <Step title="To'liq yopiq yoki maxsus soatlarni tanlang">Butun kun davomida yopish uchun **Toʻliq yopiq** belgisini qoʻying yoki belgini olib tashlang va oʻsha sana uchun maxsus **ochish** va **yopish** vaqtlarini belgilang.  </Step>  <Step title="Saqlab oling">Click **Bayram qo‘shish**. U ro'yxatda paydo bo'ladi, uni keyinchalik axlat qutisi belgisi bilan olib tashlashingiz mumkin.  </Step></Steps>
+
+<Note>Bayramlar ro'yxati joriy yil uchun siz qo'shgan bayramlarni ko'rsatadi. Bu sizning jamoangiz uchun rejalashtirish va mos yozuvlar vositasidir - o'zingizga ma'lum bo'lgan sanalarni qulay vaqtda belgilang.</Note>
+
+## Brendlash
+
+Uni **Sozlamalar → Umumiy** (birinchi sozlamalar ekrani) ostida toping. Brend - bu sizning restoraningiz qanday ko'rinishga ega va mijozlar siz bilan qanday bog'lanishi mumkin. U uchta kartaga guruhlangan.
+
+### Brend identifikatori
+
+| Maydon | Nima kiritish kerak |
+| --- | --- |
+| Brend nomi | Restoraningiz nomi (majburiy) |
+| Valyuta | Narxlaringiz qaysi valyutada (majburiy) — roʻyxatdan | tanlang
+| Tavsif | Qisqacha "Biz haqimizda" blurb |
+| Asosiy rang | O'n oltilik kod sifatida brendingiz rangi (masalan, `#FF5733`); Swatch jonli ko'rishni ko'rsatadi |
+| Ish vaqti | Erkin matnli soat qatori, masalan. `09:00 - 22:00` |
+| Logo | Logotip rasmingizni yuklang |
+| Banner | Keng banner tasvirini yuklang |
+
+<Warning>**Valyuta** har bir narx va jami Horyco oraligʻida qanday koʻrsatilishiga taʼsir qiladi. Biznesingizni birinchi marta sozlaganingizda uni toʻgʻri sozlang va agar chindan ham xohlasangiz, uni oʻzgartiring — bu mavjud narxlarni oʻzgartirmaydi, shunchaki ularni qayta etiketlaydi.</Warning>
+
+### Aloqa
+
+**telefon**, **elektron pochta** va **manzil** qo‘shing, shunda mijozlar (va shaxsiy qaydlaringiz) sizning ma’lumotlaringizni bir joyda olishi mumkin.
+
+### Ijtimoiy tarmoqlar
+
+**Instagram**, **Telegram** va **Facebook** uchun havolalar qoʻshing.
+
+Har qanday boʻlimda ish tugagach, pastki qismidagi **Oʻzgarishlarni saqlash** tugmasini bosing. Agar siz logotip yoki banner yuklayotgan bo‘lsangiz, tasvir yuklash tugashi bilan tugma spinnerni ko‘rsatadi.
+
+<Tip>Bir vaqtning o'zida hamma narsani to'ldirishingiz shart emas. Majburiy maydonlar faqat **Brend nomi** va **Valyuta**; qolganini vaqt o'tishi bilan qo'shishingiz mumkin.</Tip>
+
+## modullar
+
+Uni **Sozlamalar → Modullar** ostida toping. Modullar Horyco ning katta qurilish bloklari hisoblanadi - inventarizatsiya, yetkazib berish, ovqatlanish stollari, oshxona displeyi, sodiqlik va hisobot. Modulni yoqish uning ekranlari va vositalarini qo'shadi; uni o'chirish ish joyingizni sodda saqlash uchun ularni yashiradi.
+
+Har bir modul nomi, qisqa tavsifi va yoqish/o'chirish tugmasi bilan karta sifatida ko'rsatiladi. Roʻyxatni filtrlash uchun yuqoridagi **qidiruv oynasidan** foydalaning.
+
+- **Modulni yoqish yoki o‘chirish** uning o‘tish tugmasi bilan. (Ularni o'zgartirish uchun sozlamalarni tahrirlash ruxsati kerak.)
+- **Bloklangan modullar** kalit o‘rniga holat nishoni va **Yangilash** tugmasini ko‘rsatadi — ular yuqoriroq rejaga tegishli. Clicking Upgrade sizni obuna rejalaringizga olib boradi.
+- Ba'zi modullar **har bir filial uchun bekor qilinishi mumkin**. Agar modul buni qo‘llab-quvvatlasa, **Shoxlarni boshqarish** opsiyasi uni ba’zi joylarda yoqish imkonini beradi, lekin boshqalar uchun emas.
+
+<Note>**Kafelar** odatda inventarizatsiya va yetkazib berish kabi og‘ir modullarni o‘chirib qo‘yishi va narsalarni ozg‘in saqlashi mumkin. **To‘liq xizmat ko‘rsatadigan restoranlar** odatda ovqatlanish stollari, oshxona displeyi va inventarni yoqadi.</Note>
+
+## Xususiyatlari
+
+Uni **Sozlamalar → Xususiyatlar** ostida toping. Modullar katta imkoniyatlar bo'lsa, Xususiyatlar kichikroq yoqish/o'chirish xatti-harakatlari ro'yxati bo'lib, ularning har biri nom va kalitga ega karta sifatida ko'rsatilgan. Kalitni aylantiring va o'zgartirish darhol saqlanadi - alohida Saqlash tugmasi mavjud emas.
+
+<Tip>Agar ro'yxat bo'sh bo'lsa, sizning rejangizda hozircha o'zgaruvchan funksiyalar yo'q - hech narsa noto'g'ri. Agar biror narsani o'zgartirish uchun aniq sabab bo'lmasa, standart sozlamalarni joyida qoldiring.</Tip>
+
+## Integratsiyalar (onlayn to'lovlar)
+
+Uni **Sozlamalar → Integrasiyalar** ostida toping. Bu yerda siz onlayn toʻlov provayderlarini ulashingiz uchun mehmonlar elektron toʻlovlarni amalga oshirishlari mumkin. Horyco hozirda ikkita provayderni qo'llab-quvvatlaydi:
+
+| Provayder | Eslatmalar |
+| --- | --- |
+| Payme | Payme sotuvchi identifikatori va kalit | bilan sozlang
+| Click | Click sotuvchi identifikatori va maxfiy kalit | bilan sozlang
+
+Har bir provayder **Faol** yoki **Sozlangan** ekanligini ko'rsatadigan karta sifatida ko'rinadi.
+
+### Provayderni ulang
+
+<Steps>  <Step title="Click Provayder kartasida sozlang">Ushbu provayder uchun shakl ochiladi.  </Step>  <Step title="Uni yoqing">Provayderni yoqish uchun **Faol** katagiga belgi qo'ying.  </Step>  <Step title="Hisob maʼlumotlaringizni kiriting">Provayderdan olgan **Savdogar ID** va **Maxfiy kalit**ni joylashtiring.  </Step>  <Step title="Saqlash">Click **Saqlash**. Endi kartada **Configured** nishoni ko‘rsatilgan.  </Step></Steps>
+
+<Note>Xavfsizligingiz uchun shaklni qayta ochganingizda saqlangan kalitlar yashirin bo'ladi - siz saqlangan sirni emas, balki bo'sh maydonlarni ko'rasiz. Mavjud qiymatni saqlash uchun maydonni bo'sh qoldiring yoki uning o'rniga yangi qiymat qo'ying.</Note>
+
+### Ulanishni sinab ko'ring
+
+Provayder sozlangandan so'ng, **Test** tugmasi paydo bo'ladi. Clicking, Horyco provayderni tanib, uning xizmatiga kirishi mumkinligini tasdiqlaydi.
+
+<Warning>**Test** tugmasi provayder sozlanganligini va unga kirish mumkinligini tekshiradi — u sizning sotuvchi identifikatoringiz va maxfiy kalitingiz to‘g‘riligini **tasdiqlamaydi**. Haqiqiy dalil - bu provayder bilan muvaffaqiyatli sinov operatsiyasi. Hisob maʼlumotlaringizni Payme yoki Click bergan narsalar bilan ikki marta tekshiring.</Warning>
+
+<Note>O‘zbekistondan tashqaridagi karta protsessorlari (masalan, xalqaro karta to‘lovlari) ushbu ekranda emas, balki obuna hisob-kitoblarini sozlash orqali amalga oshiriladi. Bu yerda bugun faqat Payme va Click ko'rinadi.</Note>
+
+## Fiskal tushumlar va rezervlar bo'yicha eslatma
+
+Egalari tez-tez so'raydigan bir nechta qobiliyatlar hali tayyor emas va biz bu haqda oldindan aytib berishni xohlaymiz:
+
+<Warning>**Rasmiy fiskal (Soliq/OFD) kvitansiya tez orada topshiriladi.** Horyco buyurtma, soliq va kvitansiya tafsilotlarini toʻgʻri tuzadi, lekin soliq organiga jonli topshirish uchun hali ham ulangan fiskal maʼlumotlar talab qilinadi. Shu vaqtgacha bosilgan kvitansiyalar hali fiskal emas deb aniq belgilangan. Rasmiy fiskal hisobot uchun Horyco ga hali ishonmang.</Warning>
+
+<Note>**Jadval bandlovlari tez orada.** Siz bugun zal va stollarni joylashtirib, ovqatlanish xizmatini ishga tushirishingiz mumkin, ammo mehmonlarni **bandlash**ni qabul qilish va boshqarish hali mavjud emas. Xuddi shu narsa rivojlangan ko'p stantsiyali oshxona marshrutiga ham tegishli.</Note>
+
+## Kim nima qiladi (POV)
+
+### Egasi
+
+- **valyuta** va **brending** bir marta o‘rnatiladi — yil o‘rtalarida valyuta yorlig‘i o‘zgarishining oldini oladi
+- Rejaga muvofiq modullarni yoqadi/o'chiradi; qulflangan modul kartalarida **Upgrade** dan foydalanadi
+- Payme/Click hisob ma'lumotlarini ulaydi; haqiqiy sinov operatsiyasi bilan tasdiqlaydi
+
+### Menejer
+
+- "Sozlamalar: tahrirlash" berilgan bo'lsa, filiallari uchun **buyurtma turlari** va **ish soatlari** yangilanadi.
+- Egasiz obuna yoki ijarachi modullarini o'zgartirib bo'lmaydi
+
+### Buxgalter maslahatchisi
+
+- Moliyaviy hisobotlarni sharhlashdan oldin **Soliq** inklyuziv/eksklyuziv sozlamalarini o‘qiydi
+- To'lovlar sozlanmaguncha **Integratsiyaga** kirish kerak emas
+
+## Ssenariylar
+
+### A stsenariysi - faqat bitta filial uchun inventarizatsiyani yoqish
+
+1. **Sozlamalar → Modullar → Inventar → Filiallarni boshqarish**
+2. Ombor filialini yoqish; oziq-ovqat yuk tashuvchi filialni o'chirib qo'ying
+3. Yon paneldagi filial → inventarga ega sayt → [Inventory](/uz/admin/inventory) yuklaydi
+
+### B stsenariysi — faqat flagmanda ovqatlaning
+
+1. **Modullar → Ovqatlanish → Filiallarni boshqarish** → flagman uchun yoqilgan, kiosk uchun o‘chirilgan
+2. Kiosk **Buyurtma turlari** → faqat olib ketish
+
+### S stsenariysi — QQSni hisobga olgan holda menyu
+
+1. **Sozlamalar → Soliq → Yaratish** → 12% → ** Narxga kiritilgan soliq** YONIQ
+2. Menyu narxlari raf narxlari sifatida qoladi; tushumlar soliqni ichki qismga bo'lish
+
+### Stsenariy D - Modul yangilanishni ko'rsatadi
+
+1. Bloklangan kartada Click **Yangilash** → **Obuna** rejalari
+2. Sotib olgandan so'ng, Modullarga qayting - ON holatiga o'ting
+
+## Edge holatlari
+
+| Vaziyat | Xulq-atvor |
+| --- | --- |
+| Barcha buyurtma turlari o'chirilgan | Saqlash bloklangan — kamida bitta talab |
+| Integratsiya test tugmasi | Faqat kirish imkoniyati - hisob ma'lumotlarini tekshirish emas |
+| Xususiyatlar yorlig'i bo'sh | Rejada ixtiyoriy xususiyat bayroqlari yo'q — normal |
+| Valyuta almashinuvi | Qayta belgilash summalari — saqlangan narxlarni aylantirmaydi |
+| O'rta xizmat moduli o'chirilgan | UI funksiyasi bloklandi; ma'lumotlar odatda saqlanadi |
+
+## Keyingi nima
+
+<CardGroup cols={2}>  <Card title="Filiallar va manzillar" href="/uz/admin/branches">Har bir joyni, uning jadvallarini va maxsus sozlamalarini boshqaring.  </Card>  <Card title="Menyu" href="/uz/admin/menu">Narxlaringiz yashaydigan toifalar, mahsulotlar va modifikatorlarni yarating.  </Card>  <Card title="Moliya va hisobotlar" href="/uz/admin/finance">Hisobotingizda soliqlar, xizmat toʻlovlari va toʻlovlar qanday tushganligini koʻring.  </Card>  <Card title="Obuna va rejalar" href="/uz/admin/subscription-billing">Qulflangan modullarni oching va hisob-kitoblarni boshqaring.  </Card></CardGroup>

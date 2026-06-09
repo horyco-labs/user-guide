@@ -1,0 +1,250 @@
+---
+title: "Delivery kitchen setup"
+description: "An opinionated playbook for a delivery-only or ghost kitchen: dine-in off, delivery and takeaway on, a kitchen-first hardware layout with printer or KDS, aggregator-friendly order notes, and channel reporting — no tables, no floor plan."
+---
+
+By the end of this playbook your **delivery-only kitchen** (dark kitchen, cloud kitchen, aggregator hub) will take **no dine-in orders**, run a **kitchen-centric POS** setup, print or display tickets built for bagging and handoff, and read **channel analytics** to see whether your volume is delivery or pickup. Zero tables, zero reservations, zero waiter roles.
+
+<Note>
+Horyco does **not** auto-import orders from Yandex Eats, Wolt, or Uzum Tezkor today — staff **re-key** aggregator tickets into the POS (or your middleware, if you build one). This playbook makes that manual flow fast and kitchen-accurate.
+</Note>
+
+## Who this is for
+
+| Model | Fit |
+| --- | --- |
+| **Ghost kitchen** — one brand, delivery only | ✅ |
+| **Aggregator hub** — multiple virtual brands, one line | ✅ one menu per brand via categories |
+| **Restaurant shedding dine-in** | ✅ turn dine-in off per branch |
+| **Food truck** | ❌ — [Food truck](/uz/playbooks/food-truck) |
+
+## POV: Friday night peak
+
+**Dispatcher** reads aggregator tablet, builds matching order in Horyco **Delivery**, pastes address into note. **Line cook** bumps tickets on **KDS** (or reads printer). **Runner** matches bag to printed receipt — order number called out because [ticket ID may differ](/uz/help/known-limitations#kitchen--printing).
+
+## The delivery-kitchen setup order
+
+<Steps>
+  <Step title="Order types — delivery + takeaway, dine-in off (dashboard)">
+    Ghost kitchen channel mix.
+  </Step>
+  <Step title="Menu for packaging, not plating (dashboard)">
+    Categories per virtual brand if needed.
+  </Step>
+  <Step title="Delivery fee and tax (dashboard)">
+    Service charge on delivery channel.
+  </Step>
+  <Step title="Oshxona printer + optional KDS — Recipe 2 (devices)">
+    Production line is the hero.
+  </Step>
+  <Step title="Dispatcher workflow (POS)">
+    Re-key, note, send, pay or mark paid.
+  </Step>
+  <Step title="Channel reports (dashboard)">
+    Delivery vs takeaway split.
+  </Step>
+</Steps>
+
+## Step 1 — Order types: no dine-in
+
+**Sozlamalar → Order types** → select your ghost kitchen branch:
+
+| Type | Delivery kitchen |
+| --- | --- |
+| **Dine-in** | **Off** — no tables, no courses UI clutter |
+| **Takeaway** | **On** — guest or courier pickup at door |
+| **Delivery** | **On** — your drivers or aggregator couriers |
+
+Do **not** create halls or tables. The POS never shows a floor plan.
+
+<Tip>
+If you run **both** a dine-in restaurant and a dark kitchen, use **two branches** in one account — street front keeps dine-in, commissary branch is delivery-only. [Multi-location chain](/uz/playbooks/multi-location-chain).
+</Tip>
+
+## Step 2 — Menu built for bags and labels
+
+Open **Boshqaruv paneli → Menu**.
+
+### Single brand kitchen
+
+| Category | Examples |
+| --- | --- |
+| **Mains** | Burger meals, bowls, wraps |
+| **Sides** | Fries, dips |
+| **Drinks** | Sealed cups, cans |
+| **Combos** | Meal deals — one tap for dispatcher speed |
+
+### Multi-brand ghost kitchen (one line)
+
+Use **categories as brand separators**:
+
+| Category | Virtual brand |
+| --- | --- |
+| **Brand A — Burgers** | … |
+| **Brand B — Sushi** | … |
+| **Brand C — Plov** | … |
+
+Staff filter by category on the POS — no separate Horyco accounts required.
+
+### Modifiers for delivery accuracy
+
+| Group | Purpose |
+| --- | --- |
+| **Choose side** | Required — fries vs salad |
+| **Sauce on side** | Addition — avoids soggy travel |
+| **No cutlery** | Note pattern or addition |
+
+Mark **allergens** — aggregators often omit them; kitchen ticket is your last line of defence. [Allergens](/uz/pos/allergens).
+
+<Note>
+**86 out of stock:** flip **Availability** on the product — all dispatchers see it after sync. For one commissary only, use global off (single branch). [Menu](/uz/admin/menu).
+</Note>
+
+## Step 3 — Tax and delivery fees
+
+**Sozlamalar → Tax** — standard rate.
+
+**Sozlamalar → Service charges:**
+
+| To'lash | Setting |
+| --- | --- |
+| **Delivery fee** | Fixed or % — **Applies to: Delivery only** |
+| **Packaging fee** | Optional fixed on **All orders** |
+
+<Warning>
+**Fiscal receipts are not live yet.** Aggregator receipts may satisfy guests; your Horyco slip is operational, not fiscal. [Receipts & fiscal](/uz/pos/receipts-fiscal) · [Known limitations](/uz/help/known-limitations#legal--fiscal-uzbekistan).
+</Warning>
+
+## Step 4 — Hardware: kitchen-first (Recipe 2)
+
+Delivery kitchens optimise the **production line**, not a guest-facing till.
+
+| Component | Role |
+| --- | --- |
+| **Dispatch tablet/PC** | Ring orders, payments, aggregator re-key |
+| **Oshxona printer** | **Oshxona** role — tickets at expo |
+| **Receipt printer (optional)** | **Receipt** for driver proof — or print receipt on kitchen printer if one device |
+| **KDS tablet** | Expo board — [partial reliability](/uz/help/known-limitations#kitchen--printing); keep printer |
+
+Follow **[Recipe 2 — cashier + kitchen printer](/uz/hardware/configurations#recipe-2--cashier-up-front-one-kitchen-printer-in-the-back)** with the "cashier" at dispatch and printer at the line.
+
+<Steps>
+  <Step title="Dispatch device: add both printers or one dual-role">
+    High-volume: separate receipt at dispatch, kitchen at line.
+  </Step>
+  <Step title="Oshxona: KDS on dedicated tablet">
+    Manager login → kitchen route. No **Oshxona** tab in main nav — bookmark the URL. [Oshxona KDS](/uz/pos/kitchen-kds).
+  </Step>
+  <Step title="Test fire">
+    Delivery order → **Send to Oshxona** → ticket + KDS row appear.
+  </Step>
+</Steps>
+
+<Warning>
+**Multi-station routing** (grill / cold / fry separate printers) is **coming soon**. One **Oshxona** printer or one KDS for the whole order today. [Known limitations](/uz/help/known-limitations#kitchen--printing).
+</Warning>
+
+<Note>
+**Printer config is per device** — dispatch and kitchen tablets each need setup if both print. [Hardware configurations](/uz/hardware/configurations).
+</Note>
+
+## Step 5 — Dispatcher workflow (scenarios)
+
+### Scenario A — Aggregator order re-key
+
+<Steps>
+  <Step title="Read external tablet">
+    Items, modifiers, allergy notes, delivery time.
+  </Step>
+  <Step title="Build in Horyco">
+    Order type **Delivery** → match items and quantities.
+  </Step>
+  <Step title="Order note">
+    `Aggregator #4821 · 15 min · Mirzo Ulug'bek 12, apt 4 · paid online` — paste address and external ID.
+  </Step>
+  <Step title="Send to Oshxona">
+    Line cooks see full bag spec; no payment if already paid on aggregator — use **Cash 0** or manager workflow for comped/prepaid convention your team agrees.
+  </Step>
+  <Step title="Receipt for runner">
+    Print — match to bag; verbal order number at handoff.
+  </Step>
+</Steps>
+
+<Tip>
+**Card / EPS on POS** works for phone orders you take directly — aggregators already paid are the exception. [Taking payments](/uz/pos/payments).
+</Tip>
+
+### Scenario B — Takeaway pickup
+
+Order type **Takeaway** → guest name on customer record → **Send to Oshxona** → pay at pickup or prepaid note.
+
+### Scenario C — Offline burst
+
+Oshxona printer on **local Wi-Fi still prints**. Dispatch may queue orders offline — cash works; card/EPS needs network. Don't exceed ~24h without sync. [Working offline](/uz/pos/offline) · [Known limitations](/uz/help/known-limitations#offline--multi-device).
+
+## Step 6 — Staff model
+
+| Role | Who |
+| --- | --- |
+| **Dispatcher** | 1–2 per shift — owns POS |
+| **Line / expo** | KDS or paper — no POS login required |
+| **Manager** | Voids, refunds, session close |
+
+Skip **Waiter** role — no tables. [Staff & permissions](/uz/admin/staff).
+
+<Warning>
+**Cancel from POS UI not available** — manager uses **Boshqaruv paneli → Buyurtmalar**. [Known limitations](/uz/help/known-limitations#payments-cash--refunds).
+</Warning>
+
+## Step 7 — Reports that matter for delivery
+
+| Report | Why |
+| --- | --- |
+| **Analitika → Channels** | Delivery vs takeaway revenue % |
+| **Finance → Umumiy ko'rinish** | Nightly collected vs aggregator settlements (compare outside Horyco) |
+| **Hourly revenue** | Staff dispatch for 19:00–22:00 peak |
+
+<Warning>
+**Analitika export not wired** — screenshot or manual copy for investor updates. [Known limitations](/uz/help/known-limitations#admin--onboarding).
+</Warning>
+
+## What a delivery kitchen skips
+
+| Skip | Why |
+| --- | --- |
+| **Halls, tables, courses, QR floor** | No dine-in |
+| **Service charge on dine-in** | Channel is delivery/takeaway |
+| **Tips UI** | Rare on re-keyed aggregator orders |
+| **Reservations** | N/A |
+| **Cash drawer** | Often card-only dispatch — optional |
+| **Barcode scanner** | Not supported |
+| **Customer pole display** | Not supported |
+
+## Limitations to train around
+
+| Issue | Workaround |
+| --- | --- |
+| No aggregator API | Re-key + note external ID |
+| One kitchen printer | Expo calls mods verbally |
+| KDS flaky | Printer primary |
+| Fiscal not live | Operational receipts only |
+| Refund path | Admin **Buyurtmalar → Paid** |
+
+[Known limitations](/uz/help/known-limitations) · [Refunds troubleshooting](/uz/help/troubleshooting#refunds-and-voids).
+
+## You're live — what's next
+
+<CardGroup cols={2}>
+  <Card title="Oshxona display" href="/uz/pos/kitchen-kds">
+    Expo board, bump, recall.
+  </Card>
+  <Card title="Hardware Recipe 2" href="/uz/hardware/configurations#recipe-2--cashier-up-front-one-kitchen-printer-in-the-back">
+    Dispatch + kitchen printer layout.
+  </Card>
+  <Card title="Catering playbook" href="/uz/playbooks/catering-events">
+    Large batch orders alongside delivery.
+  </Card>
+  <Card title="Known limitations" href="/uz/help/known-limitations">
+    Full honest capability list.
+  </Card>
+</CardGroup>

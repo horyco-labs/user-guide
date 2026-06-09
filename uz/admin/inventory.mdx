@@ -1,0 +1,419 @@
+---
+title: "Inventarizatsiya"
+description: "Qimmatli qog'ozlarni kuzatib boring, retseptlar narxini belgilang, xarid buyurtmalarini qabul qiling, inventarlarni hisoblash va hisobdan chiqarishni amalga oshiring va tugashidan oldin ogohlantirish oling - barchasi sizning menyuingizga ulangan, shuning uchun sotuvlar zaxiralarni avtomatik ravishda tushiradi."
+---
+Inventarizatsiya - bu Horyco oshxonangizdagi har bir xom ashyo va tayyorlangan buyumning aniq va jonli hisobini yuritadigan joy. Uni bir marta sozlang va u fonda jim ishlaydi: POS-da ichimlik yoki idish sotilsa, uning ingredientlari zaxiradan avtomatik ravishda yechib olinadi; etkazib berishni olganingizda, xarajatlaringiz o'z-o'zidan yangilanadi; va biror narsa kamayganda, siz ogohlantirish olasiz. Bu sahifa sizni har bir bo'limda - birinchi narsangizni qo'shishdan tortib, tovarlarni qabul qilish va hisob-kitoblarni solishtirishgacha bo'ylab ko'rsatib beradi.
+
+<Note>Inventarizatsiya faol bo'lishi uchun **ikki qatlam** talab qilinadi:
+
+1. **Reja huquqi** — **`inventar`** funksiyasi (**ULTRA**-ga kiritilgan yoki toʻlangan qoʻshimcha sifatida mavjud ~$20/filial/oy)
+2. **Sozlamalarni almashtirish** — **Sozlamalar → Modullar → Inventarizatsiyani boshqarish** (**filiallarni boshqarish** orqali **har bir filial uchun farq qilishi mumkin**)
+
+Agar qatlamlardan biri bajarilmasa, istalgan inventar URL manzilini ochishda yon panelda **qulf** (huquq yo‘q) yoki to‘liq sahifa **modulni yoqish** / **yangilash** holatini ko‘rasiz. Marshrut **`ModuleGuard`** tomonidan himoyalangan — shunchaki yashirin navigatsiya emas.</Note>
+
+## Ruxsat eshiklari
+
+Modul yoqilgan bo'lsa ham, xodimlar o'z filiallarida inventarizatsiyaga ruxsat olishlari kerak:
+
+| Ruxsat | Oddiy foydalanish |
+| --- | --- |
+| `inventar: ko'rish` | Stoklarni, narsalarni, harakatlarni, ogohlantirishlarni ko'ring |
+| `inventar:boshqarish` | Elementlar, PO'lar, retseptlar, etkazib beruvchilarni yarating |
+| `inventar: sozlash` | Qo'lda tuzatishlar, o'tkazmalar, ochilish balanslari |
+| `inventar:tasdiqlash` | **hisobdan chiqarish** va **inventar hisobini** tasdiqlang |
+
+Standart **Inventar menejeri** roli shablonlari ko‘rish/boshqarish/sozlash/tasdiqlash to‘plamlarini birlashtiradi. **`inventar:approve`**siz menejerlar hisobdan chiqarish loyihasini yaratishi mumkin, lekin uni yakunlay olmaydi.
+
+## Uni qayerdan topish mumkin
+
+Chap tarafdagi menyuda **Boshqaruv paneli → Inventar** ni oching. U sahifalar to'plamiga kengaytiriladi, ular paydo bo'lish tartibida bu erda keltirilgan:
+
+| Sahifa | Bu nima uchun |
+| --- | --- |
+| Stok | Har bir ombor uchun joriy miqdorlar va qiymat - sizning kundalik ko'rinishingiz |
+| Elementlar | Siz kuzatadigan barcha narsalarning katalogi (xom ashyo va tayyor mahsulotlar) |
+| Retseptlar | Idishlaringizni sarflaydigan va avtomatik chegirmaga olib keladigan texnik kartalar |
+| Xarid qilish buyurtmalari | Yetkazib beruvchilardan tovarlarga buyurtma bering va etkazib berishni oling |
+| Yetkazib beruvchilar | Sizning sotuvchilar ro'yxati, kataloglari va narxlar tarixi |
+| Omborlar | Har bir filialda saqlanadigan jismoniy yoki mantiqiy omborxonalar |
+| Harakatlar | Har bir aktsiya o'zgarishining to'liq tarixi |
+| Hisobdan chiqarish | Buzilish, chiqindilar va boshqa yo'qotishlarni qayd etish |
+| Inventarizatsiya soni | Haqiqiy zaxiralarni hisoblang va uni tizim bilan solishtiring |
+| Ishlab chiqarish | Tayyor (yarim tayyor) mahsulotlarni partiyalarda tayyorlang |
+| Ogohlantirishlar | Zahiradagi kam va toʻxtab qolgan bildirishnomalar |
+
+<Tip>**Kichik kafe ishlayapsizmi?** Siz oddiy kichik to‘plamdan foydalanishingiz va qolganlarini e’tiborsiz qoldirishingiz mumkin. Haqiqiy minimum: bitta **ombor** yarating, bir nechta **mahsulotlar** qo‘shing, ularning **ochilish balansini** belgilang va (ixtiyoriy) ichimliklaringiz uchun **retseptlar** yozing, shunda sotuvdan zaxiralar tushadi. Ishlab chiqarish, sotib olish buyurtmalari va rasmiy hisob-kitoblar siz o'sib ulg'ayganingizda mavjud - kerak bo'lmaguncha ularni o'tkazib yuboring.</Tip>
+
+## To'g'ri tartibda boshlash
+
+Agar siz birinchi marta sozlayotgan bo'lsangiz, ushbu ketma-ketlikni bajaring. Har bir qadam oldingisiga asoslanadi.
+
+<Steps>  <Step title="Ombor yarating">Har bir filialda zaxiralarni saqlash uchun kamida bitta joy kerak. Qarang: [Omborlar](#warehouses).  </Step>  <Step title="Elementlaringizni qo'shing">Siz kuzatmoqchi bo'lgan xom ashyo va tayyor mahsulotlar katalogini yarating. [Elementlar](#items) ga qarang.  </Step>  <Step title="Ochilish balanslarini o'rnating">Horyco ga qo'lingizda har bir buyumning qanchaligini va uning narxini ayting. [Ochilish balanslarini yozish](#recording-opening-balances) ga qarang.  </Step>  <Step title="Retseptlarni yozing (ixtiyoriy, lekin kuchli)">Retseptni har bir menyu mahsulotiga bog'lang, shunda uni sotish to'g'ri ingredientlarni olib tashlaydi va siz haqiqiy oziq-ovqat narxini ko'rishingiz mumkin. [Retseptlar va texnologik kartalar](#recipes-and-tech-cards) ga qarang.  </Step>  <Step title="Yetkazib beruvchilarni qo'shing va buyurtma berishni boshlang">Jonli efirga chiqqaningizdan so‘ng, xarid buyurtmalarini zaxiralash va xarajatlaringizni joriy saqlash uchun foydalaning. [Yetkazib beruvchilar](#suppliers) va [Buyurtmalarni xarid qilish va qabul qilish](#purchase-orders-and-receiving) ga qarang.  </Step></Steps>
+
+## Omborlar
+
+Ombor oddiygina zaxiralarni saqlaydigan joy - asosiy omborxona, bar muzlatgichi, tayyor oshxona. Har bir ombor filialga tegishli bo'lib, zaxiralar miqdori har doim omborda kuzatiladi, shuning uchun bir xil buyum turli joylarda turli darajalarga ega bo'lishi mumkin.
+
+**Boshqaruv paneli → Inventar → Omborlar** ga o‘ting. Ro'yxatda har bir ombor o'zining filiali, tovarlar soni, umumiy zaxira qiymati va faol holati bilan ko'rsatilgan. Siz ism bo'yicha qidirishingiz va holat bo'yicha filtrlashingiz mumkin.
+
+### Ombor qo'shing
+
+1. Yuqori oʻng tarafdagi Click **Ombor qoʻshish**.
+2. **Ism** (majburiy) kiriting — masalan, "Asosiy ombor" yoki "Bar".
+3. Ixtiyoriy ravishda **Kod** qo‘shing ("WH-001" kabi qisqa yorliq).
+4. Ushbu omborga tegishli **Filial**ni tanlang (majburiy).
+5. **Faol** ni yoqing.
+6. Click **Yaratish**.
+
+<Note>Ko'pgina bir joyda joylashgan kafelar faqat bitta omborga muhtoj. Agar siz zaxiralarni alohida kuzatmoqchi bo'lsangiz (masalan, bar va bir xil kofe donalarini boshqacha hisoblaydigan oshxona) qo'shimchasini yarating.</Note>
+
+Siz ombor nomini, kodini va faol holatini keyinroq tahrirlashingiz mumkin. Hali ham zaxiraga ega bo'lgan omborni o'chirib bo'lmaydi - avval uni tozalang.
+
+## Elementlar
+
+Buyum - bu siz zaxirani kuzatib borishni xohlagan narsa: un, sut, kofe loviyalari, qog'oz stakanlar yoki uyda tayyorlagan sous. Elementlar sizning inventar katalogingiz — ular siz *sotadigan* menyu mahsulotlaridan alohida ([Menyu](/uz/admin/menu) da yashaydi). Retsept - bu ikkalasini bog'laydigan narsa.
+
+**Boshqarish paneli → Inventar → Elementlar** ga o‘ting. Siz ism, SKU yoki shtrix-kod boʻyicha qidirishingiz va **toifa**, **status** (faol/faol) va **mahsulot turi** boʻyicha filtrlashingiz mumkin:
+
+| Mahsulot turi | Ma'nosi |
+| --- | --- |
+| Xom ashyo | O'zingiz tayyorlamaydigan xarid qilingan ingredientlar (sut, loviya, stakan) |
+| Yarim tayyor mahsulotlar | Boshqa mahsulotlardan (sous, xamir, sirop) uyda tayyorlaydigan mahsulotlar |
+
+### Element qo'shish
+
+Click Yuqori oʻng tarafdagi **Element qoʻshish** va shaklni toʻldiring. Faqat **Ism** va **Birlik** talab qilinadi; qolgan hamma narsa ixtiyoriy.
+
+| Maydon | Nima qiladi |
+| --- | --- |
+| Ism | Element nima deb ataladi (talab qilinadi) |
+| SKU | O'zingizning birja kodingiz, agar siz bittadan foydalansangiz |
+| Shtrix kod | Skanerlash uchun, agar sizning narsalaringiz shtrix kodlangan bo'lsa |
+| Kategoriya | Guruhlar (go'sht, baliq, sabzavotlar, mevalar, sut mahsulotlari, ichimliklar, ziravorlar, donalar, uy-ro'zg'or buyumlari, boshqa) |
+| Birlik | Siz ushbu elementni hisoblaydigan birlik (kerakli) - dona, kg, g, L, ml, paket, shisha, banka |
+| Min. aktsiya | Horyco kamayayotgani haqida ogohlantiruvchi daraja |
+| Maks. aktsiya | Haddan tashqari zaxiralar haqida ogohlantirishlar uchun ishlatiladigan yuqori daraja
+| QQS (%) | Agar kuzatsangiz, ushbu element uchun soliq stavkasi |
+| Yaroqlilik muddati (kunlar) | "Yaqinda tugaydigan" ogohlantirishlar uchun ishlatiladi |
+| Faol | Buyum ishlatilmoqdami |
+| Qimmatli qog'ozlarni kuzatish | Horyco ushbu element uchun amaldagi miqdorni saqlab qoladimi |
+| Yarim tayyor | Uni siz uyda ishlab chiqaradigan narsa sifatida belgilaydi |
+| Eslatmalar | Erkin matn |
+
+### Element tafsilotlari va birlik konvertatsiyalari
+
+Tafsilotlar sahifasini ochish uchun Click har qanday element. Bu yerda siz uning asosiy maʼlumotlarini, aksiya chegaralarini (min, maks., qayta buyurtma nuqtasi, qayta buyurtma miqdori), saqlash muddati, soliq stavkasi va eslatmalarni koʻrasiz. Yuqori oʻng burchakdagi elementni **Tahrirlash** yoki **Oʻchirish** mumkin.
+
+Tafsilotlar sahifasi shuningdek, **birlik konversiyalarini** sozlash imkonini beradi. Bir birlikda *sotib olgan*, boshqasida *foydalanayotgan* mahsulotlarni shunday ishlatasiz — masalan, siz 1 kg qoplarda kofe sotib olasiz, lekin retsept grammdan foydalanadi.
+
+1. **Birlik konversiyalari** bo‘limida **Konversiya qo‘shish** tugmasini bosing.
+2. **Birlikdan** va **Birlikka** ni tanlang.
+3. **omilni** kiriting — bitta “dan” birligida qancha “to” birliklari bor (masalan, 1 kg = 1000 g).
+4. Ixtiyoriy eslatma qo'shing va saqlang.
+
+<Note>Birlik konvertatsiyalari shunchaki kosmetika emas — Horyco retseptlaringiz qimmatga tushganda va sotuvdagi zaxiralarni chegirib tashlaganda qo'llaniladi. Shunday qilib, agar retseptda "20 g loviya" ro'yxati bo'lsa va siz loviyani kilogrammda ushlab tursangiz, kilogrammning to'g'ri qismi avtomatik ravishda ayiriladi va narxlanadi.</Note>
+
+## Zaxira
+
+Qimmatli qog'ozlar - bu sizning kundalik ko'rinishingiz: hozirda ma'lum bir omborda har bir buyumning qanchasi bor va u qancha turadi.
+
+**Boshqaruv paneli → Inventar → Stok** ga o‘ting. Avval ochiladigan menyudan **ombor** ni tanlang — zaxira har doim har bir omborda ko'rsatiladi, shuning uchun siz tanlamaguningizcha hech narsa ko'rinmaydi. Keyin **kategoriya** va **status** bo‘yicha filtrlash mumkin (barchasi, zaxiralar kam, zaxirada yo‘q) va nom bo‘yicha qidirishingiz mumkin.
+
+Tanlangan ombor uchun siz xulosa kartalarini koʻrasiz — **jami mahsulotlar**, **kam zaxiralar**, **zaxirada yoʻq** va **jami qiymat** — va har bir elementning mavjud miqdori, zahiradagi miqdori (ochiq buyurtmalar uchun saqlanadi), oʻrtacha xarajat va umumiy xarajat koʻrsatilgan jadvalni koʻrasiz.
+
+<Note>Ko'rsatilgan **o'rtacha xarajat** o'rtacha vaznli (WAC) hisoblanadi. Har safar tovarlarni yangi narxda olganingizda, Horyco uni joriy o'rtacha qiymatga qo'shib qo'yadi, shuning uchun xarajat ko'rsatkichlari qo'lda yangilanmasdan real bo'lib qoladi.</Note>
+
+Stok sahifasi sarlavhasidan siz uchta amalni bajarishingiz mumkin. Har biri siz omborni va elementni tanlagan dialog oynasini ochadi:
+
+| Harakat | Qachon foydalanish kerak |
+| --- | --- |
+| Ochilish balansi | Ob'ektni birinchi marta kuzatishni boshlaganingizda boshlang'ich miqdori va narxini belgilang. Pastga qarang. |
+| Transfer | Zaxiralarni bir ombordan boshqasiga o'tkazing (masalan, omborxona → bar). |
+| Sozlash | Xatoni tuzatish uchun miqdorni qo'lda oshiring yoki kamaytiring. |
+
+<Warning>Birja sahifasidagi **Eksport** tugmasi hali faol emas. Tez orada birjani faylga eksport qilish boshlanadi — hozircha ekrandagi koʻrinishdan foydalaning.</Warning>
+
+### Ochilish qoldiqlarini yozib olish
+
+Inventarizatsiyadan birinchi marta foydalanishni boshlaganingizda, omboringiz hamma narsani nolga teng ko'rsatadi. Ochilish balanslari Horyco ga qo'lingizda nima borligini aytadi.
+
+1. **Stok** sahifasida **Ochilish balansi** tugmasini bosing.
+2. Qimmatli qog‘ozlar yashash joyini tanlang — yoki **filial** (Horyco o‘sha filialning omborini avtomatik tanlaydi) yoki **maxsus ombor**.
+3. **element**ni tanlang.
+4. Sizda mavjud **miqdor** va **birlik narxini** (bir birlik qancha turadi) kiriting.
+5. Ixtiyoriy eslatma qo'shing va saqlang.
+
+Siz ushlab turgan har bir element uchun takrorlang. Bu sizning boshlang'ich miqdoringizni belgilaydi va o'rtacha xarajatingizni belgilaydi, shuning uchun aktsiyangiz qiymati birinchi kundanoq aniq bo'ladi.
+
+### Zaxirani qo'lda sozlash
+
+Rasmiy hisobdan tashqarida aniqlangan nomuvofiqlikni tuzatish uchun tuzatishdan foydalaning.
+
+1. **Stok** sahifasida **Sozlash** tugmasini bosing.
+2. **ombor** va **buyum**ni tanlang.
+3. **Miqdor o‘zgarishini** kiriting — **ijobiy** raqam zaxirani qo‘shadi, **salbiy** raqam uni o‘chiradi.
+4. **sabab** tanlang va ixtiyoriy ravishda hujjat raqami va eslatmani qo'shing.
+5. Click **Qo'llash**.
+
+<Tip>Ko'p ob'ektlar bo'yicha muntazam, rejalashtirilgan zahiralarni olish uchun bir martalik tuzatishlar o'rniga [Inventarizatsiya soni](#inventory-counts) dan foydalaning — ular sizga mos kelishish hujjati va tasdiqlash bosqichini beradi.</Tip>
+
+## Retseptlar va texnologik kartalar
+
+Retsept (texnik karta deb ham ataladi) siz tayyorlagan narsaga kiradigan ingredientlarni sanab o'tadi. Retseptlar ikkita muhim vazifani bajaradi:
+
+- **Xarajatlash** — Horyco ingredientlar narxini (ularning joriy o'rtacha xarajatlaridan foydalangan holda) qo'shadi, shuning uchun siz har bir taom yoki ichimlik sizga qancha turadiganini va uning sotish narxiga nisbatan marjangizni bilib olasiz.
+- **Avtomatik chegirma** — retseptni menyu mahsulotiga bog'laganingizda, ushbu mahsulotni POS-da sotish uning ingredientlarini zaxiradan avtomatik ravishda chegirib tashlaydi.
+
+**Boshqarish paneli → Inventar → Retseptlar** ga o‘ting. Siz status va **bog‘lanish turi** bo‘yicha qidirishingiz va filtrlashingiz mumkin: retsept **mahsulot**, **modifikator**, **yarim tayyor** mahsulotga biriktirilishi yoki **aloqasiz** bo‘lishi mumkin. Ro'yxatda har bir retseptning bog'langan mahsuloti, hisoblangan narxi va marjasi ko'rsatilgan.
+
+### Retsept yarating
+
+1. Click **Retsept yaratish** (tugma “Texnik karta yaratish” deb ham o‘qilishi mumkin).
+2. **Ism** kiriting - masalan, "Kappuchino".
+3. **Chiqish** miqdori va **birlikni** belgilang (retseptning bir partiyasi qancha hosil beradi, masalan, sirop uchun 1 dona yoki 1 L).
+4. Ixtiyoriy ravishda **tayyorlash vaqtini** daqiqalarda belgilang va eslatmalar qo'shing.
+5. **Faol**-ni yoqing (ishlab chiqarish buyurtmalarini yaratishda nofaol retseptlar taklif etilmaydi).
+6. Saqlang, so'ngra uning ingredientlarini qo'shish uchun retseptni oching.
+
+### Ingredientlarni qo'shing
+
+Retseptning batafsil sahifasida **Ingredient qo'shish** tugmasini bosing:
+
+1. Katalogingizdan **element**ni tanlang.
+2. Ishlatilgan **miqdor** va **birlikni** kiriting.
+3. Ixtiyoriy ravishda **chiqindi faktorini** o‘rnating — “1,0” chiqindi yo‘q degan ma’noni anglatadi, “1,1” kesish yoki to‘kishni hisobga olish uchun 10% qo‘shadi.
+4. Agar ishlab chiqarish vaqtida uni o'tkazib yuborish mumkin bo'lsa, ingredientni **ixtiyoriy** deb belgilang.
+5. Saqlash.
+
+Ingredientlarni qo'shsangiz, retseptning **hisoblangan narxi**, **bir birlik narxi** va umumiy yangilanish avtomatik ravishda amalga oshiriladi. Agar retsept menyu mahsulotiga bog'langan bo'lsa, siz **sotish narxi bilan solishtirish**ni ham ko'rasiz, unda sizning marjingiz pul va foizlarda ko'rsatiladi. Horyco **past chegarani** (30% dan past) sariq rangda va **kritik darajada past chegarani** (20% dan past) qizil rangda belgilab beradi, shuning uchun pul ishlamayotgan taomlarni aniqlashingiz mumkin.
+
+<Note>Ingredient xarajatlari ob'ektning joriy o'rtacha narxiga mos keladi. Agar siz yangi aktsiyani olganingizdan so'ng yetkazib beruvchining narxi ko'tarilsa, uning narxini yangilash uchun retseptdagi **Qayta hisoblash** tugmasini bosing. Tezda yaqin variantni yaratish uchun retseptni **Dublikatlashingiz** ham mumkin.</Note>
+
+<Tip>**Kafe maslahati:** ichimliklaringiz uchun retseptlar yozish (espresso, sut, siroplar, stakanlar) eng qimmatli sozlash bosqichidir. Ular kirgandan so'ng, har bir savdo sizning zaxirangiz va oziq-ovqat xarajatlari ko'rsatkichlarini nol qo'shimcha harakat bilan halol saqlaydi.</Tip>
+
+## Ishlab chiqarish
+
+Ishlab chiqarish **yarim tayyor mahsulotlarni** partiyalarda - sous, xamir, sovuq pivo partiyasi - boshqa mahsulotlardan tayyorlash uchun mo'ljallangan. Sizga xizmat ko'rsatishdan oldin narsalarni uyda tayyorlasangizgina kerak bo'ladi. Aksariyat kafelar buni o'tkazib yuborishi mumkin.
+
+**Boshqaruv paneli → Inventar → Ishlab chiqarish** ga o‘ting. Ro'yxatda har bir ishlab chiqarish buyurtmasi uning raqami, mahsuloti, miqdori, holati va rejalashtirilgan sanasi bilan ko'rsatilgan.
+
+### Ishlab chiqarish buyurtmasini yaratish va ishga tushirish
+
+1. Click **Buyurtma yaratish**.
+2. **ombor**, ishlab chiqarish uchun **retsept**, **miqdor** va **rejalashtirilgan sana**ni tanlang.
+3. Miqdorni belgilaganingizda, Horyco **kerakli ingredientlarni** va sizda yetarli miqdorda zaxira bor-yo‘qligini ko‘rsatadi — agar ingredientlar yetarli bo‘lmasa, taxminiy xarajat bilan birga sizni ogohlantiradi.
+4. Saqlash. Buyurtma **Rejalashtirilgan** sifatida boshlanadi.
+
+Ishlab chiqarish buyurtmasi uch bosqichdan o'tadi:
+
+| Holati | Nima bo'ladi |
+| --- | --- |
+| Rejalashtirilgan | Yaratilgan, lekin boshlanmagan. You can still edit or delete it. |
+| Davom etilmoqda | Siz **Boshlaysiz** va ishlatilgan ingredientlarning haqiqiy miqdorini tasdiqlaysiz - bu mahsulotlar ombordan yechib olinadi. |
+| Tugallandi | Siz **To'ldirasiz** va ishlab chiqarilgan haqiqiy miqdorni kiritasiz - tayyor mahsulot omborga qo'shiladi. |
+
+Rejalashtirilgan yoki bajarilayotgan buyurtmani **Bekor qilish** mumkin. Agar ingredientlar allaqachon chegirib tashlangan bo'lsa, bekor qilish ularni omborga qaytaradi.
+
+## Yetkazib beruvchilar
+
+Yetkazib beruvchilar siz sotib olgan sotuvchilardir. Ularni shu yerda saqlash narxlari bilan har bir yetkazib beruvchi kataloglarini yaratish, narxlar tarixini kuzatish va buyurtmani tezda xarid buyurtmasiga aylantirish imkonini beradi.
+
+**Boshqaruv paneli → Inventar → Yetkazib beruvchilar** ga o‘ting. Ro'yxatda har bir etkazib beruvchining aloqasi, mahsulot soni, buyurtmalar soni va oxirgi buyurtma ko'rsatilgan. Siz status bo'yicha qidirishingiz va filtrlashingiz mumkin.
+
+### Yetkazib beruvchini qo'shing
+
+Click **Etkazib beruvchini qo'shing** va ma'lumotlarni to'ldiring. Faqat **Ism** talab qilinadi; qolganlari ixtiyoriy:
+
+| Maydon | Eslatmalar |
+| --- | --- |
+| Ism | Majburiy |
+| Kod | O'zingizning qisqa kodingiz |
+| Yuridik nomi / Soliq ID | Hisob-faktura va buxgalteriya hisobi uchun |
+| Aloqa uchun shaxs, Telefon, Manzil | Ularga qanday erishasiz |
+| Bank / Bank hisobi | To'lov tafsilotlari |
+| To'lov shartlari | Oldindan to'lov, yetkazib berish yoki kechiktirilgan (7/14/30 kun) |
+| Yetkazib berish muddati (kunlar) | Odatda yetkazib berish vaqti |
+| Min. buyurtma | Ularning minimal buyurtma miqdori |
+
+### Yetkazib beruvchilar katalogi va narxlar tarixi
+
+Tafsilotlar sahifasini ko'rish uchun yetkazib beruvchini oching. Bu yerda siz **mahsulot katalogini** yaratishingiz mumkin — ulardan har birida birlik narxi, minimal buyurtma, yetkazib beruvchi SKU va “afzal yetkazib beruvchi” bayrog‘i bilan sotib olingan mahsulotlar. Har safar narx oʻzgarganda (jumladan, siz yangi narxda tovar olganingizda) Horyco uni yetkazib beruvchining **narxlar tarixiga** yozib qoʻyadi, shuning uchun vaqt oʻtishi bilan xarajatlaringiz qanday oʻtganini koʻrishingiz mumkin.
+
+## Buyurtmalarni xarid qilish va qabul qilish
+
+Xarid qilish buyrug'i (PO) - bu etkazib beruvchidan buyurtma bergan narsangizning rekordidir. POni qabul qilish - bu sizning omboringizga zaxiralar qanday kirib borishi va xarajatlaringiz qanday yangilanishi.
+
+**Boshqaruv paneli → Inventar → Xarid qilish buyurtmalari** ga o‘ting. Ro'yxatda har bir buyurtmaning raqami, yetkazib beruvchisi, ombori, miqdori, kutilgan sanasi va holati ko'rsatilgan. Siz etkazib beruvchi, holat va ombor bo'yicha qidirishingiz va filtrlashingiz mumkin.
+
+### Xarid qilish buyurtmasini yarating
+
+1. Click **Buyurtma yaratish**.
+2. Tovarlar keladigan **ombor** va **etkazib beruvchini** (ikkalasi ham talab qilinadi) tanlang.
+3. **Buyurtma sanasini** va ixtiyoriy **kutilayotgan sana**ni belgilang.
+4. Ixtiyoriy ravishda **chegirma** va eslatmalarni kiriting.
+5. Saqlash. PO **qoralama** sifatida boshlanadi.
+6. Buyurtmani oching va har bir satr uchun **Mahsulotni qo'shish** - buyum, miqdor, birlik, birlik narxi va QQSni tanlang.
+
+Xarid qilish buyurtmasi quyidagi holatlar bo'yicha o'tadi:
+
+| Holati | Ma'nosi |
+| --- | --- |
+| Qoralama | Tayyorlanmoqda. Siz elementlarni qo'shishingiz, tahrirlashingiz yoki o'chirishingiz mumkin. |
+| Yuborildi | Yetkazib beruvchiga yuboriladi. Bir marta yuborilsa, uni tahrirlab bo‘lmaydi. |
+| Qisman olingan | Ba'zi - lekin hammasi emas - narsalar keldi. |
+| Qabul qilindi | Hammasi yetib keldi. |
+| Bekor qilingan | Buyurtma bekor qilindi (sabab bilan). |
+
+Click Yuborilgan deb belgilash uchun qoralama ustida **Yuborish** (kamida bitta element kerak). Buyurtmani bekor qilish sababini ko'rsatgan holda, tovarlar kelishi boshlanishidan oldin istalgan vaqtda **Bekor qilish** mumkin.
+
+### Tovarlarni qabul qilish
+
+Yetkazib berish kelganda, uni xarid buyurtmasiga qarshi oling. Bu zaxiralarni qo'shadigan va o'rtacha xarajatlaringizni qayta hisoblaydigan qadamdir.
+
+1. Buyurtmani oching va **Tovarlarni qabul qilish** tugmasini bosing (buyurtma **Yuborilgan** yoki **Qisman qabul qilingan** dan keyin mavjud).
+2. **qabul sanasini** belgilang.
+3. Har bir qator uchun **siz haqiqatda olgan miqdorni** va **narxni** kiriting — Horyco nima buyurtma qilinganini, nima olinganini va nima qolganini ko'rsatadi va buyurtmaga nisbatan har qanday **narx farqini** ta'kidlaydi.
+4. Ixtiyoriy izoh qo'shing.
+5. Click **Kvitansiyani tasdiqlang**.
+
+<Note>Kvitansiyani tasdiqlash sizning omboringiz miqdorini yangilaydi va yangi xarid narxiga moslashish uchun har bir mahsulotning **o‘rtacha narxini** qayta hisoblab chiqadi. Agar siz buyurtma qilganingizdan kamroq pul olsangiz, buyurtma **Qisman qabul qilingan** bo'ladi va qolganini keyinroq olishingiz mumkin.</Note>
+
+## Harakatlar
+
+Harakatlar - bu audit izi — aktsiyalaringizdagi har bir o'zgarish, bir joyda.
+
+**Boshqarish paneli → Inventar → Harakatlar** ga o‘ting. Omborni tanlang, so'ngra element, operatsiya turi va sana oralig'i bo'yicha filtrlang. Har bir satr sana/vaqt, ob'ekt, turi, miqdori, narxi va natijada qoldiqni ko'rsatadi va uning orqasidagi hujjatga havolalar (buyurtma, xarid buyurtmasi, hisobdan chiqarish, ishlab chiqarish buyurtmasi yoki hisob).
+
+Siz ko'radigan harakat turlariga xarid kvitansiyalari, sotish chegirmalari, sotishni bekor qilish, o'tkazmalarni kiritish va chiqarish, hisobdan chiqarish, hisoblashni sozlash, ishlab chiqarishni kiritish/chiqish, qo'lda sozlash va ochilish qoldiqlari kiradi. Bu “bu raqam nega o‘zgardi?” deb javob berishingiz kerak bo‘lganda ochiladigan sahifa.
+
+<Warning>Harakatlar sahifasidagi **Eksport** tugmasi hali faol emas — harakat tarixini faylga eksport qilish tez orada.</Warning>
+
+## Hisobdan chiqarish
+
+Hisobdan chiqarish siz yo'qotgan zahiralarni qayd etadi - buzilish, sinish, muddati o'tgan tovarlar, xodimlar ovqatlari, namunalar. U zahirani olib tashlaydi va yozuvni saqlaydi, shunda sizning yo'qotishlaringiz jimgina yo'qolmasdan hisobga olinadi.
+
+**Boshqaruv paneli → Inventar → Hisobdan chiqarish** ga o‘ting. Ro'yxatda har bir hisobdan chiqarishning raqami, sanasi, sababi, ob'ektlar soni, summasi va holati ko'rsatilgan bo'lib, hisobdan chiqarilgan summa va tasdiqlashni kutayotgan narsalarning jami ko'rsatilgan.
+
+### Hisobdan chiqarishni yarating
+
+1. Click ** Hisobdan chiqarishni yaratish**.
+2. **ombor** va **sabab**-ni tanlang — Buzilish, o‘g‘irlik, zarar, xodimlar ovqati, namuna, muddati o‘tgan, ishlab chiqarish yoki boshqa.
+3. Eslatmalar qo'shing va yarating. U **qoralama** sifatida boshlanadi.
+4. Uni oching va hisobdan chiqarayotgan har bir narsa uchun **Element qo‘shish**-ni tanlang — elementni tanlang va miqdorini kiriting (Horyco joriy aksiya va o‘rtacha narxni ko‘rsatadi).
+
+Hisobdan chiqarish tasdiqlash jarayonidan keyin amalga oshiriladi:
+
+| Holati | Ma'nosi |
+| --- | --- |
+| Qoralama | Tayyor bo'lish; siz hali ham elementlarni qo'shishingiz yoki o'chirishingiz mumkin. |
+| Tasdiqlanish kutilmoqda | Menejerga tekshirish uchun yuborilgan. |
+| Tasdiqlangan | Tasdiqlangan - buyumlar ombordan olib tashlanadi. |
+| Rad etilgan | Sabab bilan qayta ko'rib chiqish uchun yuborildi. |
+
+Click **Tasdiqlash uchun yuboring**, hisobdan chiqarish tayyor bo'lganda. Keyin menejer buni **tasdiqlaydi** (bu aslida aktsiyani olib tashlaydi) yoki sabab bilan **Rad qiladi. Ikki bosqichli oqim degani, aktsiya faqat vakolatga ega bo'lgan kishi imzo chekkanidan keyin harakatlanadi.
+
+## Inventarizatsiya hisobi
+
+Inventarizatsiya hisobi (aktsiyalarni qabul qilish) - bu tizim sizda *o'ylagan* narsalarni javondagi *aslida* nima bilan solishtirishdir. U qo'lda sozlashlar to'plami emas, balki tasdiqlash bosqichi bilan tegishli hujjatni ishlab chiqaradi.
+
+**Boshqaruv paneli → Inventar → Hisoblar** ga o‘ting. Siz holat, tur va ombor bo'yicha filtrlashingiz mumkin. Hisoblashning uchta turi mavjud:
+
+| Tur | Qachon foydalanish kerak |
+| --- | --- |
+| To'liq | Ombordagi hamma narsani hisoblang. |
+| Velosiped | Aylanadigan jadvalda takrorlanuvchi kichik to'plamni hisoblang. |
+| Spot | Bir nechta narsalarni tezda tekshiring. |
+
+### Hisobni bajaring
+
+1. Click **Inventarizatsiya hisobini yarating**, **ombor**, **tur** va **sana**ni tanlang va uni yarating.
+2. Hisobni oching va sanash uchun **Elementlarni qo'shish**-ni, so'ngra har biri uchun **hisoblangan miqdorni** kiriting. Horyco siz bilan birga tizim rasmini ko'rsatadi va **variantni** (etishmovchilik yoki ortiqcha) va uning qiymatini hisoblaydi.
+3. Hammasini sanab bo‘lgach, **To‘liq** tugmasini bosing — hisob tasdiqlash uchun yuboriladi. Siz hisoblamagan barcha narsalar nol zaxira sifatida qabul qilinadi va Horyco sizni ular haqida ogohlantiradi.
+4. Keyin menejer hisobni **tasdiqlaydi**, bu sizning hisoblangan raqamlaringizga mos keladigan omborni sozlaydi yoki uni qayta ko'rib chiqish uchun **Rad qiladi**.
+
+<Note>Hisobni tasdiqlash zaxirani hisoblangan raqamlaringizga moslashtiradi, lekin **har bir elementning o'rtacha narxini saqlab qoladi** - shuning uchun miqdorlarni solishtirish xarajatlaringizni buzmaydi. Hisobni **Bekor qilish** ham mumkin; kiritilgan ma'lumotlar saqlanadi, lekin zaxiraga tuzatishlar qo'llanilmaydi.</Note>
+
+## Ogohlantirishlar
+
+Ogohlantirishlar e'tiborga muhtoj bo'lgan narsalarni ko'rsatadi, shunda siz tugashidan oldin qayta buyurtma berishingiz mumkin.
+
+**Boshqaruv paneli → Inventar → Ogohlantirishlar** ga o‘ting va omborni tanlang. Ogohlantirishlar **tanqidiy** (zaxirada yo‘q) va **ogohlantirishlar** (kam zaxira) guruhlariga bo‘lingan, shuningdek, siz haddan tashqari zaxira va muddati tugashi haqidagi bildirishnomalarni ham ko‘rishingiz mumkin. Har bir ogohlantirish joriy darajani o'z chegarasiga nisbatan ko'rsatadi.
+
+Ogohlantirishdan siz:
+
+- **tanqidiy (zaxirada yo‘q)** ogohlantirishida, ushbu mahsulot uchun oldindan filtrlangan Xarid qilish buyurtmalariga o‘tish uchun **Buyurtma** tugmasini bosing, shunda siz uni qayta zaxiralashingiz mumkin. **Ogohlantirish** ogohlantirishida (zaxira kamligi, ortiqcha zaxiralar, muddati tugashi) tugma **Stok** deb o‘qiydi va buning o‘rniga sizni birja sahifasiga olib boradi.
+- Click **Tasdiqlash** (tasdiqlash harakati) alohida ogohlantirishni o‘qilgan deb belgilash yoki ularni ommaviy ravishda tozalash uchun **Hammasini o‘qilgan deb belgilash**.
+
+<Tip>Ogohlantirishlar **Min. aktsiya**, **Maks. stok** va har bir element uchun siz oʻrnatgan **Yaroqlilik muddati** qiymatlari. Tez harakatlanuvchi narsalaringiz uchun oqilona minimal miqdorlarni o'rnatish uchun bir necha daqiqa vaqt ajrating - bu ogohlantirishlarni foydali qiladi.</Tip>
+
+## Qanday qilib hammasi bir-biriga mos keladi
+
+Mahsulotlaringiz, retseptlaringiz va ochilish balanslari o'rnatilgandan so'ng, inventarizatsiya asosan o'z-o'zidan ishlaydi:
+
+- POS-dagi **sotish** mahsulotning o'rtacha narxida retsept tarkibini zaxiradan (birlik konvertatsiyasini qo'llash) chegirib tashlaydi.
+- **Buyurtmani qabul qilish** zaxiralarni qo'shadi va o'rtacha xarajatlarni yangilaydi.
+- **Ishlab chiqarish**, **hisobdan chiqarish** va **hisoblash sozlamalari** har bir harakat zaxirasi va Harakatlarda rekord qoldiring.
+- **Ogohlantirishlar** sizga qachon buyurtma berishni bildiradi va **Retseptlar** oziq-ovqat narxi va marja ko‘rsatkichlarini joriy qiladi.
+
+Retseptlar biriktirilgan menyu mahsulotlari uchun [Menu](/uz/admin/menu) ga qarang. Qaysi filial qaysi omborga ega ekanligini nazorat qilish uchun [Filiallar](/uz/admin/branches) ga qarang. Inventar hujjatlarini kim koʻrishi va tasdiqlashi mumkinligini boshqarish uchun [Xodimlar va ruxsatnomalar](/uz/admin/staff) ga qarang.
+
+## Kim nima qiladi (POV)
+
+### Egasi / bosh oshpazi
+
+- Omborlar, buyumlar, ochilish balanslari va retseptlarni o'rnatadi
+- **Ogohlantirishlarni** boshqaradigan minimal/maksimal zaxira darajasini belgilaydi
+- Retseptlardagi marj bayroqlarini ko'rib chiqadi (qahrabo 30% ostida, qizil 20% ostida
+
+### Do'kon menejeri
+
+- Oy oxirida **inventarlarni hisoblash** ishlaydi, tasdiqlash uchun taqdim etadi
+- PO-larni qabul qiladi, etkazib berishda narx farqlarini tasdiqlaydi
+- Kichik tuzatishlar uchun **Adjustment** dan foydalanadi; To'liq yarashuvlar uchun rasmiy **Hisoblar**
+
+### Inventarizatsiya xodimi
+
+- **`inventar: ko'rish` + `sozlash`** faqat — hisobdan chiqarish qoralamalarini qayd qiladi, tasdiqlay olmaydi
+- **Ogohlantirishlar → Buyurtma** yorlig'ini zaxirada bo'lmagan mahsulotlarni xarid qilish buyurtmalariga kuzatib boradi
+
+## Ssenariylar
+
+### A stsenariysi - Kafeni minimal sozlash (birinchi kun)
+
+1. **Omborlar** → filial uchun bitta ombor
+2. **Buyumlar** → sut, loviya, birlikli stakan va min
+3. Har bir element uchun **Aktsiya → Ochilish balansi**
+4. **Retseptlar** → kapuchinoni sut/loviya/chashka bilan bog‘lash — POS savdosidan avtomatik chegirma
+
+### B stsenariysi — Yetkazib berish qisqa muddatda qabul qilindi
+
+1. **Sent** PO → **Tovarlarni qabul qilish**-ni oching
+2. **haqiqiy miqdor** buyurtma qilinganidan kamroq → holatini kiriting **Qisman qabul qilindi**
+3. Qolganini keyinroq yetkazib berishda oling - o'rtacha xarajat ikkala kvitansiyani birlashtiradi
+
+### S stsenariysi - Juma oqshomida buzilish
+
+1. **O'chirish → Yaratish** → sababi **Buzilish** → elementlar qo'shish
+2. **Tasdiqlash uchun yuboring** → **`inventar:tasdiqlash`** bilan menejer tasdiqlaydi
+3. Qimmatli qog'ozlar tushishi; harakat **Harakatlar** da paydo bo'ladi
+
+### D stsenariysi — ULTRA rejasi, lekin menyuda inventar ko'rsatilmagan
+
+1. **Sozlamalar → Modullar** → **Inventarizatsiyani boshqarish** funksiyasini yoqing (ijarachi yoki filial)
+2. Yon paneldagi filial inventarizatsiya yoqilgan filialga mos kelishini tasdiqlang
+3. Yangilash — **Inventar** navigatsiya qulfini ochadi
+
+## Edge holatlari
+
+| Vaziyat | Xulq-atvor |
+| --- | --- |
+| Birja/Harakatlar |dagi eksport tugmalari Nogironlar — tez orada |
+| Retsept uzildi | Menyu mahsuloti | bilan bog'lanmaguncha sotuvda zaxiralar chegirib tashlanmaydi
+| Tugallanmagan narsalarni sanash | **Toʻliq** ogohlantiradi — hisoblanmagan qatorlar tasdiqlanganda nolga tenglashtiriladi |
+| Ishlab chiqarishni o'rta muddatda bekor qilish | Agar allaqachon chegirib tashlangan bo'lsa, ingredientlar qaytib keladi |
+| Ko'p omborli bir xil mahsulot | Alohida kuzatilgan miqdorlar — omborlar o'rtasida o'tkazish |
+| Kunning yarmida modul o'chirildi | Mavjud fond ma'lumotlari qoladi; UI qayta yoqilmaguncha bloklandi |
+
+## Keyingi nima
+
+<CardGroup cols={2}>  <Card title="Menyu va katalog" href="/uz/admin/menu">Retseptlar biriktirilgan mahsulotlar.  </Card>  <Card title="Administrator asoslari" href="/uz/admin/admin-basics">Modul qulflari va filiallarni bekor qilish tushuntirildi.  </Card></CardGroup>

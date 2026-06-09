@@ -1,12 +1,23 @@
 {
   "name": "horyco-user-guide",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "mintlify dev",
     "check": "mintlify broken-links",
-    "install-cli": "npm install mintlify --save-dev"
+    "install-cli": "npm install mintlify --save-dev",
+    "i18n:scaffold": "node scripts/translate-scaffold.mjs",
+    "i18n:translate": "python3 scripts/batch-translate.py",
+    "i18n:check": "python3 scripts/i18n-check.py",
+    "i18n:audit": "python3 scripts/i18n-deep-audit.py",
+    "i18n:missing": "python3 scripts/translate-missing.py",
+    "i18n:glossary": "python3 scripts/apply-glossary-fixes.py",
+    "i18n:nav": "node scripts/generate-docs-json-languages.mjs",
+    "i18n:extract-glossary": "node scripts/extract-glossary-from-product.mjs"
   },
   "devDependencies": {
-    "mintlify": "^4.0.0"
+    "mintlify": "^4.2.600"
   }
 }

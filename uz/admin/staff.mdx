@@ -1,0 +1,240 @@
+---
+title: "Xodimlar, rollar va ruxsatlar"
+description: "Xodimlarni qo'shing, rollar va filiallar uchun ruxsatlarni tayinlang, POS PIN-kodlarini tarqating, ish haqi uchun to'lov stavkalarini belgilang va audit jurnalida kim nimani o'zgartirganini ko'rib chiqing."
+---
+Bu sahifa Horyco da jamoangizni yaratish bo‘yicha sizga yo‘l-yo‘riq ko‘rsatadi: har bir xodimni qo‘shish, ularga nima qilish huquqini tanlash, kassaga kirish uchun PIN-kod berish, mehnat haqini kuzatish uchun ularning ish haqi stavkasini yozib olish va kim nimani o‘zgartirganini ko‘rish uchun audit jurnalini tekshirish. Bu erda hamma narsa chap tomondagi menyuda **Boshqaruv paneli → Xodimlar** ostida joylashgan.
+
+## Uni qayerdan topish mumkin
+
+Chapdagi menyuda **Xodimlar**-ni oching va siz quyidagi sahifalarni ko'rasiz:
+
+| Sahifa | Bu nima uchun |
+| --- | --- |
+| Xodimlar | Sizning jamoangiz ro'yxati — odamlarni qo'shing, ularni tahrirlang, PIN-kodlarni tarqating va havolalarni taklif qiling |
+| Rollar | Ish shablonlari (menejer, kassir, ofitsiant...) va har birining ruxsatnomalari |
+| Taklifnomalar | Vaqtinchalik parol bilan shaxsni bitta filialga qo'shishning tezkor bir shaklli usuli |
+| Mehnat asboblar paneli | Ish haqi stavkalarini o'rnating va ish soatlari, ish haqi va mehnat foizini ko'ring |
+| Audit jurnali | Biznesingiz boʻylab amallarni yaratish, tahrirlash va oʻchirish tarixi |
+| Rejalashtirish | Shiftni rejalashtirish (quyidagi eslatmaga qarang - bu hali ham qurilmoqda) |
+
+<Note>**Xodimlar** menyusi istalgan filialda **`xodimlar:view`** ruxsatini oʻz ichiga olgan har bir kishi uchun paydo boʻladi — agar siz uni koʻrmasangiz, egasidan ruxsat berishini soʻrang. Butun **Xodimlar** bo‘limi **`xodimlar_boshqaruvi` moduliga** o‘ralgan: agar bu modul **Sozlamalar → Modullar** ostida o‘chirilgan bo‘lsa, har bir Xodimlar URL manzilida jamoangiz ro‘yxati o‘rniga “modulni yoqish” sahifasi ko‘rsatiladi. **Rejalashtirish** qo'shimcha ravishda o'zining modul kaliti sifatida himoyalangan va hali ham yaqin orada to'ldiruvchi hisoblanadi.</Note>
+
+## Modul va ruxsat eshiklari
+
+| Darvoza | Nimani bloklaydi |
+| --- | --- |
+| **`xodimlarni_boshqaruv` moduli** (ijarachini almashtirish) | Barcha `/boshqaruv paneli/xodimlar/*` sahifalari — xodimlar, rollar, taklifnomalar, mehnat, audit jurnali |
+| **`xodimlar:ko'rish`** ruxsati | **Xodimlar** elementi yon panelda yashirilgan |
+| **`rejalashtirish` moduli** | **Xodimlar → Rejalashtirish** menyusiga kirish (qulflangan yoki tez orada kelishini ko'rsatadi) |
+| **`rejalashtirish:ko'rish`** ruxsati | Menyuga kirishni rejalashtirish ruxsatisiz yashirin |
+
+Inventarizatsiya yoki CRMdan farqli o‘laroq, **xodimlar boshqaruvi reja huquqiga ega emas** — u barcha rejalarga kiritilgan, lekin Sozlamalarda **o‘chirib qo‘yish mumkin**. Aksariyat korxonalar uni ochiq qoldiradilar.
+
+<Warning>**xodimlarni_boshqaruv** funksiyasini o‘chirib qo‘ysangiz, foydalanuvchi interfeysidagi rollar va takliflarni boshqarishingiz mumkin bo‘ladi. Mavjud POS PIN-kod loginlari jismoniy shaxslarni faolsizlantirmaguningizcha ishlashi mumkin — taʼsirni tushunmaguningizcha modulni oʻchirmang.</Warning>
+
+## Rollar va ruxsatlar bir-biriga qanday mos keladi
+
+Horyco ikkita gʻoyani bir-biridan ajratib turadi, shunda siz nazoratda boʻlasiz:
+
+- **rol** - bu qayta foydalanish mumkin bo'lgan ish shablonidir - "Kassir", "Ofitsiant", "Menejer". U ruxsatnomalar to'plamini o'z ichiga oladi. Biror kishini qo'shganingizda rolni (yoki bir nechtasini) tanlaysiz va bu rolga ega bo'lgan har bir kishi bir xil bazani meros qilib oladi.
+- **Har bir filial uchun ruxsatnomalar toʻplami** – bu shaxs aslida **bir maʼlum joyda** qila oladigan narsadir. Biror kishini filialga tayinlaganingizda, u erda qanday ruxsatlar qo'llanilishini aniq belgilaysiz. Xuddi shu shaxs sizning flagmaningizda keng huquqlarga ega bo'lishi mumkin va ikkinchi saytda torroq to'plamga ega bo'lishi mumkin.
+
+Rollar faqat sizning biznesingizga tegishli. Quyidagi andozalar siz birinchi marta sozlaganingizda hisobingiz uchun yaratilgan va siz qo‘shgan yoki tahrirlagan har qanday rol siz uchun maxfiy bo‘lib qoladi — boshqa hech kimning restorani ularni ko‘rmaydi yoki baham ko‘rmaydi.
+
+### Boshlovchi roli shablonlari
+
+Hisobingiz sozlanganda, Horyco siz darhol ishlatishingiz yoki didingizga qarab oʻzgartirishingiz mumkin boʻlgan standart rollar toʻplamini yaratadi. Mana, ularning har biri nima qilish uchun qurilgan:
+
+| Rol | | uchun qurilgan qila oladi |
+| --- | --- | --- |
+| Egasi | Siz / biznes egasi | Hamma narsa, hech qanday cheklovlarsiz |
+| Menejer | Qavat yoki bosh menejer | To'liq menyu va buyurtmalar, xodimlarni ko'rish va tahrirlash, rol shablonlarini boshqarish, pul mablag'larini boshqarish, mijozlar, hisobotlar, smenalar va jadvallarni boshqarish; moliya va filiallarni ko'rish |
+| Kassir | Operatorgacha | Menyuni ko'rish, buyurtmalarni qabul qilish va tahrirlash, chegirmalarni qo'llash, smenalarni ochish/yopish/ko'rish, naqd pulni boshqarish, mijozlarni ko'rish va yaratish, jadvallarni ko'rish va mehmonlarni joylashtirish |
+| Ofitsiant | Stol xizmati | Menyuni ko'rish, buyurtmalarni qabul qilish va tahrirlash, mijozlarni ko'rish, jadvallarni ko'rish va jadval seanslarini boshqarish |
+| Xost | Uy oldida salomlashuvchi | Jadvallar va mehmonlarni o'tirish, mijozlarni ko'rish va yaratish, buyurtmalarni ko'rish |
+| Oshpaz | Oshxona liniyasi | Menyuni ko'rish va buyurtmalarni ko'rish |
+| Barista | Kofe bar | Menyuni ko'rish, buyurtmalarni ko'rish va buyurtmalar yaratish |
+| Kuryer | Yetkazib berish haydovchisi | Buyurtmalarni ko'ring va mijozlarni ko'ring |
+| Inventar menejeri | Stok nazorati | Inventarizatsiyani ko'rish, boshqarish, sozlash va tasdiqlash; menyuni ko'rish; inventar hisobotlarini ko'rish |
+
+<Tip>**Kafe va to‘liq xizmat ko‘rsatish.** Kofe do‘koniga odatda faqat **Egasi**, **Barista** va balki **Menejer** kerak — qolganlarini e’tiborsiz qoldirishingiz mumkin. Toʻliq xizmat koʻrsatadigan restoran odatda **Menejer**, **Ofitsiant**, **Xost**, **Kassir** va **Oshpaz** funksiyalaridan foydalanadi. Foydalanilmayotgan shablonlar hech qanday zarar keltirmaydi; faqat ularni tayinlamang.</Tip>
+
+## Xodimni qo'shing
+
+Bu jamoa a'zosini qo'shishning asosiy usuli. Bu ikki bosqichli shakl va oxirida Horyco POS PIN kodini yaratishni taklif qiladi.
+
+<Steps>  <Step title="Qo'shish shaklini oching">**Xodimlar → Xodimlar** ga o‘ting va **Yaratish** (yuqori o‘ng) tugmasini bosing.  </Step>  <Step title="Asosiy ma'lumotlarni to'ldiring">1-bosqichda shaxs ma'lumotlari yig'iladi:
+
+- **Foto** (ixtiyoriy)
+    - **To'liq ism** (majburiy)
+    - **Telefon** (majburiy) — ular shu tarzda aniqlanadi
+    - **Elektron pochta** (ixtiyoriy)
+    - **Parol** (majburiy) — administrator/POS tizimiga kirish uchun ularning login paroli
+    - **Tug'ilgan sana** va **Ishga olingan sana** (ixtiyoriy)
+    - **Eslatmalar** (ixtiyoriy)
+
+Davom etish uchun Click **Keyingi**. Agar biror narsa talab qilinmasa, maydon ajratib ko'rsatiladi.  </Step>  <Step title="Rollar, filiallar va ruxsatlarni tanlang">2-bosqich ikki qismdan iborat:
+
+- **Rollarni tanlang** — bir yoki bir nechta rol shablonlarini belgilang. Bir kishi bir nechta rollarni bajarishi mumkin; ular umumiy ruxsatnomalarni olishadi. Har bir rolda qancha ruxsat borligini ko'rsatadi.
+    - ** Filiallar va ruxsatnomalar** — ushbu shaxs ishlayotgan har bir filial uchun kalitni yoqing. Filialni yoqsangiz, ruxsatlar muharriri ochiladi, shunda siz ular nima qila olishini **o‘sha filialda** aniq sozlashingiz mumkin. Filialni keyinroq qayta ochish uchun yonidagi **Ruxsatnomalar** tugmasidan foydalaning.  </Step>  <Step title="Yaratish">Click **Yaratish**. Xodim saqlanadi va **PIN** dialog oynasi avtomatik ravishda ochiladi, shunda siz darhol uning till kodini yaratishingiz mumkin (pastga qarang).  </Step></Steps>
+
+<Note>Xodimlarni qo‘shishni tugatishdan oldin kamida bitta filialni o‘rnatishingiz kerak. Agar siz hali yaratmagan bo'lsangiz, buni birinchi navbatda [Branches](/uz/admin/branches) ostida bajaring.</Note>
+
+## Xodimga POS PIN kodini bering
+
+PIN-kod xodimga parol kiritmasdan POS-terminalga tezda kirish imkonini beradi. Siz xodimni yaratganingizdan so'ng darhol yoki istalgan vaqtda yaratishingiz mumkin.
+
+<Steps>  <Step title="PIN-kod dialog oynasini oching">**Xodimlar → Xodimlar** bo‘limidan shaxs qatoridagi **⋯** menyusini bosing va **PIN-kod yaratish**-ni tanlang (bu dialog siz kimnidir yaratganingizdan so‘ng avtomatik ravishda paydo bo‘ladi).  </Step>  <Step title="Uni yarating">Click **Yaratish**. Horyco u kishi uchun 4 xonali PIN kod yaratadi.  </Step>  <Step title="Hozir saqlang — u faqat bir marta koʻrsatiladi">PIN kod bir marta paydo bo'ladi. Uni ochish uchun **ko'z** belgisidan va nusxalash uchun **Nusxa olish** tugmasidan foydalaning. Keyin uni xodim bilan shaxsan, SMS yoki telefon orqali baham ko'ring. Muloqot oynasini yopish uchun **Men PIN-kodni saqladim**-ni belgilang.  </Step></Steps>
+
+<Warning>Xavfsizlik uchun PIN kod **faqat bir marta** ko'rsatiladi va boshqa ko'rsatilmaydi. Agar u yo'qolsa, shunchaki menyuni oching va yangisini yarating - eski kod ishlashni to'xtatadi. PIN kodlarning amal qilish muddati 30 kundan keyin avtomatik ravishda tugaydi, shuning uchun ularni vaqti-vaqti bilan yangilab turasiz.</Warning>
+
+## Taklif havolasini yuboring
+
+Parolni o'zingiz o'rnatish o'rniga, siz o'z sozlamalarini tugatish uchun xodimga shaxsiy havolani yuborishingiz mumkin.
+
+1. Xodimlar qatorida **⋯** menyusini oching va **Invite link**-ni tanlang.
+2. Horyco bir martalik havola hosil qiladi va uning qancha kun amal qilishini ko'rsatadi.
+3. Click **nusxa olish** belgisini bosing va havolani xodimga yuboring.
+4. Yangisi kerakmi? Click **Yangi havola yaratish** — oldingi havola ishlashni toʻxtatadi.
+
+## Tez taklifnoma (bitta filial)
+
+**Xodimlar → Taklifnomalar** sahifasi **bitta** filialiga kimnidir qo‘shish uchun tezroq, bir shaklli muqobildir. Ism, telefon, ixtiyoriy elektron pochta manzilini kiriting, filial va rolni tanlang, ixtiyoriy ravishda parol o‘rnating va **Taklif qilish** tugmasini bosing. Horyco xodimni yaratadi va **vaqtinchalik parol** va roldan qo'llaniladigan ruxsatlar bilan tasdiqlovchi kartani ko'rsatadi — ularni nusxalang va yangi ishga o'tkazing.
+
+<Note>Kimdir bir nechta filialda ishlaganda yoki har bir joy uchun turli ruxsatlarga muhtoj bo‘lsa, Xodimlar sahifasida to‘liq **Yaratish** oqimidan foydalaning. **Taklifnomalar** dan tezkor bitta filial qo‘shish uchun foydalaning.</Note>
+
+## Kimnidir tahrirlash, o'chirish yoki o'chirish
+
+Xodimlar qatoridagi **⋯** menyusidan siz:
+
+| Harakat | Nima qiladi |
+| --- | --- |
+| Tahrirlash | Yorliqli dialog oynasini ochadi: **Ma'lumot** (shaxsiy ma'lumotlar), ** Filiallar** (filial tayinlash va har bir filial uchun ruxsatlar) va **PIN** (ularning kodini boshqarish) |
+| PIN kod yaratish | Yangi POS kodini yaratadi (yuqoriga qarang) |
+| Taklif havolasi | Ularning sozlash havolasini yaratadi yoki yangilaydi |
+| Faollashtirish / O'chirish | Yozuvni o'chirmasdan POS/administratorga kirishni o'chirib qo'yadi - mavsumiy yoki ketgan ishchi uchun yaxshi. O'chirish hozirda faol shaxsni o'chirib qo'yadi; Faollashtirish ularni qayta yoqadi |
+| O'chirish | Xodimlar yozuvini olib tashlaydi |
+
+<Tip>Kimdir ketganida **Oʻchirish** oʻrniga **Oʻchirish** afzal. O'chirish sizning hisobotlaringiz tarixini (sotish, siljishlar) saqlab qoladi va kirishni darhol bloklaydi. Biznesingizni himoya qilish uchun Horyco oxirgi egalik darajasidagi administratoringizni olib tashlashingizga ruxsat bermaydi.</Tip>
+
+## Rol shablonlarini boshqarish
+
+Agar boshlang'ich rollar ishlash uslubingizga mos kelmasa, ularni tahrirlang yoki **Xodimlar → Rollar** da o'zingizni yarating.
+
+<Steps>  <Step title="Rollarni oching">**Xodimlar → Rollar** ga o'ting. Siz har bir rolni tavsifi va qancha ruxsatga ega ekanligini ko'rsatadigan nishon bilan ko'rasiz.  </Step>  <Step title="Yarating yoki tahrirlang">Click Yangi rol uchun **Yaratish** yoki tahrirlash uchun **qalam** belgisini bosing. Unga **nom**, ixtiyoriy **tavsif** va **saralash tartibini** bering (u ro‘yxatlarda ko‘rinadigan joyni boshqaradi).  </Step>  <Step title="Ruxsatlarni tanlang">Ruxsatlar hudud boʻyicha guruhlangan (menyu, buyurtmalar, moliya, mijozlar, inventar va boshqalar). Alohida ruxsatlarni belgilang yoki bir vaqtning o'zida butun guruhni tanlash yoki tozalash uchun guruhning yuqori katagidan foydalaning.  </Step>  <Step title="Saqlash">Rolni saqlang. Keyingi safar xodimni qo‘shganingizda yoki tahrir qilganingizda, u darhol mavjud bo‘ladi.  </Step></Steps>
+
+Rolni olib tashlash uchun **axlat** belgisini bosing va tasdiqlang. Rol ruxsatlarini o‘zgartirish ushbu rolga ega bo‘lgan har bir kishi qila oladigan narsalarni o‘zgartiradi, shuning uchun umumiy rollarni ehtiyotkorlik bilan tahrirlang.
+
+<Note>Rol **asosiy chiziqni** beradi, lekin shaxsga amalda qoʻllaniladigan ruxsatlar siz ularni tayinlaganingizda **har bir filial uchun** oʻrnatiladi (yuqoridagi “Xodim qoʻshish”ga qarang). Rolni boshlang'ich nuqtasi va filiallar to'plamini ushbu joy uchun yakuniy so'z sifatida tasavvur qiling.</Note>
+
+## Ish haqi va ish haqi stavkalari
+
+Ish haqi stavkasini qayd qilish Horyco har bir smena qancha turadiganini hisoblash imkonini beradi, shuning uchun siz mehnatni sotish ulushi sifatida ko'rishingiz mumkin. Bu **Xodimlar → Mehnat boshqaruv paneli** da mavjud.
+
+### To'lov stavkasini belgilang
+
+<Steps>  <Step title="Mehnat panelini oching">**Xodimlar → Mehnat boshqaruv paneli** ga o‘ting va tepadan **filial** va **sana oralig‘ini** tanlang.  </Step>  <Step title="Xodimlarning ish haqi stavkalari jadvalini toping">Unda ushbu filialga tayinlangan har bir kishining joriy soatlik stavkasi, qo'shimcha ish haqi va qo'shimcha ish chegarasi ko'rsatilgan.  </Step>  <Step title="Tarifni belgilang">Click **Tahrirlash** va quyidagi ma'lumotlarni to'ldiring:
+
+- **Soatlik tarif** (majburiy) — bir smenada ish haqini hisoblash uchun foydalaniladi
+    - **Qo'shimcha ish haqi** (ixtiyoriy) — agar siz uni bo'sh qo'ysangiz, birlamchi soatlik stavka 1,5× qilib belgilanadi.
+    - **Qo'shimcha ish vaqtining chegarasi** (ixtiyoriy) — qo'shimcha ish stavkasi joriy etilgunga qadar smenada ishlagan soatlar; standart 8 soat
+
+Click **Tejamkorlik narxi**.  </Step></Steps>
+
+<Note>Ish haqi ishlagan soatlardan hisoblab chiqiladi, shuning uchun u xodimlarning POS-da o'z smenalarini ochish va yopishiga bog'liq. Agar kimdir **tarif belgilanmagan** bo‘lsa, uning maoshi “O‘rnatilmagan” deb ko‘rsatiladi va ular mehnat xarajatlari ko‘rsatkichlariga hissa qo‘shmaydi.</Note>
+
+### Mehnat raqamlarini o'qing
+
+Filial va sana oralig‘i tanlangandan so‘ng, asboblar panelida sarlavhalar va har bir xodim uchun taqsimot ko‘rsatiladi:
+
+| Karta | Bu nimani anglatadi |
+| --- | --- |
+| Jami mehnat xarajatlari | Davr uchun umumiy ish haqi, soat va to'lov stavkalaridan |
+| Daromad | Xuddi shu filial va davr uchun sotish |
+| Mehnat % | Daromadning ulushi sifatidagi mehnat narxi — yashil “Maqsadda” yoki qizil “Maqsaddan oshib ketdi” nishoni maqsadingizga erishganligingizni bildiradi |
+| Shiftlar | Ishlagan smenalar soni |
+
+Kartochkalar ostidagi jadvalda har bir xodim uchun smenalar, soatlar, mehnat narxi, daromadlar, buyurtmalar va soatiga o'rtacha xarajat ko'rsatilgan.
+
+<Tip>Mehnat ulushi eng ko'p ko'rilgan restoran raqamlaridan biridir. Agar nishon qizil rangga aylansa, siz xodimlarga maqsadingiz amalga oshirgan sotuvlar uchun ruxsat berganidan ko'ra ko'proq pul sarflayapsiz - bu rejalashtirishni kuchaytirish belgisi. Aksariyat kichik kafelar tariflarni bir marta belgilashlari va bu haftada bir marta qarashlari mumkin.</Tip>
+
+## Audit jurnali
+
+**Xodimlar → Audit jurnali** sahifasi biznesingiz bo‘ylab amallarni yaratish, tahrirlash va o‘chirishni qayd etadi, shunda kim nimani va qachon o‘zgartirganini ko‘rishingiz mumkin. Har bir yozuv quyidagilarni ko'rsatadi:
+
+| Ustun | Bu sizga nima deydi |
+| --- | --- |
+| Vaqt | O'zgarish sodir bo'lganda |
+| Harakat | Biror narsa yaratilganmi, yangilanganmi yoki o'chirilganmi |
+| Shaxs | Nima o'zgartirildi (va uning ma'lumotnomasi) |
+| Foydalanuvchi | Kim o'zgartirdi yoki avtomatik harakatlar uchun "tizim" |
+| O'zgartirilgan maydonlar | Qaysi maydonlar ta'sir ko'rsatdi |
+
+Tarixni varaqlash uchun **Oldingi / Keyingi** tugmalaridan foydalaning. Bu sizning "menyu elementini kim olib tashladi?" Deb javob berishingiz kerak bo'lgan joyingizdir. yoki "bu narx qachon o'zgargan?"
+
+## Rejalashtirish
+
+<Warning>**Tez orada.** **Xodimlar** ostida **Rejalashtirish** sahifasi mavjud, ammo smenani rejalashtirish hali tuzilmagan — uni ochishda “tez orada” to‘ldiruvchisi ko‘rsatiladi. Hozircha smenalarni Horyco dan tashqarida rejalashtiring. Ish haqi va soatlar hali ham POS-da ochiq va yopilgan smena xodimlaridan kuzatib boriladi, shuning uchun Mehnat asboblar paneli rejalashtiruvchisiz ishlaydi.</Warning>
+
+## Kim nima qiladi (POV)
+
+### Egasi
+
+- Rollarni yaratadi, har bir filial uchun ruxsatlarni tayinlaydi, taklif havolalarini yuboradi, to'lov stavkalarini o'rnatadi
+- Kamida bitta faol egasi hisobini saqlaydi — Horyco oxirgi egasi darajasidagi administratorni oʻchirishni bloklaydi
+- **`moliya: tranzaksiyalar`** administratoridan to'lovni qaytarishi kerak bo'lgan menejerlarga qo'shiladi (standart menejer shabloniga kiritilmagan)
+- Hisobdan chiqarish va aktsiyalarni hisoblashni tasdiqlovchi menejerlar uchun **`inventar: tasdiqlash`** qo'shiladi
+
+### Menejer
+
+- Xodimlarni **Taklifnomalar** yoki toʻliq **Yaratish** orqali qoʻshadi, agar “xodimlar: yaratish” berilgan boʻlsa
+- PIN-kodlar va taklif havolalarini yaratadi; tark etganlar uchun **O'chirish** o'rniga **O'chirish** ni afzal ko'radi
+- Rollarni ehtiyotkorlik bilan tahrirlaydi - o'zgarishlar ushbu rolni egallagan har bir kishiga tegishli
+- Menyu yoki narx o'zgarishlarini kuzatish uchun **Audit jurnalidan** foydalanadi
+
+### HR / payroll clerk
+
+- **Mehnat asboblar paneli**: soatlik tariflarni oʻrnatish, ish haqi boʻyicha aqliy eslatmalarni eksport qilish (hali eksport tugmasi yoʻq — ekranda oʻqing)
+- “Xodimlar: boshqarish”/tahrirlash ruxsati boʻlmasa, Rollarga kirish imkoni yoʻq
+
+## Ssenariylar
+
+### A stsenariysi - kassirni yollash (bitta filial)
+
+1. **Xodimlar → Taklifnomalar** → ism, telefon, filial, **Kassir** roli
+2. Tasdiqlash → ishga olish uchun **vaqtinchalik parolni** nusxalash
+3. **Xodimlar → Xodimlar** → **⋯** → **POS uchun PIN-kod yaratish**
+4. Majburiy emas: **Taklif havolasi** o‘rniga ular o‘z parollarini tanlashlari uchun ([Profil va hisob — takliflar](/uz/admin/profile-account))
+
+### V stsenariysi - Qavat menejeri administrator tomonidan to'lovlarni qaytarishi kerak
+
+1. **Xodimlar → Rollar** → Menejer roli yo‘qligini tasdiqlang **`moliya: tranzaksiyalar`**
+2. **Xodimlar** → tahrir menejeri → **Filiallar** → o‘z filiali uchun **`moliya: tranzaksiyalar`** ruxsatini qo‘shing (yoki maxsus rol yarating)
+3. Endi ular **Moliya → To'lovlar → Pulni qaytarish** (API tekshiruvi)ni yakunlashlari mumkin
+
+### Stsenariy C - Mavsumiy ishchi ketadi
+
+1. **Xodimlar** → **⋯** → **O‘chirish** (sotish tarixini saqlaydi)
+2. GDPR/siyosat talab qilmasa, oʻchirmang** — oʻchirish xodimlarning reytingdagi tarixiy aloqalarini buzadi
+3. PIN-kodni qayta tiklash kerak emas - o'chirilgan xodimlar tizimga kira olmaydi
+
+### D stsenariysi - "Narxni kim o'zgartirdi?"
+
+1. **Xodimlar → Audit jurnali**
+2. Yozuvlar boʻyicha sahifa — **Entity** (mahsulot) va **User** boʻyicha aqliy ravishda filtrlang
+3. Vaqtni [Menu](/uz/admin/menu) tahrirlash tarixi bilan o‘zaro tekshirish
+
+## Edge holatlari
+
+| Vaziyat | Xulq-atvor |
+| --- | --- |
+| Hech qanday filial mavjud emas | **Xodim yaratish** bloklanadi [Filiallar](/uz/admin/branches)da kamida bitta |
+| Taklif havolasi muddati tugagan | **Taklif havola** dialog oynasidan qayta tiklang — eski URL darhol oʻchib ketadi |
+| PIN kod yo'qolgan | Yangi PIN-kod yaratish - eski kod ishlashni to'xtatadi; ko'rsatilgan **bir marta** |
+| PIN-kod yoshi | PIN-kodlarning amal qilish muddati **30 kundan** keyin tugaydi — faol ravishda qayta tiklanadi |
+| Bir nechta rollar | Ruxsatlar **birlashtirish** — har bir filialni kesishdan oldin barcha tayinlangan rol shablonlarini birlashtirish |
+| Oxirgi egasi o'chirish | Xato bilan bloklangan — avval egalik huquqini uzatish |
+
+## Keyingi nima
+
+<CardGroup cols={2}>  <Card title="Filiallar va manzillar" href="/uz/admin/branches">Xodimlarni tayinlaydigan filiallarni va ularning har bir joylashuv ruxsatini sozlang.  </Card>  <Card title="Menyu va mahsulotlar" href="/uz/admin/menu">Kassirlaringiz, ofitsiantlaringiz va oshxonangiz ishlaydigan menyuni yarating.  </Card></CardGroup>

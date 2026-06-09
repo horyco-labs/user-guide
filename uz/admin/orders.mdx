@@ -1,0 +1,150 @@
+---
+title: "Buyurtmalar"
+description: "Filiallaringiz boʻylab jonli buyurtmalarni kuzatib boring, ularni oshxonada oldinga siljiting, xatolarni tuzating, toʻlov holatini oʻzgartiring va tugallangan tarixni qidiring – barchasi POS-ga tegmasdan boshqaruv panelidan."
+---
+**Buyurtmalar** bo'limi Horyco orqali amalga oshiriladigan har bir tekshiruv uchun sizning orqa ofisingizning buyruq markazidir - u POS-planshetda ochilganmi, veb-menyu orqali joylashtirilganmi yoki Telegramdan olinganmi. Menejerlar va egalar undan hozir nima bo'layotganini ko'rish, oshxona sekin ishlayotganida buyurtmani oldinga siljitish, mehmon to'lashdan oldin noto'g'ri narsani tuzatish va bahs uchun o'tgan haftaning cheklarini olish uchun foydalanadi.
+
+<Note>**Bu sahifadan kim foydalanishi kerak?** **buyurtmalar:ko‘rish** ruxsatiga ega (yoki undan yuqoriroq) egalari va menejerlari. Kassirlar odatda POS-da ishlaydi; Ularga administrator Buyurtmalar ekrani faqat siz ofisdan nosozliklarni bartaraf qilayotganingizda yoki oldingizda kassasiz yetkazib berish markazini ishga tushirganda kerak bo‘ladi.</Note>
+
+## Uni qayerdan topish mumkin
+
+Chapdagi menyuda **Boshqaruv paneli → Buyurtmalar**-ni oching. Siz **Faol Buyurtmalar**-ga tushasiz — davom etayotgan tekshiruvlar kartalari toʻplami, birinchi navbatda eng yangi.
+
+Buyurtmalar ostida ikkita kichik sahifa mavjud:
+
+| Sahifa | Yo'l | Bu nima uchun |
+| --- | --- | --- |
+| **Faol buyurtmalar** | Boshqaruv paneli → Buyurtmalar | Hali tugallanmagan hamma narsa - yangi yaratilganidan tortib olishga tayyor |
+| **Buyurtma tarixi** | Boshqaruv paneli → Buyurtmalar → Tarix | Faqat yakunlangan buyurtmalar, sukut bo'yicha oxirgi 7 kun |
+
+Click toʻliq **Buyurtma tafsilotlari** sahifasini ochish uchun istalgan buyurtma kartasi (yoki Tarixdagi qator).
+
+## Bir qarashda faol buyurtmalar
+
+Faol buyurtmalar ekrani har bir ochiq buyurtmani karta sifatida ko'rsatadi:
+
+- **Buyurtma raqami** va mahsulotning qisqacha tavsifi (birinchi uchta qator, keyin "+N" ko'proq)
+- **Holat nishoni** — bu yerda buyurtma oʻz hayotiy siklida
+- **To'lov nishoni** — Toʻlangan, toʻlanmagan yoki qisman toʻlangan
+- **Manba** — buyurtma qayerdan kelgan (POS, veb-ilova, Telegram, Aggregator)
+- **Etkazib berish turi** — Stol (ovqatlanish), olib ketish (olib ketish) yoki yetkazib berish
+- **Jami** va **yaratilgan vaqt**
+
+### Filtrlang va tartiblang
+
+To'rni toraytirish uchun yuqoridagi filtr panelidan foydalaning. Filtrlar (VA mantiq) birlashadi va birini o'zgartirganingizda 1-sahifaga tiklanadi:
+
+| Filtr | Variantlar | Qachon foydalanish kerak |
+| --- | --- | --- |
+| **Holat** | Yaratilgan, tayyorlanmoqda, pishirilmoqda, tayyor, yuborilgan, tugallangan, bekor qilingan, pul qaytarilgan | Bir oshxona bosqichiga e'tibor qarating yoki tiqilib qolgan buyurtmalarni toping |
+| **To'lov** | To'langan, To'lanmagan, Qisman to'langan | |gacha ochiq cheklarni toping
+| **Manba** | POS, veb-ilova, Telegram, Aggregator | Onlayn kanallardan alohida qavat buyurtmalari |
+| **Etkazib berish turi** | Stol, olib ketish, yetkazib berish | Ovqatlanish va olib ketish va yetkazib berish operatsiyalari |
+| **Sana oralig'i** | dan/dan |ga moslashtirilgan Band dam olish kunlari, tadbirlar kechalari |
+| **Filial** | Joylaringiz | Ko'p sayt menejerlari |
+
+Horyco brauzerdagi oxirgi filtr tanlovlaringizni eslab qoladi, shuning uchun ertaga qaytib kelsangiz, sozlamalaringiz saqlanib qoladi.
+
+<Tip>**Menejerning ertalabki tartibi:** Filtrni **To'lov → Toʻlanmagan** va **Holat → Tayyor yoki Yuborilgan** ni bosib, olib ketish yoki toʻlovni kutayotgan cheklarni koʻrish mumkin.</Tip>
+
+## Buyurtma holatlari - ular nimani anglatadi
+
+Buyurtmalar qat'iy hayot aylanishi bo'ylab harakatlanadi. Administrator paneli har bir holat uchun faqat **keyingi qadamlarni** to‘g‘ri keladi — bosqichlarni o‘tkazib yuborish mumkin emas.
+
+| Holati | Ma'nosi | Odatdagi keyingi harakat |
+| --- | --- | --- |
+| **Yaratilgan** | Buyurtma mavjud; oshxona boshlanmagan bo'lishi mumkin | Tayyorlashni boshlang |
+| **Tayyorlash** | Oshxona tan olingan / tayyorgarlik boshlandi | Ovqat pishirishni boshlang |
+| **Pazandachilik** | Faol liniyada | Tayyor deb belgilash |
+| **Tayyor** | Dovondagi ovqat / mehmon kutish | Yuborish (etkazib berish uchun) yoki To'liq |
+| **Yuborildi** | Taslim qilingan (etkazib berish haydovchisi, yuguruvchi) | To'liq |
+| **Tugallandi** | Yopiq va to'langan | — (Tarixga o'tadi) |
+| **Bekor qilingan** | Tugallanishidan oldin bekor qilingan | — |
+| **To'lov qaytarildi** | Tugallangandan keyin pul qaytarildi | — |
+
+<Note>POS **Buyurtmalar** oynasidagi holat nomlari biroz boshqacha guruhlardan foydalanadi (Yangi, Oshxonada, Tayyor, Pulli). Administrator paneli aniq backend holatini ko'rsatadi. Ikkala qarash ham bir xil tartibni aks ettiradi.</Note>
+
+## Buyurtma detali - to'liq nazorat
+
+Click uning batafsil sahifasini ochish uchun buyurtma. Bu yerdan hamma narsani qilishingiz mumkin:
+
+### Sarlavha va tezkor harakatlar
+
+Yuqorida buyurtma raqami, buyurtma kodi, holati, to'lov holati, manba va yetkazib berish turi ko'rsatilgan. **Harakat tugmalari** faqat joriy holat uchun amal qiladigan o‘tishlarni taklif qiladi — masalan, buyurtma pishirish vaqtida **Tayyor belgilang**.
+
+**Bekor qilish** har doim tasdiqlash dialogi bilan alohida halokatli harakat sifatida mavjud.
+
+### Qator elementlari
+
+Har bir qatorda mahsulot nomi, miqdori, birlik narxi, modifikatorlar, qo'shimchalar va qatorlar jami ko'rsatilgan. Bu yerdan menejer:
+
+- **Element qo‘shish** — menyudan qidiring va mahsulotni qo‘shing (POS katalogi bilan bir xil katalog)
+- **Miqdorni tahrirlash** — noto'g'ri hisoblashni tuzatish
+- **Eslatmalarni tahrirlash** — oshxona yoki mijozlar qaydlarini qatorda yangilash
+- **Elementni o'chirish** — mehmon to'lashdan oldin qatorni tashlang
+
+Har bir o'zgarish o'zgartirishlar tarixida qayd etiladi (audit izi).
+
+### Moliyaviy buzilish
+
+| Maydon | Ma'nosi |
+| --- | --- |
+| Oraliq jami | Chegirmalar oldidan tovarlar yig'indisi |
+| Chegirma | Har qanday buyurtma darajasidagi yoki sodiqlik chegirmasi |
+| Xizmat haqi | Agar sozlangan bo'lsa, filial xizmati to'lovi |
+| Soliq | Filial sozlamalaridan hisoblangan soliq |
+| **Jami** | Mehmonning qarzi |
+
+### To'lov holati
+
+Buyurtmani Toʻlangan, Toʻlanmagan yoki Qisman toʻlangan deb belgilash uchun **Change To'lov** tugmasidan foydalaning — mehmon peshtaxtada naqd pul toʻlagan boʻlsa, lekin POS hali ham ochiq koʻrinsa yoki telefon buyurtmasini solishtirayotganda foydali boʻladi.
+
+<Warning>Administratorda toʻlov holatini oʻzgartirish karta terminalida pul olish yoki kassa tortmasini ochish **emas**. U faqat Horyco yozuvlarini yangilaydi. Haqiqiy tender hali ham POS yoki to'lov shlyuzingizda bo'lib o'tadi.</Warning>
+
+### Mijoz, jadval va vaqt belgilari
+
+**Ma'lumot** kartasi bog'langan mijoz, jadval raqami, filial, mehmonlar soni va yetkazib berish turini ko'rsatadi. **Vaqt belgilari** yaratilgan vaqtni qayd etadi, taxminiy tayyor, amalda tayyor va tugallangan — yetkazib berish buyurtmalari bo‘yicha SLA bahslari uchun qulay.
+
+## Buyurtma tarixi
+
+Tayyor biznes uchun **Buyurtmalar tarixi** ga o‘ting. Ushbu jadval:
+
+- Faqat **Bajarilgan** buyurtmalarini ko'rsatadi (o'sha holat filtrlari bilan Faol Buyurtmalarda jonli ravishda bekor qilinadi va qaytariladi)
+- Standart **oxirgi 7 kun** uchun
+- Faol buyurtmalar kabi filial filtrini va bir xil holat/to'lov/manba filtrlarini qo'llab-quvvatlaydi
+- Qatorni bosganingizda bir xil tafsilotlar sahifasini ochadi
+
+<Tip>**Hafta oxiri auditi:** Sana oralig‘ini dushanbadan yakshanbagacha o‘rnating, **Manba → Web ilovasini** filtrlang va yetkazib berish bo‘yicha hamkor bayonotlariga nisbatan jami aniqlikni tekshiring.</Tip>
+
+## Rol bo'yicha stsenariylar
+
+### Restoran egasi
+
+- Ofisdan chiqmasdan xizmat ko'rsatish vaqtida **Faol Buyurtmalarni** ko'rib chiqing
+- Telegram harakatga arziydimi yoki yo'qligini bilish uchun **Kanallar** tahlilini **Manba** filtrlari bilan solishtiring.
+- Mehmon shikoyatini hal qilish uchun tarixdan foydalaning ("seshanba kuni bizdan ikki marta to'lov olingan")
+
+### Kafe menejeri
+
+- Barista mashinada bo'lganda, **Tayyor** olib ketish buyurtmalarini oldindan olish mumkin.
+- Oshxona ishdan oldin dublikat veb-buyurtmani bekor qiling
+- Tafsilotlar sahifasidan ochiq chekga unutilgan pishiriqni qo'shing
+
+### Cheklangan administrator ruxsatiga ega xodimlar
+
+Agar rolingiz faqat **buyurtmalar:ko‘rish** bo‘lsa, siz tafsilotlarni ko‘rib chiqishingiz va o‘qishingiz mumkin, lekin amal tugmalari yashirin bo‘lishi mumkin. **buyurtmalar:tahrir** elementlarni o'zgartirish uchun talab qilinadi; **buyurtmalar:bekor qilish** bekor qilish. Administratoringiz buni **Xodimlar → Rollar** ostida o'rnatadi.
+
+## Boshqa kanallardan buyurtmalar
+
+| Manba | Bu nimani anglatadi | Nimani tomosha qilish kerak |
+| --- | --- | --- |
+| **POS** | Planshetingizda jiringladi | Ovqatlanish va peshtaxta | uchun birlamchi
+| **Veb ilova** | Mehmon sizning onlayn menyu orqali buyurtma qilingan | Toʻlovsiz kelishi mumkin — filtr To'lov → Toʻlanmagan |
+| **Telegram** | Buyurtma Telegram botingiz orqali amalga oshiriladi | Veb | kabi bir xil to'lov hushyorligi
+| **Agregator** | Uchinchi tomon yetkazib berish platformasi | Jamiyatni hamkor hisobotlari bilan solishtirish |
+
+<Note>Onlayn buyurtmalar bir xil holatning hayot aylanishiga amal qiladi. Agar siz dovonda POSsiz yetkazib berish oshxonasini boshqarsangiz, menejer ularni administratordan oshxona orqali o'tkazishi mumkin.</Note>
+
+## Keyingi nima
+
+<CardGroup cols={2}>  <Card title="Moliya va to'lovlar" href="/uz/admin/finance">Buyurtmalar tugagandan so'ng sessiyalar, to'lovlar va tranzaksiya tarixi.  </Card>  <Card title="POS buyurtmalari yorlig'i" href="/uz/pos/orders-and-receipts">Qanday qilib qavat xodimlari planshetda bir xil buyurtmalarni ko'rishadi.  </Card>  <Card title="Maxsus tahliliy koʻrinishlar" href="/uz/admin/analytics-views">Saqlangan "bu hafta bekor qilingan buyurtmalar" ko'rinishini yarating.  </Card>  <Card title="To'lovlarni qaytarish bilan bog'liq muammolarni bartaraf etish" href="/uz/help/troubleshooting#refunds-and-voids">POS-dagi Tekshirish tarixidan bekor qilish va pulni qaytarish muvaffaqiyatsiz tugagach.  </Card></CardGroup>

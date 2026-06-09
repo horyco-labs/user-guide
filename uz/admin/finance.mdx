@@ -1,0 +1,242 @@
+---
+title: "Moliya"
+description: "Pulingizni bir joyda koʻring: moliyaviy koʻrinish, kassa seanslari va tortmalarni solishtirish, har bir toʻlov va tranzaksiya, toʻlovlarni qaytarish, maslahatlarni birlashtirish va saqlangan moliyaviy hisobotlar."
+---
+Moliya sohasi siz pulni kuzatib boradigan joy. Bu yerda siz kun boʻyi tushayotgan daromadlarni kuzatishingiz, kassalarni ochishingiz va yopishingiz va ularni smena oxirida kelishishingiz, har bir toʻlov va tranzaksiyani koʻrib chiqishingiz, toʻlovlarni qaytarishingiz, xodimlar oʻrtasida maslahatlarni birlashtirishingiz va ajratishingiz, yakuniy va yuklab olishingiz mumkin boʻlgan sanali hisobotlarni saqlashingiz mumkin. Ushbu sahifa har bir ekran bo'ylab yuradi va uning ortidagi kundalik ish jarayonlari.
+
+## Uni qayerdan topish mumkin
+
+Chap tarafdagi menyuda **Boshqaruv paneli → Moliya**-ni oching. Moliya bosh ekrani **Moliyaviy Umumiy ko'rinish** — sarlavha raqamlari va jadvallaringizdir. U yerdan to'rtta tezkor kirish kartasi (va yon panel) sizni boshqa ekranlarga olib boradi:
+
+| Ekran | Bu nima uchun |
+| --- | --- |
+| Moliyaviy Umumiy ko'rinish | Daromad, buyurtmalar, o'rtacha chek va sana diapazoni uchun diagrammalar |
+| To'lov Seanslar | Naqd pul tortmalarini ochish, yopish va solishtirish |
+| Tranzaktsiyalar | To'liq pul daftarchasi (naqd pulni kiritish/chiqish, qaytarib berish, qoldiqlar) |
+| To'lovlar | Qabul qilingan har bir to'lov, qaytarib berish bilan |
+| Maslahatlar | Xodimlarga maslahatlarni to'plang va tarqating |
+| Moliyaviy hisobotlar | Hisobotlarni yaratish, yakunlash va yuklab olish |
+
+<Note>Bitta registrga ega kichik kafe deyarli butunlay **To'lov Sessions** (ertalab tortmani oching, kechasi yopib hisoblang) va **Moliyaviy Umumiy ko'rinish** da yashashi mumkin. To'lovlar, Tranzaksiyalar, Maslahatlar va Hisobotlar ekranlari siz o'sib borsangiz yoki bir nechta xodimlar va smenalar bilan to'liq xizmat ko'rsatish qavatini ishga tushirganingizda foydaliroq bo'ladi.</Note>
+
+## Ruxsat eshiklari
+
+Moliya ekranlari menyuni ko'rsatish uchun istalgan filialda **`moliya: ko'rish`** ni tekshiring. Shaxsiy harakatlar ko'proq narsani talab qiladi:
+
+| Ruxsat | Qulfni ochadi |
+| --- | --- |
+| `moliya: ko'rish` | Umumiy ko'rinish, toʻlovlar/operatsiyalar roʻyxatini oʻqing |
+| `moliya: tranzaksiyalar` | **Toʻlovni qaytarish** To'lovlar (API kuchga kirgan), baʼzi soliq/narx boshqaruvi mutatsiyalari |
+| `moliya: naqd pul` | Ochish/yopish **To'lov Seanslar**, kassa tortmasi bilan solishtirish |
+| `moliya: hisobotlar` | **Moliyaviy hisobotlarni yaratish/yakuniylashtirish** |
+
+<Warning>**Moliya → To'lovlar** ni ochganingizda **Toʻlovni qaytarish** tugmasi tugallangan toʻlovlar uchun paydo boʻladi, lekin agar sizning hisobingizda ushbu toʻlov boʻyicha filialda **`moliya: tranzaksiyalar`** boʻlmasa, server toʻlovni qaytarishni rad etadi. Odatiy **Menejer** rolida ko‘pincha faqat “moliya: ko‘rish” bo‘ladi — boshqaruv panelidan to‘lovni qaytaradigan menejerlar uchun **‘moliya: tranzaksiyalar’** qo‘shing. POS-tomonidan toʻlovlarni qaytarishda **`buyurtmalar:qayta qaytarish`** / **`toʻlovlar:qayta qaytarish`** ishlatiladi ([Refunds & voids](/uz/pos/refunds-voids)).</Warning>
+
+Jonli ruxsatnomalar katalogida alohida **`moliya: qaytarish`** ruxsati yo'q — hujjatlar va API misollarida uni stenografiya sifatida ko'rsatish mumkin; **`moliya: tranzaksiyalar`** tayinlang.
+
+## Moliyaviy Umumiy ko'rinish
+
+Umumiy ko'rinish "biz qanday qildik?" deb javob beradi. har qanday sana oralig'i uchun. **boshlanish** va **tugash** sanasini yuqori o‘ng tarafdagi ikkita sana tanlagich bilan belgilang; mos keladigan har bir raqam va diagramma yangilanishi. U taxminan oxirgi oyni ko'rsatib ochiladi.
+
+Sahifaning yuqori qismida oltita sarlavhali kartalar ko'rsatilgan:
+
+| Karta | Bu nimani anglatadi |
+| --- | --- |
+| Daromad | diapazonda tugallangan to'lovlardan yig'ilgan pullar |
+| Xarajatlar | Quyidagi eslatmani ko'ring — bu hozirda to'liq xarajatlaringizni emas, to'lovlarni qaytarishni aks ettiradi |
+| Sof foyda | Daromad minus yuqoridagi "Xarajatlar" raqami |
+| Foyda marjasi | Daromadning ulushi sifatida sof foyda |
+| Buyurtmalar | Qabul qilingan to'lovlar soni |
+| O'rtacha tekshirish | To'lov uchun o'rtacha miqdor |
+
+Daromad va buyurtmalar sizning diapazoningizni undan oldingi davr bilan taqqoslaydigan kichik o'zgarish ko'rsatkichini ham ko'rsatadi (masalan, "+8,4%").
+
+<Warning>**Xarajatlar, sof foyda va foyda marjasi hali to‘liq foyda va zarar hisoboti emas.** Bugungi kunda “Xarajatlar” faqat qaytarilgan to‘lovlarni aks ettiradi — u oziq-ovqat, mehnat/ish haqi, ijara haqi yoki yetkazib beruvchi to‘lovlarini o‘z ichiga olmaydi. Sof foyda va foyda marjasini sizning haqiqiy daromadingiz emas, balki qo'pol daromad-minus-to'lovlar ko'rsatkichi sifatida ko'ring. Haqiqiy xarajatga asoslangan P&L (oziq-ovqat va ishchi kuchi bilan) tez orada keladi. Hozircha ishonchli sarlavha raqamlari sifatida **Daromad**, **Buyurtmalar** va **O‘rtacha chek** dan foydalaning.</Warning>
+
+Kartochkalar ostida ikkita diagramma mavjud:
+
+- **Soatlik daromad** — siz tanlagan **tugash sanasi** uchun soatiga bar, shuning uchun kunning band va sokin vaqtlarini ko'rishingiz mumkin.
+- **To'lov Methods** — pulingizni qanday toʻlanganligi boʻyicha (naqd pul, karta, Payme, Click, Uzum va hokazo) boʻlgan donut jadvali.
+
+Pastki qismida **Tez kirish** havolalari sizni to'g'ridan-to'g'ri Sessiyalar, Tranzaksiyalar, To'lovlar va Hisobotlarga olib boradi.
+
+## To'lov Seanslar (kassa tortmasi)
+
+To'lov sessiyasi - bu bitta savdo turi uchun bitta kassa - siz uni naqd pulning boshlang'ich miqdori bilan ochasiz, unga qarshi sotasiz, keyin uni yopasiz va hisoblaysiz. Bu sizning naqd pulingizni halol saqlaydigan ekran.
+
+### Seansni oching
+
+<Steps>  <Step title="Click Ochiq sessiya">Tugma To'lov Seanslar ekranining yuqori oʻng tomonida joylashgan.  </Step>  <Step title="Filialni tanlang">Qaysi joyning tortmasini ochayotganingizni tanlang.  </Step>  <Step title="Ochilish floatiga kiring">Bu siz tortmasidan boshlagan naqd puldir (sizning o'zgarishingiz). Miqdorni kiriting va tasdiqlang.  </Step></Steps>
+
+Seans endi **Faol seanslar** ostida sessiya raqami, ochilish float, qancha vaqt ochiqligi, hozirgacha bo'lgan umumiy daromad va buyurtmalar sonini ko'rsatadigan karta sifatida paydo bo'ladi.
+
+<Note>Kassirlar odatda xizmat ko'rsatish vaqtida POS-terminaldan tortmachani ochadilar va foydalanadilar. Ushbu Moliya ekrani bir xil seanslarni aks ettiradi, shuning uchun egasi yoki menejer ularni administrator panelidan ham ochishi, kuzatishi va yopishi mumkin.</Note>
+
+### Sessiyani yoping va kelishish
+
+Shift tugagach, siz naqd pulni hisoblaysiz va tortmani yopasiz:
+
+<Steps>  <Step title="Click Faol seans kartasida yoping">**Faol sessiyalar** ostida ochiq sessiyani toping va **Seansni yopish** tugmasini bosing.  </Step>  <Step title="Kutilayotgan naqd pulni tekshiring">Muloqot oynasida **Kutilayotgan naqd pul** ko'rsatiladi — tizim tortmasida nima bo'lishi kerak (ochilish float plyus naqd savdo, naqd pulni qaytarish va to'langan naqd pul).  </Step>  <Step title="Siz hisoblagan haqiqiy naqd pulni kiriting">Jadvaldan hisoblagan haqiqiy miqdorni kiriting.  </Step>  <Step title="Mos kelmaslikni ko'rib chiqing">Agar sizning hisobingiz kutilgan natijaga to‘g‘ri kelmasa, rangli **Muvofiqlik** banneri farqni ko‘rsatadi — agar tugatsangiz yashil, bo‘yingiz past bo‘lsa qizil.  </Step>  <Step title="Eslatmalarni qo'shing va tasdiqlang">Har qanday narsani tushuntirish uchun **Eslatmalar** oynasidan foydalaning (masalan, “mijozning o‘zgarishini yaxlitlash”), keyin yopishni tasdiqlang.  </Step></Steps>
+
+<Tip>Ochilish suzish faqat bir marta hisobga olinadi va naqd pulni qaytarish kutilgan naqd pulni avtomatik ravishda kamaytiradi - shuning uchun toza hisob nol tafovutga tushishi kerak. Xuddi shu registrda yoki shaxsda takroriy tanqislik diqqat bilan ko'rib chiqishga arziydi.</Tip>
+
+### Yopiq seanslar tarixi
+
+Faol kartalar ostidagi **Yopiq sessiyalar** jadvali smena bo'yicha rekordingizdir. Har bir qatorda seans raqami, holati, ochilish float, umumiy daromad, naqd to'lovlar, karta to'lovlari, naqd pul tafovutlari (+ yoki – nol bo'lmaganda) va qachon ochilganligi ko'rsatilgan. Bu kunlik naqd pul qo'shilmaganida birinchi navbatda qarash kerak.
+
+## tranzaktsiyalar
+
+Tranzaktsiyalar ekrani sizning pul daftaringizdir - bu nafaqat savdo, balki har bir pul harakati uchun chiziq. **Boshqaruv paneli → Moliya → Tranzaksiyalar** ni oching.
+
+Yuqoridagi to‘rtta sarhisob kartada siz tanlagan sanalar uchun **Jami daromad**, **Jami to‘lovlar**, **Sof daromad** (daromaddan to‘lovlarni qaytarishlar) va **Tranzaksiyalar soni** ko‘rsatilgan.
+
+Buxgalteriya kitobini filtrlashingiz mumkin:
+
+- **Sana oralig'i** (ikkita sana tanlash)
+- **Tur** — quyidagi jadvalga qarang
+- **To'lov usuli** — Naqd pul, karta, kredit, bank oʻtkazmasi, Payme, Click yoki Uzum
+- **Filial** — faqat bir nechta joylashuvingiz bo'lsa ko'rsatiladi
+
+Siz ko'radigan tranzaksiya turlari:
+
+| Tur | U nima yozadi |
+| --- | --- |
+| Cash In | Savdodan tashqari tortmaga qo'shilgan naqd pul |
+| Naqd pul chiqarish | Naqd pul tortmasidan chiqarildi (to'lov) |
+| To'lovni qaytarish | Mijozga pul qaytarildi |
+| Sozlash | Qo'lda tuzatish |
+| Ochilish balansi | Suzuvchi tortma ochilganda qayd etilgan |
+| Yakunlovchi balans | Sandiq yopilganda qayd etilgan miqdor |
+
+Jadvalda kiruvchi pullar yashil rangda "+" belgisi bilan, to'lovlar va naqd pullar esa qizil rangda "-" belgisi bilan ko'rsatiladi, shuning uchun siz kirish va chiqishlarni bir qarashda skanerlashingiz mumkin.
+
+### CSV ga eksport qilish
+
+Joriy filtrlaringizga (sana, tur, usul, filial) mos keladigan har bir tranzaksiyani elektron jadval fayli sifatida yuklab olish uchun Click **Eksport CSV**-ni yuqori o‘ng tomonda. U identifikatorni, sanani, turini, to'lov usulini, miqdorini va tavsifini o'z ichiga oladi - buxgalter yoki buxgalterga raqamlarni topshirish uchun qulay.
+
+<Note>Bu yerda CSV eksporti bugun ishlaydi. Eʼtibor bering, boshqaruv panelining boshqa joylariga kengroq tahliliy eksportlar hali ham qurilmoqda — shubhangiz boʻlsa, moliyaviy maʼlumotlar uchun ushbu Tranzaktsiyalar eksportidan foydalaning.</Note>
+
+## To'lovlar
+
+To'lovlar ekranida mijozning amalda qilgan har bir toʻlovi roʻyxati, u toʻlagan buyurtmaga bogʻliq va siz **qaytariladigan toʻlovlarni amalga oshirasiz**. **Boshqaruv paneli → Moliya → To'lovlar** ni oching.
+
+To‘rtta yig‘ma kartada diapazoningiz uchun **Jami To'lovlar** (hisoblash), **Bajarildi** summasi, **Muvaffaqiyatsiz** miqdori va **O‘rtacha To'lov** ko‘rsatilgan.
+
+Roʻyxatni **sana oraligʻi**, **holat** (kutilayotgan, tugallangan, bajarilmagan, toʻlov qaytarilgan, bekor qilingan), **toʻlov usuli** (naqd pul, karta, kredit, Payme, Click, Uzum) va **filial** (birdan ortiq boʻlsa) boʻyicha filtrlang.
+
+Har bir qatorda toʻlov raqami, bogʻlangan buyurtma raqami, sana, summa, usul, holat nishoni va kiritilgan har qanday maslahat koʻrsatilgan. Tugallangan toʻlovlarda **Toʻlovni qaytarish** tugmasi koʻrsatiladi.
+
+### To'lovni qaytarish
+
+<Steps>  <Step title="To'lovni toping va "To'lovni qaytarish" tugmasini bosing">Faqat **Tugallangan** toʻlovlar qaytarilishi mumkin. Click **Toʻlovni qaytarish** uning qatorida.  </Step>  <Step title="To'liq yoki qisman qaytarishni tanlang">**Toʻliq qaytarish** toʻliq summani qaytaradi. **Toʻlovni qisman qaytarish** sizga kichikroq miqdorni kiritish imkonini beradi (asosiy toʻlovdan oshmasligi kerak).  </Step>  <Step title="Sababini kiriting">Nega to'lovni qaytarib berayotganingizni yozing - masalan, "noto'g'ri mahsulot" yoki "mijoz shikoyati". Bu yozuvda saqlanadi.  </Step>  <Step title="To'lovni qaytarishni tasdiqlang">Click **To‘lovni qaytarishni tasdiqlash**. Toʻlov holati toʻlov qaytarildi deb yangilanadi.  </Step></Steps>
+
+<Note>Administrator tomonidan to‘lovni qaytarish siz uchun buxgalteriya hisobini yuritadi: u buxgalteriya daftarida to‘lovni qaytarish ** tranzaksiya ** va naqd to‘lovlar uchun mos keladigan kassa harakatini qayd qiladi. Bu shuni anglatadiki, bu yerda siz bergan toʻlovlar toʻgʻridan-toʻgʻri “Tranzaksiyalar” daftaringizga oʻtadi va ochiq tortmada kutilayotgan naqd pulni kamaytiradi – shuning uchun smena oxiridagi hisobingiz toʻgʻri qoladi.</Note>
+
+## Maslahatlar
+
+Maslahatlar ekrani ma'lum muddat davomida to'plangan maslahatlarni birlashtiradi va ularni xodimlar o'rtasida taqsimlaydi. **Boshqaruv paneli → Moliya → Maslahatlar** ni oching.
+
+Avval tepada **filial** va **sana oralig‘ini** tanlang — har qanday tarix paydo bo‘lishidan oldin filialni tanlashingiz kerak, chunki maslahatlar har bir joy uchun birlashtirilgan.
+
+### Maslahat pulini tarqating
+
+<Steps>  <Step title="Click Maslahatlarni tarqating">Tugma yuqori o'ng tomonda joylashgan.  </Step>  <Step title="Filial va davrni tanlang">Birlashtirayotgan maslahatlar uchun joyni, boshlanish va tugash sanalarini tanlang.  </Step>  <Step title="Tarqatish usulini tanlang">Quyidagi jadvalga qarang.  </Step>  <Step title="Tarqatish">Tarqatishni yaratish uchun tasdiqlang. U tarix jadvalida ko'rinadi.  </Step></Steps>
+
+Mavjud bo'linish usullari:
+
+| Usul | Hovuzni qanday ajratadi |
+| --- | --- |
+| Teng bo'linish | Jami xodimlar o'rtasida teng taqsimlanadi |
+| Sotishning % ga nisbatan | Ko'proq savdoni oshirgan xodimlarga katta ulush |
+| Ishlagan soatlar bo'yicha | Davrda ko'proq soat ishlagan xodimlarga katta ulush |
+
+Tarix jadvalidagi har bir taqsimot sana, usul, umumiy miqdor va xodimlar sonini ko'rsatadi. Click **Tafsilotlar** har bir xodimga bo'linishni ko'rish uchun qatorda - har bir shaxsning ismi va ular oladigan aniq miqdori.
+
+<Note>Maslahatlarni birlashtirish asosan to'liq xizmat ko'rsatish masalasidir. Xodimlar o'z maslahatlarini saqlaydigan (yoki umuman to'plamaydigan) qarama-qarshi kafe bu ekranni butunlay e'tiborsiz qoldirishi mumkin.</Note>
+
+## Moliyaviy hisobotlar
+
+Hisobotlar ekrani sanasi koʻrsatilgan moliyaviy xulosani yaratish, uni bloklash (“yakunlash”) va PDF formatida yuklab olish imkonini beradi. **Boshqarish paneli → Moliya → Hisobotlar** ni oching.
+
+### Hisobot yaratish
+
+<Steps>  <Step title="Click Hisobot yaratish">Tugma yuqori o'ng tomonda joylashgan.  </Step>  <Step title="Hisobot turini tanlang">**Kundalik**, **Haftalik**, **Oylik** yoki **Maxsus**-ni tanlang.  </Step>  <Step title="Davrni belgilang">Hisobot uchun **boshlanish** va **tugash** sanasini tanlang.  </Step>  <Step title="Filialni tanlang (ixtiyoriy)">Birlashtirilgan hisobot uchun uni **Barcha filiallarda** qoldiring yoki bitta joyni tanlang.  </Step>  <Step title="Sarlavha qo'shing (ixtiyoriy)">Keyinroq topish oson bo'lishi uchun unga nom bering. Uni yaratish uchun yarating.  </Step></Steps>
+
+Yangi hisobotlar **qoralama** sifatida boshlanadi. Jadvalda har bir hisobot nomi, turi, davri, umumiy daromadi, jami buyurtmalar, holati va yaratilgan sanasi ko'rsatilgan.
+
+### Hisobotni yakunlash yoki oʻchirish
+
+- **Finalize** hisobotni bloklaydi, shuning uchun uning raqamlari o'zgarmaydi - kitoblarni nuqta bo'yicha yopish uchun foydalidir. Sizdan tasdiqlash soʻraladi, chunki **yakunlash jarayonini ortga qaytarib boʻlmaydi**.
+- Hisobot **Yakunlangan** bo'lgach, **PDF** tugmasi paydo bo'ladi, shuning uchun uni yozuvlaringiz yoki buxgalteringiz uchun yuklab olishingiz mumkin.
+- **Qoralama** hisoboti (hali tugallanmagan) agar xatolik bilan yaratilgan bo'lsa, uni axlat qutisi tugmasi yordamida **o'chirish** mumkin.
+
+<Tip>Raqamlar aniqlanganiga ishonchingiz komil bo'lganidan keyin davr hisobotini yakunlang - kunlik qutilar yopilgandan va kelishilganidan va har qanday pul qaytarilganidan keyin. Siz hali ham tahrirlashingiz mumkin bo'lgan qoralama; yakuniy hisobot PDF sifatida topshirishingiz mumkin bo'lgan doimiy yozuvdir.</Tip>
+
+## Avval soliqlar va xizmat toʻlovlarini belgilang
+
+Ushbu “Moliya” ekranlaridagi daromad ko‘rsatkichlari siz sozlagan soliqlar va xizmat to‘lovlariga bog‘liq bo‘lib, ular “Moliya” bo‘limida emas, **Sozlamalar** ostida joylashgan:
+
+- **Boshqarish paneli → Sozlamalar → Soliq** — QQS yoki savdo solig‘i stavkangizni va u allaqachon menyu narxlaringizga kiritilganligini belgilang.
+- **Boshqaruv paneli → Sozlamalar → Xizmat to‘lovlari** — har qanday avtomatik xizmat to‘lovini o‘rnating (masalan, ovqatlanish yoki katta ziyofat buyurtmalaridagi foiz).
+
+Agar raqamlaringiz o'zgarmasa, avval ushbu ikkita sozlamalarni tekshiring. Toʻliq maʼlumot uchun [Sozlamalar](/uz/admin/settings) ga qarang.
+
+<Warning>**Fiskal tushumlar hali amalda emas.** Horyco savdo va toʻlovni qaytarish kvitansiyalarini chop etadi, lekin ularni hali soliq organining fiskal tizimiga taqdim etmaydi (Soliq / OFD) — haqiqiy fiskal integratsiya tez orada keladi va hisobga olish maʼlumotlarini kutmoqda. U yoqilgunga qadar cheklar fiskal hujjat emas deb belgilanadi va siz rasmiy fiskal kvitansiya uchun roʻyxatdan oʻtgan fiskal qurilmangizdan foydalanishni davom ettirishingiz kerak.</Warning>
+
+## Kim nima qiladi (POV)
+
+### Egasi
+
+- Sharhlar **Moliyaviy Umumiy ko'rinish** haftalik; **Hisobotlarni** barcha tortmalar yopilgandan keyin yakunlaydi
+- Menejerlarda **`moliya: tranzaktsiyalar`** bo'lishini ta'minlaydi, agar ular administrator tomonidan to'lovni qaytarsa
+- Marja KPIlariga ishonishdan oldin soliq va xizmat toʻlovlarini [Sozlamalar](/uz/admin/settings) orqali sozlaydi.
+
+### Menejer
+
+- POS ishlatilmaganda **To'lov Seanslar** ochiladi/yopiladi (`moliya:cash`)
+- Mehmon nizolaridan keyin **T0⟧ dan **To'lovlarni qaytarish** bilan bog'liq muammolar — hujjatlar sabablari maydoni
+- Birlashtirilgan uylar uchun haftalik jadval bo'yicha **Maslahatlarni tarqatish** ishlaydi
+
+### Buxgalter
+
+- **Tranzaktsiyalar → CSV eksporti** egasi tomonidan berilgan sana oralig'i uchun
+- Haqiqiy xarajat P&L jo'natmaguncha umumiy ko'rinishda **Sof foyda**ni e'tiborsiz qoldiradi — faqat daromad va qaytarilgan to'lovlardan foydalanadi
+
+## Ssenariylar
+
+### A stsenariysi - kun oxiridagi naqd pulni solishtirish
+
+1. **Moliya → To'lov Seanslar** → **Yopish** faol seansda
+2. Hisoblagich → **Haqiqiy naqd pul** ni kiriting → o‘qing **Muvofiqlik**
+3. Xayriya o'zgarishi sababli qisqa bo'lsa **Eslatmalar** qo'shing → tasdiqlang
+4. Har bir registr uchun takrorlang; Naqshlar uchun **Yopiq sessiyalar** jadvalini tekshiring
+
+### B stsenariysi - noto'g'ri karta to'lovi administrator tomonidan qaytarilgan
+
+1. **Moliya → To'lovlar** → filtr sanasi/usuli → to‘lovni toping
+2. **To‘lovni qaytarish** → **To‘liq** → “To‘lovning takrorlanishi” sababi → tasdiqlang
+3. **Tranzaktsiyalar** daftarida to‘lov qaytarilganligini tekshiring; Agar naqd pul to'lash bo'lsa, kassa qutisi yangilanadi
+
+### S stsenariysi - menejer to'lovini qaytarish bloklandi (403)
+
+1. [Staff](/uz/admin/staff) → tahrir menejerini oching → **`moliya: tranzaksiyalar`** qo'shing
+2. Qayta toʻlovni qaytarishga urinib koʻring — agar hali ham bloklangan boʻlsa, toʻlov filialining ruxsatnoma filialiga mos kelishini tasdiqlang
+
+### D stsenariysi - Buxgalter uchun oy oxiri PDF
+
+1. **Moliya → Hisobotlar → Yaratish** → **Oylik** → filial **Hammasi**
+2. Jadvallar yopilgandan va to‘lovlar qaytarilgandan so‘ng → **Yakunlash** → **PDF**
+
+## Edge holatlari
+
+| Vaziyat | Xulq-atvor |
+| --- | --- |
+| Qisman qaytarish | To'lov toʻliq teskari qaytarilganda “Qaytarildi”ni koʻrsatishi mumkin |
+| Umumiy ko'rinishdagi xarajatlar | Faqat to'lovlarni qaytarish - oziq-ovqat/mehnat/ijara emas |
+| Maslahatlar ekrani | Tarixni yuklashdan oldin tanlangan filialni talab qiladi |
+| Seans POS | da ochildi Xuddi shu seans administratorda ko'rinadi - har qanday sirt yopilishi mumkin |
+| Fiskal tushumlar | Integratsiya jonligacha fiskal bo'lmagan moybo'yoqli |
+
+## Tegishli sahifalar
+
+<CardGroup cols={2}>  <Card title="Boshqaruv paneliga umumiy nuqtai" href="/uz/admin/dashboard">Bir qarashda sizning kunlik raqamlaringiz va jonli savdo jadvalingiz.  </Card>  <Card title="Sozlamalar" href="/uz/admin/settings">Soliq, xizmat haqi, valyuta va boshqalarni sozlang.  </Card></CardGroup>

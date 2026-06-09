@@ -30,64 +30,14 @@
       "dark": "#1A1615"
     }
   },
-  "navbar": {
-    "links": [
-      {
-        "label": "Website",
-        "href": "https://horyco.com"
-      },
-      {
-        "label": "Support",
-        "href": "/help/contact-support"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Open Horyco",
-      "href": "https://admin.horyco.com"
-    }
-  },
-  "footer": {
-    "socials": {
-      "website": "https://horyco.com",
-      "linkedin": "https://www.linkedin.com/company/horyco",
-      "instagram": "https://instagram.com/horyco_com",
-      "telegram": "https://t.me/horyco"
-    },
-    "links": [
-      {
-        "header": "Guide",
-        "items": [
-          { "label": "Get started", "href": "/getting-started/overview" },
-          { "label": "Venue playbooks", "href": "/playbooks/index" },
-          { "label": "Known limitations", "href": "/help/known-limitations" },
-          { "label": "Glossary", "href": "/getting-started/glossary" }
-        ]
-      },
-      {
-        "header": "Product",
-        "items": [
-          { "label": "Open Admin", "href": "https://admin.horyco.com" },
-          { "label": "Create account", "href": "https://admin.horyco.com/auth/register" },
-          { "label": "What's new", "href": "/changelog" }
-        ]
-      },
-      {
-        "header": "Help",
-        "items": [
-          { "label": "FAQ", "href": "/help/faq" },
-          { "label": "Troubleshooting", "href": "/help/troubleshooting" },
-          { "label": "Contact support", "href": "/help/contact-support" }
-        ]
-      }
-    ]
-  },
   "contextual": {
-    "options": ["copy", "view", "chatgpt", "claude"],
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude"
+    ],
     "display": "header"
-  },
-  "search": {
-    "prompt": "Search the guide…"
   },
   "seo": {
     "indexing": "navigable",
@@ -102,17 +52,182 @@
     "timestamp": true
   },
   "redirects": [
-    { "source": "/getting-started/choose-your-path", "destination": "/" },
-    { "source": "/getting-started/day-one-checklist", "destination": "/playbooks/index#go-live-checklist" },
-    { "source": "/getting-started/onboarding-faq", "destination": "/getting-started/create-account#common-onboarding-pitfalls" },
-    { "source": "/help/refunds-troubleshooting", "destination": "/help/troubleshooting#refunds-and-voids" },
-    { "source": "/pos/orders-board", "destination": "/pos/orders-and-receipts" },
-    { "source": "/pos/check-history", "destination": "/pos/orders-and-receipts" },
-    { "source": "/pos/kitchen-display", "destination": "/pos/kitchen-kds" },
-    { "source": "/hardware/cash-drawer", "destination": "/hardware/printers#cash-drawer" },
-    { "source": "/getting-started/platform-install-guides", "destination": "/getting-started/pos-setup" },
-    { "source": "/hardware/barcode-scanner", "destination": "/help/known-limitations#barcode-scanner" },
-    { "source": "/pos/multiple-devices", "destination": "/pos/offline" }
+    {
+      "source": "/getting-started/choose-your-path",
+      "destination": "/"
+    },
+    {
+      "source": "/getting-started/day-one-checklist",
+      "destination": "/playbooks/index#go-live-checklist"
+    },
+    {
+      "source": "/getting-started/onboarding-faq",
+      "destination": "/getting-started/create-account#common-onboarding-pitfalls"
+    },
+    {
+      "source": "/help/refunds-troubleshooting",
+      "destination": "/help/troubleshooting#refunds-and-voids"
+    },
+    {
+      "source": "/pos/orders-board",
+      "destination": "/pos/orders-and-receipts"
+    },
+    {
+      "source": "/pos/check-history",
+      "destination": "/pos/orders-and-receipts"
+    },
+    {
+      "source": "/pos/kitchen-display",
+      "destination": "/pos/kitchen-kds"
+    },
+    {
+      "source": "/hardware/cash-drawer",
+      "destination": "/hardware/printers#cash-drawer"
+    },
+    {
+      "source": "/getting-started/platform-install-guides",
+      "destination": "/getting-started/pos-setup"
+    },
+    {
+      "source": "/hardware/barcode-scanner",
+      "destination": "/help/known-limitations#barcode-scanner"
+    },
+    {
+      "source": "/pos/multiple-devices",
+      "destination": "/pos/offline"
+    },
+    {
+      "source": "/ru/getting-started/choose-your-path",
+      "destination": "/ru/"
+    },
+    {
+      "source": "/ru/getting-started/day-one-checklist",
+      "destination": "/ru/playbooks/index#go-live-checklist"
+    },
+    {
+      "source": "/ru/getting-started/onboarding-faq",
+      "destination": "/ru/getting-started/create-account#common-onboarding-pitfalls"
+    },
+    {
+      "source": "/ru/help/refunds-troubleshooting",
+      "destination": "/ru/help/troubleshooting#refunds-and-voids"
+    },
+    {
+      "source": "/ru/pos/orders-board",
+      "destination": "/ru/pos/orders-and-receipts"
+    },
+    {
+      "source": "/ru/pos/check-history",
+      "destination": "/ru/pos/orders-and-receipts"
+    },
+    {
+      "source": "/ru/pos/kitchen-display",
+      "destination": "/ru/pos/kitchen-kds"
+    },
+    {
+      "source": "/ru/hardware/cash-drawer",
+      "destination": "/ru/hardware/printers#cash-drawer"
+    },
+    {
+      "source": "/ru/getting-started/platform-install-guides",
+      "destination": "/ru/getting-started/pos-setup"
+    },
+    {
+      "source": "/ru/hardware/barcode-scanner",
+      "destination": "/ru/help/known-limitations#barcode-scanner"
+    },
+    {
+      "source": "/ru/pos/multiple-devices",
+      "destination": "/ru/pos/offline"
+    },
+    {
+      "source": "/uz/getting-started/choose-your-path",
+      "destination": "/uz/"
+    },
+    {
+      "source": "/uz/getting-started/day-one-checklist",
+      "destination": "/uz/playbooks/index#go-live-checklist"
+    },
+    {
+      "source": "/uz/getting-started/onboarding-faq",
+      "destination": "/uz/getting-started/create-account#common-onboarding-pitfalls"
+    },
+    {
+      "source": "/uz/help/refunds-troubleshooting",
+      "destination": "/uz/help/troubleshooting#refunds-and-voids"
+    },
+    {
+      "source": "/uz/pos/orders-board",
+      "destination": "/uz/pos/orders-and-receipts"
+    },
+    {
+      "source": "/uz/pos/check-history",
+      "destination": "/uz/pos/orders-and-receipts"
+    },
+    {
+      "source": "/uz/pos/kitchen-display",
+      "destination": "/uz/pos/kitchen-kds"
+    },
+    {
+      "source": "/uz/hardware/cash-drawer",
+      "destination": "/uz/hardware/printers#cash-drawer"
+    },
+    {
+      "source": "/uz/getting-started/platform-install-guides",
+      "destination": "/uz/getting-started/pos-setup"
+    },
+    {
+      "source": "/uz/hardware/barcode-scanner",
+      "destination": "/uz/help/known-limitations#barcode-scanner"
+    },
+    {
+      "source": "/uz/pos/multiple-devices",
+      "destination": "/uz/pos/offline"
+    },
+    {
+      "source": "/tr/getting-started/choose-your-path",
+      "destination": "/tr/"
+    },
+    {
+      "source": "/tr/getting-started/day-one-checklist",
+      "destination": "/tr/playbooks/index#go-live-checklist"
+    },
+    {
+      "source": "/tr/getting-started/onboarding-faq",
+      "destination": "/tr/getting-started/create-account#common-onboarding-pitfalls"
+    },
+    {
+      "source": "/tr/help/refunds-troubleshooting",
+      "destination": "/tr/help/troubleshooting#refunds-and-voids"
+    },
+    {
+      "source": "/tr/pos/orders-board",
+      "destination": "/tr/pos/orders-and-receipts"
+    },
+    {
+      "source": "/tr/pos/check-history",
+      "destination": "/tr/pos/orders-and-receipts"
+    },
+    {
+      "source": "/tr/pos/kitchen-display",
+      "destination": "/tr/pos/kitchen-kds"
+    },
+    {
+      "source": "/tr/hardware/cash-drawer",
+      "destination": "/tr/hardware/printers#cash-drawer"
+    },
+    {
+      "source": "/tr/getting-started/platform-install-guides",
+      "destination": "/tr/getting-started/pos-setup"
+    },
+    {
+      "source": "/tr/hardware/barcode-scanner",
+      "destination": "/tr/help/known-limitations#barcode-scanner"
+    },
+    {
+      "source": "/tr/pos/multiple-devices",
+      "destination": "/tr/pos/offline"
+    }
   ],
   "navigation": {
     "global": {
@@ -121,118 +236,794 @@
           "anchor": "Open Horyco",
           "icon": "external-link",
           "href": "https://admin.horyco.com"
-        },
-        {
-          "anchor": "Support",
-          "icon": "life-buoy",
-          "href": "/help/contact-support"
         }
       ]
     },
-    "tabs": [
+    "languages": [
       {
-        "tab": "User Guide",
-        "groups": [
+        "language": "en",
+        "tabs": [
           {
-            "group": "Start here",
-            "pages": [
-              "index",
-              "getting-started/overview",
-              "getting-started/create-account",
-              "getting-started/pos-setup",
-              "getting-started/first-sale",
-              "help/known-limitations",
-              "getting-started/glossary"
-            ]
-          },
-          {
-            "group": "Set up (Admin)",
-            "pages": [
-              "admin/dashboard",
-              "admin/menu",
-              "admin/branches",
-              "admin/staff",
-              "admin/orders",
-              "admin/inventory",
-              "admin/finance",
-              "admin/customers-loyalty",
-              "admin/analytics",
-              "admin/settings",
-              "admin/subscription-billing",
+            "tab": "User Guide",
+            "groups": [
               {
-                "group": "Reference",
-                "expanded": false,
+                "group": "Start here",
                 "pages": [
-                  "admin/admin-basics",
-                  "admin/profile-account",
-                  "admin/analytics-views"
+                  "index",
+                  "getting-started/overview",
+                  "getting-started/create-account",
+                  "getting-started/pos-setup",
+                  "getting-started/first-sale",
+                  "help/known-limitations",
+                  "getting-started/glossary"
+                ]
+              },
+              {
+                "group": "Set up (Admin)",
+                "pages": [
+                  "admin/dashboard",
+                  "admin/menu",
+                  "admin/branches",
+                  "admin/staff",
+                  "admin/orders",
+                  "admin/inventory",
+                  "admin/finance",
+                  "admin/customers-loyalty",
+                  "admin/analytics",
+                  "admin/settings",
+                  "admin/subscription-billing",
+                  {
+                    "group": "Reference",
+                    "expanded": false,
+                    "pages": [
+                      "admin/admin-basics",
+                      "admin/profile-account",
+                      "admin/analytics-views"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Run service (POS)",
+                "pages": [
+                  "pos/login-shifts",
+                  "pos/taking-orders",
+                  "pos/payments",
+                  "pos/orders-and-receipts",
+                  "pos/customers-loyalty",
+                  "pos/kitchen-kds",
+                  "pos/offline",
+                  {
+                    "group": "Reference",
+                    "expanded": false,
+                    "pages": [
+                      "pos/roles-permissions",
+                      "pos/receipts-fiscal",
+                      "pos/refunds-voids",
+                      "pos/allergens",
+                      "pos/settings-terminal"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Equipment",
+                "pages": [
+                  "hardware/configurations",
+                  "hardware/printers",
+                  "hardware/recommended-equipment",
+                  "hardware/network-checklist"
+                ]
+              },
+              {
+                "group": "Venue guides",
+                "root": "playbooks/index",
+                "directory": "accordion",
+                "pages": [
+                  "playbooks/coffee-shop",
+                  "playbooks/full-service",
+                  "playbooks/fast-food-qsr",
+                  "playbooks/bar-pub",
+                  "playbooks/bakery",
+                  "playbooks/food-truck",
+                  "playbooks/catering-events",
+                  "playbooks/uzbek-national-restaurant",
+                  "playbooks/multi-location-chain",
+                  "playbooks/delivery-kitchen"
+                ]
+              },
+              {
+                "group": "Help",
+                "pages": [
+                  "help/faq",
+                  "help/troubleshooting",
+                  "help/contact-support"
                 ]
               }
             ]
           },
           {
-            "group": "Run service (POS)",
+            "tab": "What's new",
+            "icon": "sparkles",
             "pages": [
-              "pos/login-shifts",
-              "pos/taking-orders",
-              "pos/payments",
-              "pos/orders-and-receipts",
-              "pos/customers-loyalty",
-              "pos/kitchen-kds",
-              "pos/offline",
-              {
-                "group": "Reference",
-                "expanded": false,
-                "pages": [
-                  "pos/roles-permissions",
-                  "pos/receipts-fiscal",
-                  "pos/refunds-voids",
-                  "pos/allergens",
-                  "pos/settings-terminal"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Equipment",
-            "pages": [
-              "hardware/configurations",
-              "hardware/printers",
-              "hardware/recommended-equipment",
-              "hardware/network-checklist"
-            ]
-          },
-          {
-            "group": "Venue guides",
-            "root": "playbooks/index",
-            "directory": "accordion",
-            "pages": [
-              "playbooks/coffee-shop",
-              "playbooks/full-service",
-              "playbooks/fast-food-qsr",
-              "playbooks/bar-pub",
-              "playbooks/bakery",
-              "playbooks/food-truck",
-              "playbooks/catering-events",
-              "playbooks/uzbek-national-restaurant",
-              "playbooks/multi-location-chain",
-              "playbooks/delivery-kitchen"
-            ]
-          },
-          {
-            "group": "Help",
-            "pages": [
-              "help/faq",
-              "help/troubleshooting",
-              "help/contact-support"
+              "changelog"
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Website",
+              "href": "https://horyco.com"
+            },
+            {
+              "label": "Support",
+              "href": "/help/contact-support"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Open Horyco",
+            "href": "https://admin.horyco.com"
+          }
+        },
+        "footer": {
+          "socials": {
+            "website": "https://horyco.com",
+            "linkedin": "https://www.linkedin.com/company/horyco",
+            "instagram": "https://instagram.com/horyco_com",
+            "telegram": "https://t.me/horyco"
+          },
+          "links": [
+            {
+              "header": "Guide",
+              "items": [
+                {
+                  "label": "Get started",
+                  "href": "/getting-started/overview"
+                },
+                {
+                  "label": "Venue playbooks",
+                  "href": "/playbooks/index"
+                },
+                {
+                  "label": "Known limitations",
+                  "href": "/help/known-limitations"
+                },
+                {
+                  "label": "Glossary",
+                  "href": "/getting-started/glossary"
+                }
+              ]
+            },
+            {
+              "header": "Product",
+              "items": [
+                {
+                  "label": "Open Admin",
+                  "href": "https://admin.horyco.com"
+                },
+                {
+                  "label": "Create account",
+                  "href": "https://admin.horyco.com/auth/register"
+                },
+                {
+                  "label": "What's new",
+                  "href": "/changelog"
+                }
+              ]
+            },
+            {
+              "header": "Help",
+              "items": [
+                {
+                  "label": "FAQ",
+                  "href": "/help/faq"
+                },
+                {
+                  "label": "Troubleshooting",
+                  "href": "/help/troubleshooting"
+                },
+                {
+                  "label": "Contact support",
+                  "href": "/help/contact-support"
+                }
+              ]
+            }
+          ]
+        },
+        "search": {
+          "prompt": "Search the guide…"
+        },
+        "default": true
       },
       {
-        "tab": "What's new",
-        "icon": "sparkles",
-        "pages": ["changelog"]
+        "language": "ru",
+        "tabs": [
+          {
+            "tab": "Руководство",
+            "groups": [
+              {
+                "group": "Начало работы",
+                "pages": [
+                  "ru/index",
+                  "ru/getting-started/overview",
+                  "ru/getting-started/create-account",
+                  "ru/getting-started/pos-setup",
+                  "ru/getting-started/first-sale",
+                  "ru/help/known-limitations",
+                  "ru/getting-started/glossary"
+                ]
+              },
+              {
+                "group": "Настройка (Admin)",
+                "pages": [
+                  "ru/admin/dashboard",
+                  "ru/admin/menu",
+                  "ru/admin/branches",
+                  "ru/admin/staff",
+                  "ru/admin/orders",
+                  "ru/admin/inventory",
+                  "ru/admin/finance",
+                  "ru/admin/customers-loyalty",
+                  "ru/admin/analytics",
+                  "ru/admin/settings",
+                  "ru/admin/subscription-billing",
+                  {
+                    "group": "Справочник",
+                    "expanded": false,
+                    "pages": [
+                      "ru/admin/admin-basics",
+                      "ru/admin/profile-account",
+                      "ru/admin/analytics-views"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Обслуживание (POS)",
+                "pages": [
+                  "ru/pos/login-shifts",
+                  "ru/pos/taking-orders",
+                  "ru/pos/payments",
+                  "ru/pos/orders-and-receipts",
+                  "ru/pos/customers-loyalty",
+                  "ru/pos/kitchen-kds",
+                  "ru/pos/offline",
+                  {
+                    "group": "Справочник",
+                    "expanded": false,
+                    "pages": [
+                      "ru/pos/roles-permissions",
+                      "ru/pos/receipts-fiscal",
+                      "ru/pos/refunds-voids",
+                      "ru/pos/allergens",
+                      "ru/pos/settings-terminal"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Оборудование",
+                "pages": [
+                  "ru/hardware/configurations",
+                  "ru/hardware/printers",
+                  "ru/hardware/recommended-equipment",
+                  "ru/hardware/network-checklist"
+                ]
+              },
+              {
+                "group": "Руководства для заведений",
+                "root": "ru/playbooks/index",
+                "directory": "accordion",
+                "pages": [
+                  "ru/playbooks/coffee-shop",
+                  "ru/playbooks/full-service",
+                  "ru/playbooks/fast-food-qsr",
+                  "ru/playbooks/bar-pub",
+                  "ru/playbooks/bakery",
+                  "ru/playbooks/food-truck",
+                  "ru/playbooks/catering-events",
+                  "ru/playbooks/uzbek-national-restaurant",
+                  "ru/playbooks/multi-location-chain",
+                  "ru/playbooks/delivery-kitchen"
+                ]
+              },
+              {
+                "group": "Справка",
+                "pages": [
+                  "ru/help/faq",
+                  "ru/help/troubleshooting",
+                  "ru/help/contact-support"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Что нового",
+            "icon": "sparkles",
+            "pages": [
+              "ru/changelog"
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Сайт",
+              "href": "https://horyco.com"
+            },
+            {
+              "label": "Поддержка",
+              "href": "/ru/help/contact-support"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Открыть Horyco",
+            "href": "https://admin.horyco.com"
+          }
+        },
+        "footer": {
+          "socials": {
+            "website": "https://horyco.com",
+            "linkedin": "https://www.linkedin.com/company/horyco",
+            "instagram": "https://instagram.com/horyco_com",
+            "telegram": "https://t.me/horyco"
+          },
+          "links": [
+            {
+              "header": "Руководство",
+              "items": [
+                {
+                  "label": "Начало работы",
+                  "href": "/ru/getting-started/overview"
+                },
+                {
+                  "label": "Руководства для заведений",
+                  "href": "/ru/playbooks/index"
+                },
+                {
+                  "label": "Известные ограничения",
+                  "href": "/ru/help/known-limitations"
+                },
+                {
+                  "label": "Глоссарий",
+                  "href": "/ru/getting-started/glossary"
+                }
+              ]
+            },
+            {
+              "header": "Продукт",
+              "items": [
+                {
+                  "label": "Открыть Admin",
+                  "href": "https://admin.horyco.com"
+                },
+                {
+                  "label": "Создать аккаунт",
+                  "href": "https://admin.horyco.com/auth/register"
+                },
+                {
+                  "label": "Что нового",
+                  "href": "/ru/changelog"
+                }
+              ]
+            },
+            {
+              "header": "Справка",
+              "items": [
+                {
+                  "label": "FAQ",
+                  "href": "/ru/help/faq"
+                },
+                {
+                  "label": "Устранение неполадок",
+                  "href": "/ru/help/troubleshooting"
+                },
+                {
+                  "label": "Связаться с поддержкой",
+                  "href": "/ru/help/contact-support"
+                }
+              ]
+            }
+          ]
+        },
+        "search": {
+          "prompt": "Поиск по руководству…"
+        }
+      },
+      {
+        "language": "uz",
+        "tabs": [
+          {
+            "tab": "Qo'llanma",
+            "groups": [
+              {
+                "group": "Boshlash",
+                "pages": [
+                  "uz/index",
+                  "uz/getting-started/overview",
+                  "uz/getting-started/create-account",
+                  "uz/getting-started/pos-setup",
+                  "uz/getting-started/first-sale",
+                  "uz/help/known-limitations",
+                  "uz/getting-started/glossary"
+                ]
+              },
+              {
+                "group": "Sozlash (Admin)",
+                "pages": [
+                  "uz/admin/dashboard",
+                  "uz/admin/menu",
+                  "uz/admin/branches",
+                  "uz/admin/staff",
+                  "uz/admin/orders",
+                  "uz/admin/inventory",
+                  "uz/admin/finance",
+                  "uz/admin/customers-loyalty",
+                  "uz/admin/analytics",
+                  "uz/admin/settings",
+                  "uz/admin/subscription-billing",
+                  {
+                    "group": "Ma'lumotnoma",
+                    "expanded": false,
+                    "pages": [
+                      "uz/admin/admin-basics",
+                      "uz/admin/profile-account",
+                      "uz/admin/analytics-views"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Xizmat (POS)",
+                "pages": [
+                  "uz/pos/login-shifts",
+                  "uz/pos/taking-orders",
+                  "uz/pos/payments",
+                  "uz/pos/orders-and-receipts",
+                  "uz/pos/customers-loyalty",
+                  "uz/pos/kitchen-kds",
+                  "uz/pos/offline",
+                  {
+                    "group": "Ma'lumotnoma",
+                    "expanded": false,
+                    "pages": [
+                      "uz/pos/roles-permissions",
+                      "uz/pos/receipts-fiscal",
+                      "uz/pos/refunds-voids",
+                      "uz/pos/allergens",
+                      "uz/pos/settings-terminal"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Jihozlar",
+                "pages": [
+                  "uz/hardware/configurations",
+                  "uz/hardware/printers",
+                  "uz/hardware/recommended-equipment",
+                  "uz/hardware/network-checklist"
+                ]
+              },
+              {
+                "group": "Muassasa qo'llanmalari",
+                "root": "uz/playbooks/index",
+                "directory": "accordion",
+                "pages": [
+                  "uz/playbooks/coffee-shop",
+                  "uz/playbooks/full-service",
+                  "uz/playbooks/fast-food-qsr",
+                  "uz/playbooks/bar-pub",
+                  "uz/playbooks/bakery",
+                  "uz/playbooks/food-truck",
+                  "uz/playbooks/catering-events",
+                  "uz/playbooks/uzbek-national-restaurant",
+                  "uz/playbooks/multi-location-chain",
+                  "uz/playbooks/delivery-kitchen"
+                ]
+              },
+              {
+                "group": "Yordam",
+                "pages": [
+                  "uz/help/faq",
+                  "uz/help/troubleshooting",
+                  "uz/help/contact-support"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Yangiliklar",
+            "icon": "sparkles",
+            "pages": [
+              "uz/changelog"
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Veb-sayt",
+              "href": "https://horyco.com"
+            },
+            {
+              "label": "Yordam",
+              "href": "/uz/help/contact-support"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Horyco ochish",
+            "href": "https://admin.horyco.com"
+          }
+        },
+        "footer": {
+          "socials": {
+            "website": "https://horyco.com",
+            "linkedin": "https://www.linkedin.com/company/horyco",
+            "instagram": "https://instagram.com/horyco_com",
+            "telegram": "https://t.me/horyco"
+          },
+          "links": [
+            {
+              "header": "Qo'llanma",
+              "items": [
+                {
+                  "label": "Boshlash",
+                  "href": "/uz/getting-started/overview"
+                },
+                {
+                  "label": "Muassasa qo'llanmalari",
+                  "href": "/uz/playbooks/index"
+                },
+                {
+                  "label": "Ma'lum cheklovlar",
+                  "href": "/uz/help/known-limitations"
+                },
+                {
+                  "label": "Lug'at",
+                  "href": "/uz/getting-started/glossary"
+                }
+              ]
+            },
+            {
+              "header": "Mahsulot",
+              "items": [
+                {
+                  "label": "Admin ochish",
+                  "href": "https://admin.horyco.com"
+                },
+                {
+                  "label": "Hisob yaratish",
+                  "href": "https://admin.horyco.com/auth/register"
+                },
+                {
+                  "label": "Yangiliklar",
+                  "href": "/uz/changelog"
+                }
+              ]
+            },
+            {
+              "header": "Yordam",
+              "items": [
+                {
+                  "label": "FAQ",
+                  "href": "/uz/help/faq"
+                },
+                {
+                  "label": "Muammolarni bartaraf etish",
+                  "href": "/uz/help/troubleshooting"
+                },
+                {
+                  "label": "Qo'llab-quvvatlash",
+                  "href": "/uz/help/contact-support"
+                }
+              ]
+            }
+          ]
+        },
+        "search": {
+          "prompt": "Qo'llanmada qidirish…"
+        }
+      },
+      {
+        "language": "tr",
+        "tabs": [
+          {
+            "tab": "Kullanıcı Kılavuzu",
+            "groups": [
+              {
+                "group": "Buradan başlayın",
+                "pages": [
+                  "tr/index",
+                  "tr/getting-started/overview",
+                  "tr/getting-started/create-account",
+                  "tr/getting-started/pos-setup",
+                  "tr/getting-started/first-sale",
+                  "tr/help/known-limitations",
+                  "tr/getting-started/glossary"
+                ]
+              },
+              {
+                "group": "Kurulum (Admin)",
+                "pages": [
+                  "tr/admin/dashboard",
+                  "tr/admin/menu",
+                  "tr/admin/branches",
+                  "tr/admin/staff",
+                  "tr/admin/orders",
+                  "tr/admin/inventory",
+                  "tr/admin/finance",
+                  "tr/admin/customers-loyalty",
+                  "tr/admin/analytics",
+                  "tr/admin/settings",
+                  "tr/admin/subscription-billing",
+                  {
+                    "group": "Referans",
+                    "expanded": false,
+                    "pages": [
+                      "tr/admin/admin-basics",
+                      "tr/admin/profile-account",
+                      "tr/admin/analytics-views"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Servis (POS)",
+                "pages": [
+                  "tr/pos/login-shifts",
+                  "tr/pos/taking-orders",
+                  "tr/pos/payments",
+                  "tr/pos/orders-and-receipts",
+                  "tr/pos/customers-loyalty",
+                  "tr/pos/kitchen-kds",
+                  "tr/pos/offline",
+                  {
+                    "group": "Referans",
+                    "expanded": false,
+                    "pages": [
+                      "tr/pos/roles-permissions",
+                      "tr/pos/receipts-fiscal",
+                      "tr/pos/refunds-voids",
+                      "tr/pos/allergens",
+                      "tr/pos/settings-terminal"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Donanım",
+                "pages": [
+                  "tr/hardware/configurations",
+                  "tr/hardware/printers",
+                  "tr/hardware/recommended-equipment",
+                  "tr/hardware/network-checklist"
+                ]
+              },
+              {
+                "group": "Mekân rehberleri",
+                "root": "tr/playbooks/index",
+                "directory": "accordion",
+                "pages": [
+                  "tr/playbooks/coffee-shop",
+                  "tr/playbooks/full-service",
+                  "tr/playbooks/fast-food-qsr",
+                  "tr/playbooks/bar-pub",
+                  "tr/playbooks/bakery",
+                  "tr/playbooks/food-truck",
+                  "tr/playbooks/catering-events",
+                  "tr/playbooks/uzbek-national-restaurant",
+                  "tr/playbooks/multi-location-chain",
+                  "tr/playbooks/delivery-kitchen"
+                ]
+              },
+              {
+                "group": "Yardım",
+                "pages": [
+                  "tr/help/faq",
+                  "tr/help/troubleshooting",
+                  "tr/help/contact-support"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Yenilikler",
+            "icon": "sparkles",
+            "pages": [
+              "tr/changelog"
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Web sitesi",
+              "href": "https://horyco.com"
+            },
+            {
+              "label": "Destek",
+              "href": "/tr/help/contact-support"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Horyco'yu aç",
+            "href": "https://admin.horyco.com"
+          }
+        },
+        "footer": {
+          "socials": {
+            "website": "https://horyco.com",
+            "linkedin": "https://www.linkedin.com/company/horyco",
+            "instagram": "https://instagram.com/horyco_com",
+            "telegram": "https://t.me/horyco"
+          },
+          "links": [
+            {
+              "header": "Kılavuz",
+              "items": [
+                {
+                  "label": "Başlangıç",
+                  "href": "/tr/getting-started/overview"
+                },
+                {
+                  "label": "Mekân rehberleri",
+                  "href": "/tr/playbooks/index"
+                },
+                {
+                  "label": "Bilinen sınırlamalar",
+                  "href": "/tr/help/known-limitations"
+                },
+                {
+                  "label": "Sözlük",
+                  "href": "/tr/getting-started/glossary"
+                }
+              ]
+            },
+            {
+              "header": "Ürün",
+              "items": [
+                {
+                  "label": "Admin'i aç",
+                  "href": "https://admin.horyco.com"
+                },
+                {
+                  "label": "Hesap oluştur",
+                  "href": "https://admin.horyco.com/auth/register"
+                },
+                {
+                  "label": "Yenilikler",
+                  "href": "/tr/changelog"
+                }
+              ]
+            },
+            {
+              "header": "Yardım",
+              "items": [
+                {
+                  "label": "SSS",
+                  "href": "/tr/help/faq"
+                },
+                {
+                  "label": "Sorun giderme",
+                  "href": "/tr/help/troubleshooting"
+                },
+                {
+                  "label": "Destekle iletişim",
+                  "href": "/tr/help/contact-support"
+                }
+              ]
+            }
+          ]
+        },
+        "search": {
+          "prompt": "Kılavuzda ara…"
+        }
       }
     ]
   }

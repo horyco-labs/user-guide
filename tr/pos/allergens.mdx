@@ -1,0 +1,119 @@
+---
+title: "Allergens & dietary info"
+description: "See allergen warnings on menu cards and in the cart, and print them on the kitchen ticket so the line cook knows before the dish is made — a built-in safety reminder for your staff."
+---
+
+This page shows you where allergen warnings appear on the Horyco POS — on the menu, in the cart, and on the printed kitchen ticket — so your team can spot them before a guest is served. By the end you'll know exactly where to look on each screen and how the warnings flow from the menu all the way to the cook.
+
+Allergens are a **staff-facing safety reminder**. Once an item is marked with allergens, the POS surfaces those labels automatically wherever the item shows up. Your staff don't have to remember anything or turn anything on — if the label is there, it shows.
+
+<Note>
+Allergens are **set once on the admin side**, per menu item, and then sync down to every POS device. Nobody edits allergens on the POS itself — the terminal only displays what was entered in the dashboard. See [Set allergens for a dish](#set-allergens-for-a-dish) below.
+</Note>
+
+## Where staff see allergen warnings
+
+When a menu item has one or more allergens, the POS shows them as small **amber warning badges** — a compact amber pill with the allergen name (for example, `milk` or `nuts`). They appear in two places on the order screen:
+
+| Where | What you see | How many show |
+| --- | --- | --- |
+| **Menu item card** | Amber badge(s) just under the item name, above the price | Up to 2, then a "+N more" count |
+| **Cart row** (the order panel) | Amber badge(s) under the item name and price, after you add it | Up to 3, then a "+N more" count |
+
+When you open an item's options dialog (to pick modifiers before adding it), the same allergens show there too — in the fuller badge style with a warning-triangle icon next to each name.
+
+The badges are deliberately small and color-coded so a busy server can glance and catch them, but they never block the sale — a staff member can still add an item with allergens to the order. The warning is there to prompt a conversation with the guest, not to stop the order.
+
+<Tip>
+If a guest asks "does this have nuts?", the fastest answer is right on the menu card before you even tap it. If you've already added the item, the same badge is visible on its row in the cart.
+</Tip>
+
+### Reading the badges
+
+- A badge means the dish **contains** that ingredient as recorded by your menu manager.
+- If an item shows **no badges**, it simply means no allergens were entered for it — it does **not** guarantee the dish is allergen-free. When in doubt, check with the kitchen.
+- The exact wording (for example `gluten` vs `wheat`) is whatever your restaurant typed in the dashboard, so it reads the same everywhere.
+
+<Warning>
+Allergen labels are only as complete as what was entered for each item. Horyco displays them faithfully, but it cannot detect allergens on its own. Treat the badges as a helpful reminder, and always defer to the kitchen for a guest with a serious allergy.
+</Warning>
+
+## Allergens on the kitchen ticket
+
+When you send food to the kitchen, any allergens on an item are **printed right on the kitchen ticket**, under that item, so the cook sees them before the dish is made. The line looks like this:
+
+```
+2x  Margherita Pizza
+    ! Allergens: gluten, dairy
+```
+
+A few details worth knowing:
+
+- The allergen line only prints for items that actually have allergens — clean items stay clean.
+- It prints **per item**, grouped with that dish's modifiers and any kitchen note, so there's no guessing which warning belongs to which plate.
+- The label is shown in your receipt language (it prints as **Allergens**, **Allergenlar**, or **Аллергены** depending on your kitchen ticket language setting).
+- It works the same whether the order is dine-in, takeaway, or delivery.
+
+This is the most important part of the feature for full-service kitchens: the person actually plating the food gets the warning in writing, even if the server forgot to mention it.
+
+<Note>
+Allergens print on the **kitchen ticket** (the cook's copy). They are not added to the guest's customer receipt. To learn more about kitchen tickets and how they're routed to your kitchen printer, see [Receipts & fiscal](/tr/pos/receipts-fiscal).
+</Note>
+
+## Set allergens for a dish
+
+Allergens live with each menu item and are entered in the **admin dashboard**, not on the POS. This is usually a one-time setup task for the owner or manager.
+
+<Steps>
+  <Step title="Open the menu item in the dashboard">
+Go to **Kontrol paneli → Menu**, find the dish, and open it to edit (or create a new product).
+  </Step>
+  <Step title="Fill in the Allergens field">
+In the product form there's an **Allergens (comma-separated)** field. Type the allergens separated by commas — for example, `milk, eggs, nuts`. Use simple, consistent wording so the same allergen reads the same way across your whole menu.
+  </Step>
+  <Step title="Save the item">
+Save the product. The allergens are stored with that item.
+  </Step>
+  <Step title="Let the POS sync">
+The POS picks up menu changes when it syncs. Once it does, the new badges appear on the item's card and in the cart, and they'll print on the next kitchen ticket for that dish.
+  </Step>
+</Steps>
+
+
+
+For the full menu-editing workflow — categories, prices, photos, modifiers, and more — see the [Menu management](/tr/admin/menu) guide.
+
+<Tip>
+**Agree on a house list first.** Before anyone starts typing, decide as a team which words you'll use (for example, always `gluten` rather than mixing `gluten`, `wheat`, and `flour`). Consistency makes the badges far easier to scan at the line.
+</Tip>
+
+## Café vs. full-service
+
+- **Coffee shops and cafés:** Many drink-only or simple-snack menus skip allergens entirely, and that's fine — items with nothing entered simply show no badge. Most cafés will only bother tagging a few items (think `nuts` on a pastry or `dairy` on a milk-based drink).
+- **Full-service restaurants:** This is where allergens earn their keep. Tagging your dishes once means every server sees the warning when ringing it in, and — crucially — your line cooks see it printed on every kitchen ticket. For kitchens that take allergen safety seriously, the printed ticket line is the part to rely on.
+
+## What's not in this version
+
+<Warning>
+**Vegetarian / vegan and other dietary tags are coming soon.** The POS currently surfaces **allergen** warnings only. Broader dietary and lifestyle labels (such as "vegetarian" or "vegan") are part of the longer-term menu plan but do **not** appear on POS cards, in the cart, or on kitchen tickets today. For now, use the allergens field for anything you need staff and the kitchen to see.
+</Warning>
+
+        <Note>
+    Horyco does **not** filter the menu by allergen or block items with allergens from being ordered. The feature is about **visibility** — putting the warning in front of staff and the cook — not about automatically screening dishes for a guest. Always confirm serious allergies directly with your kitchen.
+    </Note>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Taking orders" href="/tr/pos/taking-orders">
+    Build an order, add modifiers, and servisleri mutfağa gönder to the kitchen.
+  </Card>
+  <Card title="Receipts & fiscal" href="/tr/pos/receipts-fiscal">
+    How kitchen tickets and guest receipts print and where they go.
+  </Card>
+  <Card title="Menu management" href="/tr/admin/menu">
+    Set up items, prices, photos, and the allergens field in the dashboard.
+  </Card>
+</CardGroup>
+
+

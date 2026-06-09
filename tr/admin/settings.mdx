@@ -1,0 +1,404 @@
+---
+title: "Ayarlar ve yapılandırma"
+description: "Restoranınızın çalıştığı kuralları belirleyin: vergiler, hizmet ücretleri, kabul ettiğiniz sipariş türleri, açılış saatleri, markanız, isteğe bağlı modüller ve çevrimiçi ödeme entegrasyonları."
+---
+Ayarlar, restoranınızın gerçekte nasıl çalıştığına uyacak şekilde Horyco ayarını yaptığınız yerdir. Buradan, her makbuzda yer alan numaraları (vergi ve hizmet ücretleri) kontrol edebilir, yemek, paket servis veya teslimat yapıp yapmayacağınıza karar verebilir, çalışma saatlerinizi ayarlayabilir, markanızı giydirebilir, isteğe bağlı özellikleri açıp kapatabilir ve çevrimiçi ödeme sağlayıcılarına bağlanabilirsiniz. Bu sayfada her bir ayar ekranı sade bir dille anlatılmaktadır.
+
+<Note>
+**Gezinme bölümü:** Kenar çubuğundaki **Ayarlar** açıldığında bazı sayfalar için **sol sekme rayı** gösterilir, ancak **Vergi**, **Hizmet ücretleri**, **Çalışma saatleri** ve **Abonelik** ana Ayarlar alt menüsünden bağlanan **bağımsız rotalardır**; sekme rayı **olmadan** oluşturulurlar. Aşağıdaki [Ayarlar düzeni](#settings-layout-tabs-vs-standalone-pages) konusuna bakın.
+</Note>
+
+## Ayarlar düzeni: sekmeler ve bağımsız sayfalar
+
+### Sekmeli Ayarlar kabuğunun içinde
+
+Bu sayfalar, aralarında gezindiğinizde ortak bir başlığı ve **sol dikey sekmeleri** paylaşır:
+
+| Sekme etiketi | URL'si | Notlar |
+| --- | --- | --- |
+| Markalaşma | `/kontrol paneli/ayarlar` | Varsayılan açılış — marka adı, logo, para birimi |
+| Modüller | `/kontrol paneli/ayarlar/modüller` | Kapıları planlayın + açma/kapama düğmeleri |
+| Özellikler | `/kontrol paneli/ayarlar/özellikler` | Daha küçük özellik bayrakları |
+| Entegrasyonlar | `/kontrol paneli/ayarlar/entegrasyonlar` | Payme, Click |
+| Sipariş türleri | `/kontrol paneli/ayarlar/sipariş türleri` | Kenar çubuğu şubesi başına |
+
+**Markalama** ayrıca ekstra bir alt sayfa sarmalayıcıyla **`/dashboard/settings/branding`** yinelenen bir girişe sahiptir; dizin yolu ile aynı biçimdedir.
+
+### Bağımsız ayarlar sayfaları (sekme rayı yok)
+
+Kenar çubuğu alt menüsündeki **Ayarlar**'dan, ancak sekme düzeninin **dışından** bağlantı verilmiştir:
+
+| Sayfa | URL'si | Neden bağımsız |
+| --- | --- | --- |
+| Vergi | `/kontrol paneli/ayarlar/vergi` | Finans-bitişik; tam genişlikte form |
+| Servis ücretleri | `/kontrol paneli/ayarlar/hizmet-ücretleri` | Aynı |
+| Çalışma saatleri | `/kontrol paneli/ayarlar/çalışma-saatleri` | **kenar çubuğu dal seçicisini** kullanır |
+| Abonelik | `/kontrol paneli/abonelik` | Faturalandırma portalı — ayrı uygulama bölümü |
+
+<Tip>
+**Çalışma saatleri**, navigasyonda **Şubeler** ve **Ayarlar** altında iki kez görünür. Her ikisi de aynı şube programını düzenler; Hangisini önce açtıysanız onu kullanın.
+</Tip>
+
+## Ayarlar nerede bulunur?
+
+Soldaki menünün alt kısmındaki **Ayarlar**'ı açın. İçeride şu ekranları bulacaksınız:
+
+| Ekran | Neleri kontrol ediyor |
+| --- | --- |
+| Genel / Markalaşma | Marka adınız, logonuz, renkleriniz, iletişim bilgileriniz ve para biriminiz (**Genel** ve **Marka Oluşturma** menü girişleri aynı ekranı açar) |
+| Modüller | Açabileceğiniz veya kapatabileceğiniz büyük özellikler (envanter, teslimat, bağlılık ve daha fazlası) |
+| Özellikler | Bireysel davranışlar için daha küçük açma/kapama düğmeleri |
+| Entegrasyonlar | Çevrimiçi ödeme sağlayıcıları (Payme, Click) |
+| Sipariş türleri | Her şubenin içeride yemek, paket servis, teslimat yapıp yapmadığı |
+| Çalışma saatleri | Şube başına açılış saatleri ve tatil kapanışları |
+| Vergi | Bir veya daha fazla vergi oranı ve bunların uygulanma şekli |
+| Servis ücretleri | Hizmet veya teslimat ücreti gibi ekstra ücretler |
+| Abonelik | Planınız ve faturalandırma |
+
+<Note>
+Ayarların çoğu **kiracı** (tüm işletmeniz) başına kaydedilir. **Sipariş türleri** ve **Çalışma saatleri** — birkaçı **şube** başına kaydedilir, bu nedenle önce bir şube seçersiniz. Tek lokasyonlu kafelerin yalnızca bir şubesi vardır ve bu onlara görünmez.
+</Note>
+
+## Vergi
+
+**Ayarlar → Vergi** altında bulun. Bu ekranda vergi oranlarınız yer almaktadır. İhtiyacınız kadarını oluşturabilirsiniz; her birinin bir adı, bir yüzdesi ve fiyatlarınıza zaten dahil edilip edilmediğine ilişkin bir ayarı vardır.
+
+### Vergi oranı ekleyin
+
+<Steps>
+  <Step title="Vergi ekranını açın ve ekle düğmesine tıklayın">
+Click **Vergi oluştur** (sağ üstte). Küçük bir form açılır.
+  </Step>
+  <Step title="Vergiyi adlandırın">
+"KDV" veya "Satış vergisi" gibi anlaşılır bir ad yazın. Bu ad makbuzlarda ve raporlarda görünebilir.
+  </Step>
+  <Step title="Oranı girin">
+Yüzdeyi yazın (örneğin, '12'). Alan %100 ile sınırlıdır ve ondalık sayıları kabul eder.
+  </Step>
+  <Step title="Kapsayıcı veya özel olanı seçin">
+Verginin nasıl işleyeceğini ayarlamak için **Vergi fiyata dahildir** anahtarını kullanın (aşağıda açıklanmıştır).
+  </Step>
+  <Step title="Kaydetmek">
+Click **Kaydet**. Yeni vergi listede görünür ve hemen etkinleşir.
+  </Step>
+</Steps>
+
+
+
+### Kapsayıcı ve ayrıcalıklı — önemli olan tek seçim
+
+Bu anahtar, verginin menü fiyatlarınızın *üzerine mi ekleneceğine* yoksa *zaten bunların içinde mi* ekleneceğine karar verir.
+
+| Ayar | Ne anlama geliyor | %12 oranında 100 öğeye ilişkin örnek |
+| --- | --- | --- |
+| Özel (kapat) | Üstüne vergi eklenir. Konuk, fiyatınıza **artı** vergiyi öder. | Misafir 112 öder; 12 vergidir. |
+| Kapsamlı (açma) | Vergi zaten listelenen fiyatınızın içindedir. Horyco fiyatın ne kadarının vergi olduğunu hesaplar. | Misafir 100 öder; Bunun yaklaşık 10,71'i vergidir. |
+
+<Tip>
+Halihazırda fiyatların reklamını nasıl yaptığınızla eşleşeni seçin. Menü fiyatlarınız misafirin ödeyeceği son fiyatsa **dahil** seçeneğini seçin. Kasada vergi eklerseniz **hariç**'i seçin. "Her şey dahil" menü fiyatlarını gösteren çoğu kafe ve restoran, dahil fiyatını kullanır.
+</Tip>
+
+### Mevcut vergileri yönetin
+
+Listedeki her verginin adı, ücreti, kapsayıcı/özel rozeti ve **Etkin** anahtarı gösterilir.
+
+- **Vergiyi Etkin anahtarla açın veya kapatın**; bir vergiyi silmeden duraklatmanız gerekiyorsa kullanışlıdır.
+- Verginin adını, ücretini veya kapsam ayarını değiştirmek için kalem simgesiyle bir vergiyi **düzenleyin**.
+- Çöp kutusu simgesiyle bir vergiyi **silin**. Onaylamanız istenecektir.
+
+        <Note>
+    Birçok küçük kafenin yalnızca tek bir vergi oranına (veya yerel kurallara bağlı olarak hiçbir vergi oranına) ihtiyacı yoktur. Tam hizmet veren restoranlar bazen birden fazla restoran çalıştırır — Horyco birden fazla restoranı birleştirmenize ve tüm aktif oranları bir siparişe uygulamanıza olanak tanır.
+    </Note>
+
+## Hizmet ücretleri
+
+**Ayarlar → Hizmet ücretleri** altında bulabilirsiniz. Hizmet ücreti, bir siparişe eklenen ekstra ücrettir; örneğin, yemekli hizmet ücreti veya teslimat ücreti. Vergiler gibi, birkaç tane oluşturabilir ve her birini açabilir veya kapatabilirsiniz.
+
+### Servis ücreti ekleyin
+
+<Steps>
+  <Step title="Click Servis ücreti oluştur">
+Düğme ekranın sağ üst köşesindedir.
+  </Step>
+  <Step title="Adını ver">
+Örneğin, "Hizmet ücreti" veya "Teslimat ücreti".
+  </Step>
+  <Step title="Türü seçin">
+**Yüzde** (siparişin bir payı) veya **Sabit tutar** (sabit bir tutar) seçeneğini seçin. Kur alanı eşleşecek şekilde değişir; yüzde olarak %'yi veya sabit olarak para tutarını gösterir.
+  </Step>
+  <Step title="Oranı veya tutarı girin">
+Örneğin, %10 hizmet ücreti için "10" veya sabit ücret için sabit sayı.
+  </Step>
+  <Step title="Geçerli olduğu yeri seçin">
+Ücreti sınırlamak için **Şunlara uygulanır** seçeneğini kullanın (aşağıdaki tabloya bakın).
+  </Step>
+  <Step title="Kaydetmek">
+Click **Kaydet**. Şarj anında aktif olur.
+  </Step>
+</Steps>
+
+
+
+### Hizmet ücretinin geçerli olduğu yerler
+
+| Seçenek | Ücret şuna eklenir… |
+| --- | --- |
+| Tüm siparişler | Türü ne olursa olsun her sipariş |
+| Yemek | Yalnızca şu tarihte yenilen siparişler |
+| Teslimat | Sadece teslimat siparişleri |
+
+Listedeki her satırda adı, türü, ücreti, geçerli olduğu yeri ve **Etkin** anahtarı gösterir. Düzenlemek için kalemi, silmek için ise çöp kutusu simgesini kullanın (onay ile).
+
+        <Note>
+    **Kafeler:** çoğu kahve dükkanı servis ücretlerini tamamen hariç tutabilir. **Tam hizmet veren restoranlar:** Burada klasik kullanım, içeride yemek servisi ücretidir; paket servisi ve teslimat siparişlerinin ücretlendirilmemesi için bunu "İçeride yemek" olarak ayarlayın.
+    </Note>
+
+## Sipariş türleri
+
+**Ayarlar → Sipariş türleri** altında bulun. Bu ekran, şubenin hangi yollardan emir alabileceğine karar verir. Önce bir dal seçin (dal seçiciyi kullanarak), ardından üç kartı değiştirin:
+
+| Sipariş türü | |
+| --- | --- |
+| Yemek | Masada yemek yiyen konuklar |
+| Paket Servis | Misafirlerin toplanması ve ayrılması |
+| Teslimat | Müşterinin adresine gönderilen siparişler |
+
+Anahtarları şubenin sunduklarıyla eşleşecek şekilde çevirin ve ardından **Kaydet**'i tıklayın.
+
+<Warning>
+**Üçünü de** kapatamazsınız; bir şubenin en az bir emir türünü kabul etmesi gerekir. Her şeyi devre dışı bırakırsanız ekran sizi uyarır ve Kaydet düğmesi siz en az birini yeniden etkinleştirene kadar kilitli kalır.
+</Warning>
+
+<Note>
+Yalnızca paket servisi olan bir kahve büfesi yalnızca **Paket Servisi** özelliğini etkinleştirebilir. Teslimatı da gerçekleştiren tam hizmet veren bir restoran, üçünü de mümkün kılacaktır. Bu seçimler, personelinizin bir siparişi aradığında ne göreceğini şekillendirir.
+</Note>
+
+## Çalışma saatleri
+
+Bunu **Ayarlar → Çalışma saatleri** altında bulabilirsiniz (ayrıca **Şubeler** menüsünden de bağlantı verilmektedir). Çalışma saatleri **şube başına** ayarlandığından, önce bir şube seçin. Ekranın iki bölümü vardır: haftalık çalışma saatleri ve tatiller.
+
+### Haftalık saatlerinizi ayarlayın
+
+Haftanın her günü için **Kapalı** onay kutusunun ve açılış/kapanış saatinin bulunduğu bir satır göreceksiniz:
+
+<Steps>
+  <Step title="Kapalı günleri işaretleme">
+Şubenin açılmadığı günler için **Kapalı** seçeneğini işaretleyin. Zaman alanları kaybolur.
+  </Step>
+  <Step title="Açılış ve kapanış saatlerini ayarlayın">
+Açık günler için, zaman seçicileri kullanarak **açılış** ve **kapanış** saatlerini ayarlayın. Yeni satırlar varsayılan olarak 09:00–22:00 şeklindedir.
+  </Step>
+  <Step title="Kaydetmek">
+Click alttaki **Kaydet** düğmesi. Kaydedildiğinde bir onay görüntülenir.
+  </Step>
+</Steps>
+
+
+
+### Tatiller ve özel günler
+
+Haftalık saatlerin altında, tek seferlik kapanışlar veya özel saatler (resmi tatil, özel etkinlik, erken kapanış) için **Tatiller ve Özel Günler** bulunur.
+
+<Steps>
+  <Step title="Click Tatil Ekle">
+Küçük bir iletişim kutusu açılır.
+  </Step>
+  <Step title="Tarihi seçin ve adlandırın">
+Takvim **tarihini** seçin ve ona "Yılbaşı Günü" gibi bir ad verin.
+  </Step>
+  <Step title="Tamamen kapalı veya özel saatleri seçin">
+Tüm gün boyunca kapatmak için **Tamamen kapalı** seçeneğini işaretli bırakın veya işareti kaldırın ve o tarih için özel **açık** ve **kapanış** saatlerini ayarlayın.
+  </Step>
+  <Step title="Kaydet">
+Click **Tatil Ekle**. Daha sonra çöp kutusu simgesiyle kaldırabileceğiniz listede görünür.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    Tatil listesi, geçerli yıl için eklediğiniz tatilleri gösterir. Bu, ekibiniz için bir planlama ve referans aracıdır; zaten bildiğiniz tarihleri, uygun olduğunda ayarlayın.
+    </Note>
+
+## Markalaşma
+
+**Ayarlar → Genel** (ilk ayarlar ekranı) altında bulun. Markalaşma, restoranınızın nasıl göründüğü ve müşterilerin size nasıl ulaşabileceğidir. Üç kart halinde gruplandırılmıştır.
+
+### Marka kimliği
+
+| Alan | Ne girilmeli |
+| --- | --- |
+| Marka adı | Restoranınızın adı (gerekli) |
+| Para Birimi | Fiyatlarınızın bulunduğu para birimi (gerekli) — listeden seçim yapın |
+| Açıklama | Kısa bir "hakkımızda" tanıtım yazısı |
+| Ana renk | Onaltılı kod olarak marka renginiz (ör. `#FF5733`); bir renk örneği canlı önizlemeyi gösterir |
+| Çalışma saatleri | Serbest metinli saat satırı, ör. '09:00 - 22:00' |
+| logosu | Logo resminizi yükleyin |
+| Afiş | Geniş bir banner resmi yükleyin |
+
+<Warning>
+**Para birimi**, her fiyatın ve toplamın Horyco'de nasıl görüntüleneceğini etkiler. İşletmenizi ilk kez yapılandırdığınızda bunu doğru şekilde ayarlayın ve yalnızca gerçekten istiyorsanız değiştirin; mevcut fiyatları dönüştürmez, yalnızca yeniden etiketler.
+</Warning>
+
+### Temas etmek
+
+Müşterilerinizin (ve kendi kayıtlarınızın) bilgilerinizi tek bir yerde görebilmesi için bir **telefon**, **e-posta** ve **adres** ekleyin.
+
+### Sosyal medya
+
+**Instagram**, **Telegram** ve **Facebook** için bağlantılar ekleyin.
+
+Herhangi bir bölümde işiniz bittiğinde alttaki **Değişiklikleri kaydet** seçeneğini tıklayın. Bir logo veya banner yüklüyorsanız görselin yüklenmesi tamamlanırken düğmede bir döndürücü görüntülenir.
+
+<Tip>
+Her şeyi bir kerede doldurmanıza gerek yok. Zorunlu alanlar yalnızca **Marka adı** ve **Para birimi**'dir; geri kalanını zamanla ekleyebilirsiniz.
+</Tip>
+
+## Modüller
+
+**Ayarlar → Modüller** altında bulun. Envanter, teslimat, yemek masaları, mutfak ekranı, sadakat ve raporlama gibi modüller Horyco'ın büyük yapı taşlarıdır. Bir modülü açtığınızda ekranları ve araçları eklenir; bunu kapatmak, çalışma alanınızı basit tutmak için bunları gizler.
+
+Her modül, adı, kısa açıklaması ve açma/kapama düğmesi olan bir kart olarak gösterilir. Listeyi filtrelemek için üstteki **arama kutusunu** kullanın.
+
+- **Bir modülü açma/kapama düğmesini kullanarak açın veya kapatın**. (Bunları değiştirmek için ayarlar-düzenleme iznine ihtiyacınız var.)
+- **Kilitli modüller** bir anahtar yerine bir durum rozeti ve **Yükseltme** düğmesi gösterir; bunlar daha yüksek bir plana aittir. ClickYükseltme sizi abonelik planlarınıza götürür.
+- Bazı modüller **dal bazında geçersiz kılınabilir**. Bir modül bunu destekliyorsa, **Şubeleri yönet** seçeneği bu özelliği bazı konumlar için etkinleştirmenize ancak bazı konumlar için etkinleştirmenize olanak sağlar.
+
+<Note>
+**Kafeler** genellikle envanter ve teslimat gibi ağır modülleri devre dışı bırakıp işleri yalın tutabilir. **Tam hizmet veren restoranlar** genellikle yemek masalarını, mutfak ekranını ve envanteri açar.
+</Note>
+
+## Özellikler
+
+**Ayarlar → Özellikler** altında bulun. Modüllerin büyük yetenekler olduğu durumlarda Özellikler, her biri bir ad ve anahtarla birlikte bir kart olarak gösterilen daha küçük açma/kapama davranışlarının bir listesidir. Bir anahtarı çevirdiğinizde değişiklik anında kaydedilir; ayrı bir Kaydet düğmesi yoktur.
+
+<Tip>
+Liste boşsa, planınızda şu anda değiştirilebilir özellik yoktur; yanlış bir şey yoktur. Birini değiştirmek için özel bir nedeniniz olmadığı sürece varsayılanları olduğu gibi bırakın.
+</Tip>
+
+## Entegrasyonlar (çevrimiçi ödemeler)
+
+**Ayarlar → Entegrasyonlar** altında bulun. Konukların elektronik olarak ödeme yapabilmesi için çevrimiçi ödeme sağlayıcılarını bağladığınız yer burasıdır. Horyco şu anda iki sağlayıcıyı desteklemektedir:
+
+| Sağlayıcı | Notlar |
+| --- | --- |
+| Payme | Payme satıcı kimliğiniz ve anahtarınızla yapılandırın |
+| Click | Click satıcı kimliğiniz ve gizli anahtarınızla yapılandırın |
+
+Her sağlayıcı, **Etkin** ve **Yapılandırılmış** olup olmadığını gösteren bir kart olarak görünür.
+
+### Bir sağlayıcıya bağlanın
+
+<Steps>
+  <Step title="Click Sağlayıcının kartında yapılandırma">
+Bu sağlayıcı için bir form açılır.
+  </Step>
+  <Step title="Aç">
+Sağlayıcıyı etkinleştirmek için **Etkin** kutusunu işaretleyin.
+  </Step>
+  <Step title="Kimlik bilgilerinizi girin">
+Sağlayıcıdan aldığınız **Satıcı Kimliği** ve **Gizli anahtarı** yapıştırın.
+  </Step>
+  <Step title="Kaydetmek">
+Click **Kaydet**. Kartta artık **Yapılandırıldı** rozeti gösteriliyor.
+  </Step>
+</Steps>
+
+
+
+        <Note>
+    Güvenliğiniz için, formu yeniden açtığınızda kayıtlı anahtarlar gizlenir; saklanan gizli bilgi yerine boş alanlar görürsünüz. Mevcut değeri korumak için bir alanı boş bırakın veya değiştirmek için yeni bir değer yapıştırın.
+    </Note>
+
+### Bağlantıyı test edin
+
+Sağlayıcı yapılandırıldıktan sonra **Test** düğmesi görünür. Click, Horyco'nin sağlayıcıyı tanıdığını ve hizmetine ulaşabildiğini doğrular.
+
+<Warning>
+**Test** düğmesi, sağlayıcının kurulu ve erişilebilir durumda olup olmadığını kontrol eder; satıcı kimliğinizin ve gizli anahtarınızın doğru olduğunu **doğrulamaz**. Gerçek kanıt, sağlayıcıyla yapılan başarılı bir test işlemidir. Kimlik bilgilerinizi Payme veya Click'nin size verdikleriyle karşılaştırarak bir kez daha kontrol edin.
+</Warning>
+
+<Note>
+Özbekistan dışındaki kart işlemcileri (örneğin, uluslararası kart ödemeleri) bu ekranda değil, abonelik faturalandırma kurulumunuz aracılığıyla gerçekleştirilir. Bugün burada yalnızca Payme ve Click görünüyor.
+</Note>
+
+## Mali gelirler ve rezervasyonlarla ilgili bir not
+
+Sahiplerin sıklıkla sorduğu birkaç özellik henüz hazır değil ve biz de bu konuda açık olmak istiyoruz:
+
+<Warning>
+**Resmi mali (Soliq/OFD) makbuz gönderimi yakında sunulacak.** Horyco sipariş, vergi ve makbuz ayrıntılarını doğru bir şekilde oluşturur ancak vergi dairesine canlı gönderim, hâlâ bağlı olan mali kimlik bilgileri gerektirir. O zamana kadar basılı makbuzlar açıkça henüz mali değil olarak işaretleniyor. Henüz resmi mali raporlama için Horyco'a güvenmeyin.
+</Warning>
+
+<Note>
+**Masa rezervasyonları yakında geliyor.** Bugün salonları ve masaları düzenleyebilir ve yemek servisini başlatabilirsiniz, ancak misafir kabul etme ve yönetme **rezervasyonları** henüz mevcut değildir. Aynı durum gelişmiş çok istasyonlu mutfak yönlendirmesi için de geçerlidir.
+</Note>
+
+## Kim ne yapıyor (POV)
+
+### Mal sahibi
+
+- **Para birimini** ve **markalamayı** bir kez ayarlar; yıl ortasında para birimi etiketi değişikliklerini önler
+- Planı eşleştirmek için modülleri açar/kapatır; kilitli modül kartlarında **Yükseltme** kullanır
+- Payme/Click kimlik bilgilerini bağlar; gerçek bir test işlemiyle doğrulanır
+
+### Müdür
+
+- "Ayarlar:düzenleme" kabul edilirse şubeleri için **sipariş türleri** ve **çalışma saatleri** güncellenir
+- Sahibi olmadan abonelik veya kiracı modülleri değiştirilemez
+
+### Muhasebe danışmanı
+
+- Finans raporlarını yorumlamadan önce **Vergi** dahil/hariç kurulumunu okur
+- Ödemeler yapılandırılmadıkça **Entegrasyon** erişimine ihtiyaç duymaz
+
+## Senaryolar
+
+### Senaryo A — Envanteri yalnızca bir şube için etkinleştirin
+
+1. **Ayarlar → Modüller → Envanter → Şubeleri yönet**
+2. Depo şubesini etkinleştirin; yiyecek kamyonu şubesini kapalı bırakın
+3. Kenar çubuğu şubesi → envanter özellikli site → [Envanter](/tr/admin/inventory) yüklenir
+
+### Senaryo B — Yalnızca amiral gemisinde yemek servisi
+
+1. **Modüller → Yemek Yeri → Şubeleri yönet** → amiral gemisi için açık, kiosk için kapalı
+2. Kiosk **Sipariş türleri** → yalnızca paket servisi
+
+### Senaryo C — KDV dahil menü
+
+1. **Ayarlar → Vergi → Oluştur** → %12 → **Fiyata KDV dahildir** AÇIK
+2. Menü fiyatları raf fiyatı olarak kalır; makbuzlar vergiyi dahili olarak böler
+
+### Senaryo D — Modül Yükseltmeyi gösterir
+
+1. Click Kilitli kartta **yükseltme** → **Abonelik** planları
+2. Satın aldıktan sonra Modüller'e dönün — AÇIK konuma getirin
+
+## Kenar kasaları
+
+| Durum | Davranış |
+| --- | --- |
+| Tüm sipariş türleri kapalı | Kaydetme engellendi — en az bir tane gerekli |
+| Entegrasyon Testi düğmesi | Yalnızca erişilebilirlik — kimlik doğrulaması değil |
+| Özellikler sekmesi boş | Planda isteğe bağlı özellik bayrağı yoktur — normal |
+| Para birimi değişikliği | Tutarları yeniden etiketler — kayıtlı fiyatları dönüştürmez |
+| Modül hizmetin ortasında devre dışı bırakıldı | Özellik kullanıcı arayüzü engellendi; veriler genellikle korunur |
+
+## Sırada ne var
+
+<CardGroup cols={2}>
+  <Card title="Şubeler ve lokasyonlar" href="/tr/admin/branches">
+    Her konumu, tablolarını ve özel ayarlarını yönetin.
+  </Card>
+  <Card title="Menü" href="/tr/admin/menu">
+    Fiyatlarınızın geçerli olduğu kategorilerinizi, ürünlerinizi ve değiştiricilerinizi oluşturun.
+  </Card>
+  <Card title="Finans ve raporlar" href="/tr/admin/finance">
+    Raporlarınızda vergilerin, hizmet ücretlerinin ve ödemelerin nasıl yer aldığını görün.
+  </Card>
+  <Card title="Abonelik ve planlar" href="/tr/admin/subscription-billing">
+    Kilitli modüllerin kilidini açın ve faturalamayı yönetin.
+  </Card>
+</CardGroup>
+

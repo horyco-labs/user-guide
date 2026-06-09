@@ -1,0 +1,113 @@
+---
+title: "Ağ kontrol listesi"
+description: "Güvenilir Horyco POS, mutfak yazıcıları, KDS ve çoklu tablet senkronizasyonu için Wi-Fi ve yönlendirici ayarları — açılış öncesi kontrol listesi ve kesinti başucu kitabı."
+---
+Bu sayfanın sonunda kasaları, yazıcıları ve mutfak ekranlarını normal bir hizmet aracılığıyla çevrimiçi tutan bir ağ kurulumuna ve internet kesildiğinde kısa bir taktik kitabına sahip olacaksınız.
+
+Horyco nakit satışlar için **öncelikle çevrimdışıdır**, ancak **kart, EPS, canlı KDS, geri ödemeler ve menü tazeliği** tümünün çalışan bir bağlantıya ihtiyacı vardır. Soğutma bütçeniz gibi istikrarlı Wi-Fi için bütçe.
+
+## Açılış öncesi kontrol listesi (15 dakika)
+
+Mekanın kablolarını çekerken bunu bir kez çalıştırın, ardından aylık olarak kontrol edin.
+
+<Steps>
+  <Step title="Yazdırılan veya senkronize edilen her şey için tek LAN">
+**Kayıtları, mutfak yazıcısını ve KDS tableti** **aynı işletmeye Wi-Fi** koyun — misafir Wi-Fi değil, personel telefonlarının erişim noktasına değil. Konuk ağları genellikle cihazdan cihaza trafiği engeller.
+  </Step>
+  <Step title="Yazıcı IP'lerini ayırın (önerilir)">
+Yönlendiricinizde, her ağ yazıcısı için **DHCP rezervasyonları** atayın; böylece elektrik kesintisinden sonra adresi asla değişmez.
+  </Step>
+  <Step title="Her kayıttan test edin">
+Her kasada: Makbuz ve Mutfak rolleri için **Ayarlar → Yazıcılar → deneme baskısı**. Acele sırasında değil servis öncesinde düzeltin.
+  </Step>
+  <Step title="Canlı bir satışı test edin">
+Makbuz + mutfak bileti (kullanıldıysa) ile bir nakit satış. Yalnızca keşfi değil, kuyruğu da onaylar.
+  </Step>
+  <Step title="Mutfak yolu">
+KDS kullanıyorsanız, mutfak tabletinde **mutfak rotasını** açın ve görünen kasadan **Mutfağa Gönder** testini onaylayın (veya yazıcıya güvenin — bkz. [Mutfak ekranı](/tr/pos/kitchen-kds#set-up-a-kitchen-device)).
+  </Step>
+  <Step title="Hız ve yedekleme">
+**≥10 Mbps** kullanılabilir internetin zirvede olmasını hedefleyin. İSS hesabınızı ve yönlendirici yönetici şifrenizi, yalnızca yükleyicinin telefonunda değil, yöneticinin bulabileceği bir yere not edin.
+  </Step>
+</Steps>
+
+
+
+## Önemli olan yönlendirici ayarları
+
+| Ayar | Tavsiye | Neden |
+| --- | --- | --- |
+| **Konuk ağ izolasyonu** | POS VLAN için kapalı veya POS için konuk kullanmayın | Tableti engeller → yazıcı |
+| **AP istemci izolasyonu** | POS SSID'de **Devre Dışı** | Kayıtların yazıcıları görmesini durdurur |
+| **Çift bantlı yönlendirme** | Sinyal güçlüyse tabletler için **5 GHz**'i tercih edin; Ucuz yazıcı radyoları için 2,4 GHz | Damlaları azaltır |
+| **Kanal genişliği / tıkanıklığı** | Yoğun bölgelerde sabit kanal | Daha az gizemli ayrılma |
+| **Esir portalı** | POS SSID'de **Hayır** | Arka plan senkronizasyonunu bozar |
+| **Tablette VPN** | **Kapalı** hizmet sırasında | Gecikme süresi ekler; yerel yazdırma yollarını bozuyor |
+
+        <Note>
+    **Mobil yük devretme:** 4G/5G yönlendirici yedeklemesi, kısa İSS kesintilerinden kurtarır. Horyco nakit satışları çevrimdışı sıraya koyar, ancak EPS ve kart girişi yeniden bağlandığınızda yine de yukarı akış internete ihtiyaç duyar.
+    </Note>
+
+## Cihaz yerleştirme
+
+| Cihaz | İpucu |
+| --- | --- |
+| **Sayaç kaydı** | AP'ye görüş hattı; metal raflardan kaçının Faraday kafesleri |
+| **Mutfak yazıcısı** | Wi-Fi arka tarafta zayıfsa Ethernet; tabletlerle aynı alt ağ |
+| **KDS tablet** | Özel montaj parçası, her zaman güç sağlanır; gezinen personelle paylaşmayın |
+| **Birden fazla AP** | Aynı SSID, kesintisiz dolaşım; tabletlerin uzaktaki AP'ye yapışmadığını doğrulayın |
+
+## Durum çipi — değiştiğinde ne yapılmalı
+
+| Çip | Anlamı | Eylem |
+| --- | --- | --- |
+| **Çevrimiçi** (yeşil) | Sağlıklı | Yok |
+| **Senkronizasyon** (sarı) | Yükleme kuyruğu | Bekle |
+| **Çevrimdışı** (kırmızı) | İnternet yok | Sadece nakit; düzeltme Wi-Fi/ISP |
+| **Senkronizasyon Hatası** (kırmızı) | Sıra sıkıştı | Bağlantı geri döndükten sonra **tam yenileme**; bkz. [Sorun Giderme](/tr/help/troubleshooting) |
+
+## Eski menü bloğu (~24 saat çevrimdışı)
+
+Bir kasa yaklaşık **bir gün** içinde senkronize edilmezse, Horyco **Ücreti bloke ederek** güncelliğini yitirmiş öğelerin satılmasını engeller. Düzeltmek:
+
+1. İnterneti geri yükleyin
+2. **Ayarlar → Genel → Tam yenilemeyi çalıştır**
+3. Satışı yeniden deneyin
+
+Çok günlü, tamamen çevrimdışı çalışmayı planlamayın. Bkz. [Çevrimdışı çalışma](/tr/pos/offline).
+
+## Çoklu tablet aynı dal
+
+Bir şubedeki birden fazla kayıt, bulut aracılığıyla menü ve tabloları paylaşır. İhtiyaçları var:
+
+- Oturum açma sırasında aynı şube seçildi
+- **canlı** tablo güncellemeleri için güvenilir internet (çevrimdışı düzenlemeler çakışabilir)
+- **Cihaz başına yazıcı kurulumu** — yöneticiden senkronize edilmedi
+
+Bkz. [Birden fazla cihaz](/tr/pos/offline#multiple-registers).
+
+## Kesinti başucu kitabı (yöneticilere okuyun)
+
+1. **Nakit satmaya devam edin** — bağlantı geri döndüğünde yüklemeleri sıraya alın
+2. **Kartı/EPS konukları nakit paraya yönlendirin** veya çekleri açık tutun
+3. **Destek olmadan senkronizasyon sırasını temizlemeyin** — **Tam yenilemeyi** kullanın
+4. **Mutfak:** ISP kapalı ancak yerel Wi-Fi açıksa yazıcı LAN üzerinde çalışmaya devam eder
+5. **Geri yüklemeden sonra:** bekleyen sayının sıfıra ulaştığını onaylayın; uzun süreli kesinti varsa X report komutunu çalıştırın
+
+## İlgili sayfalar
+
+<CardGroup cols={2}>
+  <Card title="Yazıcılar" href="/tr/hardware/printers">
+    LAN/USB kurulumu ve AirPrint uyarıları.
+  </Card>
+  <Card title="Çevrimdışı çalışma" href="/tr/pos/offline">
+    İnternet olmadan ne işe yarar?
+  </Card>
+  <Card title="Sorun giderme" href="/tr/help/troubleshooting">
+    Senkronizasyon sıkışmış, eski menü, yazdırma hataları.
+  </Card>
+  <Card title="Yapılandırma tarifleri" href="/tr/hardware/configurations">
+    Mekan türüne göre donanım düzenleri.
+  </Card>
+</CardGroup>
+

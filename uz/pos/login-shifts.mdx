@@ -1,0 +1,158 @@
+---
+title: "Kirish, PIN-kodlar va siljishlar"
+description: "Menejer sifatida tizimga kiring, xodimlarga PIN-kod bilan kirishiga ruxsat bering, kun uchun kassa tortmasini oching va yoping, to‘langan/to‘langanligini yozib oling va X va Z reportlaringizni o‘qing — Horyco POS-da to‘liq ochish-yopish tartibi."
+---
+Bu sahifa sizni Horyco POS-terminalidagi kunlik ochish-yopish tartibi bo‘yicha ko‘rsatib beradi: menejer planshetga imzo qo‘yadi, xodimlar shaxsiy PIN-kod bilan soatni kiritadi, siz kunlik kassa tortmasini boshlang‘ich float bilan ochasiz, naqd pulning kirib-chiqishini boshqarasiz, xohlagan vaqtda oraliq o‘qishni amalga oshirasiz va kunni hisoblangan naqd pul hisobi bilan yopasiz. Oxirida siz qaysi ekran nima qilishini va buni kim qila olishini aniq bilib olasiz.
+
+<CardGroup cols={2}>  <Card title="Qaysi yorliqlarni kim ko'radi?" href="/uz/pos/roles-permissions">Kassir va menejer va oshxona - planshetdagi ruxsatlar.  </Card>  <Card title="POS sozlamalari (tishli uzatma belgisi)" href="/uz/pos/settings-terminal">Ushbu qurilmadagi mavzu, til, printerlar, sinxronlash navbati.  </Card></CardGroup>
+
+## Kim va qanday tizimga kiradi
+
+Ikkita alohida kirish mavjud va ular turli vazifalarni bajaradi:
+
+| Kirish | Kim foydalanadi | U nima ochadi |
+| --- | --- | --- |
+| **Menejerga kirish** | Planshetning egasi yoki boshqaruvchisi | Planshetni kompaniyangizga ulaydi va filialni tanlaydi. Buni qurilma ishga tushganda (yoki kimdir planshetni kompaniyadan chiqqandan keyin) bir marta qilasiz. |
+| **Xodimlar PIN-kodi** | Har bir jamoa a'zosi, butun kun | Buyurtmalarni kim qabul qilayotganini va naqd pul bilan muomala qilayotganini aniqlaydi. Xodimlar o'zlarining fotosuratlarini bosing va PIN-kodni kiriting - tez, parolsiz. |
+
+Muxtasar qilib aytganda: menejer planshetni o'ng bo'limga oladi, keyin planshet PIN-kod ekranda qoladi, shunda xodimlar telefon raqami va parolni qayta kiritmasdan, barcha smenada kelishi va ketishi mumkin.
+
+## 1-qadam - Menejerga kirish
+
+Menejerga kirish yangi planshetdagi birinchi ekrandir. Bu bo'lingan ekran — chap tomonda tizimga kirish shakli, o'ng tomonda fotosurat.
+
+<Steps>  <Step title="Telefon raqamingizni kiriting">Mamlakat O‘zbekistonga oldindan o‘rnatilgan (**+998**). 9 xonali mobil raqamingizni kiriting, masalan, “90 123 45 67”.  </Step>  <Step title="Parolingizni kiriting">Bu Horyco boshqaruv paneli uchun foydalanadigan parol. Uni ko'rsatish yoki yashirish uchun ko'z belgisiga teging. Unutdingizmi? Horyco boshqaruv panelidan parolingizni qayta o'rnating, so'ngra planshetga yangisi bilan kiring.  </Step>  <Step title="Kirish ga teging">Planshet kompaniya hisobingizga ulanadi.  </Step></Steps>
+
+<Note>Juda ko'p muvaffaqiyatsiz urinishlardan so'ng, kirish qisqa sovish uchun qulflanadi va qancha kutish kerakligini ko'rsatadi. Bu xavfsizlik xususiyati — taymerni kuting va qayta urinib ko‘ring.</Note>
+
+### Filialingizni tanlang
+
+Agar kompaniyangizda bir nechta filial bo'lsa, tizimga kirganingizdan so'ng siz **Filialni tanlang** ekranini ko'rasiz. Har bir filial o'z nomini, manzilini va kichik nuqtani ko'rsatadi - yashil faol degan ma'noni anglatadi. Ushbu planshet uchun moʻljallangan filialda **Tanlash** tugmasini bosing.
+
+Bu Horyco kunlik kassa tortmasi allaqachon ochiq yoki yo'qligini tekshiradigan payt. Agar shunday boʻlmasa, shu yerda **Open To'lov Sessiya** dialog oynasi paydo boʻladi, shunda siz kunlik suzishni kimdir buyurtma qabul qilmasdan boshlashingiz mumkin. (Quyidagi [3-qadam](#step-3-open-the-day-starting-float) ga qarang.)
+
+<Tip>Bitta joydagi kafe? Odatda filial tanlashni butunlay o'tkazib yuborasiz va to'g'ridan-to'g'ri sessiyani ochishga o'tasiz. Ko'pgina qahvaxonalar planshetni bir marta o'rnatadi va qurilma qayta o'rnatilmaguncha boshqa hech qachon menejer loginiga tegmaydi.</Tip>
+
+## 2-qadam — Xodimlar uchun PIN-kodga kirish va kirish vaqti
+
+Planshet novdaga o‘rnatilgandan so‘ng, u kun bo‘yi **PIN-ekran** ustida turadi. Bu erda xodimlar o'z smenalariga kirishadi.
+
+<Steps>  <Step title="Suratingizga teging">Ekran bo'ylab bir qator xodimlar avatarlari yuguradi. Oʻzingiznikiga teging. (Kichik qulf belgisi bilan avatar xiralashgan kishiga hali PIN-kod berilmagan — xodimlar boshqaruvi ostida boshqaruv panelida PIN-kodlarni o‘rnating.)  </Step>  <Step title="PIN kodingizni kiriting">Yuqorida ismingiz va rasmingiz yozilgan raqam paneli paydo bo'ladi. PIN kodingizni bosing; nuqtalar siz borganingizda to'ldiriladi. Noto'g'ri PIN kod nuqtalarni silkitadi, shunda siz qayta urinib ko'rishingiz mumkin. Boshqa odamni tanlash uchun **Orqaga** tugmasini bosing.  </Step>  <Step title="Soat kiring">PIN-kod bilan tizimga kirish smenani boshlaydi. Agar sizning smenangiz hali faol bo'lmasa, POS butun ekranni xiralashtiradi va o'rtada **Soat** kartasini ko'rsatadi — siz soat kirguningizcha uning orqasida hech narsa tegib bo'lmaydi. Smenani boshlash va kassa qulfini ochish uchun **Kirish** tugmasini bosing.  </Step></Steps>
+
+PIN-kod ekranining yuqori qismida har doim kompaniyangiz va filialingiz nomi, shuningdek burchakdagi **Kompaniyadan chiqish** tugmasi ko'rsatiladi. Ushbu tugma faqat planshetni kompaniyangizdan uzmoqchi bo'lganingizda (avval tasdiqlashni so'raydi) uchun mo'ljallangan - bir-birining o'rtasida almashinadigan xodimlar undan foydalanmasligi kerak. Kassani hamkasbingizga topshirish uchun ular o'zlarining avatarlari va PIN-kodlarini bosish kifoya.
+
+<Note>Agar PIN-kod ekranida **hech qanday to‘lov seansi ochilmagan** degan sarg‘ish banner ko‘rsatilsa, kassa xodimlarni ko‘rsatishi mumkin, lekin hali to‘lovlarni qabul qila olmaydi. Menejer birinchi navbatda kunlik sessiyani ochishi kerak — 3-qadamga qarang. Qayta-qayta PIN-ekranni blokirovkadan himoya qilish menejerga kirish bilan bir xil ishlaydi: juda ko'p noto'g'ri PIN-kodlar qisqa vaqt sovishini keltirib chiqaradi.</Note>
+
+### Soat tugadi
+
+Sizning smenangiz tugagach, POS-dan chiqing. Horyco avval **ko‘rib chiqish** dialog oynasini ko‘rsatadi, shunda siz tasdiqlashdan oldin siljishingizni tekshirishingiz mumkin:
+
+- Siz qancha vaqt ishlagansiz (smenaning davomiyligi)
+- Qancha buyurtma berdingiz?
+- Sizning umumiy daromadingiz **naqd pul** va **karta** ga bo'lingan
+
+Raqamlarni ko'rib chiqing, so'ng **Clock out** ni tasdiqlang. Bu sizning shaxsiy smena xulosangiz — u butun kun davomida kassa tortmasini yopmaydi. Bu menejerning alohida qadami (5-qadam).
+
+## 3-qadam - Kunni oching (suzishni boshlash)
+
+Har kim sotishdan oldin filialga ochiq **toʻlov sessiyasi** kerak — Horyco nomi “kassa tortmasi bugun biznes uchun ochiq”. **Open To'lov Sessiya** dialog oynasi kerakli vaqtda avtomatik ravishda paydo bo'ladi: menejer filialni tanlaganda va hali hech qanday seans ochilmaganida yoki birinchi odam kun uchun soatni kiritishga harakat qilganda.
+
+<Steps>  <Step title="Ochilish floatini kiriting">Naqd pulni kun boshida tortmasiga kiriting. Tez miqdordagi chiplar paydo bo'lishi mumkin (masalan, 100, 200, 300, 500) - maydonni tez to'ldirish uchun bittasini bosing. Agar chiplar bozoringizga mos kelmasa, summalarni filial valyutasida kiriting.  </Step>  <Step title="Eslatma qo'shing (ixtiyoriy)">Masalan, "ertalab tortmachani hisoblash" yoki uni kim hisoblagan.  </Step>  <Step title="Seansni ochish ga teging">Endi tortma ochiq va xodimlar buyurtmalarni qabul qilishlari mumkin.  </Step></Steps>
+
+<Tip>Hisoblash uchun jismoniy float yo'qmi? Nol suzuvchi bilan ochish uchun **O‘tkazib yuborish** tugmasini bosing. Naqd pulni keyinroq Naqd pul boshqaruvidan yozib olishingiz mumkin. Ammo ochiq holda halol hisoblash sizning kun oxiridagi naqd pul chekingizni aniq qiladi, shuning uchun bu 20 soniyaga arziydi.</Tip>
+
+<Note>Ochilish suzuvchisi tortmaning boshlang'ich nuqtasidir - u **sotish hisoblanmaydi** va sizning daromadingizni **ko'paytirmaydi**. Yakunlanganda Horyco sizning *kutilgan* naqd pulingizni (float + naqd sotish - naqd pulni qaytarish - to'langan + to'langan) siz hisoblagan naqd pul bilan solishtiradi. 5-bosqichga qarang.</Note>
+
+Soatni kiritganingizdan so'ng, POS-ning yuqori panelida **shift holati chipi** paydo bo'ladi - masalan **In 08:15 · 2s 15m**. U filialning toʻlov sessiyasi raqamini emas, **shaxsiy smenangizni** kuzatib boradi. **soatni tugatish** uchun uni bosing; avval siz siljish xulosasini olasiz.
+
+### Sessiya harakatlari (menejerlar)
+
+Naqd pulni boshqarish, X report va Z yopish ko'rinadigan tugmada **emas**. **To‘lov seansi ochiq bo‘lganda yashil siljish chipini uzoq bosib turing**, **sessiya harakatlari varaqini** oching, so‘ng **Naqd pulni boshqarish**, **X hisobot**-ni tanlang yoki oqimni yoping.
+
+<Note>Agar hech qanday to'lov seansi ochiq bo'lmasa, uzoq bosish hech narsa qilmaydi - birinchi navbatda kunlik seansni oching (3-qadam). PIN-kod ekranida sariq rangli **to‘lov seansisiz** banneri ko‘rsatilishi mumkin.</Note>
+
+## 4-qadam - Kun davomida naqd pul olish va chiqarish (to'langan / to'langan)
+
+Pul ba'zan savdo bo'lmagan sabablarga ko'ra tortmachaga kiradi yoki undan chiqib ketadi - o'zgartirish kiritish, etkazib berish haydovchisiga naqd pul to'lash, kichik naqd pul olish. Bularni yozib oling, shunda kun oxiridagi hisobingiz saqlanib qoladi. **Seans harakatlari varaqini ochish uchun shift chipini** uzoq bosib turing, so‘ng **Naqd pulni boshqarish** ("To‘lov / to‘lov") ni tanlang.
+
+**Naqd pulni boshqarish** ekranida:
+
+<Steps>  <Step title="Turni tanlang">**Toʻlov qilingan** (pul tortmasiga tushadi) yoki **Toʻlangan pul** (pul uni tark etadi) ga teging.  </Step>  <Step title="Miqdorni kiriting">Noldan katta har qanday miqdor.  </Step>  <Step title="Sabab qo'shing">Buning sababi Toʻlov uchun **kerak** (masalan, “mayda naqd pul yechib olish”) va Paid In uchun ixtiyoriy (masalan, “fondni oʻzgartirish”).  </Step>  <Step title="Yozib olish ga teging">Tugmada **Toʻlovni yozib olish** yoki **Toʻlovni yozib olish** koʻrsatiladi. Yozib olingan harakatlar quyida joylashgan **Oxirgi harakatlar** ro‘yxatida birinchi bo‘lib eng yangisi, naqd pulga kirish uchun yashil **+** va naqd pul chiqarish uchun sariq **−** bilan ko‘rsatiladi.  </Step></Steps>
+
+Har bir toʻlangan va toʻlangan toʻlovlar kutilgan tortma summasini avtomatik ravishda sozlaydi, shuning uchun kunning oxirida sizning yopilish hisobingiz hali ham bir xil boʻladi.
+
+<Note>Naqd pul harakatlarini faqat sessiya ochiq bo'lganda yozib olishingiz mumkin. Hech qanday seans ochiq bo'lmasa, bu ekran sizga birinchi navbatda birini ochishingizni aytadi.</Note>
+
+## 4½ qadam - X report (oraliq o'qish, yopish yo'q)
+
+O'rta smenada suratga olishni xohlaysizmi, masalan, smenani o'zgartirishdan oldin yoki shunchaki kun qanday o'tayotganini ko'rish uchun - hech narsani yopmasdan? **Smeta chipini uzoq bosib turing** → seans harakatlari → **X hisobot** («Oraliq naqd pulni o‘qish — yopish yo‘q»).
+
+X report **faqat o‘qish uchun**. U sessiyani yopmaydi va siz uni xohlaganingizcha chop etishingiz va chop etishingiz mumkin. Bu joriy ochiq sessiya uchun:
+
+| Siz nimani ko'rasiz | Ma'nosi |
+| --- | --- |
+| **Floatni ochish** | Seansni | bilan boshlagan naqd pul
+| **Kutilayotgan naqd pul** | Hozir tortmada nima bo'lishi kerak (float + naqd savdo - to'lovlarni qaytarish - to'langan + to'langan) |
+| **Jami daromad / Buyurtmalar / O'rtacha tekshirish** | Ushbu sessiya hozirgacha sotilgan |
+| **Sof daromad** | Chegirmalardan keyingi daromad (chegirma jami uning ostida ko'rsatiladi) |
+| **Maslahatlar** | Ushbu sessiyada to'plangan maslahatlar |
+| **To'lovlar parchalanishi** | Sotish naqd pul, karta va onlaynda qanday taqsimlanadi |
+| **Xodimlarning ishlashi** | Ushbu sessiyada har bir kishining hissasi |
+| **Eng yaxshi mahsulotlar** | Hozirgacha eng ko'p sotilgan mahsulotlar |
+
+Yuqoridagi banner bu **vaqtinchalik o‘qish — sessiya hali ochiq** ekanligini eslatadi. Raqamlarni yangilash uchun **Yangilash** tugmasini bosing va kvitansiya printeringizga yuborish uchun **X hisobotini chop etish** tugmasini bosing.
+
+<Tip>X report boshqaruvchining smenadagi do'stidir: o'qing, keyingi menejerga topshiring va kunning qaysi joyida bosilgan surati bor.</Tip>
+
+## 5-qadam - kunni yopish (Z report: haqiqiy float va farq)
+
+Kun oxirida menejer sessiyani yopadi va tortmachani hisoblaydi. Bu **Z report** — kun yakunidagi rasmiy hisobotni ishlab chiqaradi. Yakunlash ikki qismda amalga oshiriladi: naqd pulni hisoblang (kelishuv), keyin hisobotni ko'rib chiqing va chop eting.
+
+### Naqd pulni hisoblash (kelishuv)
+
+**Naqd pulni solishtirish** ekranida har bir veksel va tanga nominallari ko‘rsatilgan, birinchi navbatda eng yuqori. Har biri uchun **−** va **+** tugmalaridan foydalanib, qancha hisoblaganingizni kiriting. Siz ketayotganingizda, Horyco ishlayotgan **Jami hisoblangan** va jonli **variant bannerini** hisoblab chiqadi:
+
+- **Kutilayotgan** — tizim aytgan narsa tortmada bo'lishi kerak
+- **Hisoblangan** — siz haqiqatda hisoblagan narsangiz
+- Rangli kodlangan natija:
+
+| Natija | Ma'nosi | Rang |
+| --- | --- | --- |
+| **Aniq** | Kutilayotgan hisoblangan oʻyinlar — siz muvozanatlisiz | Yashil |
+| **Oshib ketdi** | Siz kutilganidan ko'proq hisobladingiz | Sariq |
+| **Qisqa** | Siz kutilganidan kamroq hisobladingiz | Qizil |
+
+Har qanday farqni tushuntirish uchun **Yopish eslatmalarini** qo'shing (har vaqt tugatganingizda yoki qisqarganingizda tavsiya etiladi). Yopishdan oldin Horyco sizni **faol buyurtmalar** ochiq bo‘lsa yoki **xodimlar hali ham ishlayotgan bo‘lsa** ogohlantiradi — sessiya yopilganda, bu xodimlar avtomatik ravishda o‘chiriladi.
+
+Tayyor boʻlgach, **Seansni yopish va yarashtirish** tugmasini bosing.
+
+<Warning>Sessiyaning yopilishi - bu tortma uchun savdo kunining oxiri. Barcha cheklar to'langanligiga va birinchi navbatda tortma to'liq hisoblanganligiga ishonch hosil qiling - bu ekrandagi ogohlantirishlar hali ham hamma narsani ochiq deb belgilaydi.</Warning>
+
+### Z report ni o'qing (kun oxiri hisoboti)
+
+Yopganingizdan so'ng, **Day-End Report** avtomatik ravishda ochiladi. Bu sizning Z report - yopiq sessiyaning doimiy rekordi. U ko'rsatadi:
+
+- **Jami daromad**, **Buyurtmalar** va **Seans uchun o‘rtacha chek**
+- **Sof daromad** (chegirmalardan keyin) va **Maslahatlar**
+- Naqd pul, karta va onlaynda **To'lovlar taqsimoti**
+- **Xodimlarning ishlashi** sessiyada ishlagan har bir kishi uchun
+- **Eng yaxshi mahsulotlar** sotilgan
+
+Yozuvlaringiz uchun chop etish uchun **Hisobotni chop etish** tugmasini bosing, keyin planshetni PIN-kod ekraniga qaytarish uchun **Bajarildi** tugmasini bosing va keyingi kunga tayyor.
+
+<Note>Kelishuv vaqtida haqiqiy tortmani hisoblaganingiz uchun Z report sizning **haqiqiy suzish va farqingizni** aks ettiradi, bu shunchaki taxmin emas. Ochilish suzishi, har bir naqd sotish va qaytarish, va har bir to'langan/to'langan to'lov siz bilan yarashgan kutilgan ko'rsatkichni aks ettiradi.</Note>
+
+## Kafe va to'liq xizmat: nimasi bilan farq qiladi
+
+- **Kafe / qahvaxona.** Bitta planshet, bitta tortma, bir hovuch xodimlar. Menejer loginini bir marta oʻrnatasiz, har kuni ertalab toʻxtash vaqti (yoki naqd pulsiz ishlayotgan boʻlsangiz, **Oʻtkazib yuborish**) bilan sessiya ochasiz va kechasi tez hisoblash bilan yoping. Naqd pulni kiritish/chiqish kamdan-kam uchraydi - asosan to'lovlarni almashtiring.
+- **To'liq xizmat ko'rsatadigan restoran.** Ko'proq PIN-kodlar, ko'proq smena o'zgarishlari va naqd pul bilan ishlash og'irroq bo'lishini kuting. Har bir menejerni topshirishda **X report** dan foydalaning, har safar naqd pul tortmasidan chiqqanda (haydovchilar, yetkazib beruvchilar COD, kichik naqd pul) **toʻlangan** qayd qiling va jadvallar hali ham yorliqlar ishlayotgan paytda yarashmaslik uchun yaqinda faol buyurtmalar haqida ogohlantirishni kuzatib boring.
+
+<Warning>**Tez orada — rasmiy fiskal tushumlar.** Horyco oʻz yozuvlaringiz va naqd pul nazorati uchun savdolar, X va Z reportlarni chop etadi. Oʻzbekiston soliq organiga taqdim etish (Soliq/OFD) **hali ishlamayapti** — fiskal maʼlumotlar va konfiguratsiya kutilmoqda. Ungacha bu hisobotlarni rasmiy fiskal tushumlar emas, operativ hujjatlar sifatida ko'rib chiqing. Fiskal topshirish yoqilgunga qadar chop etilgan cheklar mos ravishda belgilanadi.</Warning>
+
+## Tez muammolarni bartaraf etish
+
+<AccordionGroup>  <Accordion title="Xodimning avatari qulf bilan xiralashgan — ular kira olmaydi">Ularda hali PIN-kod yo‘q. Xodimlar boshqaruvi ostidagi boshqaruv panelida bittasini o'rnating, keyin u PIN-kod ekranida paydo bo'ladi.  </Accordion>  <Accordion title="PIN-kod ekrani hech qanday to'lov seansi ochiq emasligini aytadi">Menejer birinchi navbatda kunlik sessiyani ochishi kerak (3-qadam). Kassa xodimlarni ko'rsatishi mumkin, ammo unga qadar to'lovlarni qabul qila olmaydi.  </Accordion>  <Accordion title="Kirish soati bloklangan / ekran Clock in kartasi bilan xiralashgan">Bu normal holat - siz hali soatiga kirmagansiz. **Soatni kiritish** tugmasini bosing. Agar ochiq seans bo'lmasa, To'lov Seansni ochish dialog oynasi paydo bo'ladi, shunda siz xuddi shu bosqichda floatni o'rnatishingiz mumkin.  </Accordion>  <Accordion title="Noto'g'ri urinishlardan keyin kirish bloklanadi">Menejerga kirish va xodimlarning PIN-kodi takroriy noto'g'ri kiritilgandan so'ng qisqa vaqtni sovutish uchun qulflanadi. Ekranda ko'rsatilgan taymerni kuting, keyin qayta urinib ko'ring.  </Accordion>  <Accordion title="Naqd pul boshqaruvi ochiq sessiya yo'qligini aytadi">Siz faqat sessiya ochiq bo'lgan vaqtda to'langan/to'langan to'lovni yozib olishingiz mumkin. Avval kunlik sessiyani oching (3-qadam).  </Accordion></AccordionGroup>
+
+## Tegishli sahifalar
+
+<CardGroup cols={2}>  <Card title="POS planshetini sozlang" href="/uz/getting-started/pos-setup">Birinchi kundan oldin terminalni o'rnating va ulang.  </Card>  <Card title="Sizning birinchi savdongiz" href="/uz/getting-started/first-sale">Buyurtma tuzing, to'lovni qabul qiling va chekni chop eting.  </Card>  <Card title="To'lovni qabul qiling" href="/uz/pos/payments">Naqd pul, karta, o'zgartirish va kassada maslahatlar.  </Card>  <Card title="Xodimlar va PIN-kodlarni boshqaring" href="/uz/admin/staff">Jamoa a'zolarini qo'shing va ularning kirish PIN-kodlarini o'rnating.  </Card></CardGroup>

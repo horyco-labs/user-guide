@@ -1,0 +1,239 @@
+---
+title: "İlk satışınız (hızlı başlangıç)"
+description: "Bir vardiya açın, sipariş oluşturun, ödeme alın ve makbuz yazdırın; baştan sona Horyco POS ödeme akışının tamamı."
+---
+Bu sayfanın sonunda Horyco POS'ta tam bir satış başlatmış olacaksınız: giriş yapıp o gün için kasa çekmecesini açmış, öğeler eklemiş (düzenleyicilerle), bir sipariş türü seçmiş, ödeme almış ve müşteriye bir makbuz vermiş olacaksınız. Düğmelerin nerede olduğunu öğrendikten sonra tüm döngü bir dakikadan kısa sürer.
+
+<Note>
+Bu kılavuzda, personel PIN'inizle tabletinizdeki POS uygulamasında zaten oturum açtığınız ve şubenizde bir menünün yüklü olduğu varsayılmaktadır. Hala bunları ayarlamanız gerekiyorsa, öncelikle [admin menu setup](/tr/admin/menu) ve [cihaz kurulumunuzda](/tr/getting-started/pos-setup) ile başlayın.
+</Note>
+
+## Büyük resim
+
+Horyco POS bölünmüş bir ekrandır. **Menü** sol tarafı doldurur; **sipariş paneli** (geçerli kontrol) sağda bulunur. Soldaki öğelere dokunuyorsunuz, bunlar sağda yığılıyor ve sağ panelde sipariş türünü seçip siparişi mutfağa veya ödemeye gönderiyorsunuz.
+
+Üst kısımda gezinme sekmelerini (**Ana Sayfa**, **Tablolar**, **Siparişler**, **Müşteriler** ve **Geçmişi kontrol et**) artı geçerli saati, vardiya durumunuzu, ayarlar aracını ve kullanıcı avatarınızı bulacaksınız. (Hangi sekmeleri göreceğiniz rol izinlerinize bağlıdır, dolayısıyla ekranınızda daha az sekme görünebilir.)
+
+İşte her satışın izlediği yol:
+
+<Steps>
+  <Step title="Saati girin ve çekmeceyi açın">
+Vardiyanızı başlatın ve açılış nakit akışını ayarlayın.
+  </Step>
+  <Step title="Siparişi oluştur">
+Öğeler ekleyin, bunları değiştiricilerle özelleştirin ve yemek / paket servisi / teslimatı seçin.
+  </Step>
+  <Step title="Mutfağa gönder (isteğe bağlı)">
+Yiyecekleri şarj etmeden önce veya şarj etmek yerine mutfak yazıcısına ateşleyin.
+  </Step>
+  <Step title="Ödeme al">
+Nakit para, kart veya dijital cüzdan; para üstü ve bahşişler sizin için halledilir.
+  </Step>
+  <Step title="Makbuzu teslim edin">
+Yazdırın, e-postayla gönderin veya kısa mesaj gönderin; ardından bir sonraki siparişe başlayın.
+  </Step>
+</Steps>
+
+
+
+## Adım 1 — Saati girin ve vardiyayı açın
+
+Vardiyanız açılana kadar satış yapamazsınız. Hiçbir vardiya etkin değilse POS tüm ekranı karartır ve ortada **Saat girişi** kartını gösterir. Siz içeri girene kadar arkasındaki hiçbir şeye dokunulamaz.
+
+1. **Giriş saati**'ne dokunun.
+2. Bu şubede günün ilk satışı ise (henüz kasa seansı açılmamışsa), **Ödeme Seansını Aç** iletişim kutusu görüntülenir. Burası, açılıştaki nakit akışınızı (zaten çekmecede bulunan parayı) kaydettiğiniz yerdir.
+3. Açılış tutarını yazın veya anında doldurmak için hızlı tutar çiplerinden birine (**$100**, **$200**, **$300**, **$500**) dokunun.
+4. İsteğe bağlı olarak bir not ekleyin (örneğin, "sabah çekmecesi sayımı").
+5. **Oturum Aç**'a dokunun. Artık saatiniz doldu ve satmaya hazırsınız.
+
+<Tip>
+Sayılacak fiziksel paranız yok mu? Oturumu sıfır kayan noktayla açmak için iletişim kutusunda **Atla**'ya dokunun. **Nakit yönetiminden** sonradan giren ve çıkan nakitleri kaydedebilirsiniz. Açıkken dürüstçe saymak, gün sonu kasa raporunuzu doğru kılar, bu nedenle 20 saniyeye değer.
+</Tip>
+
+        <Note>
+    Açılış şamandırası çekmeceniz için yalnızca başlangıç ​​noktasıdır; bu bir satış olarak ** sayılmaz**. Günün sonunda Horyco beklenen kasa nakitlerinizi (değişken + nakit satışlar – nakit geri ödemeler – ödemeler) sizin için gerçek sayınız ile karşılaştırır. Tam kapanış için [vardiyalar ve nakit yönetimi](/tr/pos/login-shifts) adresine bakın.
+    </Note>
+
+## Adım 2 — Siparişe ürün ekleyin
+
+**Ana Sayfa** sekmesi seçildiğinde menü soldadır. Filtrelemek için yan raydaki bir kategoriye dokunun veya doğrudan bir öğeye atlamak için üst çubuktaki arama kutusunu kullanın. Sık kullanılan öğeler üstteki **Favoriler** şeridinde görünür.
+
+**Basit bir öğe eklemek için** (hiçbir seçim yapmanıza gerek yoktur), öğenin kartına dokunmanız yeterlidir. Doğrudan sağdaki sipariş paneline düşer.
+
+**Seçenekleri olan bir öğe eklemek için**, seçenekler ipucu gösteren bir karta dokunun ("2 seçenek" veya "1 eklenti" gibi küçük rozetler göreceksiniz). Aşağıdakileri yapabileceğiniz bir panel alttan yukarı doğru kayar:
+
+| Bölüm | Ne işe yarar |
+| --- | --- |
+| **Değiştirici grupları** | Boyut, süt veya sıcaklık gibi zorunlu veya isteğe bağlı seçenekler. Bazıları tek seçimlidir, bazıları ise birkaç tane seçmenize izin verir. |
+| **Eklentiler** | Ekstra şut veya taraf gibi kendi fiyatını taşıyan ekstra öğeler. |
+| **Yorum** | Mutfak biletinin üzerine basılan serbest metinli bir not; örneğin "buz yok" veya "alerji: fındık." |
+| **Miktar** | Kaç tane ayarlamak için **−** ve **+** düğmelerini kullanın. |
+
+Alttaki düğme geçerli fiyatı gösterir (örneğin **Siparişe ekle · 5,40$**). Özelleştirilmiş öğeyi çeke eklemek için buna dokunun.
+
+<Tip>
+Menüde olmayan bir şey için (tek seferlik bir ürün veya özel fiyat) ücret almanız mı gerekiyor? Yazdığınız adı ve fiyatı içeren bir **açık öğe** eklemek için sipariş paneli başlığındaki **not düzenle simgesine** dokunun. Açık öğeler, sabit menü fiyatlandırmanızı atladığından, bir öğe eklemek için **yönetici PIN'i** gerekir.
+</Tip>
+
+### Siparişi inceleme ve düzenleme
+
+Her öğe sağ taraftaki sipariş paneline gelir; **Alt Toplam**, varsa **Vergi**, **Hizmet ücreti** ve altta **Toplam** bulunur.
+
+- Seçeneklerini yeniden açmak ve değiştiricileri, miktarı veya notu değiştirmek için zaten siparişte bulunan bir öğeye dokunun.
+- Başlık simgeleri açık bir ürün eklemenize, **indirim** uygulamanıza (rolünüz izin veriyorsa) veya sepetin tamamını temizlemenize olanak tanır. Bir arabayı kazara mı temizlediniz? Hemen geri getirebilmeniz için **Geri Al** eylemi görünür.
+
+<Note>
+Vergi ve hizmet ücretinin görünüp görünmeyeceği şube ayarlarınıza bağlıdır. Vergi dahil fiyatlar satan bir kafe her iki satırı da göremeyebilir; tam hizmet veren bir restoran her ikisini de görebilir. Bunları **Kontrol Paneli → Ayarlar → Vergi** ve **Kontrol Paneli → Ayarlar → Hizmet Ücretleri**'nde yapılandırabilirsiniz. Bkz. [vergi ve hizmet ücretleri](/tr/admin/settings).
+</Note>
+
+## Adım 3 — Sipariş türünü seçin
+
+Sipariş panelinin üst kısmında üç çip bulunur. Satışa uygun olanı seçin:
+
+| Sipariş türü | Ne zaman kullanılmalı | Ne istiyor |
+| --- | --- | --- |
+| **Yemek servisi** | Konuk yemek yiyor | Bir tablo — bir tablo atamak için **Tablo seç**'e dokunun |
+| **Paket servis** | Müşteri onu yanına alır | Müşteri adı (telefon isteğe bağlıdır) |
+| **Teslimat** | Onu gönderiyorsun | Müşteri adı, telefonu, adresi, şehri ve teslimat talimatları |
+
+<Note>
+**Çoğu kahve dükkanı Takeaway** (veya masasız Dine-in) seçeneğinde kalabilir ve masa haritasına asla dokunmaz. Tam hizmet veren restoranlar genellikle **Tablolar** sekmesinden başlar; bir masaya dokunun, ardından **Yeni sipariş**'e dokunun; bu, masayı atar ve sizi otomatik olarak menüye geri getirir. Her iki durumda da işe yarar.
+</Note>
+
+Paket servis ve teslimat için müşteri alanlarını satır içi olarak doldurun. Teslimat, siparişin gönderilebilmesi için tam adresin verilmesini gerektirir; Horyco eksikse size hatırlatacaktır.
+
+### Şarj etmeden önce doğrulama
+
+Horyco, sipariş birkaç kontrolü geçene kadar **Şarj**'ı bloke eder. Düğme gri renkte kalırsa şu listeyi inceleyin:
+
+| Engelleyici | Ne göreceksiniz | Düzelt |
+| --- | --- | --- |
+| **Zaman aşımı yapılmadı** | **Saat girişi** kartıyla karartılmış ekran | **Giriş saati**'ne dokunun (ve istenirse oturumu açın) |
+| **Ödeme oturumu yok** | Sarı başlık veya üst çubukta **Oturum yok** | Yönetici günü bir açılış töreniyle açıyor |
+| **Boş sepet** | Ücret 0 $ gösteriyor veya devre dışı | En az bir öğe ekleyin |
+| **Gerekli değiştiriciler eksik** | Vurgulanan öğe; değiştirici paneli yeniden açılıyor | Gerekli her seçeneği tamamlayın (boyut, süt vb.) |
+| **Masasız akşam yemeği** | **Tablo seç** hala boş | Bir masa seçin veya Paket Servis |
+| **Adressiz teslimat** | Adres alanı vurgulandı | Caddeyi, şehri ve telefonu doldurun |
+| **Eski menü (çevrimdışı > ~24 ​​saat)** | Sert bloke — şarj edilemiyor | Yeniden bağlanın ve Ayarlar |
+
+<Tip>
+Devre dışı bırakılmış bir **Şarj** düğmesinin yanına gelin veya dokunun; ipucu (bugün İngilizce) genellikle engelleyicinin tam adını belirtir: giriş saati, oturum veya doğrulama.
+</Tip>
+
+## Adım 4 — Mutfağa gönderin (isteğe bağlı)
+
+Yemeğin misafir ödemeden önce yapılması gerekiyorsa (tipik tam servis akışı) önce onu mutfağa gönderin.
+
+- **Paket ve teslimat siparişlerinde** **Mutfağa Gönder** düğmesi gösterilir. Siparişin tamamını mutfak yazıcısına göndermek için buna dokunun.
+- **Yemek siparişleri** **kurslar** desteği: henüz bitmemiş her yemek için bir **Ateş kursu** düğmesi göreceksiniz, böylece mezeler şebekeden önce ateşlenebilir.
+
+Gönderdiğinizde, Horyco masa veya sipariş numarasını, ürünleri, yorumları ve daha da önemlisi bunları taşıyan ürünler için **alerjen uyarılarını** içeren bir mutfak bileti yazdırır.
+
+<Note>
+Mutfak biletleri, ağınızdaki "mutfak" rolüne atanmış yazıcıda yazdırılır. Aynı siparişi **farklı istasyonlar için farklı yazıcılara** (örneğin, ayrı bir çubuk ve ızgara yazıcısı) göndermek **çok yakında** geliyor; bugün tüm mutfak eşyaları birlikte yazdırılıyor. Yazıcılarınızı [donanım → yazıcılar](/tr/hardware/printers) bölümünden kurun.
+</Note>
+
+Önce ödemeyi alan hızlı servisli bir kafe, bu adımı tamamen atlayabilir ve doğrudan şarj işlemine geçebilir; bunun yerine mutfak kopyası en sonda yazdırılabilir.
+
+## Adım 5 — Ödemeyi alın
+
+Toplamaya hazır olduğunuzda, sipariş panelinin alt kısmındaki büyük **Şarj** düğmesine dokunun (toplamı gösterir, örneğin **12,60 $ tahsilat**). Bu, ödeme ekranını açar.
+
+Ödeme ekranının sol tarafında sipariş, sağ tarafında ise ödeme kontrolleri gösterilmektedir. Üstteki sekmelerden bir yöntem seçin:
+
+| Yöntem | Nasıl çalışır |
+| --- | --- |
+| **Nakit** | Müşterinin size ne verdiğini girin veya hızlı nakit çekme çipine dokunun. **Yuvarlama** temiz bir miktara sabitlenir ve Horyco **vadesi gelen değişikliği** gösterir. Nakit ödemede bağlı nakit çekmecesi otomatik olarak açılır. |
+| **Kart** | **Kart**'a dokunun ve ardından kart türünü seçin. Kişisel ve kurumsal kartlar bağlı terminalinizden geçer; başka yollarla ödenen bir kartı da manuel olarak kaydedebilirsiniz. |
+| **Dijital cüzdan (EPS)** | Click, Payme, Uzcard ve Humo gibi mobil cüzdan ödemeleri. Sağlayıcıyı ve işlem referansını kaydedersiniz. |
+
+### EPS (elektronik ödemeler) — gerçekte nasıl çalışır?
+
+Horyco bugüne kadar misafirin telefonundan otomatik olarak para **çekmiyor**. **EPS** seçtiğinizde:
+
+1. Misafir normalde yapacağı gibi **Click**, **Payme** veya banka uygulamasında ödeme yapar.
+2. POS'ta **sağlayıcıyı** seçersiniz (Click, Payme, Uzcard, Humo).
+3. Ekranlarından **işlem referansını** veya onay kodunu yazarsınız.
+4. Tutarı onaylayıp siparişi kapatıyorsunuz.
+
+Bu referans, sağlayıcı tarafından makbuzunuza ve gün sonu toplamlarınıza kaydedilir; Payme/Click satıcı ekstreleriyle mutabakat sağlamak için gereklidir.
+
+| Sağlayıcı | Nerede yapılandırılır | İnternete mi ihtiyacınız var? |
+| --- | --- | --- |
+| **Click** | **Kontrol Paneli → Ayarlar → Entegrasyonlar** | Evet |
+| **Payme** | **Kontrol Paneli → Ayarlar → Entegrasyonlar** | Evet |
+| **Uzcard / Humo** | POS'ta kaydedildi; entegrasyon kullanıma göre değişir | Evet |
+
+<Warning>
+**EPS sekmesi, şubeniz için çevrimiçi ödemeler etkinleştirilene kadar** gri renkte kalır **ve** yalnızca katılım sırasında girilen kimlik bilgileri değil, yönetici bölümünde entegrasyonlar da yapılandırılır (bu adım devam etmeyebilir). Kayıt olduktan sonra ağ geçitlerini yapılandırın ve personeli eğitmeden önce sekmenin etkin olduğunu doğrulayın. Bkz. [İlk Katılım SSS](/tr/getting-started/create-account#common-onboarding-pitfalls).
+</Warning>
+
+1. Yöntemi seçin.
+2. Tuş takımını veya hızlı para çekme çiplerini kullanarak tutarı girin veya onaylayın.
+3. **bahşiş** eklemek için tuş takımının üzerindeki bahşiş kontrolüne dokunun ve bir miktar seçin.
+4. **Ödeme**'ye dokunun. Nakit ödemelerde vadesi gelen para üstü gösterilir ve çekmece açılır. Kart ve cüzdan için türü/referansı onaylayacaksınız.
+5. Bakiye sıfıra ulaştığında bitirmek için **Onayla**'ya dokunun.
+
+<Tip>
+Çeki insanlar arasında bölüşmek mi? Ödeme ekranının bölünmüş bir modu vardır; bir kişi ekleyin, ardından bakiyeyi her birine atayın veya eşit olarak bölün. Bu, tam hizmet tabloları için en kullanışlıdır; kafelerin buna nadiren ihtiyacı vardır.
+</Tip>
+
+<Warning>
+**dijital cüzdan (EPS)** sekmesi görünür ancak şubeniz için çevrimiçi ödemeler etkinleştirilene kadar gri renkte kalır. Devre dışı bırakılmışsa, yine de normal şekilde nakit ve kart alabilirsiniz. Çevrimiçi ödemeleri açmak, yalnızca ilk katılım sihirbazının değil, [ödeme kurulumunuzun](/tr/admin/settings) ve [Entegrasyonlarınızın](/tr/admin/settings) bir parçasıdır.
+</Warning>
+
+### İlk satışınızda bilmeye değer uç durumlar
+
+| Durum | Ne olur | Ne yapmalı |
+| --- | --- | --- |
+| **Konuk toplamdan daha fazla nakit öder** | Değişiklik tarihi gösteriliyor; kabloluysa çekmece açılabilir | El değişimi; alındıyı onayla |
+| **Konuk parayı bölüşür + EPS** | Bölünmüş mod; her bölüm sıfıra ulaşmalıdır **Kalan** | Bölmeyi kullanın; **Onayla**'dan önce her iki ihaleyi de bitirin |
+| **Bölünmüş zamanlayıcı (~15 dk)** | Kısmi ödeme iptal edilirse kilitlenebilir | Admin'de aynı terminalde veya yönetici düzeltmelerinde tamamlayın |
+| **Ödemeden önce Mutfağa Gönderin** | Bilet baskıları; sipariş açık kalır | Yiyecek hazır olduğunda şarj edin — normal tam hizmet akışı |
+| **Mutfaktan önce ödeyin** | Makbuz ekranında **Mutfak kopyasını** kullanın | QSR/kafe modeli |
+| **Açık ürün (özel fiyat)** | Yönetici PIN'i gerekli | Yönetici PIN'i girer; idareli kullanın |
+| **Çevrimdışı satışın ortasında** | Nakit hâlâ çalışıyor; EPS/kart engellendi | Çevrimiçi olana kadar nakit alın veya çeki bekletin |
+| **Aynı gün geri ödeme** | Geçmişi kontrol et yerine **Siparişler → Ücretli** seçeneğini kullanın | Geçmişi kontrol etme geri ödeme yolu başarısız olabilir — bkz. [Geri ödeme sorunlarını giderme](/tr/help/troubleshooting#refunds-and-voids) |
+
+## Adım 6 — Makbuzu teslim edin
+
+Ödeme onaylandıktan sonra **Ödeme başarılı** ekranı tutarı, yöntemi ve yapılan değişiklikleri gösterir. Buradan müşterinin makbuzunu nasıl istediğini seçin; birden fazla seçim yapabilirsiniz:
+
+| Seçenek | Ne işe yarar |
+| --- | --- |
+| **Yazdır** | Makbuz yazıcınıza kağıt makbuz yazdırır. |
+| **E-posta** | Müşterinin e-postasını yazın ve dijital olarak gönderin. |
+| **SMS** | Müşterinin telefonunu yazın ve ona mesaj gönderin. |
+| **Mutfak kopyası** | Ekstra bir mutfak bileti yazdırır (önce ödemeyi aldıysanız kullanışlıdır). |
+| **Mali** | Basılı makbuzdaki mali (vergi) ayrıntıları içerir. |
+| **Makbuz yok** | Tamamen atlayın. |
+
+Seçiminizi yapın (veya **Makbuz yok**'a dokunun), ardından işlemi tamamlamak için **Onayla**'ya dokunun. POS, çeki temizler ve sizi bir sonraki müşteri için hazır olan yeni bir Ana ekrana döndürür. Hiçbir şeye dokunmazsanız kısa bir süre sonra kendi kendine geri döner.
+
+<Tip>
+**Yazdır** seçeneğini varsayılan ayar yaparak her satışın ekstra bir dokunuşa gerek kalmadan otomatik olarak yazdırılmasını sağlayabilirsiniz. [POS ayarlarınızda](/tr/getting-started/pos-setup) otomatik yazdırmayı açın.
+</Tip>
+
+<Warning>
+**Mali makbuzlar şimdilik demo modunda çalışıyor.** Horyco, dağıtım sırasında devlet mali (Soliq/OFD) kimlik bilgileriniz bağlanana kadar açıkça işaretlenmiş, mali olmayan bir makbuz yazdırır; bu noktada aynı düğme, iş akışınızda hiçbir değişiklik olmadan gerçek bir mali makbuz verir. **E-posta ve SMS makbuz teslimi** aynı zamanda e-posta/SMS sağlayıcınızın hesabınız için yapılandırılmasına da bağlıdır; bir gönderim gerçekleşmezse yöneticinizle bu kurulumu kontrol edin.
+</Warning>
+
+## Sen başardın
+
+Bu baştan sona tam bir satış. Aradığınız her şey otomatik olarak raporlarınıza aktarılır: **Siparişler** ve **Geçmişi kontrol et** sekmeleri, yeniden açabileceğiniz veya para iadesi yapabileceğiniz bir kayıt tutar ve vardiya toplamlarınız gün sonuna doğru kapattığınızda **Z report** oluşur.
+
+<CardGroup cols={2}>
+  <Card title="Geri ödemeler ve geçersiz kılmalar" href="/tr/pos/refunds-voids">
+    Gerektiğinde yönetici onayıyla bir ödemeyi iptal edin veya çekten bir öğeyi kaldırın.
+  </Card>
+  <Card title="Vardiyanızı kapatıyorum" href="/tr/pos/login-shifts">
+    Çekmeceyi sayın, X ve Z report'ları çalıştırın ve günün sonunda zaman aşımına uğrayın.
+  </Card>
+  <Card title="Tablolar ve kurslar" href="/tr/admin/branches">
+    Tam hizmet veren bir katı yönetin: koltuk masaları, yangın kursları, transfer ve bölme.
+  </Card>
+  <Card title="Menünüzü ayarlayın" href="/tr/admin/menu">
+    Arka ofisten ürünler, değiştiriciler, eklentiler ve alerjenler ekleyin.
+  </Card>
+</CardGroup>
+

@@ -1,0 +1,80 @@
+---
+title: "POS rollari va ruxsatlari"
+description: "Har bir rol qaysi POS yorliqlari va harakatlarni ko'radi - kassir, ofitsiant, menejer, oshxona - va administrator roli shablonlari planshetga qanday mos keladi."
+---
+Jamoangizdagi hamma ham har bir yorliqni ko'rmasligi kerak. Horyco siz boshqaruv panelida tayinlagan **rollar** asosida POS navigatsiyasini yashiradi. Ushbu sahifa rollarni yorliqlar va muhim harakatlar bilan taqqoslaydi, shuning uchun egalar xodimlarni ishonchli sozlashlari va kassirlar nima uchun tugma yo'qligini bilishlari mumkin.
+
+Rol boʻyicha ## POS yorliqlari
+
+| Tab | Odatda kim ko'radi | Nima uchun u yashirin bo'lishi mumkin |
+| --- | --- | --- |
+| **Uy** | Kassirlar, ofitsiantlar, menejerlar | Buyurtmani qabul qila olmaydigan xodimlar (masalan, faqat oshxona uchun) |
+| **Jadvallar** | Ofitsiantlar, menejerlar | Kassirlar va faqat oshxona rollari |
+| **Buyurtmalar** | Qavat xodimlari, oshxona | Kamdan-kam hollarda yashirin - oshxona va menejerlar buyurtma kengashi kerak |
+| **Mijozlar** | CRM bilan uyning old qismi | Faqat oshxona xodimlari; mijozlarni qidirmasdan rollar |
+| **Cheklar tarixi** | Kassirlar, menejerlar | Ofitsiantlar va faqat oshxona xodimlari |
+
+<Note>Agar xodimga **hech qanday rol tayinlanmagan bo‘lsa** (ba’zi eski hisoblar), **barcha varaqlar** zaxira sifatida ko‘rsatiladi. Server hali ham harakatlarni amalga oshiradi - ishlab chiqarish xodimlari uchun aniq rollarni (kassir, ofitsiant, menejer, oshxona) tayinlang.</Note>
+
+## Faqat oshxona xodimlari
+
+**Oshpaz / Oshxona** shablonidagi xodimlar (buyurtmasiz oshxona ekraniga kirish):
+
+- ✅ **Buyurtmalar** yorlig'i (Oshxonada, tayyor)
+- ❌ **Uy** (sotish qo‘ng‘iroq qilib bo‘lmaydi)
+- ❌ **Jadvallar**, **Mijozlar**, **Cheklar tarixi** (odatda)
+
+Oshxona planshetini **Buyurtmalar** yorlig‘iga o‘rnating yoki [Oshxona displeyi](/uz/pos/kitchen-kds) yo‘nalishini to‘liq ekranda oching.
+
+## Rol bo'yicha tanqidiy harakatlar
+
+| Harakat | Kim qila oladi | Kirishsiz |
+| --- | --- | --- |
+| Elementlarni qo'ng'iroq qilish | Kassir, ofitsiant, menejer | **Uy** sahifasi yo'q |
+| Chegirma / promo / sodiqlikni qo'llash | Menejer (yoki chegirma huquqiga ega rollar) | Chegirma va sodiqlikdan foydalanish yashirin |
+| Buyumni ochish (moslashtirilgan narx) | Menejer PIN-kodi talab qilinadi | PIN kod so'rovi savdoni bloklaydi |
+| Tugallangan to'lovni bekor qilish | Menejer | Bloklangan |
+| To'lovni qaytarish | Menejer | Bloklangan — menejer ishtirokida **Buyurtmalar → Toʻlangan** dan foydalaning |
+| Kvitansiyani qayta chop etish | Kassir, menejer | Qayta chop etish Cheklar tarixi | da yashiringan
+| Jadvallarni boshqarish | Ofitsiant, menejer | Faqat ko'rish yoki yo'q **Jadvallar** yorlig'i |
+| To'lovni amalga oshirish (**To'lov**) | Kassir, menejer | **Zaryadlash** tugmasi o‘chirilgan |
+
+## Odatiy rol shablonlari (administrator)
+
+**Xodimlar → Rollar** ostida sozlangan. Shablonlar boshlang'ich nuqtadir - har bir xodim uchun sozlang.
+
+| Shablon | POS profili | Administrator ruxsati |
+| --- | --- | --- |
+| **Egasi** | Barcha yorliqlar, barcha harakatlar | To'liq boshqaruv paneli |
+| **Menejer** | Barcha yorliqlar, bekorlar/to'lovlar/chegirmalar | Ko'pgina bo'limlar; obuna farq qilishi mumkin |
+| **Kassir** | Bosh sahifa, Buyurtmalar, Mijozlar, Cheklar tarixi | Odatda hech kim yoki faqat ko'rish uchun |
+| **Ofitsiant** | Uy, Stollar, Buyurtmalar | Odatda hech |
+| **Oshpaz / Oshxona** | Buyurtmalar (oshxona ko'rinishi) | Yo'q |
+
+PIN-kodni sozlash va taklifnomalar oqimi uchun [Xodimlarni boshqarish](/uz/admin/xodimlar) ga qarang.
+
+## Menejer PIN-kodi va rollar
+
+Ba'zi harakatlar, hatto kassirning roli ruxsat bergan taqdirda ham **menejer PIN-kodini** so'raydi, masalan, **ochiq element**. PIN kod qaysi menejer bekor qilishni ma'qullaganligini aniqlaydi. Menejerlarni PIN-kodlarni almashishga o'rgating.
+
+## Foydalanuvchini almashtirish
+
+Yuqori paneldagi (avatar maydoni) **Foydalanuvchini almashtirish** boshqaruvi joriy xodimni ish vaqtini o‘chiradi va planshetni kompaniyadan chiqarmasdan** **PIN-kod ekraniga qaytadi. O'tkazish uchun foydalaning; smenadagi o'zgarishlar uchun **Kompaniyadan chiqish** dan foydalanmang.
+
+## Ssenariylar
+
+### "Men mijozlarni ko'rmayapman"
+
+Sizning rolingiz faqat oshxonaga mo'ljallangan yoki mijozlarni qidirmaydi. Menejer **Kassir** yoki **Ofitsiant** shablonini tayinlaydi yoki **Xodimlar → Rollar** bo‘limida mijozlar ruxsatlarini qo‘shadi.
+
+### "Zaryad kul rangda"
+
+Odatda rol muammosi emas — **soatsiz** yoki **to‘lov seansi yo‘q**. Tugmadagi maslahatchi qaysi birini aytadi. [Login & shifts](/uz/pos/login-shifts) ga qarang.
+
+### "Oshxona iPad Buyurtmalarni ko'rsatadi, lekin uy bo'sh"
+
+Oshxona roli uchun to'g'ri. Displey rejimidan foydalansangiz, oshxona yo'nalishi orqali KDS ni oching.
+
+## Keyingi nima
+
+<CardGroup cols={2}>  <Card title="Xodimlar (admin)" href="/uz/admin/staff">Rollar, PIN-kodlar, takliflar.  </Card>  <Card title="Kirish va siljishlar" href="/uz/pos/login-shifts">Kirish va sessiyalar.  </Card>  <Card title="Mijozlar va sodiqlik" href="/uz/pos/customers-loyalty">CRM yorlig'i va to'lovni qaytarish.  </Card>  <Card title="Administrator asoslari" href="/uz/admin/admin-basics">Modul qulflari, yon panel va buyruqlar palitrasi.  </Card></CardGroup>

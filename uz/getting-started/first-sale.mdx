@@ -1,0 +1,194 @@
+---
+title: "Sizning birinchi sotuvingiz (tezkor start)"
+description: "Smenani oching, buyurtma tuzing, toʻlovni qabul qiling va kvitansiyani chop eting — toʻliq Horyco POS orqali toʻlov jarayoni tugaydi."
+---
+Ushbu sahifaning oxiriga kelib siz Horyco POS-da to'liq sotuvni amalga oshirasiz: soatni kiritasiz va kun uchun kassa tortmasini ochasiz, mahsulotlar qo'shdingiz (modifikatorlar bilan), buyurtma turini tanlaysiz, to'lovni qabul qilasiz va mijozga chekni topshirasiz. Tugmalarning qaerdaligini bilganingizdan so'ng, butun tsikl bir daqiqadan ko'proq vaqtni oladi.
+
+<Note>Ushbu qo‘llanmada siz allaqachon xodimlarning PIN-kodi bilan planshetingizdagi POS ilovasiga kirgansiz va filialingizda menyu yuklangan deb taxmin qilinadi. Agar siz hali ham ularni sozlashingiz kerak bo‘lsa, avval [admin menu setup](/uz/admin/menu) va [device setup](/uz/getting-started/pos-setup) dan boshlang.</Note>
+
+## Katta rasm
+
+Horyco POS - bu ajratilgan ekran. **menyu** chap tomonni to'ldiradi; **buyurtma paneli** (joriy chek) o'ng tomonda joylashgan. Chapdagi elementlarga teging, ular o'ng tomonda yig'iladi va o'ng panelda siz buyurtma turini tanlaysiz va buyurtmani oshxonaga yoki to'lovga yuborasiz.
+
+Yuqorida siz navigatsiya yorliqlarini topasiz — **Uy**, **Jadvallar**, **Buyurtmalar**, **Mijozlar** va **Cheklar tarixi** — shuningdek, joriy vaqt, siljish holati, sozlamalar moslamasi va foydalanuvchi avataringiz. (Qaysi yorliqlarni koʻrishingiz rolga ruxsatlaringizga bogʻliq, shuning uchun ekraningiz kamroq koʻrsatilishi mumkin.)
+
+Har bir sotuvda quyidagi yo'l bor:
+
+<Steps>  <Step title="Soatni kiriting va tortmasini oching">O'z smenangizni boshlang va ochilish pul mablag'larini o'rnating.  </Step>  <Step title="Buyurtmani tuzing">Elementlar qo'shing, ularni modifikatorlar bilan sozlang va ovqatlanish / olib ketish / yetkazib berishni tanlang.  </Step>  <Step title="Oshxonaga yuborish (ixtiyoriy)">Oshxona printeriga ovqatni zaryad qilishdan oldin yoki o'rniga o't qo'ying.  </Step>  <Step title="To'lovni qabul qiling">Naqd pul, karta yoki raqamli hamyon - o'zgartirish va maslahatlar bilan siz uchun.  </Step>  <Step title="Kvitansiyani topshiring">Uni chop eting, elektron pochta orqali yuboring yoki matnli xabar yuboring — keyin keyingi buyurtmani boshlang.  </Step></Steps>
+
+## 1-qadam — Soatni kiriting va smenani oching
+
+Sizning smenangiz ochilmaguncha, siz sotuvga qo'ng'iroq qila olmaysiz. Hech qanday siljish faol bo'lmasa, POS butun ekranni xiralashtiradi va o'rtada **Soat** kartasini ko'rsatadi. Siz kirguningizcha uning orqasida hech narsa tegib bo'lmaydi.
+
+1. **Soatni kiritish** ga teging.
+2. Agar bu filialda kunning birinchi sotuvi bo'lsa (hali naqd pul sessiyasi ochilmagan), **Ochiq To'lov Sessiya** dialog oynasi paydo bo'ladi. Bu erda siz ochilgan naqd pulni qayd qilasiz - tortmasidagi pul.
+3. Ochilish summasini kiriting yoki uni bir zumda to‘ldirish uchun tez miqdor chiplaridan birini (**$100**, **$200**, **$300**, **$500**) bosing.
+4. Ixtiyoriy ravishda eslatma qo'shing (masalan, "ertalab tortma hisobi").
+5. **Seansni ochish** ga teging. Endi soatingiz bor va sotishga tayyorsiz.
+
+<Tip>Hisoblash uchun jismoniy naqd pul yo'qmi? Seansni nol suzish bilan ochish uchun muloqot oynasidagi **O‘tkazib yuborish** tugmasini bosing. Naqd pulni **Naqd pulni boshqarish** dan keyinroq kiritilgan yoki chiqarilgan pullarni yozib olishingiz mumkin. Ochiq holda rostgo'y hisoblash sizning kun oxiridagi kassa hisobotini aniq qiladi, shuning uchun u 20 soniyaga arziydi.</Tip>
+
+<Note>Ochilish sizning tortmangiz uchun faqat boshlang'ich nuqtadir - u **sotish sifatida hisobga olinmaydi. Kun oxirida Horyco kutilgan pul mablag'larini (float + naqd sotish - naqd pulni qaytarish - to'lovlar) siz uchun haqiqiy hisobingiz bilan solishtiradi. Toʻliq yopilish uchun [shifts and cash management](/uz/pos/login-shifts) ga qarang.</Note>
+
+## 2-qadam - Buyurtmaga narsalarni qo'shing
+
+**Uy** yorlig'i tanlangan bo'lsa, menyu chap tomonda bo'ladi. Filtrlash uchun yon relsdagi toifaga teging yoki toʻgʻridan-toʻgʻri elementga oʻtish uchun yuqori paneldagi qidiruv maydonidan foydalaning. Tez-tez ishlatiladigan elementlar yuqoridagi **Sevimlilar** chizig'ida ko'rinadi.
+
+**Oddiy element qo‘shish uchun** (tanlov qilish shart emas), shunchaki uning kartasini bosing. U to'g'ridan-to'g'ri o'ngdagi buyurtma paneliga tushadi.
+
+**Variantlar bilan element qo‘shish uchun** opsiyalarga maslahat ko‘rsatadigan kartani bosing (siz “2 ta variant” yoki “1 qo‘shimcha” kabi kichik nishonlarni ko‘rasiz). Panel pastdan yuqoriga siljiydi, bu erda siz:
+
+| Bo'lim | Nima qiladi |
+| --- | --- |
+| **Modifikator guruhlari** | Hajmi, suti yoki harorati kabi zarur yoki ixtiyoriy tanlovlar. Ba'zilari bitta tanlovli, ba'zilari esa bir nechtasini tanlashga imkon beradi. |
+| **Qo'shimchalar** | O'z narxiga ega bo'lgan qo'shimcha narsalar, masalan, qo'shimcha zarba yoki yon. |
+| **Izoh** | Oshxona chiptasida chop etilgan bepul matnli eslatma - masalan, "muzsiz" yoki "allergiya: yong'oqlar". |
+| **Miqdor** | Qanchaligini belgilash uchun **−** va **+** tugmalaridan foydalaning. |
+
+Pastki qismidagi tugma amaldagi narxni ko'rsatadi (masalan, **Buyurtmaga qo'shish · $5,40**). Chekga moslashtirilgan elementni qo'shish uchun unga teging.
+
+<Tip>Menyuda bo'lmagan narsa uchun haq to'lash kerakmi - bir martalik mahsulot yoki maxsus narx? Siz kiritgan nom va narx bilan **ochiq element** qo‘shish uchun buyurtma paneli sarlavhasidagi **tahrirlash-eslatma belgisiga** bosing. Ochiq elementlar belgilangan menyu narxini chetlab o‘tgani uchun, qo‘shish uchun **menejer PIN-kodi** talab qilinadi.</Tip>
+
+### Buyurtmani ko'rib chiqish va tahrirlash
+
+Har bir element o‘ng tarafdagi buyurtmalar paneliga tushadi, **Subjami**, istalgan **Soliq**, **Xizmat to‘lovi** va **Jami** quyida joylashgan.
+
+- Opsiyalarni qayta ochish va modifikatorlar, miqdor yoki eslatmani o'zgartirish uchun allaqachon mavjud bo'lgan elementga teging.
+- Sarlavha piktogrammalari sizga ochiq element qo'shish, **chegirma** qo'llash (agar sizning rolingiz imkon bersa) yoki butun savatni tozalash imkonini beradi. Aravani tasodifan tozaladingizmi? **Bekor qilish** amali paydo bo'lib, uni darhol qaytarishingiz mumkin.
+
+<Note>Soliq va xizmat toʻlovi paydo boʻlishi sizning filial sozlamalaringizga bogʻliq. Soliqlarni hisobga olgan holda narxlarni sotadigan kafe ikkala qatorni ham ko'rmasligi mumkin; to'liq xizmat ko'rsatadigan restoran ikkalasini ham ko'rishi mumkin. Siz ularni **Boshqarish paneli → Sozlamalar → Soliq** va **Boshqarish paneli → Sozlamalar → Xizmat to‘lovlari** orqali sozlaysiz. [Soliq va xizmat haqi](/uz/admin/settings) ga qarang.</Note>
+
+## 3-qadam - Buyurtma turini tanlang
+
+Buyurtma panelining yuqori qismida uchta chip mavjud. Savdoga mos keladiganini tanlang:
+
+| Buyurtma turi | Qachon foydalanish kerak | U nimani so'raydi |
+| --- | --- | --- |
+| **Tushlanish** | Mehmon | da ovqatlanmoqda Jadval — birini belgilash uchun **Jadvalni tanlash** ga teging
+| **Olib ketish** | Xaridor uni borish uchun oladi | Mijoz nomi (telefon ixtiyoriy) |
+| **Etkazib berish** | Siz uni yubormoqdasiz | Mijoz nomi, telefon, manzil, shahar va yetkazib berish bo'yicha ko'rsatmalar |
+
+<Note>**Ko‘pchilik qahvaxonalar Takeaway’da qolishi mumkin** (yoki stolsiz ovqatlanish) va hech qachon stol xaritasiga tegmang. Toʻliq xizmat koʻrsatadigan restoranlar odatda **Jadvallar** yorligʻidan boshlanadi — jadvalga teging, soʻng **Yangi buyurtma** — bu jadvalni tayinlaydi va sizni avtomatik ravishda menyuga qaytaradi. Har qanday yo'l ishlaydi.</Note>
+
+Olib ketish va yetkazib berish uchun mijozlar maydonlarini inline to'ldiring. Buyurtma chiqib ketishidan oldin etkazib berish to'liq manzilni talab qiladi; Horyco, agar u etishmayotgan bo'lsa, sizga eslatib turadi.
+
+### Toʻlovdan oldin tekshirish
+
+Horyco Buyurtma bir necha tekshiruvdan oʻtmaguncha **Toʻlovni** bloklaydi. Agar tugma kulrang bo'lib qolsa, ushbu ro'yxat bilan ishlang:
+
+| Bloker | Siz nimani ko'rasiz | Tuzatish |
+| --- | --- | --- |
+| **Soat belgilanmagan** | **Clock in** kartasi bilan xiralashtirilgan ekran | **Soatni kiritish** (va so‘ralsa, sessiyani oching) | ga teging
+| **Toʻlov seansi yoʻq** | Sarg'ish banner yoki **Seanssiz** yuqori panelda | Menejer kunni ochilish float bilan ochadi |
+| **Bo'sh savat** | To'lov $0 ni ko'rsatadi yoki o'chirilgan | Kamida bitta element qo'shing |
+| **kerakli modifikatorlar yetishmayapti** | Belgilangan element; o'zgartirish paneli qayta ochiladi | Har bir talab qilinadigan tanlovni yakunlang (hajmi, suti va boshqalar) |
+| **Stolsiz ovqatlaning** | **Jadvalni tanlang** hali ham bo'sh | Jadvalni tanlang yoki Takeaway | ga o'ting
+| **Manzilsiz yetkazib berish** | Manzil maydoni ajratilgan | Ko'cha, shahar va telefonni to'ldiring |
+| **Eskirgan menyu (oflayn > ~24 ​​soat)** | Qattiq blok - zaryad qila olmaydi | Qayta ulaning va Sozlamalar | oynasida **To‘liq yangilash** funksiyasini ishga tushiring
+
+<Tip>Oʻchirilgan **To'lash** tugmasi yoniga kursorni olib boring yoki teging — maslahatchi (bugungi kunda ingliz tilida) odatda aniq blokerni nomlaydi: kirish vaqti, sessiya yoki tekshirish.</Tip>
+
+## 4-qadam - Oshxonaga yuborish (ixtiyoriy)
+
+Agar ovqatni mehmon to'lashdan oldin qilish kerak bo'lsa - odatdagi to'liq xizmat oqimi - avval uni oshxonaga yuboring.
+
+- **Olib ketish va yetkazib berish buyurtmalarida** **Oshxonaga yuborish** tugmasi ko‘rsatiladi. Butun buyurtmani oshxona printeriga yoqish uchun uni bosing.
+- **Taomga buyurtma berish** **kurslarni** qo‘llab-quvvatlash: siz hali o‘chmagan har bir taom uchun **Olovni yoqish kursi** tugmasini ko‘rasiz, shuning uchun ishtaha elektr tarmog‘idan oldin yonishi mumkin.
+
+Yuborganingizda, Horyco oshxona chiptasini chop etadi, unda jadval yoki buyurtma raqami, buyumlar, har qanday izoh va eng muhimi, ularni olib yuradigan narsalar uchun **allergen ogohlantirishlari** kiradi.
+
+<Note>Oshxona chiptalari sizning tarmog'ingizda "oshxona" rolini tayinlangan printerda chop etiladi. Xuddi shu buyurtmani **turli stantsiyalar uchun turli printerlarga** yuborish (masalan, alohida bar va gril printeri) **tez orada** — bugun barcha oshxona buyumlari birga chop etiladi. Printerlaringizni [hardware → printers](/uz/hardware/printers) da sozlang.</Note>
+
+Toʻlovni birinchi boʻlib oladigan tez xizmat koʻrsatuvchi kafe bu bosqichni butunlay oʻtkazib yuborishi va toʻgʻridan-toʻgʻri quvvatlashga oʻtishi mumkin — uning oʻrniga oshxona nusxasi oxirida chop etilishi mumkin.
+
+## 5-qadam - To'lovni qabul qiling
+
+Yigʻishga tayyor boʻlgach, buyurtma panelining pastki qismidagi katta **Toʻldirish** tugmasini bosing (u jami miqdorni koʻrsatadi, masalan, **Toʻlov 12,60$**). Bu to'lov ekranini ochadi.
+
+To'lov ekrani chap tomonda buyurtmani va o'ngda to'lovni boshqarish elementlarini ko'rsatadi. Yuqoridagi yorliqlardan usulni tanlang:
+
+| Usul | Bu qanday ishlaydi |
+| --- | --- |
+| **Naqd pul** | Mijoz sizga nima topshirayotganini kiriting yoki tez pul o'tkazish chipiga teging. **Yaxlitlash** toza miqdorga o'tadi va Horyco **o'zgarish muddatini** ko'rsatadi. Naqd to'lovda ulangan kassa tortmasi avtomatik ravishda ochiladi. |
+| **Karta** | **Karta** tugmasini bosing, so‘ngra karta turini tanlang. Shaxsiy va korporativ kartalar ulangan terminal orqali ishlaydi; siz boshqa yo'llar bilan to'langan kartani qo'lda yozib olishingiz mumkin. |
+| **Raqamli hamyon (EPS)** | Click, Payme, Uzcard va Humo kabi mobil hamyon toʻlovlari. Siz provayder va tranzaksiya ma'lumotlarini yozasiz. |
+
+### EPS (elektron to'lovlar) — bu qanday ishlaydi
+
+Horyco mehmonning telefonidan shu kungacha avtomatik ravishda pul **olmaydi**. **EPS** ni tanlaganingizda:
+
+1. Mehmon odatdagidek o‘zining **Click**, **Payme** yoki bank ilovasida to‘laydi.
+2. POS-da siz **provayderni** (Click, Payme, Uzcard, Humo) tanlaysiz.
+3. Siz ularning ekranidan ** tranzaksiya maʼlumotnomasini** yoki tasdiqlash kodini kiritasiz.
+4. Siz miqdorni tasdiqlaysiz va buyurtmani yopasiz.
+
+Ushbu ma'lumotnoma provayder tomonidan kvitansiyada va ish kuni yakunida saqlanadi - Payme/Click sotuvchi bayonotlari bilan solishtirish uchun zarur.
+
+| Provayder | Qayerda sozlangan | Internet kerakmi? |
+| --- | --- | --- |
+| **Click** | **Boshqaruv paneli → Sozlamalar → Integratsiyalar** | Ha |
+| **Payme** | **Boshqaruv paneli → Sozlamalar → Integratsiyalar** | Ha |
+| **Uzcard / Humo** | POS-da yozib olingan; integratsiya ishlab chiqarishga qarab farq qiladi | Ha |
+
+<Warning>**EPS yorligʻi oʻchirilgan boʻlib qoladi** filialingiz uchun onlayn toʻlovlar yoqilmaguncha **va ** integratsiya administratorda sozlanmaguncha, faqat ishga tushirish vaqtida kiritilgan hisob maʼlumotlari emas (bu qadam davom etmasligi mumkin). Roʻyxatdan oʻtgandan soʻng shlyuzlarni sozlang, soʻngra xodimlarni oʻqitishdan oldin yorliq faolligini tekshiring. [Onboarding FAQ](/uz/getting-started/create-account#common-onboarding-pitfalls) ga qarang.</Warning>
+
+1. Usulni tanlang.
+2. Klaviatura yoki tez pul chiplari yordamida summani kiriting yoki tasdiqlang.
+3. **maslahat** qo‘shish uchun klaviatura ustidagi maslahat boshqaruviga teging va miqdorni tanlang.
+4. **Toʻlov** ga teging. Naqd pul uchun, to'lanishi kerak bo'lgan o'zgarish ko'rsatiladi va tortma ochiladi. Karta va hamyon uchun siz turini/ma'lumotnomani tasdiqlaysiz.
+5. Balans nolga yetganda, tugatish uchun **Tasdiqlash** ga teging.
+
+<Tip>Chekni odamlar o'rtasida taqsimlash kerakmi? Toʻlov ekranida boʻlinish rejimi mavjud — odam qoʻshing, soʻngra har biriga balansni tayinlang yoki teng taqsimlang. Bu to'liq xizmat jadvallari uchun eng foydalidir; Kafelar kamdan-kam hollarda bunga muhtoj.</Tip>
+
+<Warning>**Raqamli hamyon (EPS)** yorligʻi koʻrinadi, biroq filialingiz uchun onlayn toʻlovlar yoqilgunga qadar kulrang boʻlib qoladi. Agar u o'chirilgan bo'lsa, siz odatdagidek naqd pul va kartani olishingiz mumkin. Onlayn toʻlovlarni yoqish [toʻlovlarni sozlash](/uz/admin/settings) va [Integratsiyalar](/uz/admin/settings)ning bir qismi boʻlib, faqatgina ishga tushirish ustasi emas.</Warning>
+
+### Edge holatlari birinchi sotuvingizda bilishga arziydi
+
+| Vaziyat | Nima bo'ladi | Nima qilish kerak |
+| --- | --- | --- |
+| **Mehmon jamidan ko'proq naqd pul to'laydi** | To'lov muddati ko'rsatilgan; simli bo'lsa tortma ochilishi mumkin | Qo'lni almashtirish; olinganligini tasdiqlang |
+| **Mehmon naqd pulni ajratadi + EPS** | Split rejimi; har bir qism nolga yetishi kerak **Qolgan** | Splitdan foydalaning; **Tasdiqlash** | oldin ikkala tenderni yakunlang
+| **Split taymer (~15 min)** | Qisman to'lov bekor qilingan taqdirda bloklanishi mumkin | Xuddi shu terminalda yoki administrator | boshqaruvchisida tuzatishlar tugallang
+| **To'lovdan oldin oshxonaga yuboring** | Chipta chop etish; buyurtma ochiq qoladi | Oziq-ovqat tayyor bo'lganda zaryadlang - oddiy to'liq xizmat oqimi |
+| **Oshxonadan oldin to'lash** | Kvitansiya ekranida **Oshxona copy** dan foydalaning | QSR/kafe naqsh |
+| **Ochiq mahsulot (moslashtirilgan narx)** | Menejer PIN-kodi talab qilinadi | Menejer PIN-kodni kiritadi; tejamkorlik bilan foydalaning |
+| **Oflayn o'rta sotuv** | Naqd pul hali ham ishlaydi; EPS/karta bloklangan | Naqd pul oling yoki chekni onlayn bo'lgunga qadar ushlab turing |
+| **O'sha kuni to'lovni qaytarish** | Cheklar tarixi | emas, **Buyurtmalar → Pulli** dan foydalaning Cheklar tarixi toʻlovni qaytarish yoʻli ishlamay qolishi mumkin — qarang [Toʻlovni qaytarish bilan bogʻliq muammolarni bartaraf etish](/uz/help/nosozliklarni bartaraf etish#refunds-and-voids) |
+
+## 6-qadam — chekni yetkazib berish
+
+Toʻlov tasdiqlangandan soʻng, **To'lov muvaffaqiyatli** ekrani miqdor, usul va berilgan har qanday oʻzgarishlarni koʻrsatadi. Bu yerdan mijoz o‘z kvitansiyasini qanday olishni xohlashini tanlang — siz bir nechtasini tanlashingiz mumkin:
+
+| Variant | Nima qiladi |
+| --- | --- |
+| **Chop etish** | Qog'oz kvitansiyani kvitansiya printeringizga chop etadi. |
+| **Elektron pochta** | Mijozning elektron pochta manzilini kiriting va uni raqamli shaklda yuboring. |
+| **SMS** | Mijozning telefonini tering va unga SMS yuboring. |
+| **Oshxona nusxasi** | Qo'shimcha oshxona chiptasini chop etadi (birinchi to'lovni olgan bo'lsangiz qulay). |
+| **Fiskal** | Chop etilgan chekdagi fiskal (soliq) tafsilotlarini o'z ichiga oladi. |
+| **Kvitansiya yo'q** | Uni butunlay o'tkazib yuboring. |
+
+Tanlovingizni qiling (yoki **Kvitansiya yoʻq** tugmasini bosing), soʻngra tugatish uchun **Tasdiqlash** tugmasini bosing. POS chekni o'chiradi va sizni keyingi mijozga tayyor bo'lgan yangi asosiy ekranga qaytaradi. Hech narsaga tegmasangiz, u qisqa vaqtdan keyin o'z-o'zidan qaytadi.
+
+<Tip>Har bir sotuv qoʻshimcha bosishsiz avtomatik ravishda chop etilishi uchun siz **Chop etish** funksiyasini birlamchi qilib qoʻyishingiz mumkin. [POS sozlamalari](/uz/getting-started/pos-setup) orqali avtomatik chop etishni yoqing.</Tip>
+
+<Warning>**Fiskal kvitansiyalar hozircha demo rejimida ishlamoqda.** Horyco davlat fiskal (Soliq/OFD) hisobga olish maʼlumotlari oʻrnatilgunga qadar aniq belgilangan, nofiskal kvitansiyani chop etadi – shu nuqtada xuddi shu tugma sizning oʻzgartirishingiz mumkin boʻlmagan fiskal kvitansiyani chiqaradi. **E-pochta va SMS kvitansiyasini yetkazib berish** ham sizning hisobingiz uchun sozlangan elektron pochta/SMS provayderingizga bog'liq; agar yuborish amalga oshmasa, ushbu sozlamalarni administratoringiz bilan tekshiring.</Warning>
+
+## Siz buni qildingiz
+
+Bu to'liq sotuv, oxirigacha. Siz qoʻngʻiroq qilgan barcha maʼlumotlar avtomatik ravishda hisobotlaringizga tushadi: **Buyurtmalar** va **Cheklar tarixi** varaqlarida siz qayta ochishingiz yoki toʻlovingizni qaytarishingiz mumkin boʻlgan yozuvlar saqlanadi va siz yopilganingizda smenalar yigʻindisi kun oxiriga kelib **Z report** hosil boʻladi.
+
+<CardGroup cols={2}>
+  <Card title="To'lovlarni qaytarish va bekor qilish" href="/uz/pos/refunds-voids">
+    To'lovni bekor qiling yoki chekdan elementni olib tashlang — kerak bo'lganda menejer roziligi bilan.
+  </Card>
+  <Card title="Smenani yopish" href="/uz/pos/login-shifts">
+    Tortmani hisoblang, X va Z reportlarni ishlating va kun oxirida soatni tugating.
+  </Card>
+  <Card title="Jadvallar va kurslar" href="/uz/admin/branches">
+    To'liq xizmat ko'rsatadigan qavatni ishga tushiring: o'rindiqlar stollari, taomlarni oshxonaga yuborish, uzatish va ajratish.
+  </Card>
+  <Card title="Menyungizni sozlang" href="/uz/admin/menu">
+    Orqa ofisdan mahsulotlar, modifikatorlar, qo'shimchalar va allergenlarni qo'shing.
+  </Card>
+</CardGroup>

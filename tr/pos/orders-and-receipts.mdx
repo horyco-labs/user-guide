@@ -1,0 +1,116 @@
+---
+title: "Siparişler ve makbuzlar"
+description: "Siparişler panosunda açık çekleri takip edin, Hazır'dan ücret alın, Fiş geçmişi'den eski makbuzları yeniden yazdırın ve sağ sekmeden para iadesi yapın; tablette herhangi bir siparişi bulmak için tek kılavuz."
+---
+İki POS sekmesi farklı soruları yanıtlar. **Siparişler** **şimdilik** içindir; hazır paket ücreti alın, kuyrukta bekleyin, öğle yemeği parasını iade edin. **Fiş geçmişi** **makbuzlar** içindir — bir konuğun kaybettiği fişi yeniden yazdırın, bugünün nakit biletlerini filtreleyin. Personeli tek bir kural konusunda eğitin: **yeniden basım → Fiş geçmişi. Geri Ödeme → Siparişler → Ödendi.**
+
+## Canlı siparişler panosu
+
+POS üst gezinme bölümünde **Siparişler**'e dokunun (**Tablolar** ve **Müşteriler** arasında).
+
+<Note>**Kim görüyor?** "orders:view" veya "kitchen:view" olan herkes. Yalnızca mutfak personeli **Ev** olmadan Siparişleri görebilir; satışları çalmadan biletleri takip ederler.</Note>
+
+### Beş sekme
+
+Her sipariş **tam olarak bir** sekmede yer alır:
+
+| Sekme | Burada ne var | Genellikle… |
+| --- | --- | --- |
+| **Yeni** | Açık ve **kısmen ödenmiş** çekler | Temizlenmiş bir sepet bulun, bölmeyi tamamlayın |
+| **Mutfakta** | Hazırlama, pişirme | Satır derinliğini izle |
+| **Hazır** | Hazır, gönderildi | **Ücret** geçişte paket servis çantaları |
+| **Ücretli** | Bugün tamamlandı | **Geri ödeme**, yeniden basım, geçersiz |
+| **İptal edildi** | İptal edildi | Denetim hataları |
+
+### Eve dönmeden şarj edin
+
+1. **Siparişler** → **Hazır** (veya **Yeni**)
+2. Siparişe dokunun → **Şarj et**
+3. Ödemeyi tamamlayın
+
+Beş adet toplama çantası tezgahın üzerinde durduğunda idealdir.
+
+### Arama ve filtreler
+
+- **Arama** (geniş ekranlar): **geçerli sekmedeki** sipariş numarası veya tablo numarası
+- **Filtre simgesi**: tarih aralığı, kanal (yemek servisi / paket servisi / teslimat), ödeme durumu
+
+### Geri ödemeler — Fiş geçmişi yerine Ücretli seçeneğini kullanın
+
+<Warning>**Geri ödemeyi Fiş geçmişi'da değil, buradan yapın.** **Siparişler → Ücretli**'yi açın, siparişe dokunun ve ardından **Geri Ödeme** veya **İptal**'e dokunun. Fiş geçmişi geri ödemeler başarısız olabilir (yanlış dahili kimlik). Yönetici PIN'i ve "siparişler:geri ödeme" gereklidir.</Warning>
+
+| Eylem | Nerede | Notlar |
+| --- | --- | --- |
+| Tam veya kısmi geri ödeme | **Siparişler → Ücretli** | Birincil yol |
+| Aynı gün geçersiz | **Siparişler → Ücretli** veya ödeme ekranı | Bkz. [İadeler ve iptaller](/tr/pos/refunds-voids) |
+| Yalnızca yeniden yazdır | Fiş geçmişi (aşağıda) | Buradan geri ödeme yapılmaz |
+| Mutfaktan önce iptal et | **Yönetici → Siparişler** | Bugün POS'ta iptal düğmesi yok |
+
+**Kısmen ödenmiş mi kaldı?** **Ücret** olmadan **Yeni** sipariş — bölme zaman aşımına uğramış olabilir (~15 dakika). Yönetici **Yönetici → Finans**'a müdahale eder veya aynı terminalde işlemi tamamlar. Bkz. [Sorun giderme — geri ödemeler](/tr/help/troubleshooting#refunds-and-voids).
+
+### ve Yönetici Emirleri
+
+| | POS Siparişleri | Yönetici Siparişleri |
+| --- | --- | --- |
+| Cihaz | Yerdeki tablet | Tarayıcı |
+| Şunun için en iyisi | Ücretlendirme, geri ödeme, hızlı arama | Öğeleri düzenleyin, dışa aktarın, iptal edin |
+| Tarih | Bugünün aktif + son | Tam sayfalandırılmış tarih |
+
+İkisi de aynı verileri okuyor; çevrimiçi olduğunda senkronizasyonu değiştirir.
+
+---
+
+## Fiş geçmişi (makbuz arşivi)
+
+**Fiş geçmişi**'e (sağdaki son sekme) dokunun.
+
+<Note>**Kim görüyor?** Sipariş alma veya ödeme/finans izinleri ('finans:nakit', 'ödemeler:görüntüleme' vb.).</Note>
+
+### Filtreler
+
+| Çip | Gösteriler |
+| --- | --- |
+| **Tümü** | Her çek |
+| **Nakit** | Nakit ihale |
+| **Kart** | Kart / EPS |
+| **İade edildi** | İade edildi veya iptal edildi |
+
+### Ne yapabilirsiniz?
+
+Bir satıra → öğeleri, toplamları ve şunları içeren ayrıntı sayfasına dokunun:
+
+| Eylem | Ne zaman |
+| --- | --- |
+| **Faturayı yeniden yazdır** | Konuk fişini kaybetti — `orders:reprint' gerekiyor |
+| **Mutfak kopyasını yeniden yazdırın** | Geçerken kaybolan mutfak fişi |
+| **Mali** | Gösteriler çok yakında Soliq/OFD canlı yayına kadar |
+
+<Warning>**Fiş geçmişi**'dan para iadesi yapmayın — **Siparişler → Ücretli** (yukarıdaki) seçeneğini kullanın. Bu sekme yalnızca **yeniden yazdırmalar ve arama** içindir.</Warning>
+
+### Yaygın senaryolar
+
+**Konuk makbuzunu kaybetti:** Fiş geçmişi → **Tümü** veya **Kart** → aç → **Makbuzu yeniden yazdır**.
+
+**Muhasebeci nakit fişi istiyor:** Fiş geçmişi → **Nakit** → yeniden yazdırın veya **X Raporu** kullanın ([Giriş & vardiyalar](/tr/pos/login-shifts)).
+
+**Bir getiriyi takip edin:** **Geri dönen** filtresi → çapraz kontrol **Yönetici → Finans → İşlemler**.
+
+### Çevrimdışı
+
+Fiş geçmişi yerel veritabanını okur. Bu terminalin çevrimdışı ödemeleri burada görünür; diğer terminallerin kontrolleri senkronizasyondan sonra gelir.
+
+---
+
+## Hızlı başvuru
+
+| Yapmam gereken… | Git… |
+| --- | --- |
+| Hazır siparişi şarj edin | Siparişler → **Hazır** → Ücretlendirme |
+| Bir öğeyi iade edin | Siparişler → **Ödendi** → Geri Ödeme |
+| Dünkü makbuzun yeniden basımı | **Fiş geçmişi** |
+| Ödenmemiş siparişi iptal et | **Yönetici → Siparişler** |
+| Sipariş her yerde eksik | Yenilemek için çekin; şubeyi onayla; bkz. [Çevrimdışı ve senkronizasyon](/tr/pos/offline) |
+
+## Sırada ne var
+
+<CardGroup cols={2}>  <Card title="Geri ödemeler ve iptaller" href="/tr/pos/refunds-voids">Tam ve kısmi, geçersiz ve geri ödeme, kompozisyonlar.  </Card>  <Card title="Ödemeler" href="/tr/pos/payments">Nakit, kart, bölünmüş fatura kurtarma.  </Card>  <Card title="Yönetici: Siparişler" href="/tr/admin/orders">Arka ofis düzenlemeleri ve iptali.  </Card>  <Card title="Makbuzlar ve mali" href="/tr/pos/receipts-fiscal">Fişte neler var ve mali durum.  </Card></CardGroup>

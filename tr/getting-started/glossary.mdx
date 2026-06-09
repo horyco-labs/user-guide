@@ -1,0 +1,363 @@
+---
+title: "Sözlük"
+description: "POS tabletinde ve Yönetici kontrol panelinde karşılaşacağınız günlük Horyco terimlerinin sade dildeki tanımları - sipariş türleri, salonlar, tablolar, değiştiriciler, kombinasyonlar, ödemeler, mali makbuzlar, vardiyalar ve X ve Z report'ler."
+---
+Bu sayfada Horyco'in kullandığı kelimeler sade bir dille açıklanmaktadır, böylece siz ve personeliniz bu kılavuzun geri kalanını (ve ekranları) tahmin etmeden okuyabilirsiniz. Bir kez göz atın, ardından bir terim net olmadığında tekrar gelin. Kafe sahipleri, tam hizmet veren restoranlar için işaretlenen kısımları güvenle atlayabilir.
+
+Horyco'nin iki ana uygulaması vardır ve aşağıdaki terimler her ikisinde de görünür:
+
+- **POS uygulaması** — personelinizin kasada veya yemek odasında sipariş ve ödeme almak için kullandığı tablet.
+- **Yönetici kontrol paneli** — menüyü, şubeleri, vergileri, personeli ve raporları ayarladığınız arka ofis (bir web sitesi).
+
+Bir terim belirli bir yerde olduğunda, bu sayfa size **Kontrol Paneli → Ayarlar → Vergi** gibi nerede olduğunu söyler.
+
+## Sipariş ve yemek odası şartları
+
+### Emir
+
+Tek bir satış; bir müşterinin veya bir masanın birlikte satın aldığı her şey. POS, ürün bazında bir sipariş oluşturur ve ardından bunu kapatmak için ödeme alırsınız. Eski sistemler bazen buna "çek" veya "bilet" adını verir; Horyco'da bu her zaman bir **emir**'dir.
+
+### Sipariş türü
+
+Sipariş nasıl yerine getirilir? Horyco üçünü destekler ve her birini şube başına **Kontrol Paneli → Ayarlar → Sipariş Türleri** bölümünden açıp kapatabilirsiniz.
+
+| Sipariş türü | Ne anlama geliyor | Tipik |
+|---|---|---|
+| **Yemek servisi** | Mekanınızda yenir, genellikle bir masaya bağlanır | Tam hizmet veren restoranlar, oturma yeri olan kafeler |
+| **Paket servis** | Müşteri teslim alır ve ayrılır (ayrıca teslim alma da denir) | Günlük kahve dükkanları |
+| **Teslimat** | Müşterinin adresine gönderildi | Teslimatı yürüten herkes |
+
+<Tip>
+Küçük bir kafe sadece **Paket Servisi** açık bırakabilir ve salonları ve masaları tamamen görmezden gelebilir. Tam hizmet sunan bir restoran, siparişlerin masalara eklenmesi için genellikle **Yemek servisi** olanağını etkinleştirir.
+</Tip>
+
+### Dal
+
+İşletmenizin tek bir fiziksel konumu. İki kafeniz varsa, bu iki şubedir. Menü fiyatları, vergiler, sipariş türleri, personel erişimi gibi hemen hemen her ayar şube başına ayarlanabilir. Şubeleri **Kontrol Paneli → Şubeler** bölümünden yönetebilirsiniz.
+
+### Salon
+
+Bir şubenin içinde masaların bulunduğu adlandırılmış alan; örneğin "Ana Kat", "Teras" veya "İkinci Kat". Salonlar POS masası ekranının düzenlenme şeklidir. Bunları **Kontrol Paneli → Salonlar**'da ayarlarsınız.
+
+<Note>
+Salonlar ve masalar yalnızca **yemek yemek** için önemlidir. Yalnızca paket servis yapıyorsanız bunları atlayabilirsiniz.
+</Note>
+
+### Masa
+
+Salon içerisinde yemek yeme düzeninin bağlandığı koltuk grubu. POS tablosu ekranında her tablo mevcut durumuna ilişkin bir renk gösterir:
+
+| Tablo durumu | Anlamı |
+|---|---|
+| **Mevcut** | Boş ve oturmaya hazır |
+| **Meşgul** | Üzerinde canlı bir sipariş var |
+| **Ayrılmış** | Kenarda tutuldu (manuel olarak ayarlayın) |
+| **Kullanım dışı** | Geçici olarak kullanılamıyor (yalnızca yönetici) |
+
+<Note>
+Bir masayı elle **Rezerve edildi** olarak işaretleyebilirsiniz, ancak tam misafir **rezervasyonları** (isim, tarih ve saate göre rezervasyon) henüz mevcut değildir - bkz. [Çok yakında](#çok yakında).
+</Note>
+
+## Menü terimleri
+
+### Ürün
+
+Sattığınız her şey - bir latte, bir burger, bir şişe su. Horyco'da menü öğesine her zaman **ürün** adı verilir. Bunları **Kontrol Paneli → Menü → Ürünler**'den yönetebilirsiniz.
+
+### Kategori
+
+Menü ekranını düzenlemek için kullanılan "Sıcak İçecekler" veya "Şebeke" gibi menüdeki bir ürün grubu. **Kontrol Paneli → Menü → Kategoriler**'de bulunur.
+
+### Değiştirici
+
+Müşterinin bir ürün üzerinde yaptığı, bir seçeneğin diğerinin yerini aldığı **seçim**. Latte (yulaf, soya, bütün) veya biftek pişmişliği (az pişmiş, orta, iyi pişmiş) üzerine süt tipini düşünün. Değiştiriciler gruplandırılmıştır ve bir grup "birini seç" veya "birkaçını seç" olabilir. Bazı değiştiriciler fiyata katkıda bulunur, bazıları ise eklemez. Bunları **Kontrol Paneli → Menü → Değiştiriciler**'de ayarlayın.
+
+### Ek
+
+Neredeyse her zaman ek ücret karşılığında bir ürünün üstüne **ekstra** eklenir - ekstra bir shot espresso, ekstra peynir, bir parça patates kızartması. Bir değiştiriciden farkı basittir:
+
+| | Değiştirici | İlave |
+|---|---|---|
+| Amaç | Ürünün nasıl yapıldığını seçin | Üstüne ekstra bir şeyler ekleyin |
+| Örnek | Bütün yerine "yulaf sütü" | "+ Ekstra atış" |
+| Fiyat | Çoğunlukla ücretsiz | Genellikle bir ücret ekler |
+
+Eklemeler **Kontrol Paneli → Menü → Eklemeler** bölümünden yönetilir. Mutfak fişinde ve müşteri makbuzunda, hem aşçı hem de müşterinin görebilmesi için eklemeler "+ Ekstra atış" satırları olarak yazdırılır.
+
+### Kombinasyon
+
+Tek ürün olarak tek fiyata satılan set yemek; örneğin "Burger + Patates Kızartması + İçecek". Personel, üç ürünü aramak yerine tek bir kombinasyona dokunuyor. Komboları **Kontrol Paneli → Menü → Kombinasyonlar**'da oluşturabilirsiniz.
+
+### Alerjen
+
+Bir ürün üzerindeki güvenlik etiketi (örneğin fındık, süt ürünleri, gluten içerir). Ayarlandığında alerjenler POS ürün kartında ve sepette gösterilir ve mutfak fişine yazdırılarak aşçı uyarılır. Bunları ürün üzerinde **Kontrol Paneli → Menü → Ürünler** bölümünden yönetin.
+
+## Ödeme terimler
+
+### Ödeme yöntemi
+
+Müşteri nasıl ödeme yapar? Horyco her ödemeyi nakit, kart veya elektronik ödeme olarak kaydeder ve tek bir sipariş birden fazla yönteme bölünebilir.
+
+| Yöntem | Nedir |
+|---|---|
+| **Nakit** | Fiziksel para; para çekmecesini açar |
+| **Kart** | Terminaliniz aracılığıyla banka kartı |
+| **EPS** | Elektronik ödeme hizmeti (aşağıya bakınız) |
+| **Bölünmüş** | Bir sipariş kısmen bir yöntemle, kısmen de başka bir yöntemle ödendi |
+
+### EPS
+
+**Elektronik Ödeme Hizmeti** — Özbekistan'ın mobil ve kart ağı ödemeleri. Kasiyer EPS'yi seçtiğinde hangi sağlayıcının kullanıldığını seçer:
+
+| EPS sağlayıcı | Notlar |
+|---|---|
+| **Click** | Mobil cüzdan |
+| **Payme** | Mobil cüzdan |
+| **Uzcard** | Ulusal kart ağı |
+| **Humo** | Ulusal kart ağı |
+
+Sağlayıcı, ödemeyle birlikte kaydedilir ve makbuzun üzerine yazdırılır; böylece gün sonu toplamlarınız, her birinden ne kadar ödeme yapıldığını tam olarak gösterir.
+
+### Uç
+
+Müşterinin personel için eklediği, ödemeye kaydedilen ve tahsil edilen toplama eklenen isteğe bağlı tutar. İpuçları makbuzun üzerine yazdırılır ve gün sonu raporunuza eklenir.
+
+### İptal ve geri ödeme
+
+**geçersiz**, sipariş kapatılmadan önce bir ödemeyi veya ürünü iptal eder. **geri ödeme** zaten kapatılmış bir siparişin parasını iade eder. Her ikisi de hassas eylemlerdir: Mutfağa gönderilmiş bir öğe veya para iadesi, yöneticinin PIN'ini ve bir nedeni gerektirir ve eylem günlüğe kaydedilir.
+
+## Makbuz ve mali şartlar
+
+### Fiş
+
+Müşteriye verilen bir satışın basılı (veya ekrandaki) kaydı. Ürünleri, değiştiricileri, eklemeleri, vergileri, hizmet ücretini, ipuçlarını, toplamı ve nasıl ödendiğini listeler.
+
+### Mali makbuz
+
+Resmi olarak hükümetin mali sistemine kayıtlı, vergiye uygun bir makbuz. Horyco bunu desteklemek için oluşturuldu ancak Özbekistan'ın Soliq/OFD mali hizmetine canlı bağlantı henüz açılmadı.
+
+<Warning>
+Terminaliniz için mali kayıt etkinleştirilene ve kimlik bilgileri yapılandırılana kadar, Horyco **"DEMO — NOT A FISCAL RECEIPT."** damgalı makbuzları yazdırır. Bunlar işletmenizi yürütmek için geçerli çalışma makbuzlarıdır, ancak yasal vergi belgesi **değildir**. Gerçek mali gönderim çok yakında — bkz. [Çok yakında](#çok yakında).
+</Warning>
+
+### Servis ücreti
+
+Sipariş toplamına eklenen otomatik bir ücret; çoğunlukla akşam yemeğinde verilen yüzdelik bir bahşiş. Bunu **Kontrol Paneli → Ayarlar → Hizmet Ücretleri** bölümünde yapılandırabilirsiniz.
+
+<Tip>
+Çoğu kahve dükkanı servis ücretlerini indirimli tutar. Tam hizmet veren restoranlar genellikle yemek siparişlerine sabit yüzdeli bir hizmet ücreti ekler.
+</Tip>
+
+### Vergi / KDV
+
+Siparişlere uygulanan satış vergisi (KDV). Ücretinizi **Kontrol Paneli → Ayarlar → Vergi** bölümünde ayarlarsınız ve POS, sipariş toplamlarını hesaplarken bu ücreti kullanır.
+
+## Mutfak şartları
+
+### KDS (Mutfak Görüntüleme Sistemi)
+
+Mutfakta gelen siparişleri canlı bilet olarak gösteren bir ekran var, böylece aşçılar kağıt yerine ekrandan çalışıyor. KDS her bir biletin öğelerini, masa numarasını, zamanlayıcıyı ve eklemeleri gösterir ve aşçılar bir bileti yeniden devam ediyor'a ve hazır'a ilerletmek için dokunur.
+
+### Mutfak bileti
+
+Mutfağa ait bir siparişin kopyası - aşçıların yapması gereken ürünler. Bilette bir bilet numarası, masa numarası (yemek için) ve varsa eklemeler ile alerjen uyarıları bulunur. Biletler ayrıca mutfak yazıcısından da basılabilir.
+
+### İstasyon
+
+Mutfağın bir kısmı — Izgara, Hazırlık, Bar, Pastacılık, Expo. KDS'de aşçılar bilet panosunu aynı anda bir istasyonu gösterecek şekilde **filtreleyebilir**.
+
+<Note>
+Bugün KDS üzerindeki istasyon çipleri tüm pano için bir **filtre** işlevi görüyor. Her öğeyi otomatik olarak kendi istasyon ekranına **yönlendirme** yakında geliyor — bkz. [Çok yakında](#çok yakında). Şimdilik mutfak için bir KDS çalıştırın ve gerektiğinde istasyon filtresini kullanın.
+</Note>
+
+### Kurs
+
+Akşam yemeğinin bir aşaması (başlangıçlar, ana yemek, tatlı). Öğeler kurslara atanabilir, böylece mutfak onları doğru sırayla pişirir. Bu tam hizmet özelliğidir; kafeler bunu görmezden gelebilir.
+
+## Vardiya, nakit ve rapor koşulları
+
+Horyco **çekmecedeki parayı** (seans) **çalışan** (vardiya)dan ayırır. Raporları okuduğunuzda bu önemlidir.
+
+### Vardiya
+
+Bir personelin çalışma oturumu — girişten çıkışa kadar. Vardiya, o kişinin kaç sipariş aradığını ve aldığı geliri takip ederek personelin performans rakamlarını besliyor.
+
+### Oturum (para çekmecesi / ödeme oturumu)
+
+Bir şubenin kasa çekmecesinin başlangıç ​​nakit tutarıyla (**açılış şamandırası**) açılan ve gün sonunda kapatılan ömrü. Bir oturum genellikle tüm iş gününü kapsar ve bir oturumda birden fazla personel vardiyası gerçekleştirilebilir.
+
+### Açılış şamandırası
+
+Günün başlangıcında bozuk para olarak çekmeceye koyduğunuz para. Horyco seansı açtığınızda bunu kaydeder ve daha sonra çekmecede ne kadar nakit olması gerektiğini hesaplamak için kullanır.
+
+### Nakit girişi / nakit çıkışı
+
+Satış olmayan gün içinde çekmeceye para eklenmesi veya çekmeceden çıkarılması - örneğin bir tedarikçiye nakit olarak ödeme yapmak (nakit çıkışı) veya daha fazla bozuk para eklemek (nakit girişi). Beklenen çekmece toplamının doğru kalması için POS'a kaydedilir.
+
+### X report
+
+Günü kapatmadan istediğiniz zaman çalıştırabileceğiniz **vardiya ortası anlık görüntüsü**. O ana kadar yapılan satışları ve çekmecede beklenen nakit miktarını gösterir, böylece yönetici oturumu bitirmeden giriş yapabilir veya teslim edebilir.
+
+### Z report
+
+Oturumu kapattığınızda oluşturulan **gün sonu raporu**. Günün toplamlarını (ödeme yöntemine göre satışlar, indirimler, geri ödemeler, bahşişler) kilitler ve beklenen nakit ile sayılan gerçek nakit arasında herhangi bir sapma (fazla veya kısa) göstererek mutabakat sağlar.
+
+| Rapor | Çalıştırdığınızda | Günü kapatıyor mu? |
+|---|---|---|
+| **X report** | Günün her saati | Hayır |
+| **Z report** | Yakında | Evet |
+
+## Envanter şartları
+
+Bunlar en çok tam hizmet sunan restoranlar ve herhangi bir işletme takibi stoku için önemlidir. Basit bir kafe, menüyü tek başına çalıştırabilir ve daha sonra envanter ekleyebilir.
+
+### Tarif (teknoloji kartı)
+
+Bir ürünü oluşturan bileşenlerin ve miktarların listesi; bazen **teknik kart** veya "teknoloji kartı" olarak da adlandırılır. Horyco bir ürün satıldığında ne kadar stoktan düşüleceğini bilmek ve gıda maliyetini tahmin etmek için tarifleri kullanır. **Kontrol Paneli → Envanter → Tarifler** bölümünden yönetilir.
+
+### Hurdaya çıkarmak
+
+Satılmak yerine kaybedilen stokları (dökülme, bozulma, kırılma veya personel yemekleri) kaydederek envanter sayımlarınızın dürüst kalmasını sağlayın. **Kontrol Paneli → Envanter → Silinenler** bölümünde bulunur.
+
+### Stok sayımı
+
+Sistemin rakamlarını düzeltmek için raflarınızda gerçekte ne olduğuna ilişkin fiziksel sayım Horyco'a girilir. **Kontrol Paneli → Envanter → Sayımlar**'da bulunur.
+
+## İş ve hesap koşulları
+
+### Kiracı
+
+Horyco'de bir bütün olarak işletmeniz — tüm şubelerinizin, personelinizin ve ayarlarınızın sahibi olan üst düzey hesap. Ekranda "kiracı" kelimesini nadiren görürsünüz, ancak bu, aboneliğinizin geçerli olduğu birimdir.
+
+### Müşteri
+
+Sadakat, teslimat adresleri veya sipariş geçmişi için kaydını kaydettiğiniz bir misafir. Kayda ihtiyaç duymayan, tek seferlik bir girişten farklı.
+
+### Abonelik / plan
+
+İşletmenizin ödediği para, kullandığınız Horyco özelliklerinin ve modüllerinin kilidini açar. **Kontrol Paneli → Abonelik** bölümünden yönetilir.
+
+## İşletme türleri (ilk katılım)
+
+Kaydolduğunuzda bir **işletme türü** seçersiniz. Horyco bunu bir başlangıç ​​menüsü şablonu oluşturmak ve bir taktik kitabı önermek için kullanır; sizi sonsuza kadar tek bir iş akışına kilitlemek için değil.
+
+| Tür | Menü şablonu | Tipik başucu kitabı |
+| --- | --- | --- |
+| **Restoran** | Tam hizmet kategorileri | [Tam hizmet](/tr/playbooks/full-service) |
+| **Kafe** | Kahve ve gündelik | [Kahve dükkanı](/tr/playbooks/coffee-shop) |
+| **Fastfood** | QSR / sayaç | [Fast Food ve QSR](/tr/playbooks/fast-food-qsr) |
+| **Bar** | İçecekler ileri | [Bar ve pub](/tr/playbooks/bar-pub) |
+| **Fırın** | Kafe şablonuna geri dönüyor | [Fırın](/tr/playbooks/bakery) |
+| **Gıda kamyonu** | Fast food'a geri dönüş | [Gıda kamyonu](/tr/playbooks/food-truck) |
+| **Yemek Hizmetleri** | Restorana geri dönüyor | [Yemek Hizmetleri ve etkinlikler](/tr/playbooks/catering-events) |
+| **Diğer** | Restorana geri dönüyor | [Mekan rehberleri](/tr/playbooks/index) |
+| **Özbek uyruklu** | Özel ulusal şablon (API) | [Uzbek ulusal restoranı](/tr/playbooks/uzbek-national-restaurant) — *henüz kayıt arayüzünde görünmeyebilir* |
+
+Türü ne olursa olsun, katılımdan sonra kategorileri, fiyatları ve kat planını değiştirebilirsiniz.
+
+## Modüller ve planlar
+
+Horyco **modüller** satar — **Kontrol Paneli → Abonelik → Planlar ve modüller** altında etkinleştirdiğiniz özellik paketleri. **planınız** temeli oluşturur; modüller yetenekler ekler.
+
+| Katman | Nedir | Örnekler |
+| --- | --- | --- |
+| **Çekirdek modüller** | Planınıza dahil; kapatılamıyorum | POS, menü, siparişler, temel raporlama |
+| **Eklentiler** | Ekstra ücretli özellikler | Envanter, gelişmiş bağlılık, ekstra analiz |
+| **Entegrasyonlar** | Dış hizmetlere bağlantılar | Payme, Click ödeme ağ geçitleri |
+
+| Modül terimi | Anlamı |
+| --- | --- |
+| **Etkinleştirildi** | Kiracınız için etkinleştirildi; özellikler yönetici ve POS'ta görünüyor |
+| **Deneme** | Faturalandırma başlamadan önce süre sınırlı ücretsiz erişim |
+| **Vadesi Geçmiş / Askıya Alındı** | Ödeme başarısız oldu — Yenilenene kadar POS ve çoğu yönetici kilidi |
+
+<Warning>
+Deneme veya başarısız ödeme sonrasında **ek süre yoktur**. Aboneliğe genel bakış bölümünde **Sonraki yenilemeyi** izleyin. Bkz. [Abonelik ve faturalandırma](/tr/admin/subscription-billing).
+</Warning>
+
+Karşılaşacağınız ortak modül kapıları:
+
+| Modül | Kilidi açar |
+| --- | --- |
+| **Envanter** | **Kontrol Paneli → Envanter**'deki tarifler, stok sayımları ve silinen kayıtlar |
+| **CRM / Sadakat** | Müşteri programları, POS'ta kullanılan puanlar |
+| **Personel yönetimi** | Sahibinin ötesinde tam kadro RBAC |
+| **Yemek / Masalar** | Salonlar, masa haritası, POS'taki kurslar |
+
+Bir menü öğesinde veya yönetici sayfasında kilit simgesi görünüyorsa bir şeyin bozuk olduğunu varsaymadan önce **Abonelik**'i kontrol edin.
+
+## İzinler ve roller
+
+Horyco'deki erişim **izne dayalıdır**. Yönetici **rolleri** şablonlardır; her çalışan bir izin listesi alır (veya bir rolden devralır).
+
+### İzin formatı
+
+İzinler bir **resource:action** kalıbı kullanır; örneğin, "orders:refund", "payments:process", "tables:manage".
+
+| Bölüm | Anlamı | Örnek |
+| --- | --- | --- |
+| **Kaynak** | Ürünün alanı | `siparişler`, `ödemeler`, `müşteriler`, `mutfak` |
+| **Eylem** | Ne yapabilirsiniz | `oluştur`, `görüntüle`, `düzenle`, `geçersiz kıl`, `geri ödeme`, `işlem` |
+
+### Ortak POS izinleri
+
+| İzin | Kontroller |
+| --- | --- |
+| 'siparişler:oluştur' | **Ana Sayfa**'daki öğelerin zilini çaldırın |
+| 'siparişler:indirim' | İndirimler, promosyonlar, sadakatten yararlanma |
+| 'siparişler:geçersiz' | Tamamlanan ödemeleri iptal edin (yönetici PIN'i ile) |
+| 'siparişler:geri ödeme' | **Siparişler → Ödenen**'den yapılan geri ödemeler |
+| 'siparişler:yeniden yazdır' | **Geçmişi kontrol et**'ten yeniden yazdırın |
+| `ödemeler:süreç` | **Şarj** butonu ve ödeme ekranı |
+| 'tablolar:yönet' | Tabloları açın, aktarın, birleştirin |
+| `mutfak:görünüm` | **Siparişler** sekmesi mutfak sütunları; KDS erişim |
+| 'müşteriler:görüntüleme' | **Müşteriler** sekmesi |
+
+### Yönetici PIN'i
+
+Kasiyerin izni olsa bile **hassas geçersiz kılmalar** (açık ürünler, geçersiz kılmalar, geri ödemeler) için kısa bir sayısal kod. PIN, işlemi **hangi yöneticinin onayladığını** tanımlar. Personel giriş PIN'i ile aynı değildir.
+
+### Rol şablonları (başlangıç ​​noktaları)
+
+| Şablon | Tipik kullanım |
+| --- | --- |
+| **Sahip** | Tam yönetici + tüm POS |
+| **Yönetici** | Tüm POS sekmeleri; iptaller/geri ödemeler; çoğu yönetici |
+| **Kasiyer** | Ana Sayfa, Siparişler, Geçmişi Kontrol Et |
+| **Garson** | Ana Sayfa, Masalar, Siparişler |
+| **Aşçı / Mutfak** | Yalnızca siparişler (mutfak görünümü) |
+
+Bkz. [POS rolleri ve izinleri](/tr/pos/roles-permissions) ve [Personel yönetimi](/tr/admin/staff).
+
+## Yakında gelecek
+
+Bu terimler Horyco'de görünür ancak özellik henüz tam olarak açılmamıştır. Bunları listeliyoruz, böylece ne bekleyeceğinizi ve bugün neye *güvenmeyeceğinizi* bilirsiniz.
+
+<AccordionGroup>
+  <Accordion title="Canlı mali gelirler (Soliq / OFD)">
+Horyco vergiye uygun mali makbuzlar için oluşturulmuştur ancak Özbekistan'ın Soliq/OFD hizmetine canlı bağlantı, hâlâ kimlik bilgileri bekleyen bir dağıtım adımıdır. Etkinleştirilene kadar makbuzlarda **"DEMO — NOT A FISCAL RECEIPT"** filigranı yazdırılır. İşletmenizi yürütmek için çalışırlar ancak yasal vergi belgesi değildirler.
+  </Accordion>
+  <Accordion title="Misafir rezervasyonları">
+Bir masayı elle **Rezerve edildi** olarak işaretleyebilirsiniz, ancak konukları ad, tarih ve saate göre rezerve etmek henüz mümkün değildir.
+  </Accordion>
+  <Accordion title="Çok istasyonlu mutfak yönlendirme">
+KDS biletleri istasyona göre (Izgara, Bar, Hazırlık vb.) **filtreleyebilir**, ancak henüz her öğeyi otomatik olarak kendi istasyon ekranına göndermez. Şimdilik tek bir KDS çalıştırın.
+  </Accordion>
+  <Accordion title="Barkod tarayıcı">
+USB veya Bluetooth barkod tarayıcılar bugün POS'ta **desteklenmemektedir**. Bunun yerine personel arama yapın veya öğelere dokunun. Bkz. [Barkod tarayıcı](/tr/help/known-limitations#barcode-scanner).
+  </Accordion>
+</AccordionGroup>
+
+
+<CardGroup cols={2}>
+  <Card title="Genel Bakış" href="/tr/getting-started/overview">
+    Horyco'ın iki uygulaması birbirine nasıl uyuyor?
+  </Card>
+  <Card title="Hesabınızı oluşturun" href="/tr/getting-started/create-account">
+    İşletmenizi ve ilk şubenizi kurun.
+  </Card>
+  <Card title="İlk satışınız" href="/tr/getting-started/first-sale">
+    POS'taki bir siparişi arayın ve kapatın.
+  </Card>
+</CardGroup>
+

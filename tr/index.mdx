@@ -1,0 +1,76 @@
+---
+title: "Horyco Yardım"
+description: "Restoranınızı Horyco ile yönetin — sistemi sade bir dille anlayın, görevleri tek tek tamamlayın."
+mode: "wide"
+---
+
+**Horyco** tek bir sistem olarak çalışan iki uygulamadır: **Admin** (tarayıcı — menü, personel, finans) ve **POS** (tablet — siparişler, ödemeler, mutfak). Bu kılavuz görev odaklıdır — rolünüzü seçin, bir işi yapın, devam edin. Baştan sona okumanız gerekmez.
+
+<CardGroup cols={2}>
+  <Card title="Horyco nedir?" icon="compass" href="/tr/getting-started/overview">
+    Admin ve POS, nasıl bağlanırlar, bugün neler çalışıyor.
+  </Card>
+  <Card title="Hesap oluştur" icon="user-plus" href="/tr/getting-started/create-account">
+    Kayıt sihirbazı ve yaygın kurulum hataları.
+  </Card>
+  <Card title="Mekân rehberinizi seçin" icon="map" href="/tr/playbooks/index">
+    Kahve dükkanı, restoran, bar, food truck — adım adım kurulum.
+  </Card>
+  <Card title="Bilinen sınırlamalar" icon="triangle-alert" href="/tr/help/known-limitations">
+    Henüz canlı olmayan özelliklerin dürüst listesi — donanım almadan önce okuyun.
+  </Card>
+</CardGroup>
+
+<Warning>
+Donanım satın almadan veya personele bir özellik vaat etmeden önce **Bilinen sınırlamalar** bölümünü okuyun. Mali fişler, barkod tarayıcılar ve bazı iade yolları henüz tam canlı değil — kılavuz bunu önceden söyler, böylece plan yapabilirsiniz.
+</Warning>
+
+## Şu rolde çalışıyorum…
+
+<CardGroup cols={2}>
+  <Card title="Kurulum yapan işletme sahibi" icon="building" href="/tr/getting-started/create-account">
+    Hesap, entegrasyonlar, menü, faturalandırma. Ardından [mekân rehberinizi seçin](/tr/playbooks/index).
+  </Card>
+  <Card title="Salondaki yönetici" icon="user-tie" href="/tr/pos/login-shifts">
+    Kasayı açın, [Siparişler ve fişler](/tr/pos/orders-and-receipts) ekranını izleyin, Z report ile kapatın.
+  </Card>
+  <Card title="Kasiyer veya garson" icon="cash-register" href="/tr/pos/taking-orders">
+    Sipariş girin, [ödeme alın](/tr/pos/payments), misafir ekleyin. **Yeniden yazdırma** Fiş geçmişi'de; **iade** Siparişler → Paid'de.
+  </Card>
+  <Card title="Mutfak" icon="utensils" href="/tr/pos/kitchen-kds">
+    Panoyu yönetin: Start → Ready → Served. Mutfak tabletini aynı sayfada kurun.
+  </Card>
+</CardGroup>
+
+## Bunu bir kez yapın (ilk gün)
+
+<Steps>
+  <Step title="Hesabı ve gerçek entegrasyonları tamamlayın">
+Kurulumu bitirin, ardından Payme/Click için **Ayarlar → Integrations** (Ayarlar → Entegrasyonlar) bölümüne gidin — sihirbaz adımı tek başına kimlik bilgilerini kaydetmeyebilir. Bkz. [yaygın hatalar](/tr/getting-started/create-account#common-onboarding-pitfalls).
+  </Step>
+  <Step title="Mekân rehberinizi izleyin">
+İşletme türünüze uygun bir rehber — menü, donanım, personel doğru sırada. [Rehberler](/tr/playbooks/index) içinde [canlıya geçiş kontrol listesi](/tr/playbooks/index#go-live-checklist) var.
+  </Step>
+  <Step title="POS'u kurun ve test satışı yapın">
+[POS kurulumu](/tr/getting-started/pos-setup) → [İlk satış](/tr/getting-started/first-sale). Nakit + fiş + admin'de sipariş.
+  </Step>
+</Steps>
+
+
+
+## Konu dizini
+
+| İhtiyacım… | Oku |
+| --- | --- |
+| Menü oluşturmak | [Menü ve katalog](/tr/admin/menu) |
+| Personel ve PIN eklemek | [Personel](/tr/admin/staff) |
+| Yazıcılar ve para çekmecesi | [Yazıcılar](/tr/hardware/printers) |
+| Donanım düzenleri | [Yapılandırma tarifleri](/tr/hardware/configurations) |
+| İade veya yeniden yazdırma | [Siparişler ve fişler](/tr/pos/orders-and-receipts) |
+| Wi‑Fi kesintisi | [Çevrimdışı ve senkronizasyon](/tr/pos/offline) |
+| Raporlar | [Analitik](/tr/admin/analytics) |
+| Yenilikler | [Değişiklik günlüğü](/tr/changelog) |
+
+## Bir şey bozulduğunda
+
+[Sorun giderme](/tr/help/troubleshooting) — yazıcılar, giriş, iadeler, senkronizasyon. Kısa cevaplar için [SSS](/tr/help/faq). Takıldığınızda [destekle iletişim](/tr/help/contact-support).

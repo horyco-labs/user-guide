@@ -1,0 +1,178 @@
+---
+title: "Custom analytics views"
+description: "Build your own saved analytics pages with the Views builder: pick a data source (Siparişler, Products, or Staff), set the time period, add filters, choose columns and sorting, and save the result as a reusable view."
+---
+
+This page shows you how to build your own analytics screens in the admin panel. Instead of being stuck with the standard reports, you can create a saved "view" that answers one specific question you care about — for example, "all cancelled orders this week" or "top products this month" — and come back to it any time. Each view is a table you design yourself: you pick the data, the time range, the filters, the columns, and how it's sorted.
+
+## Where to find it
+
+Open **Kontrol paneli → Analitik** in the left-hand menu, then scroll to **Views** in the Analitik group (saved views also appear as shortcuts under Analitik when you have fewer than five). The Views screen is titled **Views** with the subtitle "Create and manage analytics views." This is where all the views you build are listed as cards, and where you start a new one.
+
+<Note>
+There is no separate top-level **Views** menu item — views live inside **Analitik**. If you don't see Views, your plan may not include saved views (Basic tier), or you need **dashboard_custom** / **analytics_full** entitlement for dashboard-style customization.
+</Note>
+
+<Note>
+Views are an extra layer on top of the ready-made reports. If the standard [Kontrol paneli overview](/tr/admin/dashboard) already answers your question, you don't need to build a view. Most cafés get by fine with the built-in screens — views are most useful once you have a recurring question you check often.
+</Note>
+
+## How a view works
+
+Every view is built from three choices, made in this order:
+
+1. **A data source** — what the view is about. You choose one of three: Siparişler, Products, or Staff.
+2. **A time period** — which days the data covers, for example Today, This week, or a custom date range.
+3. **Display rules** — filters that narrow the rows down, the columns you want to see, and how the table is sorted.
+
+You can change any of these at any time and save the result. The view always shows up-to-date numbers when you open it — it remembers your setup, not a frozen snapshot.
+
+## Create a view
+
+<Steps>
+  <Step title="Open the Views screen">
+Go to **Kontrol paneli → Analitik → Views** and click the **Create** button in the top-right corner. (If you have no views yet, you'll see an empty screen with a **Create view** button in the middle instead — it does the same thing.)
+  </Step>
+  <Step title="Choose a data source">
+A window opens titled "Create view" asking you to pick the type of data. Choose one of the three cards:
+
+    | Data source | What it's about |
+    | --- | --- |
+    | **Siparişler** | Individual orders — their status, amount, and how they were paid |
+    | **Products** | Sales by product and category — orders, revenue, and share of total |
+    | **Staff** | Performance by team member — orders, revenue, and average check |
+
+    Click a card to continue. The builder opens with a starter table already filled in.
+  </Step>
+  <Step title="Name your view">
+At the top of the builder, click the large heading (it starts as "New view") and type a name, for example "Cancelled orders" or "Best sellers." You can also click the line underneath to add a short description. A name is required before you can save.
+  </Step>
+  <Step title="Set the time period, filters, and columns">
+Use the toolbar to shape the data (covered in the sections below), then watch the table update beneath it as you go.
+  </Step>
+  <Step title="Save">
+Click **Create** in the top-right corner. Your new view is saved and opens on its own page. From now on it appears as a card on the Views screen.
+  </Step>
+</Steps>
+
+
+
+## Pick the time period
+
+On the left of the toolbar is the **period selector**. It controls which dates the table covers. A new view starts on the **Last 7 days**.
+
+| Period | What it covers |
+| --- | --- |
+| Today | Today so far |
+| Yesterday | All of yesterday |
+| This week | The current week |
+| Last week | The previous week |
+| Last 7 days | The last seven days |
+| This month | The current month |
+| Last month | The previous month |
+| Last 30 days | The last thirty days |
+| Last 90 days | The last ninety days |
+| This year | The current year so far |
+| Custom | A date range you choose yourself |
+
+## Add filters
+
+Filters narrow the table down to just the rows you want. Next to the period selector, click the **Filter** button (it has a plus sign). A small menu lists the filters available for your data source. Click one to add it; it appears as a chip below the toolbar, and the table updates immediately. To remove a filter, click the small **×** on its chip. If you have more than one filter, a **Clear all** button appears to remove them in one click.
+
+### Filters for Siparişler
+
+The Siparişler data source gives you the most filtering power. Of its four filters, the **Status** filter is the one that's fully working today:
+
+| Filter | How it works |
+| --- | --- |
+| **Status** | Pick one or more order statuses: Pending, Preparing, Ready, Completed, or Cancelled — fully working |
+| **Ödeme method** | Has a checklist of Cash, Card, Payme, and Click, but it doesn't narrow the table yet |
+| **Date** | Limits rows to a date range — no pop-up to enter the range yet |
+| **Amount** | Limits rows by order total — no pop-up to enter the number yet |
+
+For **Status**, click the filter chip to open a checklist and tick the values you want to keep — for example, tick "Cancelled" to see only cancelled orders. The chip then shows your choice (for example "Status: Cancelled", or "Status: 2 selected" when you pick several).
+
+        <Note>
+    Only the **Status** filter actually narrows an Siparişler table right now. The **Ödeme method** filter shows its checklist but doesn't yet affect the rows, and the **Date** and **Amount** filters don't yet have a pop-up for typing in the exact range or number. In practice, use the **time period** selector to control dates and the **Status** filter to focus on specific order states; richer Siparişler filtering is coming soon.
+    </Note>
+
+### Filters for Products and Staff
+
+The Products source offers Category, Revenue, and Siparişler filters; the Staff source offers Role and Revenue filters. These narrow the table, but their selectable value lists aren't filled in yet, so they're limited today.
+
+<Note>
+For Products and Staff views, the most reliable way to focus the results is the **time period**, the **sorting** choice, and the **column** selection rather than the filters. Richer Products and Staff filtering is coming soon.
+</Note>
+
+## Choose columns, sorting, and grouping
+
+On the right of the toolbar, click **Display** to open the display settings. This is where you decide what the table looks like.
+
+### Sorting
+
+Under **Sort**, choose the field to sort by and click the arrow button next to it to switch between **descending** (highest first) and **ascending** (lowest first). The available sort fields depend on the data source — for example, Siparişler can sort by Revenue or Siparişler, while Products can also sort by Quantity and Share.
+
+### Grouping
+
+Under **Grouping**, you can choose **hour, day, week, or month**, or leave it on **No grouping**. The hourly option is offered for Siparişler; Products and Staff offer day, week, and month.
+
+<Note>
+The grouping choice is saved with your view, but the Views builder doesn't roll the table up by time period yet — the table still shows individual rows whatever you pick here. Rolled-up "by hour" / "by day" tables are coming soon. For now, the **time period** selector and **sorting** are the reliable ways to shape the data.
+</Note>
+
+### Columns
+
+Under **Displayed columns**, tick the columns you want to see and untick the ones you don't. The table updates as you go. Each data source has its own set:
+
+- **Siparişler:** ID, Order number, Date, Amount, Status, Ödeme method, Branch, Customer, Items
+- **Products:** Name, Siparişler, Revenue, Share
+- **Staff:** Name, Siparişler, Revenue, Average check, Share
+
+## Read and reuse your view
+
+The table beneath the toolbar shows up to 50 rows of live data based on everything you've set. Amounts are shown in your currency, dates in your local format, and order statuses appear as small labelled pills.
+
+Once saved, your view is a card on the **Views** screen. The card shows the view's name, its data source, and the date you created it. Click a card to open the view; it always recalculates with current data, so a "Cancelled orders, this week" view is accurate every time you open it.
+
+<Note>
+The view shows its data as a **table**. Charts and a built-in export button aren't part of the Views builder yet — to pull figures out, read them from the table on screen. Chart display is coming soon.
+</Note>
+
+## Edit or delete a view
+
+To change a saved view, open it from the Views screen and adjust the period, filters, columns, or sorting. As soon as you make a change, **Save** and **Cancel** buttons appear in the top-right corner. Click **Save** to keep your changes, or **Cancel** to discard them and return to the Views list.
+
+To delete a view, you have two options:
+
+- On the **Views** screen, click the small **trash** icon in the top-right of the view's card.
+- Inside an open view, click the **trash** icon next to the Save button.
+
+Deleting a view removes it permanently; it does not affect any of your actual orders, products, or sales data.
+
+<Warning>
+Deleting a view cannot be undone. The view's setup (its filters, columns, and sorting) is gone, though you can always build a new one with the same settings.
+</Warning>
+
+## Café vs full-service tips
+
+- **Cafés:** A single Siparişler view sorted by Date or Amount, with the period set to Today or This week, is usually all you need to keep an eye on the day's takings. You can safely ignore the Staff source if one or two people run the counter.
+- **Full-service restaurants:** Build separate views per question — one Siparişler view filtered to Cancelled status to watch waste and voids, and one Staff view sorted by Average check to compare servers. A Products view sorted by Revenue helps you spot menu winners and laggards for your next menu update.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Kontrol paneli overview" href="/tr/admin/dashboard">
+    The ready-made daily numbers and charts, before you start building your own views.
+  </Card>
+  <Card title="Menu" href="/tr/admin/menu">
+    Manage the products and categories that show up in your Products views.
+  </Card>
+  <Card title="Staff" href="/tr/admin/staff">
+    Manage the team members measured in your Staff views.
+  </Card>
+  <Card title="Branches" href="/tr/admin/branches">
+    Set up the locations you can compare across your data.
+  </Card>
+</CardGroup>
+
+

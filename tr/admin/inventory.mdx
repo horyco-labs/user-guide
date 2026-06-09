@@ -1,0 +1,471 @@
+---
+title: "Envanter"
+description: "Stok takibi yapın, tariflerinizi maliyetlendirin, satın alma siparişlerini alın, envanter sayımlarını ve iptallerini gerçekleştirin ve stoklarınız tükenmeden önce uyarı alın; tüm bunlar menünüze bağlıdır, böylece satışlar stokları otomatik olarak düşürür."
+---
+Envanter, Horyco mutfağınızdaki her ham maddenin ve hazırlanmış ürünün doğru, canlı sayısını tuttuğu yerdir. Bir kez kurduğunuzda arka planda sessizce çalışır: POS'ta bir içecek veya yemek satıldığında içindeki malzemeler stoktan otomatik olarak düşülür; bir teslimat aldığınızda maliyetleriniz kendiliğinden güncellenir; ve bir şey azaldığında bir uyarı alırsınız. Bu sayfa, ilk öğenizi eklemekten malları almaya ve sayıları mutabakata varmaya kadar her aşamada size yol gösterir.
+
+<Note>
+Envanterin etkin olması için **iki katman** gerekir:
+
+1. **Plan yetkisi** — **`envanter`** özelliği (**ULTRA**'ya dahildir veya ücretli eklenti olarak ~şube/ay ~20 ABD doları olarak mevcuttur)
+2. **Ayarlar arasında geçiş yapma** — **Ayarlar → Modüller → Envanter Yönetimi** (**şubeleri yönet** aracılığıyla **şube başına** farklılık gösterebilir)
+
+Katmanlardan herhangi biri başarısız olursa, herhangi bir Envanter URL'sini açarken kenar çubuğunda bir **kilit** (yetki yok) veya tam sayfa **modülü etkinleştir** / **yükseltme** durumunu görürsünüz. Rota, yalnızca gizli navigasyonla değil, **`ModuleGuard`** tarafından korunmaktadır.
+</Note>
+
+## İzin kapıları
+
+Modül açık olsa bile personelin şubelerinde envanter izinlerine ihtiyacı vardır:
+
+| İzin | Tipik kullanım |
+| --- | --- |
+| 'envanter:görüntüleme' | Stokları, ürünleri, hareketleri, uyarıları görün |
+| 'envanter:yönet' | Öğeler, PO'lar, tarifler, tedarikçiler oluşturun |
+| 'envanter:ayarlama' | Manuel ayarlamalar, transferler, açılış bakiyeleri |
+| 'envanter:onaylama' | **Silinecekleri** ve **envanter sayımlarını** onaylayın |
+
+Varsayılan **Envanter Yöneticisi** rol şablonu, görüntüleme/yönetme/ayarlama/onaylamayı bir araya getirir. **`inventory:approve`** özelliği olmayan yöneticiler bir silme taslağı oluşturabilir ancak bunu sonlandıramaz.
+
+## Nerede bulunur?
+
+Sol taraftaki menüden **Kontrol Paneli → Envanter**'i açın. Burada göründükleri sıraya göre listelenen bir dizi sayfaya genişler:
+
+| Sayfa | Ne için |
+| --- | --- |
+| Stok | Depo başına güncel miktarlar ve değer — günlük görünümünüz |
+| Öğeler | Takip ettiğiniz her şeyin kataloğu (hammaddeler ve hazır ürünler) |
+| Tarifler | Yemeklerinizin maliyetini çıkaran ve otomatik kesinti sağlayan teknoloji kartları |
+| Satın Alma Siparişleri | Tedarikçilerden mal sipariş edin ve teslimatları alın |
+| Tedarikçiler | Satıcı listeniz, kataloglarınız ve fiyat geçmişiniz |
+| Depolar | Her şubenin stok bulundurduğu fiziksel veya mantıksal depolar |
+| Hareketler | Her hisse senedi değişiminin tam geçmişi |
+| İptaller | Bozulma, atık ve diğer kayıpları kaydedin |
+| Envanter Sayımları | Gerçek stoğu sayın ve sistemle karşılaştırın |
+| Üretim | Hazır (yarı mamul) malların partiler halinde üretilmesi |
+| Uyarılar | Stokta kalmama ve stokta kalmama bildirimleri |
+
+<Tip>
+**Küçük bir kafe mi işletiyorsunuz?** Basit bir alt kümeyi kullanabilir ve gerisini göz ardı edebilirsiniz. Dürüst minimum şudur: bir **depo** oluşturun, birkaç **öğe** ekleyin, **açılış bakiyelerini** ayarlayın ve (isteğe bağlı olarak) içecekleriniz için **tarifler** yazın, böylece satışlar stoktan düşülür. Üretim, satın alma siparişleri ve resmi sayımlar, büyüdükçe oradadır; ihtiyacınız olana kadar bunları atlayın.
+</Tip>
+
+## Doğru sırayla başlama
+
+İlk kez kurulum yapıyorsanız bu sırayı izleyin. Her adım bir öncekinin üzerine kuruludur.
+
+<Steps>
+  <Step title="Depo oluştur">
+Her şubenin stok tutacak en az bir yere ihtiyacı vardır. Bkz. [Depolar](#depolar).
+  </Step>
+  <Step title="Öğelerinizi ekleyin">
+Takip etmek istediğiniz hammaddelerin ve hazır ürünlerin kataloğunu oluşturun. Bkz. [Öğeler](#öğeler).
+  </Step>
+  <Step title="Açılış bakiyelerini ayarlayın">
+Horyco'ye elinizde her bir öğenin ne kadarının bulunduğunu ve maliyetinin ne kadar olduğunu söyleyin. Bkz. [Açılış bakiyelerini kaydetme](#açılış-bakiyelerini kaydetme).
+  </Step>
+  <Step title="Tarifler yazın (isteğe bağlı ancak güçlü)">
+Her menü ürününe bir tarif ekleyin, böylece satışta doğru malzemeler düşülür ve gerçek yemek maliyetinizi görebilirsiniz. Bkz. [Tarifler ve teknoloji kartları](#tarifler-ve-teknoloji-kartları).
+  </Step>
+  <Step title="Tedarikçileri ekleyin ve sipariş vermeye başlayın">
+Yayına girdikten sonra, stoklarınızı yenilemek ve maliyetlerinizi güncel tutmak için satın alma siparişlerini kullanın. Bkz. [Tedarikçiler](#suppliers) ve [Satın alma siparişleri ve alma](#purchase-orders-and-receiving).
+  </Step>
+</Steps>
+
+
+
+## Depolar
+
+Bir depo, basitçe stokların tutulduğu bir yerdir; ana depo, bar buzdolabı, hazırlık mutfağı. Her depo bir şubeye aittir ve stok miktarları her zaman depo bazında takip edildiğinden aynı kalemin farklı lokasyonlarda farklı seviyeleri olabilir.
+
+**Kontrol Paneli → Envanter → Depolar**'a gidin. Liste her depoyu şubesi, madde sayısı, toplam stok değeri ve aktif durumuyla birlikte gösterir. Ada göre arayabilir ve duruma göre filtreleyebilirsiniz.
+
+### Depo ekle
+
+1. Click Sağ üstte **Depo ekle**.
+2. Bir **Ad** girin (gerekli) — örneğin "Ana depo" veya "Bar".
+3. İsteğe bağlı olarak bir **Kod** ekleyin ("WH-001" gibi kısa bir etiket).
+4. Bu deponun ait olduğu **Şubeyi** seçin (gerekli).
+5. **Aktif**'i açık bırakın.
+6. Click **Oluştur**.
+
+        <Note>
+    Çoğu tek konumlu kafenin yalnızca bir depoya ihtiyacı vardır. Yalnızca stokları gerçekten ayrı ayrı takip etmek istiyorsanız (örneğin, aynı kahve çekirdeklerini farklı şekilde sayan bir bar ve mutfak) ekstralar oluşturun.
+    </Note>
+
+Bir deponun adını, kodunu ve aktif durumunu daha sonra düzenleyebilirsiniz. Hala stok bulunduran bir depo silinemez; önce onu temizleyin.
+
+## Öğeler
+
+Bir öğe, stokunu takip etmek istediğiniz herhangi bir şeydir: un, süt, kahve çekirdekleri, kağıt bardaklar veya şirket içinde hazırladığınız hazır sos. Öğeler envanter kataloğunuzdur; *sattığınız* menü ürünlerinden ([Menü](/tr/admin/menu) içinde bulunanlar) ayrıdırlar. Bir tarif ikisini birbirine bağlayan şeydir.
+
+**Kontrol Paneli → Envanter → Öğeler**'e gidin. Ada, SKU'ya veya barkoda göre arama yapabilir ve **kategori**, **durum** (etkin/etkin değil) ve **ürün türüne** göre filtreleyebilirsiniz:
+
+| Ürün tipi | Anlamı |
+| --- | --- |
+| Hammaddeler | Kendiniz yapmadığınız satın alınan malzemeler (süt, fasulye, bardak) |
+| Yarı mamuller | Diğer ürünlerden kendi evinizde hazırladığınız ürünler (sos, hamur, şurup) |
+
+### Bir öğe ekle
+
+Click Sağ üst köşedeki **Öğe ekle** ve formu doldurun. Yalnızca **Ad** ve **Birim** gereklidir; geri kalan her şey isteğe bağlıdır.
+
+| Alan | Ne işe yarar |
+| --- | --- |
+| İsim | Öğenin adı nedir (gerekli) |
+| Stok Kodu | Kullanıyorsanız kendi stok kodunuz |
+| Barkod | Öğeleriniz barkodluysa tarama için |
+| Kategori | Grup ürünleri (Et, Balık, Sebze, Meyve, Süt Ürünleri, İçecekler, Baharatlar, Tahıllar, Ev gereçleri, Diğer) |
+| Birim | Bu öğeyi saydığınız birim (gerekli) — adet, kg, g, L, mL, paket, şişe, kavanoz |
+| Min. stok | Horyco'nin sizi azalmakta olduğu konusunda uyardığı seviye |
+| Maks. stok | Stok fazlası uyarıları için kullanılan bir üst seviye |
+| KDV (%) | Bu öğeyi takip ederseniz vergi oranı |
+| Raf ömrü (gün) | "Süresi yakında doluyor" uyarıları için kullanılır |
+| Aktif | Öğenin kullanımda olup olmadığı |
+| Stok takibi | Horyco'nin bu öğe için geçerli bir miktar tutup tutmadığı |
+| Yarı mamul | Bunu şirket içinde ürettiğiniz bir şey olarak işaretler |
+| Notlar | Serbest metin |
+
+### Öğe ayrıntıları ve birim dönüşümleri
+
+Click ayrıntı sayfasını açmak için herhangi bir öğe. Burada temel bilgileri, stok eşiklerini (min, maksimum, yeniden sipariş noktası, yeniden sipariş miktarı), raf ömrünü, vergi oranını ve notları göreceksiniz. Sağ üst kısımdan öğeyi **Düzenleyebilir** veya **Silebilirsiniz**.
+
+Ayrıntı sayfası ayrıca **birim dönüşümlerini** ayarlamanıza da olanak tanır. Bir birimde *satın aldığınız* ancak diğerinde *kullandığınız* öğeleri bu şekilde ele alırsınız; örneğin, kahveyi 1 kg'lık torbalarda alırsınız ancak bir tarifte gram kullanılır.
+
+1. **Birim dönüşümleri** bölümünde **Dönüşüm ekle**'yi tıklayın.
+2. **Birimden** ve **Birime**'yi seçin.
+3. **faktörü** girin — bir "başlangıç" biriminde kaç "başlangıç" birimi vardır (örneğin, 1 kg = 1000 g).
+4. İsteğe bağlı bir not ekleyin ve kaydedin.
+
+<Note>
+Birim dönüşümleri yalnızca kozmetik değildir — Horyco bunları tariflerinize mal olduğunda ve satışta stoktan düşüldüğünde uygular. Yani, bir tarifte "20 g fasulye" listeleniyorsa ve fasulyeleri kilogram cinsinden tutarsanız, kilogramın doğru kısmı düşülür ve otomatik olarak maliyetlendirilir.
+</Note>
+
+## Stoklamak
+
+Stok, günlük görünümünüzdür: belirli bir depoda şu anda her bir öğeden ne kadara sahip olduğunuz ve değerinin ne olduğu.
+
+**Kontrol Paneli → Envanter → Stok**'a gidin. Öncelikle açılır menüden bir **depo** seçin; stok her zaman depo başına gösterilir, yani siz seçene kadar hiçbir şey görünmez. Daha sonra **kategoriye** ve **duruma** (tümü, düşük stok, stokta yok) göre filtreleyebilir ve ada göre arama yapabilirsiniz.
+
+Seçilen depo için **toplam kalemler**, **düşük stok**, **stokta yok** ve **toplam değer** gibi özet kartlarını ve her bir kalemin mevcut miktarını, ayrılan miktarını (açık siparişler için tutulan), ortalama maliyeti ve toplam maliyeti içeren bir tablo göreceksiniz.
+
+<Note>
+Gösterilen **ortalama maliyet** ağırlıklı ortalamadır (WAC). Malları yeni bir fiyata aldığınız her seferde, Horyco bunu cari ortalamaya dahil eder, böylece maliyet rakamlarınız manuel güncellemeler olmadan gerçekçi kalır.
+</Note>
+
+Stok sayfası başlığından üç eylemi çalıştırabilirsiniz. Her biri depoyu ve öğeyi seçeceğiniz bir iletişim kutusu açar:
+
+| Eylem | Ne zaman kullanılmalı |
+| --- | --- |
+| Açılış bakiyesi | Bir öğeyi ilk izlemeye başladığınızda başlangıç ​​miktarını ve maliyetini ayarlayın. Aşağıya bakın. |
+| Aktarımı | Stokları bir depodan diğerine taşıyın (örneğin depo → bar). |
+| Ayarlama | Bir hatayı düzeltmek için miktarı manuel olarak artırın veya azaltın. |
+
+<Warning>
+Stok sayfasındaki **Dışa Aktar** butonu henüz aktif değil. Stokları dosyaya aktarma yakında kullanıma sunulacak; şimdilik ekran görünümünü kullanın.
+</Warning>
+
+### Açılış bakiyelerinin kaydedilmesi
+
+Envanteri ilk kullanmaya başladığınızda deponuz her şeyin sıfırını gösterir. Açılış bakiyeleri Horyco elinizde halihazırda ne olduğunu gösterir.
+
+1. **Hisse senedi** sayfasında **Açılış bakiyesi**'ne tıklayın.
+2. Stokun nerede bulunacağını seçin — bir **şube** (Horyco o şubenin deposunu otomatik olarak seçer) veya **belirli bir depo**.
+3. **öğeyi** seçin.
+4. Sahip olduğunuz **miktarı** ve **birim maliyeti** (bir birimin size maliyeti) girin.
+5. İsteğe bağlı bir not ekleyin ve kaydedin.
+
+Tuttuğunuz her öğe için tekrarlayın. Bu hem başlangıç ​​miktarınızı belirler hem de ortalama maliyetinizi belirler, böylece stok değeriniz ilk günden itibaren doğru olur.
+
+### Stokun manuel olarak ayarlanması
+
+Resmi sayım dışında tespit ettiğiniz bir tutarsızlığı düzeltmek için bir ayarlama kullanın.
+
+1. **Stok** sayfasında **Ayarlama**'ya tıklayın.
+2. **depo** ve **ürün**'ü seçin.
+3. **miktar değişikliğini** girin — **pozitif** bir sayı stoğu ekler, **negatif** bir sayı onu kaldırır.
+4. Bir **neden** seçin ve isteğe bağlı olarak bir belge numarası ve not ekleyin.
+5. Click **Uygula**.
+
+<Tip>
+Birçok kalemde düzenli, planlı stok sayımı için tek seferlik ayarlamalar yerine [Envanter Sayımları](#inventory-counts) kullanın; bunlar size uygun bir mutabakat belgesi ve bir onay adımı sağlar.
+</Tip>
+
+## Tarifler ve teknoloji kartları
+
+Tarif (teknoloji kartı da denir), yaptığınız bir şeyin içinde bulunan malzemeleri listeler. Tariflerin iki önemli işi vardır:
+
+- **Maliyetlendirme** — Horyco malzemelerin maliyetini (mevcut ortalama maliyetlerini kullanarak) toplar, böylece her yemeğin veya içeceğin maliyetinin ne kadar olduğunu ve satış fiyatına göre marjınızı bilirsiniz.
+- **Otomatik kesinti** — Bir tarifi bir menü ürününe bağladığınızda, bu ürünü POS'ta sattığınızda içindekiler otomatik olarak stoktan düşülür.
+
+**Kontrol Paneli → Envanter → Tarifler**'e gidin. Duruma ve **bağlantı türüne** göre arama ve filtreleme yapabilirsiniz: bir tarif **ürüne**, **değiştiriciye**, **yarı mamul** öğeye eklenebilir veya **bağlantısı kaldırılabilir**. Listede her tarifin bağlantılı ürünü, hesaplanan maliyeti ve marjı gösterilir.
+
+### Tarif oluştur
+
+1. Click **Tarif oluştur** (düğmede "Teknik kart oluştur" da yazılabilir).
+2. Bir **Ad** girin; örneğin "Cappuccino".
+3. **Çıktı** miktarını ve **birimini** (tarifin bir partisinin ne kadar ürün ürettiğini, örneğin 1 adet veya bir şurup için 1 L) ayarlayın.
+4. İsteğe bağlı olarak dakika cinsinden bir **hazırlık süresi** ayarlayın ve not ekleyin.
+5. **Aktif**'i açık bırakın (üretim siparişleri oluşturduğunuzda etkin olmayan tarifler sunulmaz).
+6. Kaydedin ve ardından malzemelerini eklemek için tarifi açın.
+
+### Malzeme ekle
+
+Tarifin ayrıntı sayfasında **Malzeme ekle**'ye tıklayın:
+
+1. Kataloğunuzdan **ürün**'ü seçin.
+2. Kullanılan **miktar** ve **birimi** girin.
+3. İsteğe bağlı olarak bir **atık faktörü** belirleyin — "1,0" atık olmadığı anlamına gelir, "1,1" kırpıntı veya dökülmeyi hesaba katmak için %10 ekler.
+4. Üretim sırasında atlanabilecek malzemeyi **isteğe bağlı** olarak işaretleyin.
+5. Kaydet.
+
+Malzemeleri ekledikçe tarifin **hesaplanan maliyeti**, **birim başına maliyeti** ve toplam değeri otomatik olarak güncellenir. Tarif bir menü ürününe bağlıysa, para ve yüzde cinsinden marjınızı gösteren **satış fiyatıyla karşılaştırma** da göreceksiniz. Horyco amber renginde **düşük marjı** (%30'un altında) ve kırmızı renkte **kritik derecede düşük marjı** (%20'nin altında) işaretler, böylece para kazandırmayan yemekleri fark edebilirsiniz.
+
+<Note>
+İçerik maliyetleri ürünün mevcut ortalama maliyetini takip eder. Yeni stok aldıktan sonra tedarikçi fiyatı artarsa ​​maliyetini yenilemek için tarifte **Yeniden hesapla**'ya tıklayın. Ayrıca hızlı bir şekilde yakın bir varyant oluşturmak için bir tarifi **çoğaltabilirsiniz**.
+</Note>
+
+<Tip>
+**Kafe ipucu:** içecekleriniz (espresso, süt, şuruplar, fincanlar) için tarif yazmak en yüksek değere sahip tek kurulum adımıdır. Bir kez devreye girdikten sonra, her satış, ekstra çaba harcamadan stok ve yiyecek maliyeti rakamlarınızın dürüst olmasını sağlar.
+</Tip>
+
+## Üretme
+
+Üretim, elinizdeki diğer öğelerden gruplar halinde (bir sos, bir hamur, bir grup soğuk demleme) **yarı-mamul ürünler** yapmak içindir. Buna yalnızca hizmetten önce işleri şirket içinde hazırlıyorsanız ihtiyacınız olur. Çoğu kafe bunu atlayabilir.
+
+**Kontrol Paneli → Envanter → Üretim**'e gidin. Liste her üretim siparişini numarası, ürünü, miktarı, durumu ve planlanan tarihiyle birlikte gösterir.
+
+### Bir üretim siparişi oluşturun ve çalıştırın
+
+1. Click **Sipariş oluştur**.
+2. **depoyu**, üretilecek **tarifi**, **miktarı** ve **planlanan tarihi** seçin.
+3. Miktarı ayarladığınızda Horyco tahmini maliyetle birlikte **gerekli malzemeleri** ve stokta yeterli olup olmadığını gösterir; malzemelerin yetersiz olması durumunda sizi uyarır.
+4. Kaydet. Sipariş **Planlanan** olarak başlar.
+
+Bir üretim siparişi üç aşamadan geçer:
+
+| Durum | Ne olur |
+| --- | --- |
+| Planlanan | Oluşturuldu ancak başlatılmadı. Yine de düzenleyebilir veya silebilirsiniz. |
+| Devam ediyor | **Başlatın** ve kullanılan gerçek içerik miktarlarını onaylayın; bu öğeler depodan düşülür. |
+| Tamamlandı | **Tamamlayın** ve üretilen gerçek miktarı girin; tamamlanan ürün depoya eklenir. |
+
+Planlanmış veya devam eden bir siparişi **iptal edebilirsiniz**. Malzemeler zaten düşülmüşse, iptal edildiğinde bunlar depoya iade edilir.
+
+## Tedarikçiler
+
+Tedarikçiler, satın aldığınız satıcılardır. Bunları burada tutmak, tedarikçi başına fiyatları içeren kataloglar oluşturmanıza, fiyat geçmişini takip etmenize ve bir siparişi hızlı bir şekilde satın alma siparişine dönüştürmenize olanak tanır.
+
+**Kontrol Paneli → Envanter → Tedarikçiler**'e gidin. Liste her tedarikçinin iletişim kişisini, ürün sayısını, sipariş sayısını ve son siparişini gösterir. Duruma göre arama yapabilir ve filtreleyebilirsiniz.
+
+### Tedarikçi ekle
+
+Click **Tedarikçi ekle** ve ayrıntıları doldurun. Yalnızca **Ad** gereklidir; geri kalanı isteğe bağlıdır:
+
+| Alan | Notlar |
+| --- | --- |
+| İsim | Gerekli |
+| Kod | Kendi kısa kodunuz |
+| Yasal ad / Vergi Numarası | Faturalama ve muhasebe için |
+| İrtibat kurulacak kişi, Telefon, Adres | Onlara nasıl ulaşacaksınız |
+| Banka / Banka hesabı | Ödeme ayrıntıları |
+| Ödeme terimler | Ön ödeme, teslimatta veya vadeli (7/14/30 gün) |
+| Teslim süresi (gün) | Tipik teslimat süresi |
+| Min. sipariş | Minimum sipariş miktarları |
+
+### Tedarikçi kataloğu ve fiyat geçmişi
+
+Detay sayfasını görmek için bir tedarikçi açın. Burada bir **ürün kataloğu** oluşturabilirsiniz; bu ürünlerden satın aldığınız ürünlerin her birinin birim fiyatı, minimum siparişi, tedarikçi SKU'su ve "tercih edilen tedarikçi" bayrağı bulunur. Bir fiyat değiştiğinde (malları yeni bir fiyattan aldığınız zamanlar dahil), Horyco bunu tedarikçinin **fiyat geçmişine** kaydeder, böylece maliyetlerinizin zaman içinde nasıl değiştiğini görebilirsiniz.
+
+## Satın alma siparişleri ve alma
+
+Satınalma siparişi (PO), bir tedarikçiden sipariş ettiğiniz şeyin bir kaydıdır. PO almak, stokun aslında deponuza nasıl girdiğini ve maliyetlerinizin nasıl güncellendiğini gösterir.
+
+**Kontrol Paneli → Envanter → Satınalma Siparişleri**'ne gidin. Listede her siparişin numarası, tedarikçisi, deposu, tutarı, beklenen tarihi ve durumu gösterilir. Tedarikçiye, duruma ve depoya göre arama yapabilir ve filtreleyebilirsiniz.
+
+### Bir satınalma siparişi oluşturun
+
+1. Click **Sipariş oluştur**.
+2. Malların ulaşacağı **depoyu** ve **tedarikçiyi** seçin (her ikisi de gereklidir).
+3. **sipariş tarihini** ve isteğe bağlı **beklenen tarihi** ayarlayın.
+4. İsteğe bağlı olarak **indirim** ve notları girin.
+5. Kaydet. PO **Taslak** olarak başlar.
+6. Siparişi açın ve her satır için **Ürün ekle** - kalemi, miktarı, birimi, birim fiyatı ve KDV'yi seçin.
+
+Bir satınalma siparişi şu durumlardan geçer:
+
+| Durum | Anlamı |
+| --- | --- |
+| Taslak | Hazırlıklı olmak. Öğe ekleyebilir, düzenleyebilir veya silebilirsiniz. |
+| Gönderildi | Tedarikçiye gönderildi. Gönderildikten sonra artık düzenlenemez. |
+| Kısmen alındı ​​| Öğelerin tamamı olmasa da bazıları geldi. |
+| Alındı ​​| Her şey geldi. |
+| İptal edildi | Sipariş (bir gerekçeyle) iptal edildi. |
+
+Click Gönderildi olarak işaretlemek için bir taslakta **Gönder** (en az bir öğeye ihtiyaç duyar). İptal nedeni ile, ürünler ulaşmaya başlamadan önce istediğiniz zaman bir siparişi **İptal** edebilirsiniz.
+
+### Malların alınması
+
+Bir teslimat geldiğinde, onu satın alma siparişine karşılık alın. Bu, stok ekleyen ve ortalama maliyetinizi yeniden hesaplayan adımdır.
+
+1. Siparişi açın ve **Malları al** seçeneğine tıklayın (sipariş **Gönderildiğinde** veya **Kısmen alındığında** kullanılabilir).
+2. **alınma tarihini** ayarlayın.
+3. Her satıra **gerçekten aldığınız miktarı** ve **fiyatı** girin — Horyco neyin sipariş edildiğini, neyin zaten alındığını ve kalanları gösterir ve siparişe göre herhangi bir **fiyat farklılığını** vurgular.
+4. İsteğe bağlı bir yorum ekleyin.
+5. Click **Makbuzu onaylayın**.
+
+<Note>
+Bir makbuzun onaylanması, depo miktarlarınızı günceller ve yeni satın alma fiyatına dahil edilecek şekilde her bir öğenin **ortalama maliyetini** yeniden hesaplar. Sipariş ettiğinizden daha azını alırsanız, sipariş **Kısmen alındı** durumuna gelir ve geri kalanını daha sonra alabilirsiniz.
+</Note>
+
+## Hareketler
+
+Hareketler denetim takibidir; stokunuzdaki her değişiklik tek bir yerde.
+
+**Kontrol Paneli → Envanter → Hareketler**'e gidin. Bir depo seçin, ardından öğeye, işlem türüne ve tarih aralığına göre filtreleyin. Her satırda tarih/saat, kalem, tür, miktar, maliyet ve sonuçta ortaya çıkan bakiye ve bunun arkasındaki belgeye (sipariş, satınalma siparişi, iptal, üretim siparişi veya sayım) bağlantılar gösterilir.
+
+Göreceğiniz hareket türleri arasında satın alma makbuzları, satış kesintileri, satış iptalleri, giriş ve çıkış transferleri, zarar yazmalar, sayım ayarlamaları, üretim giriş/çıkış, manuel ayarlamalar ve açılış bakiyeleri yer alır. "Bu numara neden değişti?" sorusunu yanıtlamanız gerektiğinde açılacak sayfa budur.
+
+<Warning>
+Hareketler sayfasındaki **Dışa Aktar** düğmesi henüz etkin değil; hareket geçmişinin bir dosyaya aktarılması yakında gerçekleşecek.
+</Warning>
+
+## İptaller
+
+Kaybettiğiniz kayıtlardan silinen bir stok - bozulma, kırılma, son kullanma tarihi geçmiş ürünler, personel yemekleri, numuneler. Stokları kaldırır ve bir kayıt tutar, böylece kayıplarınız sessizce kaybolmak yerine hesaba katılır.
+
+**Kontrol Paneli → Envanter → Silinenler**'e gidin. Liste, silinen tutar ve onay bekleyen kalemlerin toplamlarıyla birlikte her bir silme işleminin numarasını, tarihini, nedenini, kalem sayısını, tutarını ve durumunu gösterir.
+
+### İptal oluştur
+
+1. Click **Silinme oluştur**.
+2. **Depo** ve **nedeni** seçin — Bozulma, Hırsızlık, Hasar, Personel yemeği, Numune, Son kullanma tarihi geçmiş, Üretim veya Diğer.
+3. Not ekleyin ve oluşturun. **Taslak** olarak başlar.
+4. Yazdığınız her şey için açın ve **Ürün ekle** - ürünü seçin ve miktarını girin (Horyco mevcut stoku ve ortalama fiyatı gösterir).
+
+Daha sonra bir iptal işlemi bir onay akışını takip eder:
+
+| Durum | Anlamı |
+| --- | --- |
+| Taslak | Hazırlanmak; yine de öğe ekleyebilir veya kaldırabilirsiniz. |
+| Onay bekleniyor | Bir yöneticinin incelemesi için gönderildi. |
+| Onaylandı | Onaylandı — öğeler depodan kaldırıldı. |
+| Reddedildi | Gerekçeli olarak revizyona gönderildi. |
+
+Click **Silme hazır olduğunda **onay için gönderin**. Daha sonra bir yönetici bunu **Onaylar** (bu aslında stoktan düşer) veya bir gerekçeyle **Reddeder**. İki aşamalı akış, hisse senedinin yalnızca yetkili biri onayladığında hareket edeceği anlamına gelir.
+
+## Envanter sayımları
+
+Envanter sayımı (stok sayımı), sistemin sahip olduğunuzu *düşündüğü* şeylerle rafta *gerçekte* olanların nasıl uzlaştırıldığıdır. Bir yığın manuel ayarlama yerine, onay adımıyla uygun bir belge üretir.
+
+**Kontrol Paneli → Envanter → Sayımlar**'a gidin. Duruma, türe ve depoya göre filtreleme yapabilirsiniz. Üç sayım türü vardır:
+
+| Tür | Ne zaman kullanılmalı |
+| --- | --- |
+| Tam | Depodaki her şeyi sayın. |
+| Döngü | Dönen bir programda yinelenen bir alt kümeyi sayın. |
+| nokta | Bir avuç öğeyi hızla kontrol edin. |
+
+### Bir sayım yapın
+
+1. Click **Envanter sayımı oluşturun**, **depo**, **tür** ve **tarihi** seçin ve oluşturun.
+2. Sayımı açın ve sayılacak **öğeleri ekleyin**, ardından her biri için **sayılan miktarı** girin. Horyco sizinkinin yanında sistem rakamını gösterir ve **varyansı** (eksiklik veya fazlalık) ve değerini hesaplar.
+3. Her şeyi saydığınızda **Tamamla**'yı tıklayın; sayım onay için gönderilir. Saymadığınız tüm ürünler sıfır stok olarak kabul edilir ve Horyco sizi ilk önce bunlar hakkında uyarır.
+4. Daha sonra bir yönetici, depoyu sayılan rakamlarınıza uyacak şekilde ayarlayan sayımı **Onaylar** veya revizyon için **Reddeder**.
+
+<Note>
+Sayımı onaylamak, stoğu saydığınız sayılara göre ayarlar ancak **her öğenin ortalama maliyetini korur**; böylece miktarları uzlaştırmak, maliyetlerinizi bozmaz. Ayrıca bir sayımı **İptal** edebilirsiniz; girilen veriler tutulur ancak stok ayarlamaları uygulanmaz.
+</Note>
+
+## Uyarılar
+
+Uyarılar, tükenmeden önce yeniden sipariş verebilmeniz için dikkat edilmesi gereken öğeleri öne çıkarır.
+
+**Kontrol Paneli → Envanter → Uyarılar**'a gidin ve bir depo seçin. Uyarılar **kritik** (stokta yok) ve **uyarılar** (düşük stok) olarak gruplandırılır ve ayrıca stok fazlası ve süresi yakında dolacak bildirimlerini de görebilirsiniz. Her uyarı, eşiğine göre mevcut seviyeyi gösterir.
+
+Bir uyarıdan şunları yapabilirsiniz:
+
+- **kritik (stokta yok)** uyarısı üzerine **Sipariş**'i tıklayarak söz konusu ürün için önceden filtrelenmiş Satın Alma Siparişlerine geçin, böylece ürünü yeniden stoklayabilirsiniz. **Uyarı** uyarısında (düşük stok, stok fazlası, sona eriyor), düğme **Stok** yazar ve bunun yerine sizi söz konusu ürünün Stok sayfasına götürür.
+- Click Tek bir uyarıyı okundu olarak işaretlemek için **Onayla** (onayla eylemi) veya bunları toplu olarak temizlemek için **Tümünü okundu olarak işaretle**.
+
+<Tip>
+Uyarılar **Min. stok**, **Maks. stok** ve her öğe için belirlediğiniz **Raf ömrü** değerleri. Hızlı hareket eden öğeleriniz için makul minimum değerleri ayarlamak için birkaç dakikanızı ayırın; bu uyarıları yararlı kılan da budur.
+</Tip>
+
+## Her şey birbirine nasıl uyuyor
+
+Öğeleriniz, tarifleriniz ve açılış bakiyeleriniz oluşturulduktan sonra Envanter büyük ölçüde kendi başına çalışır:
+
+- POS'ta yapılan bir **satış**, tarifin içeriğini ürünün ortalama maliyeti üzerinden stoktan düşürür (birim dönüşümleri uygulayarak).
+- **Satın alma siparişi almak** stok ekler ve ortalama maliyetleri yeniler.
+- **Üretim**, **silinmeler** ve **sayı ayarlamaları**'nın her biri hisse senedini hareket ettirir ve Hareketlerde bir kayıt bırakır.
+- **Uyarılar** size ne zaman yeniden sipariş vermeniz gerektiğini söyler ve **Tarifler** yiyecek maliyetinizi ve marj rakamlarınızı güncel tutar.
+
+Tariflerin eklendiği menü ürünleri için bkz. [Menü](/tr/admin/menu). Hangi şubenin hangi depoya sahip olduğunu kontrol etmek için [Şubeler](/tr/admin/branches) adresine bakınız. Envanter belgelerini kimlerin görüntüleyebileceğini ve onaylayabileceğini yönetmek için bkz. [Personel ve izinler](/tr/admin/staff).
+
+## Kim ne yapıyor (POV)
+
+### Sahip / baş aşçı
+
+- Depoları, eşyaları, açılış bakiyelerini ve tarifleri ayarlar
+- **Uyarılara** yol açan min/maks stok seviyelerini tanımlar
+- Tariflerdeki kenar boşluklarını gözden geçirir (%30'un altında sarı, %20'nin altında kırmızı)
+
+### Mağaza müdürü
+
+- Ay sonunda **envanter sayımlarını** çalıştırır ve onaya sunar
+- PO'ları alır, teslimatta fiyat farklılıklarını onaylar
+- Küçük düzeltmeler için **Ayarlama**'yı kullanır; Tam mutabakatlar için resmi **Sayılır**
+
+### Envanter memuru
+
+- **`envanter:görüntüleme` + `ayarlama`** yalnızca — silinen taslakları kaydeder, onaylanamaz
+- Stokta olmayan ürünler için satın alma siparişlerine giden **Uyarılar → Sipariş** kısayolunu izler
+
+## Senaryolar
+
+### Senaryo A — Kafe minimum kurulumu (birinci gün)
+
+1. **Depolar** → Şube için bir depo
+2. **Ürünler** → süt, fasulye, bardaklar ve üniteler ve minimum stok
+3. Her kalem için **Hisse Senedi → Açılış bakiyesi**
+4. **Tarifler** → kapuçino'yu süte/fasulyeye/fincana bağlayın — POS satışlarında otomatik kesinti
+
+### Senaryo B — Teslimat kısa sürede gerçekleşti
+
+1. **Gönderildi** PO'yu açın → **Malları al**
+2. **Gerçek miktarı** sipariş edilenden daha az girin → durum **Kısmen alındı**
+3. Kalanı daha sonraki bir teslimatta alın — ortalama maliyet, her iki faturayı da kapsar
+
+### Senaryo C — Cuma gecesi bozulma
+
+1. **Silinmeler → Oluştur** → neden **Bozulma** → öğeler ekleyin
+2. **Onay için gönder** → **`envanter:approve`** olan yönetici onaylar
+3. Hisse senedi düşüşleri; hareket **Hareketler**'de görünür
+
+### Senaryo D — ULTRA plan ancak menüde Envanter görünmüyor
+
+1. **Ayarlar → Modüller** → **Envanter Yönetimi**'ni açın (kiracı veya şube)
+2. Kenar çubuğu şubesinin envanterin etkinleştirildiği şubeyle eşleştiğini doğrulayın
+3. Yenile — **Envanter** gezinme kilidini açar
+
+## Kenar kasaları
+
+| Durum | Davranış |
+| --- | --- |
+| Hisse Senedi/Hareketler üzerindeki dışa aktarma düğmeleri | Devre Dışı — çok yakında |
+| Tarifin bağlantısı kaldırıldı | Satış, menü ürününe bağlanana kadar stoktan düşülmez |
+| Tamamlanmamış öğeleri say | **Tamamlandı** uyarısı — onaylandığında sayılmayan satırlar sıfır olarak değerlendirilir |
+| Çalışmanın ortasında üretimi iptal edin | Malzemeler zaten düşülmüşse iade edilir |
+| Çoklu depo aynı ürün | Ayrı olarak takip edilen miktarlar — depolar arasında transfer |
+| Modül gün ortasında kapalı | Mevcut stok verileri kalıyor; Kullanıcı arayüzü yeniden etkinleştirilene kadar engellendi |
+
+## Sırada ne var
+
+<CardGroup cols={2}>
+  <Card title="Menü ve katalog" href="/tr/admin/menu">
+    Tariflerin eklendiği ürünler.
+  </Card>
+  <Card title="Yönetici temelleri" href="/tr/admin/admin-basics">
+    Modül kilitleri ve dal geçersiz kılmaları açıklandı.
+  </Card>
+</CardGroup>
+

@@ -1,0 +1,202 @@
+---
+title: "Sorun giderme"
+description: "Horyco'deki vardiyayı yavaşlatması muhtemel sorunlara yönelik hızlı, sade dilli düzeltmeler: yazıcılar, AirPrint, geri ödemeler, eski menü, KDS, PIN ve oturum açma, ödemeler, çevrimdışı senkronizasyon ve kasa çekmecesi."
+---
+Bu sayfanın sonunda vardiyayı yavaşlatma olasılığı en yüksek olan yazıcılar, geri ödemeler, oturum açma, ödemeler, çevrimdışı senkronizasyon ve kasa çekmecesi gibi sorunlara yönelik adım adım düzeltmelere sahip olacaksınız.
+
+Her bölüm en yaygın tek nedenle başlar.
+
+<CardGroup cols={2}>  <Card title="SSS" href="/tr/help/faq">Kısa cevaplar — katılım, faturalandırma, cihazlar.  </Card>  <Card title="İlk katılım tuzakları" href="/tr/getting-started/create-account#common-onboarding-pitfalls">Ödeme adımı, personel davetleri, ülkeler.  </Card>  <Card title="Henüz yayında olmayanlar" href="/tr/help/known-limitations">Mali, istasyon yönlendirme, barkod, KDS uyarılar.  </Card>  <Card title="Desteğe başvurun" href="/tr/help/contact-support">Ne zaman iletilecek ve ne gönderilecek.  </Card></CardGroup>
+
+<Tip>Bağlantıyla ilgili her şey için en hızlı evrensel ilk adım: POS'un üst çubuğundaki küçük durum çipine bakın. Yeşil nokta **Çevrimiçi**, sarı nokta **Senkronizasyon** ve kırmızı nokta **Çevrimdışı** veya **Senkronizasyon Hatası** yazar. Size bir bakışta tabletin internete erişip erişemediğini söyler; bu da bu sorunların yarısını anında yönetir.</Tip>
+
+## Yazıcı yazdırmıyor
+
+Makbuzlar ve mutfak biletleri doğrudan bir düğmeden yazdırılmaz — Horyco her birini, başarılı olana kadar kendi başına yeniden denemeye devam eden bir **baskı kuyruğuna** verir. Yani çıkmayan bir makbuz genellikle yazıcının tekrar ulaşılabilir hale gelmesini bekler, kaybolmaz.
+
+Sıra, artan bir programa göre otomatik olarak yeniden dener (bir saniye sonra, ardından birkaç saniye ve ardından iki dakikaya kadar) ve bir kağıdın bitmesi veya kapağın açılması durumunu düzelttiğiniz anda devam eder. Göreviniz onu engelleyen her şeyi temizlemektir.
+
+<Steps><Step title="Önce yazıcının kendisini kontrol edin">Açık mı? Kağıt var mı ve kapak tamamen kapatılıp tıklatılarak kapatılmış mı? Açık bir kapak, kağıt tükenmesi veya kesici sıkışması, siz düzeltene kadar kuyruktaki her işi bekletir ve Horyco siz düzelttiğiniz anda otomatik olarak yazdırmaya devam eder.</Step><Step title="Yazıcının erişilebilir olduğunu doğrulayın">POS'ta **Ayarlar → Yazıcılar**'ı açın. Her yazıcıda küçük bir durum noktası gösterilir. **Yeşil** nokta Horyco'nin ona ulaşabileceği anlamına gelir; **gri** veya uyarı noktası yapamayacağı anlamına gelir. Bir ağ yazıcısı için bu genellikle kapalı, uykuda veya tabletten farklı bir Wi-Fi konumunda olduğu anlamına gelir.</Step><Step title="Bir deneme baskısı gönderin">Bir test sayfası yazdırmak için yazıcının satırındaki yazıcı simgesine dokunun. Test sayfası çıkarsa yazıcı sağlıklıdır ve sıradaki işler gelecektir. Aksi takdirde sorun Horyco değil, bağlantıda veya yazıcıdadır.</Step><Step title="Bir yazıcının doğru role atandığını doğrulayın">Yazıcılar sekmesinin üst kısmındaki **Etkin atamalar** paneli, hangi yazıcının **Makbuz** ve hangisinin **Mutfak** olarak ayarlandığını gösterir. İhtiyacınız olan çipte **Atanmadı** yazıyorsa atamak için yazıcıdaki eşleşen rol çipine dokunun. Bir role atanan yazıcı olmadığında, bu belge yazdırılmak yerine sessizce atlanır.</Step></Steps>
+
+<Note>Bir ödeme alırsanız ve **makbuz yazıcısı atanmamışsa**, satış yine de tamamlanır — Horyco yalnızca yazdırmayı atlar ve sipariş normal şekilde kaydedilir. Makbuzları tekrar almak için **Ayarlar → Yazıcılar** bölümünden bir Makbuz yazıcısı atayın. Aynı şey mutfak biletleri ve Mutfak rolü için de geçerlidir.</Note>
+
+<Warning>**"Gönderildi — yazdırma onaylanamadı."** Bazı daha basit veya Bluetooth yazıcılar bir iş sonrasında tablete geri bildirimde bulunamaz. Durum böyle olduğunda, Horyco size dürüstçe verileri gönderdiğini ancak başarılıymış gibi davranmak yerine makalenin gerçekten çıktığını doğrulayamadığını söyler. Yazdırılan makbuzu onaylamak için yazıcıya bakın; değilse, kağıdı ve bağlantıyı kontrol edin ve yeniden yazdırın.</Warning>
+
+<AccordionGroup><Accordion title="Yazıcı açık olmasına rağmen çevrimdışı görünüyor">Ağ yazıcısı için tablet ve yazıcının **aynı Wi-Fi ağda** olması gerekir. Konuk ağındaki bir yazıcı veya farklı bir erişim noktasına taşınan bir tablet, çevrimdışı olarak okuyacaktır. Her ikisini de aynı ağa yeniden bağlayın ve ardından bir deneme baskısı gönderin.</Accordion><Accordion title="Makbuzlar yazdırılıyor ancak mutfak biletleri basılmıyor (veya tam tersi)">Bunlar iki ayrı rol kullanır. **Ayarlar → Yazıcılar**'ı açın ve hem **Fiş** hem de **Mutfak**'ın Etkin atamalar panelinde atandığını onaylayın. Tek yazıcının olduğu küçük bir kafede, tek bir yazıcının her iki görevi de üstlenmesi normal ve iyidir.</Accordion><Accordion title="Hiçbir şey yazdırılmıyor ve her yazıcıda durum noktası gri renkte görünüyor">Bu, herhangi bir yazıcıdan ziyade tabletin ağını işaret eder. Tabletin Wi-Fi değerini kontrol edin, ardından yazıcıyı kapatıp açın. Sıraya alınan işler güvenlidir ve yazıcı tekrar çevrimiçi olduğunda kendi kendilerine yazdırılır.</Accordion></AccordionGroup>
+
+Tam kurulum, eşleştirme ve roller için bkz. [Yazıcılar](/tr/hardware/printers).
+
+## AirPrint ve IPP yazıcılar
+
+Bazı yazıcılar **AirPrint** veya **IPP** reklamı yapar ve **Yazıcıları tara**'da görünür; ancak servis sırasında hiçbir zaman fatura vermezler.
+
+| Belirti | Olası neden | Düzelt |
+| --- | --- | --- |
+| Kullanıcı arayüzünde test baskısı "başarılı", **kağıt yok** | Tüketici AirPrint yazıcı, ESC/POS raster değil, PDF bekliyor | LAN/USB üzerinde **termal ESC/POS** yazıcıyla değiştirin |
+| Makbuz işleri hatasız olarak kayboluyor | Sessiz hata — kuyruk onaylanmadan temizleniyor | Üretim için AirPrint kullanmayın; bkz. [Yazıcılar](/tr/hardware/printers#airprint-and-ipp-silent-failures) |
+| **Gönderildi — yazdırma onaylanamadı** banner | Yazıcı iş durumunu geri bildirmiyor | Yazıcıya bakış; gerekirse Fiş geçmişi'den yeniden yazdırın |
+
+<Warning>Canlı bir satış doğru şekilde yazdırılana kadar AirPrint keşfini **yanlış pozitif** olarak değerlendirin. Horyco desteklenmeyen donanımda işler sessizce başarısız olurken yeşil durum gösterebilir.</Warning>
+
+## Geri ödemeler ve iptaller başarısız oluyor {#refunds-and-voids}
+
+Geri ödemeler oldukça streslidir; bir misafir bekliyor ve düğme çalışmıyor. Önce **sağ ekranı** kullanın.
+
+### Geçersiz ve geri ödeme
+
+| | **Geçersiz** | **Geri ödeme** |
+| --- | --- | --- |
+| **Ne zaman** | Aynı gün, ödeme yeni alındı ​​| Tamamlandıktan sonra veya ertesi gün |
+| **Nerede (POS)** | Ödeme ekranı veya **Siparişler → Ücretli** | **Sadece Siparişler → Ücretli** |
+| **PIN** | Satış sonrası geçersizlik için yönetici PIN'i gerekiyor | Yönetici PIN'i |
+| **Çekmece** | Konuğa nakit iadesi | Çekmeceden nakit alma |
+
+### Doğru ekranı kullanın
+
+| Gol | Bunu kullan | Bundan kaçının |
+| --- | --- | --- |
+| Tamamlanan satışın iadesi | **Siparişler → Ücretli** → Geri Ödeme | **Fiş geçmişi** (sık sık başarısız olur) |
+| Yalnızca yeniden yazdır | **Fiş geçmişi** | — |
+| Konuk ayrılmadan önce iptal | **Ödeme ekranı** | Satış sonrası geçersiz |
+| Mutfaktan önce iptal et | **Yönetici → Siparişler** | POS (iptal arayüzü yok) |
+| POS yolu başarısız oldu | **Finans → Ödemeler** | — |
+
+<Steps><Step title="İzni ve PIN'i onaylayın">Geri ödeme için "orders:refund" ve **yönetici PIN'i** gereklidir. Void'in "orders:void"e ihtiyacı var. PIN'in süresi doldu (30 günlük rotasyon)? **Personel**'de sıfırlayın.</Step><Step title="Siparişleri Kullan → Ücretli, Fiş geçmişi değil">**Bilinen sorun:** Fiş geçmişi yanlış dahili kimliği aktarıyor. **Siparişler → Ücretli** altında aynı sipariş numarasını bulun.</Step><Step title="Ağı kontrol et">Geri ödemelerin sunucu onayına ihtiyacı vardır. Çevrimdışıysa yeşil **Çevrimiçi** çipini bekleyin.</Step><Step title="Kısmen ödendi / bölünmüş durumda kaldı">**Kısmen ödenmiş** ile **Yeni** siparişi verin, **Ücret** düğmesi yok; bölme işlemi zaman aşımına uğramış olabilir (~15 dakika). İşlemi aynı terminalde tamamlayın veya yönetici **Yönetici → Finans** bölümündeki kısmi ödemeleri iptal eder.</Step><Step title="Boşluk grileşti">Sipariş zaten tamamlandı → **geri ödeme** seçeneğini kullanın. Ödeme başka bir terminalden → o cihazda bulun veya admin'i kullanın.</Step></Steps>
+
+Nakit geri ödemeler beklenen çekmece toplamını ** azaltır** — bir denetim takibine ihtiyacınız varsa ödenen **Nakit Yönetimi** ile ilgili büyük geri ödemelere dikkat edin.
+
+Tam izlenecek yol: [Geri ödemeler ve iptaller](/tr/pos/refunds-voids) · [Siparişler ve makbuzlar](/tr/pos/orders-and-ceipts).
+
+## Giriş yapılamıyor / PIN sorunları
+
+İki farklı oturum açma işlemi vardır ve bunlar farklı nedenlerle başarısız olur. **Yönetici girişi**, tableti şirketinize bağlamak için bir telefon numarası ve şifre kullanır. **Personel PIN'i**, bir ekip üyesinin fotoğrafına dokunarak PIN'i yazdığı gün boyu hızlı oturum açma işlemidir. Sorununuzu aşağıdaki doğru tabloyla eşleştirin.
+
+| Ne görüyorsun | Ne anlama geliyor | Ne yapmalı |
+| --- | --- | --- |
+| Personel avatarı **küçük bir kilitle soluklaştırılmış** | Bu kişinin henüz PIN'i yok | Yönetici kontrol panelinde **Personel** altında PIN'lerini ayarlayın, ardından PIN ekranında görünecektir. Bkz. [Personel ve PIN'leri yönet](/tr/admin/staff). |
+| Yanlış PIN — **noktalar titriyor** | PIN hatalıydı | **Geri**'ye dokunun, fotoğrafınızı yeniden seçin ve tekrar deneyin. |
+| **Birkaç yanlış denemeden sonra geri sayımla kilitlendi** | Tahmin etmeyi bırakmak için güvenliğin soğuması | Ekranda gösterilen zamanlayıcının bitmesini bekleyin ve tekrar deneyin. Dokunmaya devam etmeyin; bunun bir faydası olmaz. |
+| PIN ekranında sarı renkte bir **ödeme oturumu yok** başlığı görünüyor | Personel oturum açabilir ancak kasa henüz ödeme alamamaktadır | Bir yöneticinin öncelikle günün oturumunu açması gerekir. Bkz. [Giriş, PIN'ler ve geçişler](/tr/pos/login-shifts). |
+| Yönetici girişi şifrenizi kabul etmiyor | Yanlış şifre veya değiştirildi | Bu, yönetici kontrol paneliniz ile aynı şifredir; orada onaylayın. Unuttuysanız yönetici kontrol panelinde oturum açarak şifreyi sıfırlayın ve ardından tablette yeni şifreyi kullanın. |
+
+<Note>Kilitleme soğuması bilinçli olarak gerçekleştirilir ve kendi kendine temizlenir; tableti yeniden başlatmaya veya desteği aramaya gerek yoktur. Yönetici girişi çok fazla hatadan sonra yaklaşık çeyrek saat süreyle kilitlenir ve personel PIN ekranının da kendi soğuma süresi vardır. Tam bekleme süresi her zaman ekranda gösterilir, bu nedenle uzunluğunu tahmin etmek yerine geri sayımı takip edin.</Note>
+
+<Tip>**İnternet kapalıyken bile PIN'inizle oturum açabilirsiniz.** Bir personel çevrimiçiyken o tablette en az bir kez başarılı bir şekilde oturum açtığında, Horyco onu hatırlar, böylece bir kesinti sırasında giriş ve çıkış yapmaya devam edebilirler. Söz konusu cihazda hiç oturum açmamış yepyeni bir çalışanın, ilk oturum açma işlemi için bir bağlantıya ihtiyacı olacaktır.</Tip>
+
+<AccordionGroup><Accordion title="Yönetici girişinde telefon numaram reddedildi">Ülke, Özbekistan'a (**+998**) önceden ayarlanmıştır; 9 haneli cep telefonu numaranızı ülke kodu olmadan girin. Hala geçmiyorsa, numaranın Horyco hesabınızdaki numarayla eşleştiğini doğrulayın.</Accordion><Accordion title="Personel, oturum açmış olmalarına rağmen ödeme alamıyor">PIN ile oturum açmak kişiyi tanımlar; gün açılmıyor. Sarı renkli **ödeme oturumu yok** başlığı gösteriliyorsa, herhangi birinin sipariş tahsil edebilmesi için yöneticinin oturumu açması (açılış oranını ayarlaması) gerekir. Bkz. [Giriş, PIN'ler ve geçişler](/tr/pos/login-shifts).</Accordion><Accordion title="Birisi kasayı bir iş arkadaşına vermek istiyor">İş arkadaşınız yalnızca kendi avatarına dokunur ve PIN'ini yazar; oturumu kapatmak için hiçbir şey gerekmez. **Şirketten çıkış yap** düğmesi yalnızca tabletin tamamının işletmenizle olan bağlantısını kesmek içindir ve önce onay ister. Personel bunu asla birbirleri arasında geçiş yapmak için kullanmamalıdır.</Accordion></AccordionGroup>
+
+## Ödeme başarısız oldu
+
+"Ödeme yapılmıyor" raporlarının çoğu iki gruptan birine girer: **Ödeme** düğmesi daha başlamadan gri renkte görünür veya **kartla / çevrimiçi** ödeme sağlayıcısına ulaşamaz. Farklı düzeltmeleri var.
+
+### Ödeme düğmesi devre dışı
+
+Herhangi bir ödemenin alınabilmesi için iki şeyin doğru olması gerekir: Personelin **kayıtlı** olması ve şubenin **açık ödeme oturumu** olması gerekir (günün kasa çekmecesi açıktır). Bunlardan herhangi biri eksikse **Ödeme** düğmesi çalışmaz.
+
+<Steps><Step title="Zamanınızın geldiğini doğrulayın">PIN'inizle yeni oturum açtıysanız ancak hiç giriş yapmadıysanız POS, **Giriş saati** kartıyla ekranı karartır. Vardiyanızı başlatmak için ona dokunun.</Step><Step title="Günün oturumunun açık olduğunu onaylayın">POS'un üst çubuğunda **Oturum yok** veya sarı renkli bir "ödeme oturumu yok" başlığı gösteriliyorsa, herhangi birinin ücretlendirme yapabilmesi için yöneticinin günü bir açılış dalgalanmasıyla açması gerekir. Bkz. [Giriş, PIN'ler ve geçişler](/tr/pos/login-shifts).</Step></Steps>
+
+### Nakit ödeme tamamlanmıyor
+
+Nakit en güvenilir yöntemdir çünkü hiçbir zaman internete ihtiyaç duymaz; para üstü tablette hesaplanır ve satış yerel olarak kaydedilir. Nakit ödemede takılıp kalmış gibi görünüyorsanız, bu durum neredeyse her zaman **girilen tutarın kalan bakiyeyi karşılamamasından** kaynaklanır, dolayısıyla siparişin tamamı henüz ödenmemiştir. Kalan miktarı tam olarak girmek için **Doldur**'a dokunun ve ardından onaylayın.
+
+### Kart veya çevrimiçi ödeme yapılamıyor
+
+Kart ve EPS ödemeleri (Click, Payme, Uzcard, Humo) ödeme sağlayıcısına ulaşmak için **internet gerekir**. Bir kesinti sırasında bunlar tamamlanmayacaktır.
+
+<Note>Horyco kartı ve EPS ödemeleri kasiyer tarafından girilen ayrıntılar olarak kaydeder — kasiyer sağlayıcıyı seçer ve işlem referansını yazar; tablet doğrudan kart terminaliyle konuşmaz. Bu nedenle "başarısız" bir kart ödemesi, bir terminal hatası değil, neredeyse her zaman Horyco sunucularına ulaşan bir bağlantı sorunudur. Üst çubuktaki durum çipini kontrol edin: kırmızıysa çevrimdışısınız demektir.</Note>
+
+| Durum | Ne yapmalı |
+| --- | --- |
+| Durum çipi **kırmızı / Çevrimdışı** ve bir müşteri kartla ödeme yapmak istiyor | Bunun yerine **nakit** alın veya tekrar çevrimiçi olana kadar siparişi açık tutun ve ardından kartınızdan çekim yapın. |
+| Kartla ödeme askıda görünüyor | Bağlantının geri geldiğini doğrulayın (yeşil çip), ardından ödemeyi yeniden girin. |
+| Bölünmüş ödeme bitmiyor | Her kısım tam bakiyeye eklenmelidir. **Kalan** rakamını kontrol edin; emrin kapanması için sıfıra ulaşması gerekir. |
+
+Ödeme talimatlarının tamamı için [Ödeme alma](/tr/pos/payments) sayfasına bakın. Kesintilerin üstesinden gelmek için [Çevrimdışı çalışma](/tr/pos/çevrimdışı) konusuna bakın.
+
+## Eski menü — uzun süre çevrimdışı kaldıktan sonra şarj edilemiyor
+
+Kasa **yaklaşık bir gün veya daha fazla** süreyle çevrimdışıysa, nakit ve giriş işlemleri iyi görünse de Horyco **Ücreti bloke edebilir**. Bu, öğelerin eski fiyatlarla veya bağlantınız kesildiğinde değişen bir menüden satılmasını engeller.
+
+<Steps><Step title="İnternetin geri geldiğini doğrulayın">Durum çipinde **Çevrimdışı** değil, **Çevrimiçi** veya **Senkronizasyon** yazmalıdır.</Step><Step title="Tam yenilemeyi çalıştır">**Ayarlar → Genel → Tam yenilemeyi çalıştır**'ı açın. Panelin kapanmasını bekleyin; menü, tablolar ve oturumun sunucudan yeniden yüklenmesi.</Step><Step title="Satışı yeniden dene">Öğeler yanlış görünüyorsa siparişi yeniden oluşturun ve ardından **Şarj edin**.</Step></Steps>
+
+<Note>Bu kasıtlıdır; bir hata değildir. Çok günlü, tamamen çevrimdışı çalışmayı planlamayın. Bkz. [Çevrimdışı çalışma](/tr/pos/offline) ve [Ağ kontrol listesi](/tr/hardware/network-checklist).</Note>
+
+## Mutfak sipariş alamıyor
+
+Horyco, Mutfak Display'e sürekli bağlantı üzerinden canlı olarak yeni biletler gönderir. Bu canlı bağlantı kesildiğinde, mutfak ekranı üstte ince renkli bir banner ile bunu size bildirir ve bunun yerine bir zamanlayıcıda yeni biletleri sessizce kontrol ederek çalışmaya devam eder.
+
+| Mutfak ekranındaki banner | Ne anlama geliyor | Ne yapmalı |
+| --- | --- | --- |
+| Banner yok | **Canlı** — biletler çalındığı anda geliyor | Hiç bir şey; bu sağlıklı. |
+| Sarı: **Bağlanıyor…** / **Yeniden bağlanılıyor…** | Canlı bağlantı (yeniden) kuruluyor | Birkaç saniye bekleyin; genellikle kendi kendine yeniden bağlanır. |
+| Sarı: **Canlı güncellemeler kullanılamıyor — oylama** | Canlı bağlantı kapalı olduğundan ekran bunun yerine kısa bir zamanlayıcıyla yeni biletleri kontrol ediyor | Biletler ufak bir gecikmeyle hala geliyor. Mutfak cihazının ağını kontrol edin. |
+| Kırmızı: **Bağlantı Kesildi** | Mutfak cihazının hiçbir kullanılabilir bağlantısı yok | Mutfak cihazının Wi-Fi kısmını düzeltin. Yeniden bağlanıldığında yeni biletler görünecektir. |
+
+<Steps><Step title="Önce mutfak cihazının ağını kontrol edin">Mutfak Display'in bilet alabilmesi için kendi internet bağlantısına ihtiyacı vardır. Kırmızı veya sarı bir bayrak neredeyse her zaman cihazın Wi-Fi düştüğü anlamına gelir. Yeniden bağlayın.</Step><Step title="Siparişlerin gerçekten gönderildiğini onaylayın">Bilet ancak POS'a sipariş verildikten sonra mutfağa ulaşıyor. Belirli bir sipariş hiç gösterilmediyse, bunun yalnızca taslak olarak açık bırakılmadığını, POS'tan gönderildiğini onaylayın.</Step><Step title="Mutfak yazıcısı rolünü kontrol edin (bilet yazdırıyorsanız)">Mutfağınız ekran yerine **basılı** bilete bağlıysa yazdırmayla aynı kurallar geçerlidir: **Ayarlar → Yazıcılar**'da bir yazıcıya **Mutfak** rolü atanmalıdır. Yukarıdaki yazıcı bölümüne bakın.</Step></Steps>
+
+<Note>Mutfak ekranı bir kopmanın ardından yeniden bağlandığında durumu yakalıyor; kesinti sırasında yerleştirilen biletler, bağlantı yeniden kurulduğunda görünüyor. Hiçbir şey kaybolmaz; bu bir gecikmedir, bir boşluk değil.</Note>
+
+<Warning>**Biletlerin birden fazla mutfak istasyonuna yönlendirilmesi yakında yapılacak.** Bugün her mutfak bileti, şubeye ait bir Mutfak Teşhir / Mutfak yazıcısına gidiyor. Biletin ızgara, fritöz ve bara yalnızca kendi ürünlerini alacak şekilde bölünmesi **henüz mevcut değil**. Ayrı istasyonlar çalıştırıyorsanız şimdilik her şeyi tek bir ekrana yönlendirin.</Warning>
+
+Mutfak iş akışı için [Mutfak ekranı ve biletler](/tr/pos/kitchen-kds)'e ve [Mutfak ekranı (KDS)](/tr/pos/kitchen-kds#set-up-a-kitchen-device) bölümündeki donanım kurulumuna bakın.
+
+### KDS'ye özgü sorunlar
+
+| Belirti | Olası neden | Düzelt |
+| --- | --- | --- |
+| Mutfak ekranı bulunamıyor | Özel tablette POS üst gezintisinde **Mutfak**'a dokunun | Bkz. [Mutfak cihazı kurulumu](/tr/pos/kitchen-kds#set-up-a-kitchen-device) |
+| Kart boş ama yazıcı çalışıyor | Dijital KDS senkronizasyon yolu olgunlaşmamış | **mutfak yazıcısını** birincil olarak kullanın; KDS'yi ikincil olarak ele alın |
+| Bilette sipariş numarası görünüyor ancak **satır öğesi yok** | Bilinen KDS bazı yollardaki sözleşme boşluğu | Yazıcı aracılığıyla ateşleyin; uygulama güncellemesinden sonra doğrula |
+| İstasyon çipleri hiçbir şey yapmıyor | Filtreler henüz bağlanmadı | Yalnızca **Tümü** panosuyla çalışın |
+| KDS nasıl açılacağını bulamıyorum | Navigasyon girişi yok | Yönetici girişi → açık mutfak rotası; cihazı orada bırak |
+
+<Warning>**Sunumunuz dijital biletlerin uçtan uca güvenilir olduğunu onaylayana kadar yalnızca KDS yerine mutfak yazıcısını önerin**. Bkz. [Bilinen sınırlamalar](/tr/help/known-limitations).</Warning>
+
+## Uygulama çevrimdışı / senkronize edilmiyor
+
+Horyco **öncelikle çevrimdışıdır**: İnternet kesildiğinde tablet siparişleri ve nakit ödemeleri almaya devam eder ve bunları sıraya kaydeder, ardından yeniden bağlandığınız anda her şeyi kendi kendine yükler. Kırmızı **Çevrimdışı** banner normaldir; satışa devam edin. Bu bölüm yalnızca bağlantının net bir şekilde geri gelmesinden sonra sıranın temizlenmediği nadir zamanlar içindir.
+
+Öncelikle üst çubuktaki durum çipini okuyun:
+
+| Çip | Anlamı |
+| --- | --- |
+| Yeşil — **Çevrimiçi** | Bağlandım ve tamamen yakalandım. |
+| Sarı — **Senkronizasyon (N)** | Bağlandı ve bekleyen N değişiklik yükleniyor. Kendiliğinden temizlenir. |
+| Kırmızı — **Çevrimdışı** | İnternet yok. Çalışmaya devam edin; kuyruğu güvenli bir şekilde değiştirir ve daha sonra yükler. |
+| Kırmızı — **Senkronizasyon Hatası** | Birçok denemeden sonra bazı değişiklikler yüklenemedi. Aşağıdaki kurtarmayı kullanın. |
+
+<Steps><Step title="İnternetin gerçekten geri döndüğünü doğrulayın">Tablette başka bir uygulamayı veya web sayfasını açın. Hiçbir şey yüklenmiyorsa sorun Horyco değil Wi-Fi veya yönlendiricidir; bunu düzeltin ve sıra genellikle bir dakika içinde kendi kendine boşalır.</Step><Step title="Neyin beklendiğini görmek için durum çipine dokunun">Çipe dokunulduğunda kaç değişikliğin beklemede veya başarısız olduğunu gösteren küçük bir **Senkronizasyon durumu** iletişim kutusu açılır. Her şeyin senkronize edildiği yazıyorsa sorun yok.</Step><Step title="Tam yenilemeyi çalıştır">Sağlam bir bağlantıyla **Ayarlar → Genel**'i açın ve **Tam yenilemeyi çalıştır**'a dokunun. Bu, kuyruğu boşaltır ve menünüzü, masalarınızı, kasa oturumunuzu ve vardiyanızı sunucudan yeniden çeker. Güvenli "bu tabletin sunucuyla tekrar aynı fikirde olmasını sağla" butonudur ve işiniz bittiğinde kendi kendine kapanır.</Step></Steps>
+
+<Warning>**Senkronizasyon sırasını temizle son çaredir.** **Senkronizasyon durumu** iletişim kutusu (ve **Ayarlar → Genel**), **Senkronizasyon sırasını temizle** eylemi sunar, ancak **sunucuya hiç ulaşmayan yerel değişiklikleri kalıcı olarak atar**. Bunu yalnızca destek ekibi bu değişikliklerin gerçekten yüklenemediğini onayladığında kullanın. Şüpheye düştüğünüzde bunun yerine **Tam yenileme** komutunu çalıştırın veya önce desteği arayın.</Warning>
+
+<Note>Uzun süre çevrimdışı kaldıysanız oturum açma belirtecinizin süresi sessizce dolmuş olabilir. Horyco satış yapmanıza izin vermeye devam eder - yalnızca bir token sona erdiği için siparişleri asla engellemez - ve bağlantı geri döndüğü anda otomatik olarak yeniden kimlik doğrulaması yapar. Kısa süreliğine cihazın kimliğinin yakında yeniden doğrulanacağını belirten bir not görebilirsiniz; hiçbir eyleme gerek yoktur.</Note>
+
+Çoklu cihaz senkronizasyonu da dahil olmak üzere çevrimdışı hikayenin tamamı için bkz. [Çevrimdışı çalışma](/tr/pos/çevrimdışı).
+
+## Para çekmecesi açılmıyor
+
+Para çekmecesi tablete değil **makbuz yazıcınıza** takılır. Peşin satışta, makbuz yazdırıldığında çekmece açılmalıdır; **uygulama çekmecesi vuruşu** (şubeniz için etkinleştirildiğinde) veya kesim anında devreye giren **yazıcı ürün yazılımı** aracılığıyla. Hiçbir şey olmazsa bu listeyi inceleyin.
+
+<Warning>**Uygulamayla tetiklenen çekmece vuruşu bugün tüm yapılarda etkinleşmeyebilir.** Bazı mekanlar tamamen yazıcının yerleşik kesme işlemine dayanır. Çekmece hiç açılmıyor ancak makbuz yazdırılıyorsa, anahtarla manuel olarak açın veya yazıcı modelinizin çekmeceyi tekmelemeyi desteklediğini doğrulayın. Bkz. [Bilinen sınırlamalar](/tr/help/known-limitations).</Warning>
+
+Bunları sırayla gözden geçirin; ilk neden, açık ara en yaygın olanıdır.
+
+<Steps><Step title="Kablo Makbuz yazıcısında mı?">Çekmece yalnızca **Ayarlar → Yazıcılar**'da **Makbuz** rolü atanan yazıcı aracılığıyla açılır. Yalnızca mutfakta kullanılan bir yazıcıya takıldığında asla açılmaz.</Step><Step title="Çekmece anahtarı açık (elektronik) konumda mı?">Fiziksel anahtarıyla kilitli konuma getirilen bir çekmece, yazıcı darbesini tamamen göz ardı eder. Anahtarı orta (elektronik) konuma ayarlayın.</Step><Step title="Makbuz yazıcısı çevrimiçi mi?">**Ayarlar → Yazıcılar**'ı açın ve durum noktasını kontrol edin veya bir deneme baskısı gönderin. Yazıcıya ulaşılamıyorsa çekmece darbesini de iletemez. Önce yazıcıyı onarın (yukarıdaki yazıcı bölümüne bakın).</Step><Step title="Test makbuzu çekmeceyi tetikler mi?">Test baskısı çalışıyor ancak nakit satışları çekmeceyi açmıyorsa, şube **para çekmecesi etkinleştirme** veya uygulama başlatma işlemi kapalı olabilir — [destek](/tr/help/contact-support) ile iletişime geçin.</Step></Steps>
+
+| Durum | Çekmece açılıyor mu? |
+| --- | --- |
+| Müşteri **nakit** ile ödeme yapar | Gereken — makbuz üzerine baskı / vuruş |
+| Müşteri **kart** veya **çevrimiçi** ile ödeme yapar | Hayır — kasıtlı |
+| **Bölünmüş** ödeme, kısmen nakit | Gereken — nakit kısım için |
+| **Makbuz yazıcısı atanmamış** veya kablo takılı değil | Hayır — sessiz arıza |
+| Uygulamanın başlatılması kablolu değil / şube etkin değil | Hayır — manuel olarak aç |
+
+<Warning>**Henüz uygulama içi "çekmeceyi aç" düğmesi yok.** Satışlar arasında fiziksel anahtarı kullanın. Self servis etkinleştirme geçişi **çok yakında** kullanıma sunulacak.</Warning>
+
+Kablolama ve kurulum için bkz. [Para çekmecesi](/tr/hardware/printers#cash-drawer).
+
+## Hala takılıp kaldınız mı?
+
+İlgili bölümü incelediyseniz ve sorun devam ediyorsa, [destekle iletişime geçmeden](/tr/help/contact-support) önce birkaç kısa ayrıntı toplayın; çok daha hızlı bir düzeltme yaparlar:
+
+<CardGroup cols={2}><Card title="Desteğe başvurun" href="/tr/help/contact-support">Ne göndermeli ve bize nasıl ulaşmalısınız?</Card><Card title="Geri ödemeler ve iptaller" href="/tr/help/troubleshooting#refunds-and-voids">Başarısız geri ödemeler ve takılıp kalan bölünmeler.</Card><Card title="Çevrimdışı çalışma" href="/tr/pos/offline">İnternet olmadan ne çalışmaya devam ediyor ve sıra nasıl yetişiyor?</Card><Card title="Giriş, PIN'ler ve vardiyalar" href="/tr/pos/login-shifts">Oturum açma, günün oturumunu açma ve oturum açma.</Card><Card title="Yazıcılar" href="/tr/hardware/printers">Yazıcıları eşleştirme, roller, AirPrint uyarılar, test baskıları.</Card><Card title="Ağ kontrol listesi" href="/tr/hardware/network-checklist">Wi-Fi ve POS ve mutfak için yönlendirici kurulumu.</Card></CardGroup>

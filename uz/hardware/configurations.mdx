@@ -1,0 +1,165 @@
+---
+title: "Konfiguratsiya retseptlari"
+description: "To'rtta keng tarqalgan joy - bitta qurilmali kafe, alohida oshxonaga ega kassir, bitta filialda bir nechta terminallar va ko'p tarmoqli biznes uchun - aniq nima sotib olish, nimani sozlash va bugungi kunda nima ishlayotganini bosqichma-bosqich sozlash."
+---
+Ushbu sahifaning oxirida siz o'zingizning joyingiz uchun Horyco ni qanday ulash kerakligini aniq bilib olasiz: qaysi qurilmalar va printerlar kerakligini, har birida nimani sozlashni va eng muhimi - joriy cheklovlar qayerda, shuning uchun ochilish kuni sizni hech narsa ajablantirmaydi. Sizning biznesingizga mos keladigan retseptni tanlang va yuqoridan pastgacha amal qiling.
+
+Har bir retseptda apparat, sozlash bosqichlari va halol "bugun nima ishlaydi" yozuvi keltirilgan. Agar siz yangi boʻlsangiz, avval [POS ilovasini oʻrnatish va sozlash](/uz/getting-started/pos-setup) dan boshlang — bu retseptlar ilova oʻrnatilgan deb hisoblanadi va siz tizimga kirishingiz mumkin.
+
+<CardGroup cols={2}>  <Card title="Nima sotib olish kerak" href="/uz/hardware/recommended-equipment">Joy o'lchamlari bo'yicha printerlar, planshetlar va to'plamlar.  </Card>  <Card title="POS ilovasini o'rnating" href="/uz/getting-started/pos-setup#by-platform">Windows, Android, iPad, macOS.  </Card>  <Card title="Wi‑Fi nazorat roʻyxati" href="/uz/hardware/network-checklist">Ochilish kunidan oldin tarmoq.  </Card>  <Card title="Shtrix-kod skaneri" href="/uz/help/known-limitations#barcode-scanner">Bugun qo'llab-quvvatlanmaydi - vaqtinchalik echimlar.  </Card></CardGroup>
+
+## Printerlar Horyco da qanday ishlaydi (avval buni o'qing)
+
+Quyida hamma narsa bitta oddiy fikrga asoslanadi. POS ilovasida siz har bir printerni bir marta qo'shasiz va unga bitta yoki ikkala **rolni** berasiz:
+
+| Rol | Nima chop etadi |
+| --- | --- |
+| **Kvitansiya** | To'lov paytida mijozning kvitansiyasi. |
+| **Oshxona** | Oshxonaga buyurtma yuborilganda oshxona chiptasi. |
+
+Bitta jismoniy printer bir vaqtning o'zida **ikkala** rolni ham bajarishi mumkin (bir qurilmali kafe shunday ishlaydi) yoki siz har bir rolni o'z printeriga qo'yishingiz mumkin (oldida kvitansiya printeri, orqada oshxona printeri).
+
+Bularning barchasini POS ilovasida **Sozlamalar → Printerlar** ostida boshqarasiz. Bu ekran ko'rsatadi:
+
+- Yuqoridagi **Faol topshiriqlar** xulosasi — hozirda qaysi printer Kvitansiya printeri va qaysi biri Oshxona printeri.
+- Tarmoq, USB va Bluetooth qo'shiladigan printerlarni qidiradigan **Printerlarni skanerlash** tugmasi.
+- Har bir qo‘shilgan printer uchun bitta karta, **Kvitansiya** va **Oshxona** almashtirish chiplari, **qog‘oz kengligi** kaliti (58mm yoki 80mm), **sinov chop etish** tugmasi va **olib tashlash** tugmasi.
+
+<Note>**Bir vaqtning o‘zida faqat bitta printer har bir rolni ushlab turishi mumkin.** Agar siz ikkinchi printer uchun **Oshxona** chipini yoqsangiz, u birinchisida avtomatik ravishda o‘chadi. Bu ataylab qilingan - bu chiptalarni ikki marta chop etishdan saqlaydi. Bir nechta printerlarni bir xil rolga qo'yish (har bir stantsiyaga bittadan) **tez orada**; quyida [Bir nechta oshxona stantsiyalari](#what-about-grill-bar-pastry-lanes) ga qarang.</Note>
+
+<Warning>**Printerni sozlash bulutda emas, balki har bir qurilmada ishlaydi.** **Sozlamalar → Printerlar** bo‘limida nima sozlagan bo‘lsangiz, u bitta planshet yoki kompyuterga tegishli. Agar siz bir nechta registrlarni ishga tushirsangiz, har birida printerlarni qo'lda o'rnatasiz - hozircha markaziy printerlar ro'yxati yo'q.</Warning>
+
+---
+
+## 1-retsept - bitta qurilma, kafe uslubi (kassir + oshxona birlashtirilgan)
+
+**Ular uchun eng yaxshisi:** qahvaxona, kiosk yoki kichik peshtaxta, bu erda buyurtmani qabul qiluvchi ko'pincha bir xil odam qiladi.
+
+Bu bugungi kunda Horyco taklif qiladigan eng sodda, ishonchli sozlash va ko'pchilik kafelar hech qachon boshqa narsaga muhtoj emas.
+
+### Sizga kerak bo'lgan uskuna
+
+| Element | Eslatmalar |
+| --- | --- |
+| **Bir registr** | Windows sensorli ekranli kompyuter yoki peshtaxtadagi planshet. Windows qurilishi bugungi kunda eng to'liq hisoblanadi. |
+| **Bitta termal printer** | 80 mm tarmoq (Wi-Fi/LAN) yoki USB kvitansiya printeri. Bu bitta printer ham kvitansiyalarni, ham oshxona varaqlarini chop etadi. |
+| **Kassa tortmasi (ixtiyoriy)** | Printerga ulanadigan va naqd savdoda ochiladigan tortma. |
+
+### Sozlang
+
+<Steps>  <Step title="Tizimga kiring va filialingizni tanlang">Ilovani o'rnating, egasi/menejer hisobi bilan tizimga kiring va ushbu filialni tanlang. Bitta joyda joylashgan kafe avtomatik ravishda filialni tanlovchini o'tkazib yuboradi. [POS ilovasini oʻrnatish va sozlash](/uz/getting-started/pos-setup) ga qarang.  </Step>  <Step title="Printeringizni qo'shing">**Sozlamalar → Printerlar** ga o‘ting va **Printerlarni skanerlash** ga teging. Printeringiz ro‘yxatda paydo bo‘lganda, uni qo‘shish uchun bosing. Qog'oz kengligini o'rnating (ko'pchilik termal printerlar **80 mm**).  </Step>  <Step title="Unga ikkala rolni ham bering">Printer kartasida **ikkalasi** ham **Kvitansiya** chipini va **Oshxona** chipini yoqing. Endi xuddi shu printer buyurtmani qaytarib yuborganingizda, kassada mijoz chekini va oshxona slipini chop etadi.  </Step>  <Step title="Sinov nashrini ishga tushiring">Qog'oz chiqishini tasdiqlash uchun kartadagi test-chop etish tugmasini bosing. Siz tayyorsiz.  </Step></Steps>
+
+### Bugun nima ishlaydi
+
+Siz to'liq savdo oqimiga ega bo'lasiz: modifikatorlar va eslatmalar bilan qo'ng'iroqlar, ovqatlanish / olib ketish / yetkazib berish, bo'lingan va qisman to'lovlar, shuningdek, bir printerda chop etilgan kvitansiyalar va oshxona chiptalari. Buyurtmalarni qoʻngʻiroq qiladigan barista oshxonadan butunlay voz kechib, toʻgʻridan-toʻgʻri toʻlovga oʻtishi mumkin — [Oshxona displeyi va chiptalar](/uz/pos/kitchen-kds) ga qarang.
+
+<Note>**Naqd pul tortmasi:** Horyco naqd to‘lovda “ochiq tortma” signalini yuboradi, lekin tortma faqat printerga jismoniy simli ulangan va printer chekni ishga tushirishga sozlangan bo‘lsa, ochiladi. Agar tortmangiz ochilmasa, avval kabelni tekshiring.</Note>
+
+<Warning>**Fiskal kvitansiyalar tez orada keladi.** Kvitansiyalar chop etiladi va mijozga topshirish uchun to‘g‘ri, lekin Horyco **ularni soliq organiga hali topshirmayapti (Soliq/OFD)** — rasmiy ma’lumotlar kutilmoqda. U jonli efirga chiqmaguncha, Horyco kvitansiyalarni fiskal emas deb hisoblang va mavjud fiskal jarayoningizni saqlang. Joriy holat uchun [Receipts & fiscal](/uz/pos/receipts-fiscal) sahifasiga qarang.</Warning>
+
+---
+
+## 2-retsept — Oldinda kassir, orqada bitta oshxona printeri
+
+**Ular uchun eng yaxshisi:** haqiqiy tayyorlov maydoniga ega kafe yoki kichik restoran — oshpaz kassirdan boshqa odam bo‘lib, oziq-ovqat buyurtmalari qog‘ozda oshxonaga yetib borishi kerak.
+
+### Sizga kerak bo'lgan uskuna
+
+| Element | Eslatmalar |
+| --- | --- |
+| **Bir registr** | Buyurtmalar yuboriladigan peshtaxtada. |
+| **Kvitansiya printeri** | Mijoz kvitansiyalari uchun 80 mm termal printer. |
+| **Oshxona printeri** | Oshxonadagi ikkinchi termal printer, xuddi shu tarmoqda. |
+
+### Sozlang
+
+<Steps>  <Step title="Tizimga kiring, filialingizni tanlang, ikkala printerni ham qo'shing">**Sozlamalar → Printerlar** bo‘limida **Printerlarni skanerlash** ga teging va old printerni ham, oshxona printerini ham qo‘shing. Har biriga o'zingiz taniydigan nom bering.  </Step>  <Step title="Old printerni faqat kvitansiyaga tayinlang">Hisoblagich printer kartasida **Kvitansiya**-ni yoqing va **Oshxona**-ni o'chiring.  </Step>  <Step title="Oshxona printerini faqat oshxonaga tayinlang">Oshxona printeri kartasida **Oshxona**-ni yoqing va **Receipt**-ni oʻchiring.  </Step>  <Step title="Faol topshiriqlar xulosasini tekshiring">Ekranning yuqori qismidagi xulosada endi **Kvitansiya** yonida hisoblagich printeringiz va **Oshxona** yonidagi oshxona printeringiz ko‘rsatilishi kerak. Har birini sinovdan o'tkazing.  </Step></Steps>
+
+### Bugun nima ishlaydi
+
+Kassir **Oshxonaga jo‘natish** tugmasini bosganida (yoki ovqatlanish tartibi bo‘yicha kurs ochsa), oshxona qog‘ozi orqa printerda avtomatik ravishda chop etiladi, kvitansiya esa kassada oldinga chop etiladi. Bu alohida-oshxona-printer sozlamasi mustahkam va bugungi kunda oshxonani boshqarishning tavsiya etilgan usuli hisoblanadi.
+
+#### Qog'oz o'rniga oshxona ekranini xohlaysizmi?
+
+Horyco shuningdek, **Oshxona displeyi ekraniga (KDS)** ega — Boshlash/Tayyor/Xizmat ko‘rsatish tugmalari va rangli kodli taymerlar bilan oshxonadagi planshet yoki monitordagi jonli, ekrandagi chiptalar taxtasi. Uni POS-dagi **Oshxona** ekranidan oching. Bu qog'ozni kesishni xohlaydigan band bo'lgan chiziq uchun ajoyib imkoniyat.
+
+<Note>Siz bir vaqtning o'zida chop etilgan oshxona qog'ozi va oshxona ekranini ishlatishingiz yoki faqat bittasini ishlatishingiz mumkin. Toʻliq maʼlumot uchun — doskani oʻqish, chiptalarni urish, taqdim etilgan chiptani esga olish — [Oshxona displeyi va chiptalar](/uz/pos/kitchen-kds) ga qarang.</Note>
+
+---
+
+## Retsept 3 - Bir filialda bir nechta registrlar
+
+**Ular uchun eng yaxshisi:** bir xil menyu, bir xil stol va bir xil oshxonaga ega ikki yoki undan ko‘p kafesi bo‘lgan gavjum restoran yoki kafe.
+
+### Sizga kerak bo'lgan uskuna
+
+| Element | Eslatmalar |
+| --- | --- |
+| **Ikki yoki undan ortiq registrlar** | Ularning har biri Horyco POS ilovasini ishga tushiradi. |
+| **Printerlar** | Odatda bitta umumiy oshxona printeri (yoki oshxona displeyi), shuningdek, har bir kassada kvitansiya printeri. |
+| **Barqaror internet** | Terminallar bulut orqali jonli tartib va ​​jadval holatini almashadi, shuning uchun ishonchli ulanish bu erda muhimdir. |
+
+### Sozlang
+
+<Steps>  <Step title="Har bir reestrni bitta filialga imzolang">Har bir qurilmada egasi/menejer hisobi bilan tizimga kiring va **xuddi shu filialni** tanlang. Bu ularni bitta menyu, bitta stol to'plami va bitta oshxonani baham ko'rishga majbur qiladi.  </Step>  <Step title="Har bir kassirning PIN-kodini bir marta qo'shing">PIN-kodlar POS-da emas, administrator panelida **Boshqaruv paneli → Xodimlar → Xodimlar** ostida o'rnatiladi. Keyin har qanday xodim o'z PIN-kodi bilan istalgan reestrga kirishi mumkin. [Xodimlar va ruxsatlar](/uz/admin/xodimlar) ga qarang.  </Step>  <Step title="Har bir qurilmada printerlarni sozlang">Printerni sozlash har bir qurilma uchun, shuning uchun **har bir** ro‘yxatdan **Sozlamalar → Printerlar**-ni oching va uning printerlarini qo‘shing. Umumiy namuna: har bir kassaning o'z **Kvitansiya** printeri bor va ularning barchasi **Oshxona** rolini bitta umumiy oshxona printeriga qaratadi (har bir qurilmaga tarmoq manzili bo'yicha qo'shiladi).  </Step></Steps>
+
+### Bugun nima ishlaydi
+
+- **Birgalikda menyu, xodimlar va jadvallar.** Filialga kirgan har bir reestr bir xil menyu va bir xil qavat rejasini ko'radi va har qanday xodim istalgan kassadan kirishi mumkin.
+- **Bulutli sinxronlashtirilgan savdo.** Har bir terminal avval oflayn rejimda ishlaydi va bulutga sinxronlanadi, bu haqiqatning yagona manbai — boshqalarga bog‘liq bo‘lgan “asosiy nuqta” yo‘q.
+- **Jonli jadval holati.** Ulanish sog'lom bo'lsa, bir registrdagi jadvalni ochish yoki yopish boshqalarida yangilanadi.
+
+<Warning>**Bir vaqtning o'zida ikki kishi bir xil ochiq chekni tahrir qiladi.** Agar ikkita xodim bir vaqtning o'zida ikkita turli registrdan *bir* jadvalga elementlar qo'shsa, ushbu moddama-modda o'zgarishlar hali qurilmalar o'rtasida jonli ravishda birlashtirilmaydi. Hozircha xavfsiz odat: **bitta** roʻyxatdan oʻtgan jadval ochiq boʻlsa, unga “oʻz” boʻling. Jadvallarni ochish va yopish yaxshi sinxronlanadi; bir vaqtning o'zida ikkitadan tortib to o'rta tekshirish tahrirlari to'qnashishi mumkin. Haqiqiy vaqtda, element darajasida umumiy tahrirlash yo‘lda.</Warning>
+
+<Tip>O'rnatish vaqtida har bir registrga taniqli qurilma/printer nomini bering. Agar sizda bir nechta kassa bo'lsa, aniq nomlar qaysi kvitansiya printeri qaysi hisoblagichga tegishli ekanligini aniq ko'rsatadi.</Tip>
+
+---
+
+## Retsept 4 - Bir nechta shoxchalar
+
+**Ular uchun eng yaxshisi:** bitta Horyco hisobidan ikki yoki undan ortiq joyni boshqaradigan egasi.
+
+### Sizga kerak bo'lgan uskuna
+
+1-3 retseptlar bilan bir xil tarmoqli apparat - har bir joyda takrorlanadi. Maxsus "shtab-kvartira" apparati yo'q; siz har bir filialning registrlari va printerlarini mahalliy sifatida boshqarasiz va bulut ularni bir-biriga bog'laydi.
+
+### Sozlang
+
+<Steps>  <Step title="Avval administrator panelida har bir filialni yarating">Administrator panelidagi har bir joylashuvni **Boshqarish paneli → Filiallar** — nomi, manzili va ish vaqtini sozlang (filial sahifasida yoki **Sozlamalar → Ish vaqti** bo‘limida kuniga ochish/yopish vaqtlarini o‘rnating). [Filiallar](/uz/admin/branches) ga qarang.  </Step>  <Step title="Har bir registrda to'g'ri filialni tanlang">Ilovaga registrga kirganingizda, u **Tanlash filiali** ekranini ko'rsatadi. Jismoniy ravishda ro'yxatdan o'tadigan filialni tanlang. Bu to'g'ri menyu, xodimlar va sozlamalarni yuklaguncha qiladi. [POS ilovasini oʻrnatish va sozlash](/uz/getting-started/pos-setup) ga qarang.  </Step>  <Step title="Ushbu filialning printerlarini mahalliy sifatida sozlang">1–3 retseptlardagi kabi har bir qurilmada printerlarni har bir joyda sozlang.  </Step>  <Step title="Raqamlaringizni filiallar bo'yicha o'qing">Administrator panelida siz filiallarni almashtirishingiz va har bir joyning savdolari va hisobotlarini alohida o'qishingiz mumkin. [Boshqaruv paneli va hisobotlar](/uz/admin/dashboard) ga qarang.  </Step></Steps>
+
+### Bugun nima ishlaydi
+
+- **Bitta login, ko‘p filiallar.** Menejer har bir qurilmada bir marta tizimga kiradi va qaysi filialga xizmat ko‘rsatishini tanlaydi. Xodimlar almashinuvi va sotish har bir filialda kuzatiladi.
+- **Har bir filial bo'yicha hisobot.** Har bir joyning sotuvlari boshqaruv panelidagi o'z filiali ostida to'planadi.
+
+<Note>**Har bir yangi filialni yaratganingizdan so‘ng uning asosiy sozlamalarini tekshiring.** Filialning kunlik ochiq/yopilish vaqtini (filial sahifasida yoki **Sozlamalar → Ish vaqti** ostida) o‘rnating va yangi joylashuv noto‘g‘ri standart sozlamalarni meros qilib olishi uchun uning valyutasi, vaqt mintaqasi va soliqlarini tasdiqlang. [Sozlamalar](/uz/admin/settings) ga qarang.</Note>
+
+<Note>**Printer sozlamalari filiallar yoki qurilmalar o‘rtasida nusxalanmaydi.** Har bir joyning printerlari o‘z registrlarida sozlangan. Hozircha markaziy printer menejeri mavjud emas — yangi filialni ochganingizda har bir qurilmaga bir necha daqiqa ajrating.</Note>
+
+---
+
+## Gril / bar / qandolat yo'laklari haqida nima deyish mumkin?
+
+To'liq xizmat ko'rsatadigan kengroq oshxona ko'pincha har bir buyurtmani **stansiyaga bo'lingan** - ichimliklarni bar printeriga, grilda pishirilgan narsalarni gril ekraniga, qandolatchilik stantsiyasiga shirinliklarni xohlaydi. Mana halol holat.
+
+<Warning>**Ko‘p stansiyali oshxona marshruti tez orada.** Bugun har bir oshxona chiptasi **bitta** Oshxona printeriga (yoki bitta oshxona displeyiga) to‘liq buyurtma sifatida ketadi — Horyco hali har bir elementni o‘z stantsiyasining printeri yoki ekraniga yubormaydi. Oshxona displeyida **bekat filtri chiplari** (barchasi, panjara, tayyorlov, qandolat, bar, ko‘rgazma) ko‘rsatiladi, ammo hozircha chiptalar **Hammasi** ostida tushadi; chiplar hali elementlarni avtomatik ravishda yo'naltirmaydi. Bundan tashqari, hozircha har bir stantsiya uchun sozlash ekrani va alohida **yorliq** printer roli mavjud emas. Agar sizga haqiqiy panjara/bar/pirojnoe yo'laklari kerak bo'lsa, u faol ravishda qurilmoqda - ishga tushirish uchun bitta oshxona yo'lagi atrofida rejalashtiring.</Warning>
+
+Aksariyat joylar uchun bu bloker emas: har bir oshxona uchun bitta oshxona printerini yoki bitta oshxona displeyini ishga tushiring va siz himoyalangansiz. Bekatlar faqat alohida chiziqlarga ega boʻlgan kattaroq oshxonalar uchun muhim – bugungi kunda doskaning oʻzini qanday tutishi uchun [Oshxona display & tickets](/uz/pos/kitchen-kds) ga qarang.
+
+## To'liq oflayn rejimda ishlash haqida eslatma
+
+Horyco birinchi navbatda oflayn, shuning uchun **xizmat o‘rtasida uzilgan ulanish** sizni to‘xtata olmaydi. Naqd pul sotuvlari mahalliy ravishda qo'zg'aladi va navbatga qo'yiladi, kassa seansini ochish va yopish oflayn rejimda ishlaydi (qayta ulanganingizda ular sinxronlanadi, keyin esa yarashiladi) va naqd pulni qaytarish ham amalga oshiriladi. Internetga qaytganingizdan keyin hamma narsa bulutda takrorlanadi.
+
+<Note>**Hali ham bir narsaga yaqinda onlayn tizimga kirish kerak: ma'lum qurilmada kassirning birinchi PIN-kodi.** Horyco PIN-kodni faqat *o'sha* registrda kamida bir marta onlayn tizimga kirgan xodimlar uchun oflayn rejimda tekshirishi mumkin — ularning hisob ma'lumotlari keyin mahalliy ravishda keshlanadi. Qurilmaga hech qachon kirmagan yangi xodim u oflayn rejimda tizimga kira olmaydi. Amalda bu faqat internetsiz va ilgari foydalanilmagan kassirga ega bo'lmagan registrni ishga tushirsangizgina tishlaydi; oddiy tuzatish har bir qurilmaga oflayn rejimda ishlashdan oldin bir marta onlayn tizimga kirishiga ruxsat berishdir (bu har qanday oddiy kunda amalga oshiriladi).</Note>
+
+<Warning>**Umuman internetsiz kunlar ishlashni rejalashtirmang.** Qisqa va hatto bir necha soatlik uzilishlar ham yaxshi, lekin Horyco menyuni vaqti-vaqti bilan sinxronlashtirishi kerak — agar registr taxminan bir kun ichida sinxronlanmasa, eski menyudan sotmaslik uchun u qayta ulanmaguncha yangi buyurtmalar olishni to‘xtatadi. Oflayn rejimda doimiy ish rejimi emas, uzilishlar uchun xavfsizlik tarmog'i sifatida foydalaning. [Login & shifts](/uz/pos/login-shifts) va [Refunds & voids](/uz/pos/refunds-voids) ga qarang.</Warning>
+
+---
+
+## Tez tanlash
+
+<CardGroup cols={2}>  <Card title="Bitta qurilmali kafe">Bitta registr + bitta printer ikkala rolni bajaradi. Eng oddiy, eng ishonchli o'rnatish. → 1-retsept  </Card>  <Card title="Kassir + alohida oshxona">Oldinda kvitansiya printeri, orqada oshxona printeri (yoki displey). → 2-retsept  </Card>  <Card title="Bir necha tilla, bitta shox">Bitta filialda bir nechta registrlar, menyu va jadvallarni almashish. → 3-retsept  </Card>  <Card title="Ko'p filiallar">Bitta hisob, ko'plab joylar, har biri mahalliy darajada sozlangan. → 4-retsept  </Card></CardGroup>
+
+## Tegishli sahifalar
+
+<CardGroup cols={2}>  <Card title="POS ilovasini o'rnating va sozlang" href="/uz/getting-started/pos-setup">Yuklab oling, tizimga kiring, filialingizni tanlang va xodimlarning PIN-kodlarini o'rnating.  </Card>  <Card title="Oshxona ko'rgazmasi va chiptalar" href="/uz/pos/kitchen-kds">Buyurtmalarni oshxonaga yuboring, chiptalarni o'qing va displey panelini ishga tushiring.  </Card>  <Card title="Filiallar" href="/uz/admin/branches">Administrator panelida joylashuvlaringizni yarating va boshqaring.  </Card>  <Card title="Kvitansiyalar va fiskal" href="/uz/pos/receipts-fiscal">Bugungi kunda nima chop etiladi va fiskal topshirish qayerda.  </Card></CardGroup>

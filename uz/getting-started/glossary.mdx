@@ -1,0 +1,324 @@
+---
+title: "Lug'at"
+description: "POS planshetida va administrator panelida uchrashadigan kundalik Horyco atamalarining oddiy tildagi taʼriflari — buyurtma turlari, zallar, jadvallar, modifikatorlar, kombinatsiyalar, toʻlovlar, fiskal tushumlar, smenalar va X va Z reports."
+---
+Ushbu sahifa Horyco ishlatadigan so'zlarni oddiy tilda tushuntiradi, shuning uchun siz va sizning xodimlaringiz ushbu qo'llanmaning qolgan qismini (va ekranlarning o'zlarini) taxmin qilmasdan o'qishlari mumkin. Uni bir marta ko'zdan kechiring, so'ngra atama noaniq bo'lsa, qaytib keling. Kafe egalari to'liq xizmat ko'rsatadigan restoranlar uchun belgilangan qismlarni xavfsiz o'tkazib yuborishlari mumkin.
+
+Horyco ikkita asosiy ilovaga ega va quyidagi shartlar ikkalasida ham ko'rsatiladi:
+
+- **POS ilovasi** — sizning xodimlaringiz buyurtma va toʻlovlarni qabul qilish uchun peshtaxtada yoki ovqat xonasida foydalanadigan planshet.
+- **Admin boshqaruv paneli** — menyu, filiallar, soliqlar, xodimlar va hisobotlarni o'rnatadigan orqa ofis (veb-sayt).
+
+Agar atama ma'lum bir joyda yashasa, bu sahifa sizga **Boshqarish paneli → Sozlamalar → Soliq** kabi joyni bildiradi.
+
+## Buyurtma va ovqat xonasi shartlari
+
+### Buyurtma
+
+Yagona savdo - bitta mijoz yoki bitta stol birgalikda sotib oladigan hamma narsa. POS buyurtma elementini element bo'yicha tuzadi, keyin siz uni yopish uchun to'lov olasiz. Eski tizimlar buni ba'zan "chek" yoki "chipta" deb atashadi; Horyco da bu har doim **buyurtma**.
+
+### Buyurtma turi
+
+Buyurtma qanday bajariladi. Horyco uchtasini qoʻllab-quvvatlaydi va siz **Boshqarish paneli → Sozlamalar → Buyurtma turlari** boʻlimida har birini har bir filialda yoqasiz yoki oʻchirasiz.
+
+| Buyurtma turi | Bu nimani anglatadi | | uchun odatiy
+|---|---|---|
+| **Tushlanish** | Sizning joyingizda ovqatlangan, odatda stolga bog'langan | To'liq xizmat ko'rsatadigan restoranlar, o'rindiqli kafelar |
+| **Olib ketish** | Mijoz yig'adi va ketadi (shuningdek, olib ketish deb ataladi) | Kofe do'konlari, tezkor |
+| **Etkazib berish** | Mijozning manziliga yuborildi | Yetkazib berishni boshqarayotgan har kim |
+
+<Tip>Kichkina qahvaxona **Takeaway** yoqilgan holda chiqib ketishi va zal va stollarga umuman e'tibor bermasligi mumkin. To'liq xizmat ko'rsatadigan restoran odatda **Oshxonada ovqatlanishni** yoqadi, shuning uchun buyurtmalar jadvallarga biriktiriladi.</Tip>
+
+### Filial
+
+Biznesingizning bitta jismoniy joylashuvi. Agar sizda ikkita kafe bo'lsa, bu ikkita filial. Deyarli har bir sozlama - menyu narxlari, soliqlar, buyurtma turlari, xodimlarga kirish - har bir filial uchun o'rnatilishi mumkin. Siz filiallarni **Boshqarish paneli → Filiallar** da boshqarasiz.
+
+### Zal
+
+Jadvallar joylashgan filial ichidagi nomli maydon - masalan, "Asosiy qavat", "Terrasa" yoki "Ikkinchi qavat". Zallar - bu POS-stol ekrani qanday tashkil etilgan. Siz ularni **Boshqarish paneli → Zallar** da o‘rnatasiz.
+
+<Note>Zal va stollar faqat **ovqatlanish** uchun muhim. Agar siz faqat olib ketmoqchi bo'lsangiz, ularni o'tkazib yuborishingiz mumkin.</Note>
+
+### Jadval
+
+Zal ichidagi o'rindiqlar guruhi, ovqatlanish tartibi biriktiriladi. POS-jadval ekranida har bir jadval joriy holati uchun rangni ko'rsatadi:
+
+| Jadval holati | Ma'nosi |
+|---|---|
+| **Mavjud** | Bo'sh va o'tirishga tayyor |
+| **Boshlangan** | Unda jonli buyurtma bor |
+| **Zaxiralangan** | Bir chetga tutiladi (qo'lda o'rnatiladi) |
+| **Buyurtmasiz** | Vaqtinchalik yaroqsiz (faqat menejer uchun) |
+
+<Note>Jadvalni **Bozovlangan** deb qoʻlda belgilashingiz mumkin, lekin toʻliq mehmon **zamonaviy bandlovlar** (ism, sana va vaqt boʻyicha bron qilish) hali mavjud emas — [Tez orada](#coming-soon) ga qarang.</Note>
+
+## Menyu shartlari
+
+### Mahsulot
+
+Siz sotadigan har qanday narsa - latte, burger, bir shisha suv. Horyco da menyu bandi har doim **mahsulot** deb ataladi. Siz ularni **Boshqarish paneli → Menyu → Mahsulotlar** da boshqarasiz.
+
+### Turkum
+
+Menyudagi "Issiq ichimliklar" yoki "Elektr tarmog'i" kabi mahsulotlar guruhi menyu ekranini tartibga solish uchun ishlatiladi. **Boshqaruv paneli → Menyu → Kategoriyalar** da topilgan.
+
+### Modifikator
+
+**tanlov** mijoz mahsulot bo'yicha qiladi, bunda bir variant boshqasini almashtiradi. Latte (jo'xori, soya, butun) yoki biftek (kamdan-kam, o'rta, yaxshi pishgan) sut turini o'ylab ko'ring. Modifikatorlar guruhlarga bo'lingan va guruh "bittasini tanlash" yoki "bir nechtasini tanlash" bo'lishi mumkin. Ba'zi modifikatorlar narxga qo'shadi, ba'zilari esa yo'q. Ularni **Boshqarish paneli → Menyu → Modifikatorlar** da sozlang.
+
+### Qo'shimcha
+
+Mahsulot ustiga qo'shilgan **qo'shimcha**, deyarli har doim qo'shimcha haq evaziga - qo'shimcha espresso, qo'shimcha pishloq, kartoshkaning bir tomoni. Modifikatordan farqi oddiy:
+
+| | Modifikator | Qo'shimcha |
+|---|---|---|
+| Maqsad | Mahsulot qanday tayyorlanishini tanlang | Yuqoriga qo'shimcha narsa qo'shing |
+| Misol | To'liq | o'rniga "jo'xori suti" "+ Qo'shimcha zarba" |
+| Narxi | Ko'pincha bepul | Odatda to'lov qo'shadi |
+
+Qo'shimchalar **Boshqarish paneli → Menyu → Qo'shimchalar** da boshqariladi. Oshxona chiptasi va mijoz kvitansiyasida qo'shimchalar "+ Qo'shimcha tortishish" qatorlari sifatida chop etiladi, shunda oshpaz ham, mijoz ham ularni ko'radi.
+
+### Combo
+
+Bitta mahsulot sifatida bitta narxda sotiladigan to'plam ovqat - masalan, "Burger + Fries + Ichimlik". Xodimlar uchta mahsulotni qo'ng'iroq qilish o'rniga, bitta kombinatsiyani bosing. Siz kombinatsiyalarni **Boshqarish paneli → Menyu → Kombolar** da yaratasiz.
+
+### Allergen
+
+Mahsulotdagi xavfsizlik yorlig'i (masalan, yong'oq, sut mahsulotlari, kleykovina mavjud). Belgilanganida, allergenlar POS mahsulot kartasida va aravada ko'rsatiladi va ular oshxona chiptasida chop etishadi, shuning uchun oshpaz ogohlantiriladi. Ularni **Boshqarish paneli → Menyu → Mahsulotlar** orqali mahsulotda boshqaring.
+
+## To'lov shartlari
+
+### To'lov usuli
+
+Mijoz qanday to'laydi. Horyco har bir toʻlovni naqd pul, karta yoki elektron toʻlov sifatida qayd qiladi va bitta buyurtmani bir nechta usulga boʻlish mumkin.
+
+| Usul | Bu nima |
+|---|---|
+| **Naqd pul** | Jismoniy pul; kassa tortmasini ochadi |
+| **Karta** | Terminalingiz orqali bank kartasi |
+| **EPS** | Elektron to'lov xizmati (pastga qarang) |
+| **Split** | Bir buyurtma qisman bir usul va qisman boshqa usul bilan to'lanadi |
+
+### EPS
+
+**Elektron To'lov xizmati** — O‘zbekistonning mobil va karta tarmog‘i orqali to‘lovlari. Kassir EPS ni tanlaganda, qaysi provayder ishlatilganligini tanlaydi:
+
+| EPS provayder | Eslatmalar |
+|---|---|
+| **Click** | Mobil hamyon |
+| **Payme** | Mobil hamyon |
+| **Uzcard** | Milliy karta tarmog'i |
+| **Humo** | Milliy karta tarmog'i |
+
+Provayder to'lov bilan birga saqlanadi va kvitansiyada chop etiladi, shuning uchun kun oxiridagi jamlamalaringiz har biri orqali qancha tushganligini aniq ko'rsatadi.
+
+### Maslahat
+
+Mijoz xodimlar uchun qo'shadigan ixtiyoriy miqdor, to'lovda qayd etiladi va yig'ilgan jamiga qo'shiladi. Maslahatlar kvitansiyada chop etiladi va kun yakuni bo'yicha hisobotingizga kiritiladi.
+
+### Bekor qilish va to'lovni qaytarish
+
+Buyurtma yopilishidan oldin **void** toʻlov yoki buyumni bekor qiladi. **To'lovni qaytarish** allaqachon yopilgan buyurtma bo'yicha pulni qaytaradi. Ikkalasi ham nozik harakatlardir: allaqachon oshxonaga yuborilgan mahsulot yoki pulni qaytarish uchun menejerning PIN-kodi va sababi talab qilinadi va harakat qayd qilinadi.
+
+## Kvitansiya va fiskal shartlar
+
+### Kvitansiya
+
+Xaridorga topshirilgan sotuvning bosma (yoki ekrandagi) yozuvi. Unda mahsulotlar, modifikatorlar, qo'shimchalar, soliqlar, xizmat haqi, maslahatlar, jami va qanday to'langanligi ko'rsatilgan.
+
+### Fiskal kvitansiya
+
+Hukumatning fiskal tizimida rasmiy ro'yxatdan o'tgan soliqqa mos keladigan kvitansiya. Horyco buni qoʻllab-quvvatlash uchun yaratilgan, biroq Oʻzbekistonning Soliq/OFD fiskal xizmatiga jonli ulanish hali yoqilmagan.
+
+<Warning>Fiskal registratsiya yoqilgunga qadar va terminalingiz uchun hisob maʼlumotlari sozlanmaguncha, Horyco **"DEMO — NOT A FISCAL RECEIPT" muhri bosilgan kvitansiyalarni chop etadi.** Bular biznesingizni yuritish uchun yaroqli ishchi kvitansiyalardir, lekin ular qonuniy soliq hujjati** emas**. Haqiqiy fiskal taqdimot tez orada keladi — qarang [Tez orada](#coming-soon).</Warning>
+
+### Xizmat haqi
+
+Buyurtmaning umumiy miqdoriga avtomatik to'lov qo'shiladi - odatda tushlik uchun foizli sovg'a. Siz uni **Boshqarish paneli → Sozlamalar → Xizmat to‘lovlari** orqali sozlaysiz.
+
+<Tip>Ko'pgina qahvaxonalar xizmat to'lovlarini bekor qiladilar. To'liq xizmat ko'rsatadigan restoranlar ko'pincha ovqatlanish buyurtmalariga qat'iy foizli xizmat haqi qo'shadilar.</Tip>
+
+### Soliq / QQS
+
+Buyurtmalarga qo'llaniladigan savdo solig'i (QQS). Siz tarifingizni **Boshqarish paneli → Sozlamalar → Soliq** da o‘rnatasiz va POS buyurtma summasini hisoblaganda undan foydalanadi.
+
+## Oshxona shartlari
+
+### KDS (Oshxona displey tizimi)
+
+Oshxonadagi ekran kiruvchi buyurtmalarni jonli chiptalar sifatida ko'rsatadi, shuning uchun oshpazlar qog'oz o'rniga displeyda ishlaydi. KDS har bir chipta elementlarini, stol raqamini, taymerni va qoʻshimchalarni koʻrsatadi va oshpazlar chiptani yangidan tayyorga oʻtish uchun bosing.
+
+### Oshxona chiptasi
+
+Buyurtmaning oshxona nusxasi - oshpazlar tayyorlashi kerak bo'lgan narsalar. Chiptada chipta raqami, stol raqami (ovqatlanish uchun) va har qanday qo'shimchalar va allergen ogohlantirishlari mavjud. Chiptalarni oshxona printerida ham chop etish mumkin.
+
+### Stansiya
+
+Oshxonaning bir qismi - Gril, Tayyorgarlik, Bar, Qandolat, Expo. KDS da oshpazlar bir vaqtning o'zida bitta stantsiyani ko'rsatish uchun chiptalar taxtasini **filtrlashi** mumkin.
+
+<Note>Bugungi kunda KDS dagi stansiya chiplari butun plata uchun **filtr** hisoblanadi. Har bir elementni avtomatik ravishda **oʻz stansiya ekraniga yoʻnaltirish** tez orada keladi — [Tez orada](#coming-soon) ga qarang. Hozircha oshxona uchun bitta KDS ishga tushiring va kerak bo'lganda stantsiya filtridan foydalaning.</Note>
+
+### Kurs
+
+Ovqatlanish bosqichi (boshlang'ichlar, asosiy ovqatlar, shirinliklar). Elementlar kurslarga tayinlanishi mumkin, shuning uchun oshxona ularni to'g'ri tartibda yondiradi. Bu to'liq xizmat ko'rsatish xususiyati; kafelar buni e'tiborsiz qoldirishlari mumkin.
+
+## Shift, naqd pul va hisobot shartlari
+
+Horyco **tortmadagi pulni** (sessiya) **ishlayotgan** (smenada)dan ajratadi. Hisobotlarni o'qiyotganingizda bu muhim ahamiyatga ega.
+
+### Shift
+
+Xodimning ish sessiyasi - soatni kiritishdan tortib to chiqishgacha. Shift bu odam qancha buyurtma berganini va ular olgan daromadni kuzatib boradi, bu esa xodimlarning ishlash raqamlarini beradi.
+
+### Seans (kassa tortmasi / to'lov seansi)
+
+Filial uchun naqd pulning boshlang'ich miqdori bilan ochilgan (**ochilish float**) va kun oxirida yopilgan kassaning ishlash muddati. Bir seans odatda butun ish kunini qamrab oladi va bir seans ichida bir nechta xodimlar almashinuvi amalga oshirilishi mumkin.
+
+### Ochilish float
+
+O'zgartirish uchun kun boshida tortmasiga qo'ygan naqd pul. Horyco sessiyani ochganingizda uni yozib oladi va undan keyin tortmada qancha naqd pul boʻlishi kerakligini hisoblash uchun foydalanadi.
+
+### Naqd pul olish / pul chiqarish
+
+Savdo bo'lmagan kun davomida tortmasiga qo'shilgan yoki olib tashlangan pul - masalan, etkazib beruvchiga naqd pul to'lash (cash out) yoki ko'proq o'zgartirish kiritish (cash in). POS-da qayd etilgan, shuning uchun kutilgan tortma jami aniq bo'lib qoladi.
+
+### X report
+
+**oʻrta smenadagi surat** istalgan vaqtda kunni yopmasdan ishlashingiz mumkin. Unda hozirgacha bo'lgan sotuvlar va qutidagi kutilayotgan naqd pul ko'rsatilgan, shuning uchun menejer sessiyani tugatmasdan turib ro'yxatdan o'tishi yoki topshirishi mumkin.
+
+### Z report
+
+Seansni yopib qo‘yganingizda ishlab chiqariladigan **kun yakuni hisoboti**. U kunlik jami summalarni - to'lov usuli bo'yicha sotishni, chegirmalar, to'lovlarni qaytarish, maslahatlarni - qulflaydi va kutilgan naqd pulni haqiqiy hisoblangan naqd pul bilan solishtiradi, har qanday farqni (ortiqcha yoki qisqa) ko'rsatadi.
+
+| Hisobot | Uni ishga tushirganingizda | Kun yopiladimi? |
+|---|---|---|
+| **X report** | Kunning istalgan vaqtida | Yo'q |
+| **Z report** | Yaqinda | Ha |
+
+## Inventarizatsiya shartlari
+
+Bu to'liq xizmat ko'rsatadigan restoranlar va har qanday biznesni kuzatish uchun eng muhimi. Oddiy kafe faqat menyuda ishlashi va keyinroq inventar qo'shishi mumkin.
+
+### Retsept (texnik karta)
+
+Bitta mahsulotni ishlab chiqaradigan ingredientlar va miqdorlar ro'yxati - ba'zan **texnik karta** yoki "texnologik karta" deb ataladi. Horyco mahsulot sotilganda qancha zaxirani ayirish va oziq-ovqat narxini hisoblash uchun retseptlardan foydalanadi. **Boshqaruv paneli → Inventar → Retseptlar** da boshqariladi.
+
+### Hisobdan o'chirish
+
+Sotilgandan ko'ra yo'qolgan yozuvlar - to'kilish, buzilish, sinish yoki xodimlarning ovqatlanishi - sizning inventarlaringiz halol bo'lib qoladi. **Boshqaruv paneli → Inventar → Hisobdan chiqarish** da topilgan.
+
+### Birjalar soni
+
+Tizim raqamlarini toʻgʻrilash uchun Horyco ichiga kiritilgan javonlaringizdagi narsalarning jismoniy soni. **Boshqaruv paneli → Inventar → Hisoblar** da topilgan.
+
+## Biznes va hisob shartlari
+
+### Ijarachi
+
+Horyco da butun biznesingiz — barcha filiallaringiz, xodimlaringiz va sozlamalaringizga egalik qiluvchi yuqori darajadagi hisob. Ekranda "ijarachi" so'zini kamdan-kam ko'rasiz, lekin bu sizning obuna bo'lgan birlikdir.
+
+### Mijoz
+
+Siz sodiqlik, yetkazib berish manzillari yoki buyurtma tarixi uchun rekord saqlagan mehmon. Hech qanday yozuvga muhtoj bo'lmagan bir martalik kirishdan farq qiladi.
+
+### Obuna / reja
+
+Siz foydalanadigan Horyco funktsiyalari va modullarini ochadigan biznesingiz nima uchun to'laydi. **Boshqaruv paneli → Obuna** da boshqariladi.
+
+## Biznes turlari (onboarding)
+
+Roʻyxatdan oʻtayotganda siz **biznes turini** tanlaysiz. Horyco undan boshlangʻich menyu shablonini yaratish va oʻyin kitobini taklif qilish uchun foydalanadi, bu sizni bir ish jarayoniga abadiy yopish uchun emas.
+
+| Tur | Menyu shabloni | Oddiy o'yin kitobi |
+| --- | --- | --- |
+| **Restoran** | To'liq xizmat toifalari | [Full-service](/uz/playbooks/full-service) |
+| **Kafe** | Kofe va tasodifiy | [Qahvaxona](/uz/playbooks/coffee-shop) |
+| **Fast-fud** | QSR / hisoblagich | [Fast food & QSR](/uz/playbooks/fast-food-qsr) |
+| **Bar** | Ichimliklar oldinga | [Bar & pub](/uz/playbooks/bar-pub) |
+| **Nonvoyxona** | Kafe shabloniga qaytadi | [Novvoyxona](/uz/playbooks/novvoyxona) |
+| **Oziq-ovqat yuk mashinasi** | Fast tamaddi qilishga qaytadi | [Oziq-ovqat yuk mashinasi](/uz/playbooks/food-track) |
+| **Ovqatlanish** | Restoranga qaytib tushadi | [Ovqatlanish va tadbirlar](/uz/playbooks/catering-events) |
+| **Boshqa** | Restoranga qaytib tushadi | [Venue guides](/uz/playbooks/index) |
+| **O'zbek milliy taomlari** | Ajratilgan milliy shablon (API) | [O'zbek milliy restorani](/uz/playbooks/uzbek-national-restaurant) — *roʻyxatdan oʻtish interfeysida hali koʻrinmasligi mumkin* |
+
+Turidan qat'i nazar, bortga kirganingizdan so'ng toifalar, narxlar va qavat rejasini o'zgartirishingiz mumkin.
+
+## Modullar va rejalar
+
+Horyco **modullarni** sotadi — **Boshqarish paneli → Obuna → Rejalar va modullar** bo‘limida yoqadigan funksiyalar to‘plami. Sizning **rejangiz** asosni belgilaydi; modullar imkoniyatlarni qo'shadi.
+
+| Qatlam | Bu nima | Misollar |
+| --- | --- | --- |
+| **Asosiy modullar** | Sizning rejangizga kiritilgan; o'chirib bo'lmaydi | POS, menyu, buyurtmalar, asosiy hisobot |
+| **Qo'shimchalar** | Qo'shimcha pullik xususiyatlar | Inventarizatsiya, ilg'or sodiqlik, qo'shimcha tahlillar |
+| **Integratsiyalar** | Tashqi xizmatlarga ulanishlar | Payme, Click toʻlov shlyuzlari |
+
+| Modul muddati | Ma'nosi |
+| --- | --- |
+| **Faollashtirilgan** | Ijarachi uchun yoqilgan — funksiyalar administrator va POS | da paydo bo'ladi
+| **Sinov muddati** | Hisob-kitob boshlanishidan oldin vaqt cheklangan bepul kirish |
+| **Muddati o'tgan / to'xtatilgan** | To'lov muvaffaqiyatsiz tugadi — POS va koʻpchilik administratorlar yangilanmaguncha qulflanadi |
+
+<Warning>Sinov yoki muvaffaqiyatsiz toʻlovdan keyin **imtiyozli davr yoʻq**. Obuna haqida **Keyingi yangilanish** ni tomosha qiling. [Obuna va billing](/uz/admin/subscription-billing) ga qarang.</Warning>
+
+Siz uradigan umumiy modul eshiklari:
+
+| Modul | Qulfni ochadi |
+| --- | --- |
+| **Inventarizatsiya** | **Boshqarish paneli → Inventar** | da retseptlar, zaxiralarni hisoblash, hisobdan chiqarish
+| **CRM / Sodiqlik** | Mijoz dasturlari, ballar POS |
+| **Xodimlarni boshqarish** | To'liq xodimlar RBAC egasidan tashqari |
+| **Oshxona / Stollar** | Zallar, stol xaritasi, POS-dagi kurslar |
+
+Agar menyu elementi yoki administrator sahifasida blokirovka belgisi ko'rsatilsa, biror narsa buzilgan deb taxmin qilishdan oldin **Obuna** ni tekshiring.
+
+## Ruxsatlar va rollar
+
+Horyco orqali kirish **ruxsat asosida**. Admin **rollar** shablonlardir; har bir xodim ruxsatnomalar ro'yxatini oladi (yoki rolni meros qilib oladi).
+
+### Ruxsat formati
+
+Ruxsatlar **resurs: harakat** namunasidan foydalanadi — masalan, “buyurtmalar: toʻlovni qaytarish”, “toʻlovlar: jarayon”, “jadvallar: boshqarish”.
+
+| Qism | Ma'nosi | Misol |
+| --- | --- | --- |
+| **Resurs** | Mahsulot maydoni | `buyurtmalar`, `to`lovlar`, `mijozlar`, `oshxona` |
+| **Harakat** | Nima qila olasiz | 'yaratish', 'ko'rish', 'tahrirlash', 'bekor qilish', 'to'lovni qaytarish', 'qayta ishlash' |
+
+### Umumiy POS ruxsatnomalari
+
+| Ruxsat | Boshqaruv |
+| --- | --- |
+| `buyurtmalar:yaratish` | **Asosiy** |dagi narsalarni qo'ng'iroq qiling
+| `buyurtmalar:chegirma` | Chegirmalar, promolar, sodiqlikdan foydalanish |
+| `buyurtmalar: bekor` | Tugallangan to'lovlarni bekor qilish (menejer PIN-kodi bilan) |
+| `buyurtmalar:pulni qaytarish` | **Buyurtmalar → Toʻlangan** |dan toʻlovlarni qaytarish
+| `buyurtmalar:qayta chop etish` | **Cheklar tarixi** dan qayta chop etish |
+| `to'lovlar:jarayon` | **To‘ldirish** tugmasi va to‘lov ekrani |
+| `jadvallar:boshqarish` | Jadvallarni ochish, uzatish, birlashtirish |
+| `oshxona:ko'rinish` | **Buyurtmalar** yorlig'i oshxona ustunlari; KDS kirish |
+| `mijozlar:ko'rish` | **Mijozlar** yorlig'i |
+
+### Menejer PIN-kodi
+
+**Sezgir bekor qilish** uchun qisqa raqamli kod - ochiq mahsulotlar, bekor qilish, pulni qaytarish - hatto kassir ruxsati bo'lsa ham. PIN kod **qaysi menejer amalni ma'qullaganini** belgilaydi. Xodimlarning kirish PIN-kodi bilan bir xil emas.
+
+### Rol shablonlari (boshlang'ich nuqtalar)
+
+| Shablon | Oddiy foydalanish |
+| --- | --- |
+| **Egasi** | To'liq admin + barcha POS |
+| **Menejer** | Barcha POS yorliqlari; bekor qilish / to'lovlarni qaytarish; eng admin |
+| **Kassir** | Bosh sahifa, Buyurtmalar, Cheklar tarixi |
+| **Ofitsiant** | Uy, Stollar, Buyurtmalar |
+| **Oshpaz / Oshxona** | Buyurtmalar (oshxona ko'rinishi) faqat |
+
+[POS rollari va ruxsatnomalari](/uz/pos/roles-permissions) va [Xodimlarni boshqarish](/uz/admin/staff) ga qarang.
+
+## Tez kunlarda
+
+Bu shartlar Horyco da koʻrinadi, lekin funksiya hali toʻliq yoqilmagan. Biz ularni sanab o'tamiz, shunda siz nimani kutishingiz kerakligini va bugun nimaga tayanmasligingizni bilishingiz kerak.
+
+<AccordionGroup>  <Accordion title="Jonli fiskal tushumlar (Soliq / OFD)">Horyco soliqqa mos keladigan fiskal tushumlar uchun yaratilgan, biroq Oʻzbekistonning Soliq/OFD xizmatiga jonli ulanish hali hisobga olish maʼlumotlarini kutayotgan joriy etish bosqichidir. U yoqilmaguncha, kvitansiyalar **"DEMO — NOT A FISCAL RECEIPT"** suv belgisini chop etadi. Ular sizning biznesingizni yuritish uchun ishlaydi, lekin qonuniy soliq hujjati emas.  </Accordion>  <Accordion title="Mehmonlarni bron qilish">Jadvalni **Zonlangan** qo'lda belgilashingiz mumkin, lekin mehmonlarni ism, sana va vaqt bo'yicha bron qilish hozircha mavjud emas.  </Accordion>  <Accordion title="Ko'p stantsiyali oshxona marshruti">KDS chiptalarni stansiya boʻyicha **filtrlashi** mumkin (Grill, Bar, Prep va boshqalar), lekin u hali har bir elementni oʻz stantsiya ekraniga avtomatik ravishda yubormaydi. Hozircha bitta KDS ishlating.  </Accordion>  <Accordion title="Shtrix-kod skaneri">USB yoki Bluetooth shtrix-kod skanerlari bugungi kunda POS-da **qo'llab-quvvatlanmaydi**. Buning oʻrniga xodimlar qidiradi yoki elementlarni bosing. [Shtrix-kod skaneri](/uz/help/known-limitions#barcode-scanner) ga qarang.  </Accordion></AccordionGroup>
+
+<CardGroup cols={2}>  <Card title="Umumiy ko'rinish" href="/uz/getting-started/overview">Horyco ikkita ilovasi qanday qilib bir-biriga mos keladi.  </Card>  <Card title="Hisob qaydnomangizni yarating" href="/uz/getting-started/create-account">O'z biznesingizni va birinchi filialingizni o'rnating.  </Card>  <Card title="Sizning birinchi savdongiz" href="/uz/getting-started/first-sale">POS-da buyurtmani qo'ng'iroq qiling va yoping.  </Card></CardGroup>

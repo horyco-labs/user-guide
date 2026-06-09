@@ -1,0 +1,226 @@
+---
+title: "Mijozlar va sodiqlik"
+description: "Mehmonlaringizni yozib oling, ularni teglar bilan tartibga soling va takroriy tashriflarni ballar, darajalar, shtamp kartalari va promo-kodlar bilan mukofotlang - barchasi administrator panelidan."
+---
+Ushbu sahifa sizga mehmonlar ro'yxatini qanday topish va tushunish, mijozlarni teglar bilan belgilash va odamlarni qaytib kelgani uchun mukofotlaydigan sodiqlik dasturini o'rnatishni ko'rsatadi. Oxirida siz qanday ball to'plashini, a'zolik darajalari qanday ishlashini, "10 dona sotib oling, 1 ta bepul ol" shtamp kartasini qanday ishlatishni va promo-kodlarni qanday tarqatishni bilib olasiz.
+
+Bu erda hamma narsa chap tomondagi menyuda **Boshqaruv paneli → Mijozlar** ostida joylashgan. Menyu ikkita sohani ko'rsatadi: **Mijozlar** (mehmonlar ro'yxati, siz kirgan sahifa) va **Teglar** — plyus **Loyalty**, bu esa nuqtalar va darajalar dasturini ochadi. **Marka kartalari** va **promo-kodlar** ham sodiqlik hududining bir qismidir, lekin ular hali o'zlarining menyu yozuvlariga ega emaslar (ularga qanday erishish mumkinligi uchun quyidagi bo'limlardagi eslatmalarga qarang).
+
+<Note>**Sodiqlik, shtamp kartalari va promo-kodlar sodiqlik modulini talab qiladi.** Agar rejangizda bu modul mavjud bo‘lmasa, **Sodiqlik** menyu bandi ko‘rinmaydi. **Mijozlar** bo‘limi ham **CRM moduliga** bog‘liq. Agar siz ushbu variantlarni ko'rmasangiz, ularni yoqish haqida biz bilan gaplashing.</Note>
+
+## Modul eshiklari (CRM va sodiqlik)
+
+Mijozlar va sodiqlik **alohida modul kalitlari** bo'lib, turli reja eshiklari mavjud:
+
+| Modul | Huquq | Sozlamalarni almashtirish | U nima ochadi |
+| --- | --- | --- | --- |
+| **`crm`** | PRO (`crm`) | CRM | **Mijozlar** navi, mehmonlar roʻyxati, **Teglar**, mijoz profillari |
+| **`sodiqlik`** | ULTRA (`marketing`) | Sodiqlik dasturi | **Mijozlar → Sodiqlik**, shtamp kartalari, promo-kodlar |
+
+Ikkalasi ham ULTRA’da sodiqlik/marketing qo‘shimchalari uchun **`marketing`** huquqlar guruhidan foydalanadi. **`crm`** ijarachilar uchun moʻljallangan (tarmoqni bekor qilib boʻlmaydi). **`sodiqlik`** ijarachilarga ham tegishli.
+
+Qulflanganda:
+
+- Yon panelda **qulf** nishoni (CRM yo‘q) yoki CRM yoqilgan vaqtda qulflangan **Loyalty** bolali **mijozlar** ko‘rsatiladi
+- Toʻgʻridan-toʻgʻri URL manzillar hali ham qisman UI yuklashi mumkin — modul almashishlariga tayanib, jonli efirga chiqishdan oldin rejalashtirish.
+
+Mehmon profillari buyurtmalarga biriktirilganda **avtomatik ravishda yaratiladi** - CRM o'chirilganligi, mehmonlar hali ham POS orqali to'lashsa ham, markazlashtirilgan ro'yxatning yo'qligini bildiradi.
+
+<Note>Aksariyat qahvaxonalar **stamp kartalari** (“9-kofe sotib oling, 10-chi bepulga ega bo‘ling”) va oddiy **ballar** dasturidan maksimal foyda oladi. To'liq xizmat ko'rsatadigan restoranlar odatda VIP va mavsumiy kampaniyalar uchun **darajali** va **promo-kodlarga** tayanadi. Siz har qanday kombinatsiyadan foydalanishingiz mumkin, yoki hech.</Note>
+
+## Sizning mijozlar ro'yxati
+
+Restoraningiz bilan profilga ega bo'lgan har bir kishini ko'rish uchun **Boshqarish paneli → Mijozlar** ni oching. Roʻyxatda har bir mehmonning ismi, telefon raqami, jami buyurtmalar, jami sarflangan mablagʻ, oxirgi tashrif va holat nishoni koʻrsatilgan.
+
+Mijoz profillari mehmonlar buyurtmasi sifatida avtomatik ravishda yaratiladi — administrator panelida “mijoz qo‘shish” tugmasi yo‘q. Profil mehmon buyurtmaga biriktirilgandan so'ng paydo bo'ladi (masalan, POS-da yoki onlayn buyurtma berish orqali), shuning uchun bu ro'yxat o'z-o'zidan o'sib boradi.
+
+### Muayyan mehmonni toping
+
+1. Ism yoki telefon raqamini kiritish uchun yuqoridagi **qidiruv oynasidan** foydalaning. Roʻyxat siz yozganingizda filtrlanadi.
+2. Roʻyxatni toraytirish uchun yonidagi **status ochiladigan roʻyxatidan** foydalaning. Variantlar quyidagilardir:
+
+| Holati | Ma'nosi |
+| --- | --- |
+| Hammasi | Hamma (standart) |
+| Faol | Oddiy buyurtma berayotgan mehmonlar |
+| Faol emas | Anchadan beri bo'lmagan mehmonlar |
+| Bloklangan | Siz taqiqlagan mehmonlar (masalan, takroran ko'rsatilmagan yoki suiiste'mol) |
+| VIP | Sizning eng qimmatli muntazamlaringiz |
+
+Uzoq roʻyxatlar 20 ta sahifaga boʻlingan. Ular orasida harakat qilish uchun pastdagi oʻq tugmalaridan foydalaning.
+
+### Mehmon profilini oching
+
+Click mijozning profilini ochish uchun uning ismi. Bir qarashda siz quyidagilarni ko'rasiz:
+
+- **Aloqa ma'lumotlari** — telefon va elektron pochta, shuningdek, ularning joriy sodiqlik darajasi va agar ular dasturingizda bo'lsa, ballar balansi.
+- **Teglar** — siz qoʻygan har qanday teglar (pastga qarang).
+- **Asosiy raqamlar** — jami buyurtmalar, jami sarflanganlar, oʻrtacha buyurtma qiymati va tavsiyalar.
+- **Sodiqlik va tashrif tafsilotlari** — ballar balansi, naqd pul qoldig‘i, umr bo‘yi qiymati, oxirgi buyurtmadan keyingi kunlar va birinchi va oxirgi tashrif sanalari.
+
+<Note>Profil ekrani bugungi kunda faqat o'qish uchun mo'ljallangan xulosadir. Siz bu yerda mehmonning tarixi va sodiqligini koʻrishingiz mumkin, lekin ularning maʼlumotlarini tahrirlash yoki toʻgʻridan-toʻgʻri teglar qoʻshish hozircha mavjud emas. Teglarning o'zi keyingi tavsiflangan **Teglar** sahifasida yaratiladi va boshqariladi.</Note>
+
+## Teglar: mehmonlaringizni belgilang
+
+Teglar rangli yorliqlar bo'lib, siz bir marta yaratasiz va qayta ishlatasiz - "VIP", "Doimiy", "Allergiya: yong'oq" yoki "Tug'ilgan kun klubi" deb o'ylang. Ular bir qarashda to'g'ri mehmonlarni aniqlashga yordam beradi. Ularni boshqarish uchun **Boshqarish paneli → Mijozlar → Teglar** ni oching.
+
+### Teg yarating
+
+<Steps>  <Step title="Teg formasini oching">Click **Yaratish** (yuqori o‘ngda).  </Step>  <Step title="Unga nom bering">"VIP" yoki "Ulgurji" kabi qisqa va aniq nom kiriting.  </Step>  <Step title="Rangni tanlang">O'nta oldindan o'rnatilgan rang namunalaridan birini tanlang yoki istalgan maxsus rangni tanlash uchun o'ngdagi rang maydonini bosing. Rang - bu teg mehmon ismining yonida qanday ko'rinishi.  </Step>  <Step title="Eslatma qo'shing (ixtiyoriy)">O'zingizga va jamoangizga teg nima uchun ekanligini eslatish uchun eslatma maydonidan foydalaning.  </Step>  <Step title="Saralash tartibini o'rnatish (ixtiyoriy)">Pastroq raqam ro'yxatingizdagi tegni yuqoriga ko'taradi. Buyurtma berish sizni qiziqtirmasa, uni 0 da qoldiring.  </Step>  <Step title="Saqlash">Click **Saqlash**. Teg endi teglar ro'yxatida paydo bo'ladi.  </Step></Steps>
+
+Teglar roʻyxatida har bir tegning rangi, nomi, uni qancha mijoz olib yurishi, faol yoki yoʻqligi va tartiblash tartibi koʻrsatilgan. Tegni tahrirlash uchun qalam belgisidan yoki birini o‘chirish uchun axlat qutisi belgisidan foydalaning.
+
+## Sodiqlik: ballar, naqd pul va darajalar
+
+Sodiqlik dasturi mehmonlarni siz bilan birga o'tkazganliklari uchun mukofotlaydi. Uni sozlash uchun **Boshqaruv paneli → Mijozlar → Sodiqlik** ni oching. Siz har bir restoran uchun **bitta** sodiqlik dasturini ishga tushirasiz va u ballar, naqd pul berish yoki ikkalasini ham berishi mumkin.
+
+### Dasturingizni sozlang
+
+Click **Dastur yarating** (yoki agar sizda mavjud bo'lsa **Dasturni tahrirlang**) va shaklni to'ldiring.
+
+| Maydon | Nima qiladi |
+| --- | --- |
+| Ism | Dasturingiz uchun yorliq, masalan. "Kafe mukofotlari" |
+| Tavsif | Malumot uchun ixtiyoriy eslatma |
+| Tur | **Bollar**, **Keshbek** yoki **Gibrid** (ikkalasi birdaniga) |
+| Ballarni hisoblash | ** Ruxsat etilgan**, **Foiz** yoki **Darajali** — ballar qanday ishlab chiqiladi (pastga qarang) |
+| Valyuta birligi uchun ball | Ballarni hisoblash uchun ishlatiladigan stavka |
+| Cashback stavkasi | Keshbek sifatida qaytarilgan har bir buyurtmaning ulushi (masalan, 0,05 = 5%) |
+| Ballar-pul nisbati | Mehmon uni qaytarib olganida har bir ball qancha turadi (masalan, 0,01 = 1 ball sizning valyutangizning 0,01 qiymatiga teng) |
+
+Saqlangandan so'ng, sodiqlik sahifasining yuqori qismida uchta xulosa kartasi ko'rsatiladi: dasturingiz **turi**, **valyuta uchun ball** kursingiz va foiz sifatida **kashbek stavkangiz**.
+
+### Ballar qanday olinadi
+
+Buyurtma tugallangach, ballar avtomatik ravishda **Ballarni hisoblash** sozlamalari asosida beriladi:
+
+- ** Ruxsat etilgan** — har bir saralash buyurtmasi bir xil ballar soniga ega bo'ladi (sizning "valyuta birligi uchun ball" qiymati, yaxlitlangan). Oddiy "har bir tashrif uchun 1 ball" hissi uchun yaxshi.
+- **Foiz** yoki **Darajali** — buyurtma jami bilan ballar shkalasi: buyurtma umumiy miqdorini har bir valyuta kursiga ko'paytiriladi, yaxlitlanadi. Masalan, 1 stavkada 50 000 sarflangan buyurtma 50 000 ball oladi; 0,01 stavkada 500 daromad oladi.
+
+<Note>Nol yoki manfiy jami bo'lgan buyurtmalar hech qachon ball yoki naqd pul ishlamaydi va har bir buyurtma faqat bir marta mukofotlanadi — takroriy yoki qayta urinib ko'rilgan buyurtma mehmonga ikki marta kredit bermaydi.</Note>
+
+### Cashback qanday olinadi
+
+Agar dastur turi **Cashback** yoki **Gibrid** bo‘lsa, har bir bajarilgan buyurtma **Cashback tarifi** bo‘yicha belgilangan jami qismining keshbek sifatida qaytariladi. Keshbekni yoqsangiz, lekin tarifni bo'sh qoldirsangiz, dastur 5% ga tushadi.
+
+### Ballar va cashback qanday sarflanadi
+
+Mehmonlar hisob-kitob paytida chegirma uchun ballar va naqd pulni qaytaradilar (bu administrator panelida emas, savdo nuqtasida sodir bo'ladi). Ballar **Ballar-pul nisbati** yordamida pulga aylanadi. Tizim sizni bu yerda himoya qiladi: u mehmonni o‘zlariga qaraganda ko‘proq mablag‘ sarflashiga yo‘l qo‘ymaydi va bir xil buyurtma ikki marta qaytarilishiga yo‘l qo‘ymaydi.
+
+<Note>To‘plangan ballar va naqd pul **bir yildan keyin tugaydi** sukut bo‘yicha. Tizim muddati o'tgan qoldiqlarni avtomatik ravishda o'chiradi (kundalik tozalash fonda ishlaydi), shuning uchun mehmonning mavjud balansi har doim ular aslida nimadan foydalanishi mumkinligini aks ettiradi.</Note>
+
+### Avtomatik bonus ballari
+
+Buyurtma mukofotlariga qo'shimcha ravishda, dastur o'z-o'zidan bir nechta bonuslarni beradi, hech qanday sozlash shart emas:
+
+- **Tug‘ilgan kun bonusi** — tug‘ilgan kuni qayd etilgan mehmonlar har yili bir martalik bonusga ega bo‘ladilar (bu ballar 30 kundan keyin tugaydi, shuning uchun ular siz bilan birga nishonlashga undaydi).
+- **Referal bonus** — mavjud mijoz tomonidan taklif qilingan yangi mehmon birinchi buyurtmani berganida, yangi mehmon ham, ularga havola qilgan shaxs ham bonus ballarini oladi.
+
+### Aʼzolik darajalari
+
+Darajalar mehmonlarning ochkolari qo'shilishi bilan ko'tariladigan darajalardir - masalan, bronza, kumush, oltin - va har bir daraja chegirma foizini va imtiyozlar ro'yxatini yozadi. Dasturingiz mavjud bo'lgandan so'ng, darajalar Sodiqlik sahifasidagi jadvalda paydo bo'ladi.
+
+<Note>Bu yerda darajali **chegirmalar** va **imtiyozlar** qayd etilgan, shuning uchun siz va sizning jamoangiz har bir darajaning qiymatini bilishingiz uchun, lekin tizim hali **mehmon hisobiga avtomatik ravishda darajali chegirma qo‘llamaydi. Chegirma va imtiyozlarni savdo nuqtasida hurmat qiladigan ma'lumotnoma sifatida ko'ring.</Note>
+
+<Steps>  <Step title="Bir daraja qo'shing">Click **Daraja qo‘shish**.  </Step>  <Step title="Darajani nomlang">Masalan, "Kumush".  </Step>  <Step title="Nuqtalar oralig'ini o'rnating">Mehmon ushbu darajaga yetishi uchun zarur bo‘lgan **minimal ball**ni kiriting. Ixtiyoriy ravishda **maksimal** belgilang; "yuqori chegara yo'q" (∞ sifatida ko'rsatilgan) uchun uni bo'sh qoldiring.  </Step>  <Step title="Darajali chegirmani o'rnating">Ushbu daraja uchun **chegirma foizini** kiriting. Bu ma'lumot uchun yozib olingan — yuqoridagi eslatmaga qarang; u hali mehmon hisobidan avtomatik tarzda yechib olinmagan.  </Step>  <Step title="Foydalarni sanab o'ting">Har bir satr uchun bitta imtiyozni kiriting (masalan, “Tug‘ilgan kun uchun bepul desert”, “Ustuvor joy”). Bular restoraningizda hurmat qiladigan tavsiflovchi imtiyozlardir.  </Step>  <Step title="Saqlash">Click **Saqlash**. Darajaning nomi, ballar diapazoni, chegirma va holati ko'rsatilgan holda jadvalga qo'shiladi.  </Step></Steps>
+
+Qatlamni tahrirlash yoki olib tashlash uchun jadvaldagi qalam va axlat qutisi belgilaridan foydalaning.
+
+**Mehmonning darajasi qanday aniqlanadi:** tizim har doim mehmonni joriy ball balansidan foydalangan holda **minimum ballga erishgan eng yuqori darajaga** joylashtiradi. Darajalar **har ikki tomonga** siljiydi — agar mehmonning balansi tushib qolsa (masalan, ballar muddati tugaganidan keyin yoki buyurtma puli qaytarilgandan keyin), ular hozir mos keladigan darajaga tushadi. Siz mehmonning profilida uning joriy darajasini ko'rasiz.
+
+<Tip>Daraja chegaralarini yaxshi masofada saqlang va chegirmani mazmunli, ammo barqaror qiling. Kafe bitta "muntazam" bo'limda ishlashi mumkin; To'liq xizmat ko'rsatadigan restoran VIP mehmonlarga toqqa chiqishda davom etishlari uchun ko'rinadigan sabablarni berish uchun uch yoki to'rt qavatdan foydalanishi mumkin.</Tip>
+
+## Marka kartalari
+
+Pochta markasi kartalari klassik "marka yig'ish, bepul pul ishlang" sodiqlik kartasi bo'lib, raqamli shaklda ishlab chiqariladi. Har bir tugallangan buyurtma bitta shtamp qo'shadi; mehmon maqsadga yetganda, ular mukofot oladilar va karta qayta tiklanadi.
+
+<Note>Marka kartalari ekranida hali o'z menyu yozuvi mavjud emas. Unga “…/boshqaruv paneli/mijozlar/sodiqlik/stamp-cards” manzilidagi **Sodiqlik** maydonidan kiring. Sahifaning o'zi quyida tavsiflanganidek ishlaydi.</Note>
+
+### Marka kartasini yarating
+
+<Steps>  <Step title="Shaklni oching">Click **Yaratish**.  </Step>  <Step title="Kartaga nom bering">Masalan, "Qahva klubi".  </Step>  <Step title="Markalarni o'rnatish talab qilinadi">Mukofot olish uchun zarur bo'lgan buyurtmalar soni (masalan, 10).  </Step>  <Step title="Mukofot turini tanlang">| Mukofot | Mehmon nima oladi |
+    | --- | --- |
+    | Bepul element | Tugallanganda bepul mahsulot |
+    | Chegirma % | Bir foiz chegirma |
+    | Chegirma belgilangan | Belgilangan miqdorda chegirma |  </Step>  <Step title="Mukofot qiymatini belgilang">Foiz yoki belgilangan chegirma uchun miqdorni kiriting. Bepul mahsulot uchun bu maydon hali ham talab qilinadi, lekin bepul mahsulot mukofotning o'zi tomonidan kuzatiladi.  </Step>  <Step title="Saqlash">Click **Saqlash**. Karta uning maqsadi, mukofot turi, qiymati va faol holatini ko'rsatadigan plitka sifatida paydo bo'ladi.  </Step></Steps>
+
+Har bir karta plitasida uni tahrirlash yoki o'chirish uchun qalam va axlat qutisi belgilari mavjud.
+
+<Note>Har bir tugallangan buyurtmaga bitta shtamp qo‘shiladi va u siz ishlatayotgan **har bir faol shtamp kartasiga** taalluqlidir. Agar sizda bir vaqtning o'zida ikkita shtamp kartasi mavjud bo'lsa, bitta buyurtma ikkalasiga ham muhr qo'shadi. Aksariyat restoranlar oddiy bo'lishi uchun bir vaqtning o'zida bitta marka kartasini faol ushlab turadi.</Note>
+
+<Warning>Agar shtampni toʻldirish buyrugʻi keyinroq qaytarilsa yoki bekor qilinsa, tizim bu yakunlashni oʻzgartiradi, shuning uchun mehmon endi olmagan bepul mahsulot mukofotini saqlab qolmaydi. Qaytarilgan buyurtmadan individual to'ldirilmagan shtamplar joyida qoldiriladi. Agar mehmon pulni qaytarib olgandan keyin muhrga e'tiroz bildirsa, buni yodda tuting.</Warning>
+
+## Promo kodlari
+
+Promo-kodlar almashish mumkin bo'lgan chegirma kodlari bo'lib, tantanali ochilish taklifi, ijtimoiy media kampaniyasi yoki "kechirasiz" ishorasi uchun juda mos keladi.
+
+<Note>Marka kartalari singari, promo-kodlar ekranida hali o'z menyu yozuvi mavjud emas. Unga “…/boshqaruv paneli/mijozlar/sodiqlik/promo-kodlar” manzilidagi **Sodiqlik** hududidan kiring. Sahifaning o'zi quyida tavsiflanganidek ishlaydi.</Note>
+
+### Promo-kod yarating
+
+<Steps>  <Step title="Shaklni oching">Click **Yaratish**.  </Step>  <Step title="Kodni kiriting">Mehmonlar foydalanadigan kodni kiriting, masalan. `Xush kelibsiz10`. U avtomatik ravishda katta harflar bilan saqlanadi.  </Step>  <Step title="Chegirma turi va miqdorini tanlang">Chegirma foiz uchun **%** yoki belgilangan chegirma uchun **Fixed** ni tanlang, so‘ngra qiymatni kiriting.  </Step>  <Step title="Minimal buyurtmani belgilang (ixtiyoriy)">Kod qo'llanilishidan oldin minimal xarajatlarni talab qiling. Minimal 0 da qoldiring.  </Step>  <Step title="Foydalanish chegarasini belgilang (ixtiyoriy)">Kodni jami necha marta ishlatish mumkinligini belgilang. Cheksiz (∞) uchun bo'sh qoldiring.  </Step>  <Step title="Faol sanalarni belgilang (ixtiyoriy)">Kod vaqtini cheklash uchun boshlanish sanasi va amal qilish muddatini tanlang.  </Step>  <Step title="Saqlash">Click **Yaratish**. Kod sizning ro'yxatingizda paydo bo'ladi.  </Step></Steps>
+
+Promo-kodlar jadvalida har bir kod, uning chegirmasi, necha marta ishlatilganligi (chegarasidan tashqari), amal qilish muddati va faolligi ko'rsatilgan. Kodni olib tashlash uchun axlat qutisi belgisidan foydalaning.
+
+<Note>Promo-kodlarni ushbu ekrandan yaratish va o'chirish mumkin. Mavjud kodni joyida tahrirlash mumkin emas — kod shartlarini oʻzgartirish, uni oʻchirish va yangisini yaratish.</Note>
+
+## Kim nima qiladi (POV)
+
+### Egasi / marketing rahbari
+
+- PRO/ULTRA da **CRM** keyin **Loyalty** modullarini yoqadi
+- Bir vaqtning o'zida bitta shtamp kartasini ishlab chiqadi (bir nechta faol kartalar har bir buyurtmani ikki marta muhrlaydi)
+- Kampaniyalar jonli efirga chiqishidan oldin daraja chegaralari va promo limitlarini o'rnatadi
+
+### Menejer
+
+- Shikoyat paytida telefon orqali mehmonlar ro'yxatini qidiradi - bugungi kunda faqat o'qish uchun profil
+- POS-da darajadagi chegirmalarni qo'lda tanlaydi (avtomatik darajadagi chegirma hali qo'llanilmagan)
+- Qayta tiklash komplektlari uchun promo-kodlarni yaratadi — shartlarni o'zgartirish uchun o'chirish/qayta yaratish
+
+### Qavat xodimlari
+
+- Administrator mijozlarga ruxsati yo‘q — mehmonlarni POS-ga biriktiradi ([POS mijozlari](/uz/pos/customers-loyalty))
+- Qabul qilish administratorda emas, kassada amalga oshiriladi
+
+## Ssenariylar
+
+### A stsenariysi — Kofe markasi kartasini ishga tushirish
+
+1. **Sozlamalar → Modullar** → CRM yoqilgan, Sodiqlik yoqilgan
+2. **Mijozlar → Sodiqlik → Marka kartalari** (sub-URL) → **Yaratish** → 10 ta marka, bepul mahsulot mukofoti
+3. Xodimlarni telefonni POS-ga ulashga o'rgating — har bir tugallangan buyurtma uchun bitta muhr
+
+### B stsenariysi - Mehmon etishmayotgan nuqtalarni aytadi
+
+1. **Mijozlar** → telefonni qidirish → profilni ochish
+2. **ballar balansini** va **so‘nggi tashrifni** tekshiring — faqat o‘qish uchun; kelajakdagi asboblar yoki qo'lda kompilyatsiya qilish orqali sozlang
+3. Agar buyurtma qaytarilgan bo'lsa, ballar dastur qoidalariga ko'ra o'zgartirilgan bo'lishi mumkin
+
+### S stsenariysi - PRO rejasi, sodiqlik menyusi yo'q
+
+1. ULTRA-ga yangilang yoki **marketing** qo'shimchasini qo'shing
+2. Modullarda **Sodiqlik dasturi**-ni yoqing
+3. **Sodiqlik** Mijozlar ostida ko'rinadi
+
+### D stsenariysi — VIP teg ish jarayoni
+
+1. **Mijozlar → Teglar → Yaratish** rang bilan "VIP"
+2. Profilda teg belgilash bugun cheklangan — rejalashtirish uchun teglar roʻyxatidan foydalaning; qo'llab-quvvatlanadigan POS-ga biriktiring
+3. Kampaniyalar uchun `VIP10` promo-kodi
+
+## Edge holatlari
+
+| Vaziyat | Xulq-atvor |
+| --- | --- |
+| Nol yoki manfiy buyurtma jami | Ballar/keshbek olinmadi |
+| Takroriy buyurtma qayta urinish | Har bir buyurtma uchun bir marta mukofot |
+| Ballar/cashback muddati | Standart **1 yil**; tug'ilgan kun bonusi **30 kun** |
+| Darajali chegirma | Ma'lumot uchun yozib olingan — **avtomatik qo'llanilmaydi**, gacha |
+| Ikki faol shtamp kartalari | Ikkalasi ham buyurtma uchun bitta shtamp oladi |
+| Qaytarilgan shtampni to'ldirish | Tugatish teskari; qisman shtamplar qolishi mumkin |
+| Profilni tahrirlash | Administratorda faqat o'qish uchun — ko'rish uchun tarix |
+
+## Keyingi nima
+
+<CardGroup cols={2}>  <Card title="Boshqaruv paneliga umumiy nuqtai" href="/uz/admin/dashboard">Yangi mijozlar soni va kundalik raqamlaringizni bir qarashda ko'ring.  </Card>  <Card title="Menyu" href="/uz/admin/menu">Marka kartalaringiz va mukofotlaringiz ko'rsatadigan mahsulotlarni sozlang.  </Card></CardGroup>

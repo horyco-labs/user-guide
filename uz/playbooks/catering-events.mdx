@@ -1,0 +1,224 @@
+---
+title: "Catering & events setup"
+description: "An opinionated playbook for catering and event food: batch-friendly menu, delivery and takeaway order types, no tables, kitchen tickets for prep lists, and admin workflows for large orders and deposits."
+---
+
+By the end of this playbook you'll run **catering and event orders** on Horyco without pretending you have a dining room: a **batch-oriented menu**, **delivery and takeaway** channels, **kitchen tickets** that read like prep lists, and a **day-of flow** from quote to handoff. Stollar stay off; the floor plan never appears.
+
+<Note>
+This playbook covers **you fulfilling** catering — corporate lunch drops, wedding trays, conference boxes. It does **not** integrate third-party aggregator APIs; ring aggregator orders manually or via your existing workflow.
+</Note>
+
+## Who this is for
+
+| You run… | Start here |
+| --- | --- |
+| **Office lunch drops** — 20–200 covers, timed delivery | ✅ |
+| **Wedding / event trays** — prep day before, pickup or drop | ✅ |
+| **On-site banquet** with passed service but no table POS | ✅ (takeaway/delivery + notes) |
+| **Hotel ballroom** full table service | ❌ — [Full-service](/uz/playbooks/full-service) |
+
+## POV: conference Tuesday
+
+**Sales (dashboard, Monday)** builds a **Conference box** product and saves the client's name on the customer record. **Oshxona (Tuesday 06:00)** prints tickets grouped by **Send to Oshxona** batches. **Driver (11:45)** rings the same order **Delivery**, takes payment or marks prepaid, prints handoff receipt.
+
+## The catering setup order
+
+<Steps>
+  <Step title="Menu for batches, not à la carte only (dashboard)">
+    Trays, boxes, per-head packages.
+  </Step>
+  <Step title="Order types — takeaway + delivery, dine-in off (dashboard)">
+    No tables in the POS.
+  </Step>
+  <Step title="Tax and delivery fees (dashboard)">
+    Rate + optional delivery service charge.
+  </Step>
+  <Step title="Oshxona printer or Recipe 2 (devices)">
+    [Recipe 1–2](/uz/hardware/configurations) — prep area gets paper.
+  </Step>
+  <Step title="Staff roles — kitchen vs dispatcher (dashboard)">
+    Who can discount large orders.
+  </Step>
+  <Step title="Rehearse a 50-cover order (POS)">
+    One ticket, one payment, one print run.
+  </Step>
+  <Step title="Reports by channel (dashboard)">
+    Delivery vs takeaway split.
+  </Step>
+</Steps>
+
+## Step 1 — Menu structured for trays and counts
+
+Open **Boshqaruv paneli → Menu**. Catering menus fail when every box is a one-off manual line.
+
+### Categories that match how you sell
+
+| Category | Examples | Build as |
+| --- | --- | --- |
+| **Packages** | Conference lunch, Wedding appetizer tray | Product with **per-person price × quantity** on POS |
+| **À la carte catering** | Extra dozen sliders, fruit platter | Simple product; quantity on POS |
+| **Beverages (batch)** | Coffee urn, iced tea dispenser | Product + optional **Choose size** (Small urn / Large urn) |
+| **Add-ons** | Disposable plates, sterno, setup fee | **Additions** or standalone products |
+
+### Modifiers for dietary and format
+
+| Modifier group | Required? | Example options |
+| --- | --- | --- |
+| **Choose format** | Yes (max 1) | Individual boxes / Single tray / Buffet setup |
+| **Dietary split** | No | Notes field + optional **GF / Vegan / Standard** addition counts |
+
+<Tip>
+Put **prep lead time** in the product description field (visible in admin; some paths show on kitchen ticket). Train staff to duplicate the order note: *"Deliver 12:15, loading dock B."*
+</Tip>
+
+### Scenario: 80 conference lunches
+
+1. Create product **Conference lunch box** at per-head price.
+2. On POS: add item → set **quantity 80**.
+3. Order type **Delivery** → guest name / phone on customer attach.
+4. **Order note:** `ACME Corp, 12:15, dock B, contact Dilshod`.
+5. **Send to Oshxona** once — one ticket, eighty counts on the line.
+
+<Note>
+**Combos** can bundle main + side + drink if you always sell them together — otherwise quantity on one product is simpler.
+</Note>
+
+## Step 2 — No tables: order types only
+
+**Sozlamalar → Order types** for your prep kitchen branch:
+
+| Type | Catering |
+| --- | --- |
+| **Dine-in** | **Off** — no floor plan |
+| **Takeaway** | **On** — client pickup at your dock |
+| **Delivery** | **On** — you deliver |
+
+Skip **Boshqaruv paneli → Halls** entirely. Servers never open a table.
+
+<Warning>
+**Table reservations are coming soon** and irrelevant here — don't enable dine-in hoping for banquet seating in POS. [Known limitations](/uz/help/known-limitations#tables--reservations).
+</Warning>
+
+## Step 3 — Tax and delivery fees
+
+**Sozlamalar → Tax** — standard VAT setup.
+
+**Sozlamalar → Service charges** — add a **delivery fee** if you charge for drop-off:
+
+| Field | Catering example |
+| --- | --- |
+| Name | Delivery fee |
+| Type | Fixed or percentage |
+| Applies to | **Delivery only** |
+
+<Tip>
+**Deposits** aren't a separate POS object today — common workarounds: (1) record partial **cash/card payment** on the order and leave balance open until day-of, or (2) two orders (deposit + final) linked by note. Train managers on your chosen convention.
+</Tip>
+
+<Warning>
+**Fiscal receipts are not live yet.** Treat Horyco receipts as order confirmations until Soliq/OFD connects. [Receipts & fiscal](/uz/pos/receipts-fiscal) · [Known limitations](/uz/help/known-limitations#legal--fiscal-uzbekistan).
+</Warning>
+
+## Step 4 — Hardware: prep kitchen needs paper
+
+| Setup | When | Recipe |
+| --- | --- | --- |
+| **One person dispatches and preps** | Small commissary | [Recipe 1](/uz/hardware/configurations#recipe-1-one-device-café-style-cashier--kitchen-combined) — one printer, both roles |
+| **Dispatcher front, prep in back** | Busier operation | [Recipe 2](/uz/hardware/configurations#recipe-2--cashier-up-front-one-kitchen-printer-in-the-back) — receipt front, kitchen in prep |
+
+<Steps>
+  <Step title="Register at dispatch desk">
+    Windows PC recommended. [POS setup](/uz/getting-started/pos-setup).
+  </Step>
+  <Step title="Oshxona printer in prep area">
+    Same network as register; **Oshxona** role only on back printer.
+  </Step>
+  <Step title="Optional KDS for expo">
+    Tablet on `/kitchen` route — [partial reliability](/uz/help/known-limitations#kitchen--printing); keep printer as primary.
+  </Step>
+</Steps>
+
+<Note>
+**Multi-station routing** (cold / hot / pastry printers) is **coming soon** — one kitchen ticket per order today. [Known limitations](/uz/help/known-limitations#kitchen--printing).
+</Note>
+
+## Step 5 — Staff and permissions
+
+| Role | Typical access |
+| --- | --- |
+| **Manager** | Discounts on large orders, voids, refunds |
+| **Dispatcher / cashier** | Build orders, payments, print |
+| **Oshxona lead** | Read tickets; no need for POS if paper is enough |
+
+PINs on shared dispatch tablet — manager login once per device. [Staff & permissions](/uz/admin/staff).
+
+<Warning>
+**Cancel order from POS has no UI** — manager cancels from **Boshqaruv paneli → Buyurtmalar**. [Known limitations](/uz/help/known-limitations#payments-cash--refunds).
+</Warning>
+
+## Step 6 — Day-of scenarios
+
+### Scenario A — Pickup at 10:00
+
+<Steps>
+  <Step title="Find or create customer">
+    Attach company name for invoice trail. [Mijozlar](/uz/admin/customers-loyalty).
+  </Step>
+  <Step title="Build order — Takeaway">
+    Products + quantities; note pickup time on order.
+  </Step>
+  <Step title="Send to Oshxona">
+    Prep line sees full tray counts.
+  </Step>
+  <Step title="To'lov at pickup">
+    Card or cash → receipt → handoff.
+  </Step>
+</Steps>
+
+### Scenario B — Delivery run
+
+Order type **Delivery** → service charge applies if configured → driver receipt as proof of delivery.
+
+### Scenario C — Last-minute headcount +10
+
+Open the unpaid or partially paid order in POS (if still open) → add 10 more lunches → re-send to kitchen. If already closed, manager adds new order linked by note — avoid silent under-production.
+
+## Step 7 — Reports
+
+| Screen | Catering use |
+| --- | --- |
+| **Analitika → Channels** | Delivery vs takeaway revenue share |
+| **Finance → Umumiy ko'rinish** | Event-day revenue and average check (per-head vs tray) |
+| **Buyurtmalar (admin)** | Search by date and customer for repeat clients |
+
+<Warning>
+**Analitika export button is not wired** — read on screen. [Known limitations](/uz/help/known-limitations#admin--onboarding).
+</Warning>
+
+## What catering can safely skip
+
+| Skip | Why |
+| --- | --- |
+| **Halls, tables, courses** | No dine-in service |
+| **Tips & split bills** | Corporate invoices, not guest tabs |
+| **Stamp cards** | B2B repeat business uses contacts, not punches |
+| **Inventory (opening week)** | Add when you cost trays — [Inventory](/uz/admin/inventory) on Ultra |
+| **Branch overrides** | Single commissary |
+
+## You're live — what's next
+
+<CardGroup cols={2}>
+  <Card title="Taking orders" href="/uz/pos/taking-orders">
+    Notes, quantities, and send-to-kitchen.
+  </Card>
+  <Card title="Hardware configurations" href="/uz/hardware/configurations">
+    Recipe 1 vs 2 for dispatch + prep.
+  </Card>
+  <Card title="Delivery kitchen" href="/uz/playbooks/delivery-kitchen">
+    If you pivot to delivery-only volume.
+  </Card>
+  <Card title="Known limitations" href="/uz/help/known-limitations">
+    Cancellations, fiscal, and KDS caveats.
+  </Card>
+</CardGroup>

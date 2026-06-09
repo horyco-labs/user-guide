@@ -1,0 +1,298 @@
+---
+title: "Sipariş almak"
+description: "Menüye göz atın, değiştiriciler ve ekstralar ile bir sipariş oluşturun, akşam yemeği, paket servisi veya teslimatı seçin, konukları bir masaya oturtun, masaları taşıyın ve mutfağa ateş açın."
+---
+Bu sayfa, Horyco POS'ta bir siparişin çağrılması konusunda size yol gösterir: menüdeki öğeleri bulma, bunları özelleştirme, siparişin nasıl servis edileceğini seçme, misafirleri masaya oturtma ve mutfağa yiyecek gönderme. Sonunda, boş bir sepetten "Ücretlendir"e kadar tam sipariş alabileceksiniz.
+
+## Bir bakışta sipariş ekranı
+
+POS'ta oturum açtığınızda **Ana Sayfa** sekmesi sipariş ekranıdır. İki çalışma alanına ayrılmıştır:
+
+- **Menü (sol, daha büyük taraf)** — bir kategori kenar çubuğu, isteğe bağlı sık kullanılanlar satırı, bir arama kutusu ve ürün kartlarından oluşan bir tablo.
+- **Sipariş paneli (sağ taraf)** — üstte sipariş türü seçici ve altta **Şarj** ve mutfak düğmeleri bulunan mevcut sipariş için koşu arabası.
+
+Üst kısımda **Ana Sayfa**, **Tablolar**, **Siparişler**, **Müşteriler** ve **Fiş geçmişi** sekmelerinin bulunduğu gezinme çubuğu, bir saat, vardiya durumunuz, ayarlar donanımı ve kullanıcı avatarınız bulunur. Gördüğünüz sekmelerin tamamı rolünüzün izinlerine bağlıdır.
+
+<Note>POS çevrimdışı çalışıyor. Eklediğiniz öğeler ve gönderdiğiniz siparişler cihaza kaydedilir ve bağlantı yeniden kurulduğunda otomatik olarak senkronize edilir; böylece ağ kesildiğinde konuklara hizmet vermenize engel olmaz.</Note>
+
+### Diğer POS sekmeleri
+
+| Sekme | Ne zaman kullanılmalı |
+| --- | --- |
+| **Siparişler** | Ödemeye hazır siparişler, Ücretli'den **geri ödeme** |
+| **Fiş geçmişi** | **Yeniden yazdır** yalnızca makbuzları — geri ödemeleri değil |
+| **Müşteriler** | Aramadan önce düzenli olarak arayın |
+
+Kılavuzun tamamı: [Siparişler ve makbuzlar](/tr/pos/orders-and-receipts). Alerjen rozetleri Yönetici menüsü kurulumundan gelir — bkz. [Menü](/tr/admin/menu).
+
+## Menüye göz atın
+
+Sol taraf, acele sırasında hızlı vuruş için tasarlanmıştır.
+
+- **Kategori kenar çubuğu** — en sol altta dikey bir simge şeridi. En üstteki giriş **Tümü**'dür; altında menü kategorileriniz bulunur (Kahve, Ana Yemek, Tatlılar vb.). Izgarayı filtrelemek için bir kategoriye dokunun; Filtreyi temizlemek için **Tümü**'ne dokunun. Kategoriler, yönetici menüsünde ayarladığınız resmi veya kategori adından seçilen bir simgeyi gösterir.
+- **Favoriler satırı** — kılavuzun üzerinde gösterilen popüler öğelerden oluşan yatay bir satır. Başlığı günün saatine göre değişir (örneğin sabah kahvaltıya dayalı bir set). Hiçbir favoriyi işaretlemediyseniz bu satır görünmez.
+- **Ara** — üst çubuktaki arama kutusu (daha geniş ekranlarda Ana Sayfa sekmesinde görünür). Doğrudan bir öğeye atlamak için adın bir kısmını yazın.
+- **Ürün tablosu** — herhangi bir karta dokunarak o öğeyi siparişe ekleyin.
+
+### Bir öğe ekle
+
+1. Kenar çubuğunu, favorileri veya aramayı kullanarak öğeyi bulun.
+2. Kartına dokunun.
+3. Öğenin hiçbir seçeneği yoksa doğrudan sağdaki sipariş paneline düşer.
+4. Öğenin değiştiricileri veya ekstraları varsa, önce alttan yukarıya doğru bir özelleştirme sayfası kayar (aşağıya bakın).
+
+<Tip>Bir şey mi bitti? Stok durumu sayfasını açmak için bir ürün kartını **basılı tutun**, ardından bu terminalde onu gizlemek ("86" it) için **Satıldı olarak işaretle** seçeneğine dokunun. Geri getirmek için basılı tutun ve **Kullanılabilir olarak işaretle**'ye dokunun. Bu, mevcut cihaz için hızlı ve seviyeli bir geçiştir.</Tip>
+
+## Bir öğeyi özelleştirin: değiştiriciler ve ekstralar
+
+Bir öğenin seçenekleri olduğunda, üstte ürün adı, fotoğraf, fiyat ve varsa alerjen rozetlerinin yer aldığı özelleştirme sayfası açılır. Birkaç bölüm içerebilir:
+
+| Bölüm | Ne için | Nasıl davranır |
+|---|---|---|
+| **Değiştirici grupları** | Öğeyi tanımlayan seçenekler (boyut, süt, pişmişlik, baharat düzeyi) | **Gerekli** veya **İsteğe bağlı** olarak işaretlenir. Bazı gruplar **bir** seçeneği seçmenize izin verir; diğerleri belirli bir sınıra kadar **birkaç** seçmenize izin verir. Öğeyi ekleyebilmeniz için gerekli grupların yanıtlanması gerekir. |
+| **Eklemeler** | İsteğe bağlı ücretli ekstralar (ekstra shot, patates kızartması, peynir ekleme) | Her zaman isteğe bağlıdır. Her birini açmak veya kapatmak için dokunun. Her biri kendi ek fiyatını veya ücretsiz olduğunda "Dahil" ifadesini gösterir. |
+| **Yorum** | Mutfak için serbest metinli bir not ("soğansız", "aferin") | Herhangi bir şey yazın; mutfak biletinin üzerine basılıyor. |
+| **Miktar** | Bu konfigürasyondan tam olarak kaç tane eklenecek | Eksi/artı tuşlarını kullanın. |
+
+Alttaki düğme toplam toplamı gösterir. Yapılandırılan öğeyi sepete bırakmak için **Siparişe ekle**'ye dokunun. Ücretli eklemeleri değiştirdikçe toplam güncellemeler.
+
+### Zaten sepette bulunan bir ürünü düzenleyin
+
+Aynı sayfayı mevcut seçeneklerle önceden doldurulmuş olarak yeniden açmak için sipariş panelinde bir öğenin adına veya fiyatına dokunun. Değiştiricileri, ekstraları, notu veya miktarı ayarlayın ve ardından **Güncelle**'ye dokunun. Kaldırmak için sayfa başlığındaki sil (çöp kutusu) simgesini kullanın veya sepetin solundaki satırı kaydırın. Ayrıca her sepet sırasındaki yuvarlak eksi/artı düğmelerini kullanarak miktarı doğrudan değiştirebilirsiniz.
+
+<Note>Kartta ve sepette gösterilen alerjen rozetleri, ürünün yönetici menüsündeki alerjen ayarlarından gelir. Ayrıca mutfak biletinin üzerine de yazdırıyorlar. Menüde alerjenleri doğru tutun, böylece personel ve aşçılar doğru uyarıları görebilir.</Note>
+
+### Özel fiyatlı "açık" bir öğe ekleyin
+
+Menüde olmayan bir şeyi aramanız mı gerekiyor? **Ürünü aç** sayfasını açmak için sipariş paneli başlığındaki **düzenle/not et** simgesine dokunun, bir ad ve fiyat girin ve onaylayın. Bu eylem yönetici tarafından kontrol edildiğinden bir yönetici PIN'i ister.
+
+## Sipariş türünü seçin
+
+Sipariş panelinin üst kısmında siparişin nasıl sunulacağını seçin. Seçim sizden başka ne isteneceğini etkiler.
+
+| Sipariş türü | Ne zaman kullanılmalı | Bundan sonra ne istiyor |
+|---|---|---|
+| **Yemek servisi** | Yemek yiyen konuklar | Bir masa ödevi. Hiçbiri ayarlanmamışsa birini seçmeniz istenir. Öğe başına **kursların** kilidini açar. |
+| **Paket servis** | Teslim alma / gitme | Teslim alma ayrıntıları (isim/telefon alanları). |
+| **Teslimat** | Teslimata gönderme | Teslimat ayrıntıları. |
+
+**Yemek** için panel, atanan masayı çip olarak gösterir. Tabloyu değiştirmek için buna dokunun veya temizlemek için küçük "x" işaretine dokunun. Tablo seçiciyi açmak için **Tablo seç**'e dokunun.
+
+<Tip>Bir kafe tezgahı için siparişlerin çoğu **Paket Servisi** şeklindedir (veya masaya servis yapmıyorsanız, masasız yemek servisi). Tam hizmet sunan bir restoran, çeklerin masaya göre düzenlenmesi için çoğunlukla tahsis edilmiş bir masa ile **Yemek Yeri**'ni kullanır.</Tip>
+
+## Misafirleri masaya oturtun
+
+Tablo hizmeti **Tablolar** sekmesinde bulunur. Bir masayı açmak (oturmak), ona sipariş eklemek ve kapatmak için kullanın.
+
+### Bir tablo bulun ve açın
+
+1. Üst gezinme menüsünde **Tablolar** sekmesine dokunun.
+2. Üstteki sekmelerden bir **salon** seçin (örneğin, Ana Oda, Veranda, Bar). Salonlar ve masalar yönetici panelinde şubenizin kat planının altında yapılandırılmıştır.
+3. Sağdaki düğmeyi kullanarak **ızgara (kat haritası)** görünümü ile **liste** görünümü arasında geçiş yapın. Gördüğünüzü daraltmak için **Tümü**, **Mevcut**, **Meşgul**, **Ayrılmış**, **Kullanım dışı** durum filtresi haplarını kullanın.
+4. Bir tabloya dokunun. Sağda durumunu ve kapasitesini gösteren bir panel açılır.
+
+### Bir oturum başlat
+
+**Mevcut** bir tablo için **Oturumu başlat**'a dokunun. Adımlayıcıyla **misafir sayısını** ayarlayın (masadaki koltuk sayısıyla sınırlıdır), ardından şunları seçin:
+
+- **Başlangıç ​​ve yeni sipariş** — masaya oturur ve sizi bu masanın zaten eklenmiş olduğu sipariş ekranına yönlendirir. Hemen öğe eklemeye başlayın.
+- **Yalnızca oturumu başlat** — henüz bir sipariş açılmadan masanın dolu olduğunu işaretler.
+
+Bir masa **işgal edildiğinde**, panelinde canlı bir zamanlayıcı (masanın ne kadar süredir oturduğu) ve şu eylemler gösterilir:
+
+| Düğme | Ne işe yarar |
+|---|---|
+| **Şarj tablosu** | Tablonun aktif emrini yükler ve doğrudan ödemeye gider. |
+| **Yeni sipariş** | Bu tabloya eklenen başka bir siparişi başlatır (daha sonra bir tur eklemek için kullanışlıdır). |
+| **Aktarım** | Oturumu farklı bir açık tabloya taşır. |
+| **Takas** | Dolu iki tablonun oturumlarını değiştirir. |
+| **Oturumu sonlandır** | Tabloyu kapatır ve tekrar kullanılabilir olarak işaretler. |
+
+Panel ayrıca tablonun aktif siparişlerini de listeler. Görüntülemek, mutfağa göndermek, aktarmak veya ödemeye götürmek için birine dokunun.
+
+<Warning>**Masa rezervasyonları yakında gelecek.** Tabloları **Rezerve edildi** durumuna göre filtreleyebilirsiniz, ancak POS henüz kat ekranından rezervasyon oluşturmanıza veya yönetmenize izin vermez. Henüz misafir rezervasyonu için ona güvenmeyin.</Warning>
+
+## Tabloları taşıyın: aktarın ve değiştirin
+
+Misafirler koltuk değiştirir. Her ikisi de dolu masanın eylem panelinden iki araç bunu temiz bir şekilde yönetir:
+
+- **Aktar** — bu tablonun tüm oturumunu ve sırasını **boş** bir tabloya taşıyın. **Aktar**'a dokunun, mevcut tablolar listesinden hedefi seçin ve onaylayın. Orijinal tablo serbest bırakılır.
+- **Takas** — **dolu** iki masayı değiştirin. **Değiştir**'e dokunun, dolu olan diğer masayı seçin ve onaylayın. İki oturumda yer değişir.
+
+Uygun bir hedef yoksa (aktarılacak boş bir masa yoksa veya değiştirilecek başka bir dolu masa yoksa), iletişim kutusu size bunu söyler.
+
+<Note>Transfer ve takas işlemlerine **Siparişler** hızlı işlem sayfasından da ulaşılabilir: bir sipariş açın, **Transfer**'i seçin ve yeni tabloyu seçin.</Note>
+
+## Mutfağa yiyecek gönder
+
+Ürünlerin mutfağa nasıl ulaşacağı sipariş türüne bağlıdır.
+
+### Paket servis ve teslimat
+
+Paket servis ve teslimat siparişleri için sipariş panelinde **Mutfağa gönder** düğmesi gösterilir. Siparişin tamamını bir kerede başlatmak ve bir mutfak bileti yazdırmak için buna dokunun.
+
+### Akşam yemeği: tabii ki ateş
+
+Yemek siparişleri **yemekleri** destekler, böylece mutfak yemeğin temposunu ayarlayabilir; önce mezeler, masa hazır olduğunda şebeke. Her yemek sepeti öğesinde küçük numaralı bir **kurs rozeti** (1'den 4'e kadar) bulunur:
+
+1. Bir öğeyi sonraki kursa ilerletmek için rozete **dokunun** (1 → 2 → 3 → 4 → 1'e geri dön).
+2. Listeden kurs seçmek için rozeti **basılı tutun**.
+3. Her öğeyi tetiklenmesini istediğiniz kursa atayın.
+
+Daha sonra sipariş panelinde, hâlâ ateşlenmemiş öğeler bulunan her kurs için bir **Ateş kursu N** düğmesi gösterilir. Yalnızca bu öğeleri mutfağa göndermek ve biletlerini yazdırmak için bir kursun düğmesine dokunun. Zaten ateşlenen öğeler gri renkli bir rozet gösterir ve taşınamaz.
+
+<Tip>Basit tablolar için her şeyi rota 1'de bırakın ve hepsini bir kerede ateşleyin. Yalnızca misafir başlangıç ​​ve ana yemeklerinin ayrı ayrı gönderilmesini istediğinde birden fazla yemeğe ulaşın.</Tip>
+
+<Warning>Mutfak biletleri bu terminalin yazıcı rolüne atanan yazıcıda yazdırılır. **Farklı öğeleri farklı mutfak istasyonlarına yönlendirme (çok istasyonlu yönlendirme) henüz mevcut değildir** — biletler, istasyon başına yazıcılara değil, sipariş için yapılandırılmış mutfak yazıcısına gider. Yazdırmanın nasıl yapılandırıldığını öğrenmek için [Yazıcı kurulumu](/tr/hardware/printers) adresine bakın.</Warning>
+
+## Siparişi kişiye göre bölme
+
+Birkaç misafir bir çeki paylaştığında ancak öğelerinin ayrı ayrı takip edilmesini istediğinde, bölünmüş siparişi kullanın (teslimat için değil, akşam yemeği ve paket servisi için geçerlidir):
+
+1. Kişi modunu açmak için sipariş panelinde **Böl**'e dokunun.
+2. Lokanta eklemek için **+ Kişi** seçeneğine dokunun (en fazla 10 kişi).
+3. Öğe ekledikçe bunlar etkin kişiye atanır. Herhangi bir sepet satırında, kime ait olduğunu görmek için renkli kişi rozetine **dokunun** veya listeden seçim yapmak için **basılı tutun**. Öğeler **Paylaşılan** olarak da bırakılabilir.
+4. Bölünmüş moddan çıkmak için **Çıkış**'a dokunun.
+
+Bu, her bir kişinin eşyalarını sepette gruplandırılmış halde tutar ve bu da ödeme zamanında faturanın bölünmesini çok daha kolay hale getirir. Bölmenin ödeme işlemine nasıl yansıdığını öğrenmek için [Ödemeler](/tr/pos/payments) adresine bakın.
+
+## Siparişi tamamla
+
+Sıra doğru göründüğünde:
+
+- **Şarj** — alttaki büyük düğme sipariş toplamını gösterir. Siparişi işlemek ve ödeme ekranına geçmek için buna dokunun. Para almak için [Ödemeler](/tr/pos/payments) adresine bakınız.
+- **İndirim** — Rolünüz izin veriyorsa sipariş paneli başlığındaki etiket simgesi indirim iletişim kutusunu açar.
+- **Müşteri ekleyin** — **Müşteriler** sekmesinden bir misafirin çekilmesi, onu siparişe bağlar (bağlılık ve geçmiş açısından kullanışlıdır).
+- **Temizle** — çöp kutusu simgesi sepeti boşaltır. Yanlışlıkla silerseniz ekrandaki mesajda **Geri Al** görünür.
+
+<Note>Kesin toplamlar (vergi, hizmet bedeli ve teslimat ücreti) şubenizin ayarlarından hesaplanır. POS'un doğru tutarı çalması için bunların yönetici panelinde (Ayarlar → Vergi ve Ayarlar → Hizmet Ücretleri) yapılandırıldığından emin olun.</Note>
+
+## Ödeme yapmadan önce doğrulama kuralları
+
+Horyco, karşılıksız çek oluşturabilecek bir şey olduğunda **Şarj** ve **Mutfağa gönder**'i engeller. Hatalar ekranın alt kısmında kırmızı tostlar olarak görünür; mesajı okuyun; size tam olarak neyi düzeltmeniz gerektiğini söyler.
+
+### Ücretlendirme (taahhüt emri)
+
+**Taslak** bir siparişte **Şarj et** seçeneğine dokunduğunuzda doğrulama işlemi yürütülür, ardından sipariş yerel olarak kaydedilir ve ödeme açılır. Herhangi bir kural başarısız olursa sipariş ekranında kalırsınız.
+
+| Kural | Göreceğiniz hata | Düzelt |
+| --- | --- | --- |
+| Boş sepet | Boş bir sipariş gönderilemiyor… | En az bir öğe ekleyin |
+| Ödeme oturumu yok | Ödeme oturumu açık değil… | Yönetici günün nakit seansını açıyor — [Giriş & Vardiyalar](/tr/pos/login-shifts) |
+| Menü 24 saatten eski | Menü 24 saatten uzun süredir senkronize edilmedi… | Yeniden bağlan Wi-Fi → **Ayarlar → Tam yenilemeyi çalıştır** |
+| Masasız yemek servisi | Yemek siparişlerinde bir masa atanmış olmalıdır | **Tablo seç**'e dokunun veya **Tablolar**'dan bir oturum başlatın |
+| İsimsiz paket servis | Paket servis için müşteri adı gereklidir | Teslim alma adını girin (bağlantılı müşteri sayıları) |
+| Teslimat eksik ayrıntıları | İsim / telefon / adres gerekli | Teslimat hedefi alanlarını doldurun |
+
+<Note>**Bayan menü uyarısı:** Menü senkronizasyonu yapılmayan **1 saat** sonrasında, küçük bir önbellek göstergesi fiyatların güncelliğini yitirmiş olabileceği konusunda uyarır. **24 saat** sonrasında, **Ücret** siz yenileyene kadar kalıcı olarak engellenir; bu, sizi bir yönetici değişikliğinden sonra dünün fiyatlarının yükselmesine karşı korur.</Note>
+
+### Değiştirici sayfa
+
+**Siparişe ekle** düğmesi, gerekli değiştirici gruplar karşılanana kadar devre dışı kalır:
+
+- **Tek seçim gerekli** (boyut, süt): tam olarak bir seçeneği seçin
+- **Çoklu seçim gerekli** (minimum miktardaki malzemeler): en azından grup etiketinde gösterilen minimum sayıyı seçin
+
+İsteğe bağlı gruplar ve eklemeler hiçbir zaman düğmeyi engellemez.
+
+### Öğeyi aç
+
+| Kural | Hata |
+| --- | --- |
+| Boş ad | Öğe adı gerekli |
+| Sıfır veya negatif fiyat | Fiyat sıfırdan büyük olmalıdır |
+| Yanlış yönetici PIN'i | PIN reddedildi — tekrar deneyin veya başka bir yönetici seçin |
+
+### Sipariş durumu — hâlâ düzenleyebileceğiniz şeyler
+
+Bir sipariş mutfağa geçtiğinde düzenleme sınırları sıkılaşır:
+
+| Eylem | Taslak / Etkin | Hazırlama / Pişirme | Hazır | Gönderildi / Tamamlandı |
+| --- | --- | --- | --- | --- |
+| Öğe ekle | ✅ | ✅ | ✅ | ❌ |
+| Adet / değiştiricileri düzenle | ✅ | ✅ | ✅ | ❌ |
+| Ateşlenmeyen öğeyi kaldır | ✅ | ✅ | ❌ | ❌ |
+| Ateşlenen öğeyi kaldır | Yönetici geçersiz | Yönetici geçersiz | Yönetici geçersiz | — |
+
+Aynı öğeler (aynı ürün + değiştiriciler + eklemeler + konuk) satırları çoğaltmak yerine, miktarı artırılarak **tek bir satırda birleştirilir**.
+
+### Mutfak gönderme kuralları
+
+| Kural | Ne zaman uygulanır |
+| --- | --- |
+| Boş sipariş | Boş sipariş gönderilemiyor |
+| Yemekli kurslar | **Ateş kursu N** yalnızca ateşlenmemiş öğelerin bulunduğu kurslar için; zaten ateşlenmiş öğeler rotayı değiştiremez |
+| Gönderilen tüm kurslar | "Tüm dersler zaten gönderildi..." |
+| Eşzamanlı gönderme | "Sipariş zaten gönderiliyor..." — mevcut yangının bitmesini bekleyin |
+
+---
+
+## Kenar kasaları
+
+<AccordionGroup>  <Accordion title="Ödeme gri renkte görünüyor ancak sepette öğeler var">Düğme ipucunun üzerine gelin veya uzun basın. Genellikle **zaman aşımına uğramaz** veya **ödeme oturumu kapatılır** — sepette sorun yoktur. Bkz. [Giriş ve vardiyalar](/tr/pos/login-shifts).  </Accordion>  <Accordion title="Sipariş zaten taahhüt edildi — Ödeme doğrudan ödemeye aktarılır">Sipariş artık taslak değilse (halihazırda gönderilmiş veya kısmen ödenmişse), **Ücretlendirme** işlemi atlar ve doğrudan ödeme ekranını açar.  </Accordion>  <Accordion title="Bağlantılı müşteri paket servisi adını otomatik olarak doldurur">Siparişi oluşturmadan önce **Müşteriler**'de bir misafir seçildiğinde, sepet hedefi boş olduğunda bu misafirin adı (ve gerektiğinde telefon numarası) hedef alanlarına kopyalanır.  </Accordion>  <Accordion title="Teslimatta bölünmüş kişi modu mevcut değil">Konuk başına bölünmüş sipariş yalnızca **yemek servisi** ve **paket servisi** için geçerlidir; teslimat için geçerli değildir.  </Accordion>  <Accordion title="İndirim simgesi eksik">Rolünüzde "siparişler:indirim" eksik. Yönetici, yönetici **Personel → Roller** bölümünde izin atar.  </Accordion>  <Accordion title="86'lı öğe hala yönetici menüsünde">**Tükendi** seviyesi, **yalnızca bu terminaldeki** kartı gizler. Diğer tabletler de bunu görene veya yönetici işaretleri global olarak kullanılamayana kadar görmeye devam ediyor.  </Accordion></AccordionGroup>
+
+---
+
+## Kim ne yapıyor (POV)
+
+### Kasiyer
+
+- Zil öğeleri, değiştiriciler ve paket adları
+- Servis sırasında **Mutfağa gönder** veya servis tuşlarını ateşleyin
+- Konuk ödemeye hazır olduğunda **Şarj**'a dokunun
+- İzin/PIN olmadan **açık öğeler** eklenemez veya indirim uygulanamaz
+
+### Vites değiştirme lideri
+
+- Kasiyerler çekleri hazırlarken **Tabloları** ve **Siparişleri** izleyin
+- **Misafirler taşındığında masaları aktarın/değiştirin**
+- Menüde bir SKU bulunmadığında **açık öğeleri** yönetici PIN'i ile onaylayın
+- Fiyatlar eski görünüyorsa yönetici menüsü değişikliklerinden sonra **Tam yenileme** komutunu çalıştırın
+
+### Müdür
+
+- Yöneticide kimin indirim ve açık ürün erişimine sahip olduğunu yapılandırın
+- Gönderilen öğeleri **Void Item** akışı aracılığıyla telafi edin (bkz. [İadeler ve iptaller](/tr/pos/refunds-voids))
+- Tablo oturumlarını sonlandırın ve kapanışta temel durumu uzlaştırın
+
+---
+
+## Uçtan uca senaryolar
+
+### Senaryo A — Kasadan paket servisi (kasiyer)
+
+1. **Anasayfa** → sipariş türü **Paket**
+2. Ürünlere dokunun → istendiğinde **teslim alma adını** girin
+3. **Mutfağa gönder** (mutfak yazıcısı kullanıyorsanız)
+4. **Ücret** → ödeme ekranı → nakit → makbuz
+
+### Senaryo B — Çeşitli yemekli akşam yemeği (garson + mutfak)
+
+1. **Masalar** → koltuk masası 12 → **Başlangıç ve yeni sipariş**
+2. Başlangıçları **kurs 1**'e, ana olanları **kurs 2**'ye ekleyin
+3. **Yangın kursu 1** → mutfak bileti baskıları
+4. Misafirler hazır olduğunda **Ateş Kursu 2**
+5. **Masa panelinden veya sipariş ekranından **Ücret tablosu**
+
+### Senaryo C — Yangından önce yanlış değiştirici (kasiyer)
+
+1. Sepet satırına dokunun → süt seçimini değiştirin → **Güncelle**
+2. Yönetici PIN'i yok — öğe henüz gönderilmedi
+
+### Senaryo D — Yönetici vardiya ortasında fiyatları değiştirdi (vardiya lideri)
+
+1. Kasiyer **Şarj**'ta "Menü senkronize edilmedi..." ifadesini görüyor
+2. Vites değiştirme: vites → **Tam yenilemeyi çalıştır**
+3. Kasiyer yeniden dener **Ücret** — yeni fiyatlar uygulanır
+
+### Senaryo E — Mutfak ateşlendikten sonra VIP telafisi (yönetici)
+
+1. Kasiyer gönderilen satırı silmeye çalışır → **Öğeyi İptal Et** sayfası açılır
+2. Yönetici adı seçer, PIN'i girer, nedenini seçer
+3. Hat kaldırıldı; toplam düşüş; denetim günlüğe kaydedildi
+
+---
+
+## Bundan sonra nereye gitmeli
+
+<CardGroup cols={2}>  <Card title="Ödemeler" href="/tr/pos/payments">Nakit parayı ve kartı alın, hesabı bölün, bahşiş ekleyin ve çekini kapatın.  </Card>  <Card title="Yazıcı kurulumu" href="/tr/hardware/printers">Bu terminal için fiş ve mutfak yazıcılarını atayın.  </Card>  <Card title="Terminal ayarları" href="/tr/pos/settings-terminal">Tema, dil, yazıcılar ve tam yenileme.  </Card>  <Card title="Menüyü yönetmek" href="/tr/admin/menu">Kategorileri, ürünleri, değiştiricileri, eklemeleri ve alerjenleri ayarlayın.  </Card>  <Card title="Kat planı ve tablolar" href="/tr/admin/branches">POS Tabloları sekmesinde görünen salonları ve masaları oluşturun.  </Card></CardGroup>

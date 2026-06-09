@@ -1,0 +1,298 @@
+---
+title: "Buyurtmalarni qabul qilish"
+description: "Menyuni ko'rib chiqing, modifikatorlar va qo'shimchalar bilan buyurtma tuzing, ovqatlanish, olib ketish yoki yetkazib berishni tanlang, mehmonlarni stolga o'tiring, stollarni ko'chiring va taomlarni oshxonaga yuboring."
+---
+Bu sahifa sizga Horyco POS-da buyurtmani qo'ng'iroq qilish orqali ko'rsatib beradi: menyudagi narsalarni topish, ularni sozlash, buyurtma berish usulini tanlash, mehmonlarni stolga o'tirish va oshxonaga ovqat jo'natish. Oxirida siz bo'sh aravadan "To'lash" ga to'liq buyurtma berishingiz mumkin bo'ladi.
+
+## Bir qarashda buyurtma ekrani
+
+POS-ga kirganingizda, **Uy** yorlig'i buyurtma ekranidir. U ikkita ish sohasiga bo'lingan:
+
+- **Menyu (chap, kattaroq tomon)** — turkum yon paneli, ixtiyoriy sevimlilar qatori, qidiruv maydonchasi va mahsulot kartalari to‘ri.
+- **Buyurtma paneli (o'ng tomonda)** — joriy buyurtma uchun ishlaydigan arava, tepada buyurtma turini tanlash tugmasi va **To'lash** va oshxona tugmalari pastda joylashgan.
+
+Yuqori tomonda **Uy**, **Jadvallar**, **Buyurtmalar**, **Mijozlar** va **Cheklar tarixi** yorliqlari, soat, oʻzgartirish holati, sozlamalar moslamasi va foydalanuvchi avataringiz bilan navigatsiya paneli joylashgan. Siz ko'radigan aniq yorliqlar rolingiz ruxsatiga bog'liq.
+
+<Note>POS oflayn rejimda ishlaydi. Siz qoʻshgan narsalar va siz yuborgan buyurtmalar qurilmada saqlanadi va ulanish qaytganida avtomatik sinxronlanadi, shuning uchun uzilgan tarmoq mehmonlarga xizmat koʻrsatishingizga toʻsqinlik qilmaydi.</Note>
+
+### Boshqa POS yorliqlari
+
+| Tab | Qachon foydalanish kerak |
+| --- | --- |
+| **Buyurtmalar** | Tayyor buyurtmalar uchun to'lov oling, **to'lovni to'langanidan** qaytaring
+| **Cheklar tarixi** | **Qayta chop etish** faqat kvitantsiyalar — qaytarilmaydi |
+| **Mijozlar** | Qo'ng'iroq qilishdan oldin muntazam telefonni qidiring |
+
+To'liq qo'llanma: [Buyurtmalar va kvitansiyalar](/uz/pos/orders-and-receipts). Allergen nishonlari Administrator menyusi sozlamalaridan keladi — qarang [Menu](/uz/admin/menu).
+
+## Menyuni ko'rib chiqing
+
+Chap tomoni shoshqaloqlik paytida tez urish uchun qurilgan.
+
+- **Kategoriya yon paneli** — chap tomonda joylashgan piktogrammalarning vertikal chizig‘i. Yuqoridagi yozuv **Hammasi**; uning ostida sizning menyu toifalaringiz (qahva, asosiy ovqatlar, shirinliklar va boshqalar). To‘rni filtrlash uchun toifaga teging; filtrni tozalash uchun **Hammasi** ga teging. Kategoriyalar administrator menyusida siz o'rnatgan rasmni yoki toifa nomidan tanlangan belgini ko'rsatadi.
+- **Sevimlilar qatori** — toʻr ustida koʻrsatilgan mashhur elementlarning gorizontal qatori. Uning sarlavhasi kunning vaqtiga qarab o'zgaradi (masalan, ertalabki nonushta to'plami). Agar sevimlilarni belgilamagan bo'lsangiz, bu qator oddiygina ko'rinmaydi.
+- **Search** — yuqori paneldagi qidiruv maydoni (kengroq ekranlarda Bosh sahifa yorlig'ida ko'rinadi). To'g'ridan-to'g'ri elementga o'tish uchun ismning bir qismini kiriting.
+- **Mahsulot tarmog'i** — bu elementni buyurtmaga qo'shish uchun istalgan kartani bosing.
+
+### Element qo'shish
+
+1. Yon panel, sevimlilar yoki qidirish orqali elementni toping.
+2. Uning kartasiga teging.
+3. Agar ob'ektda hech qanday variant bo'lmasa, u to'g'ridan-to'g'ri o'ngdagi buyurtma paneliga tushadi.
+4. Agar ob'ektda modifikatorlar yoki qo'shimchalar bo'lsa, moslashtirish varag'i avval pastdan yuqoriga siljiydi (pastga qarang).
+
+<Tip>Biror narsa sotilganmi? **Mahsulot kartasining mavjudligi haqidagi varaqni ochish uchun bosing va ushlab turing**, so‘ngra ushbu terminalda yashirish uchun ("86") **Sotilgan deb belgilash** tugmasini bosing. Uni qaytarish uchun ushlab turing va **Mavjud deb belgilash** tugmasini bosing. Bu joriy qurilma uchun tez, yuqori darajaga o'tish-o'tish.</Tip>
+
+## Elementni moslashtiring: modifikatorlar va qo'shimchalar
+
+Agar ob'ektda variantlar mavjud bo'lsa, moslashtirish varaqasi yuqori qismida mahsulot nomi, fotosurati, narxi va allergen nishonlari bilan ochiladi. U bir nechta bo'limlarni o'z ichiga olishi mumkin:
+
+| Bo'lim | Bu nima uchun | O'zini qanday tutadi |
+|---|---|---|
+| **Modifikator guruhlari** | Buyumni belgilaydigan tanlovlar (hajmi, suti, tayyorligi, ziravorlar darajasi) | **Majburiy** yoki **Ixtiyoriy** deb belgilangan. Ba'zi guruhlar sizga **bitta** variantni tanlash imkonini beradi; boshqalar sizga belgilangan chegaragacha **bir nechta** tanlash imkonini beradi. Ob'ektni qo'shishdan oldin kerakli guruhlarga javob berish kerak. |
+| **Qo'shimchalar** | Majburiy emas pullik qo'shimchalar (qo'shimcha tortishish, kartoshka tomoni, pishloq qo'shing) | Har doim ixtiyoriy. Har birini yoqish yoki oʻchirish uchun bosing. Har biri oʻzining qoʻshilgan narxini yoki bepul boʻlganda “Qoʻshimcha”ni koʻrsatadi. |
+| **Izoh** | Oshxona uchun bepul matnli eslatma ("piyoz yo'q", "yaxshi qilingan") | Har qanday narsani yozing; oshxona chiptasida chop etadi. |
+| **Miqdor** | Bu aniq konfiguratsiya qancha qo'shish uchun | Minus/plyus tugmalaridan foydalaning. |
+
+Pastki qismidagi tugma ishlayotgan jami ko'rsatadi. Sozlangan mahsulotni savatga tashlash uchun **Buyurtmaga qo'shish** tugmasini bosing. Toʻlangan qoʻshimchalarni almashtirganingizda umumiy yangilanishlar.
+
+### Savatdagi elementni tahrirlash
+
+Joriy tanlovlar bilan oldindan toʻldirilgan bir xil varaqni qayta ochish uchun buyurtma panelidagi element nomi yoki narxiga teging. Modifikatorlar, qoʻshimchalar, eslatma yoki miqdorni sozlang, soʻng **Yangilash** ga teging. Uni olib tashlash uchun varaq sarlavhasidagi oʻchirish (axlat) belgisidan foydalaning yoki savatdagi qatorni chapga suring. Shuningdek, har bir arava qatoridagi dumaloq minus/plyus tugmalari yordamida miqdorni to'g'ridan-to'g'ri o'zgartirishingiz mumkin.
+
+<Note>Karta va aravada ko'rsatilgan allergen nishonlari administrator menyusidagi mahsulot allergen sozlamalaridan olinadi. Oshxona chiptasida ham chop etishadi. Menyuda allergenlarni aniq saqlang, shunda xodimlar va navbat oshpazlari to'g'ri ogohlantirishlarni ko'rishadi.</Note>
+
+### Maxsus narxdagi "ochiq" elementni qo'shing
+
+Menyuda bo'lmagan narsani qo'ng'iroq qilish kerakmi? Buyurtma paneli sarlavhasidagi **tahrirlash/eslatma** belgisiga teging, **Ochiq element** varaqini oching, ism va narxni kiriting va tasdiqlang. Bu amal boshqaruvchi tomonidan himoyalangan, shuning uchun u menejer PIN-kodini so'raydi.
+
+## Buyurtma turini tanlang
+
+Buyurtma panelining yuqori qismida buyurtma qanday taqdim etilishini tanlang. Tanlov sizdan yana nima talab qilinishiga taʼsir qiladi.
+
+| Buyurtma turi | Qachon foydalanish kerak | U keyingi nimalarni so'raydi |
+|---|---|---|
+| **Tushlanish** | Mehmonlar |.da ovqatlanishadi Jadvalga topshiriq. Hech biri o'rnatilmagan bo'lsa, sizdan birini tanlashingiz so'raladi. Har bir element uchun **kurslar** qulfini ochadi. |
+| **Olib ketish** | Olib ketish / ketish | Olib ketish tafsilotlari (ism/telefon maydonlari). |
+| **Etkazib berish** | Yetkazib berish uchun yuborish | Yetkazib berish tafsilotlari. |
+
+**Dine-in** uchun panel belgilangan jadvalni chip sifatida ko'rsatadi. Jadvalni o'zgartirish uchun unga teging yoki uni tozalash uchun kichik "x" belgisini bosing. Jadval tanlash vositasini ochish uchun **Jadval tanlash** ga teging.
+
+<Tip>Kafe peshtaxtasi uchun buyurtmalarning aksariyati **Takeaway** (yoki stolsiz ovqatlanish mumkin). To'liq xizmat ko'rsatadigan restoranda asosan **Dine-in** dan stol tayinlangan holda foydalanadi, shuning uchun tekshiruvlar jadval bo'yicha tartibga solinadi.</Tip>
+
+## Mehmonlarni stolga qo'ying
+
+Jadval xizmati **Jadvallar** yorlig'ida ishlaydi. Undan stolni ochish (o'tirish), unga buyurtmalar biriktirish va yopish uchun foydalaning.
+
+### Jadvalni toping va oching
+
+1. Yuqori navigatsiyadagi **Jadvallar** yorlig‘iga teging.
+2. Yuqoridagi yorliqlardan **zal**ni tanlang (masalan, Asosiy xona, Veranda, Bar). Zallar va jadvallar filialingizning qavat rejasi ostida boshqaruv panelida sozlangan.
+3. O‘ng tarafdagi almashtirish tugmasi yordamida **to‘r (qavat xaritasi)** ko‘rinishi va **ro‘yxat** ko‘rinishi o‘rtasida almashing. Ko‘rgan narsalaringizni qisqartirish uchun holat filtri tabletkalaridan foydalaning — **Hammasi**, **Mavjud**, **Ishg‘ol qilingan**, **Zaxiralangan**, **Buyurtmasiz**.
+4. Jadvalga teging. O'ng tomonda uning holati va imkoniyatlarini ko'rsatadigan panel ochiladi.
+
+### Seansni boshlang
+
+**Mavjud** jadvali uchun **Seansni boshlash** tugmasini bosing. **mehmonlar sonini** o'rnating (stoldagi o'rindiqlar soni bilan yopilgan), keyin tanlang:
+
+- **Boshlash va yangi tartib** — stolga o‘tiradi va bu jadval allaqachon biriktirilgan holda buyurtma ekraniga o‘tadi. Darhol elementlarni qo'shishni boshlang.
+- **Faqat seansni boshlash** — buyurtmani ochmasdan band bo'lgan jadvalni belgilaydi.
+
+Stol ** band bo‘lgach**, uning paneli jonli taymerni (stol qancha vaqt o‘tirganini) va quyidagi amallarni ko‘rsatadi:
+
+| Tugma | Nima qiladi |
+|---|---|
+| ** Zaryadlash jadvali** | Jadvalning faol buyurtmasini yuklaydi va to'g'ridan-to'g'ri to'lovga o'tadi. |
+| **Yangi buyurtma** | Ushbu jadvalga biriktirilgan boshqa buyurtmani boshlaydi (keyinroq tur qo'shish uchun foydalidir). |
+| **Transfer** | Seansni boshqa ochiq jadvalga o'tkazadi. |
+| **Almashtirish** | Ikki egallagan jadvallar seansini almashadi. |
+| **Seansni yakunlash** | Jadvalni yopadi va uni yana mavjud deb belgilaydi. |
+
+Panelda jadvalning faol buyurtmalari ham ko'rsatilgan. Uni koʻrish, oshxonaga yuborish, oʻtkazish yoki toʻlovga olib borish uchun biriga teging.
+
+<Warning>**Jadval bandlovlari tez orada.** Jadvallarni **Zaxiralangan** holati bo‘yicha filtrlashingiz mumkin, biroq POS pol ekranidan bandlovlarni yaratish yoki boshqarishga hali ruxsat bermaydi. Mehmonlarni bron qilishda hali bunga ishonmang.</Warning>
+
+## Jadvallarni ko'chirish: uzatish va almashtirish
+
+Mehmonlar o'rindiqlarini almashtiradilar. Ikkita vosita uni ishg'ol qilingan jadvalning harakatlar panelidan toza boshqaradi:
+
+- **Transfer** — ushbu jadvalning butun sessiyasini **boʻsh** jadvaliga koʻchirish va buyurtma berish. **Transfer** ga teging, mavjud jadvallar ro‘yxatidan maqsadni tanlang va tasdiqlang. Asl jadval ozod qilingan.
+- **Swap** — ikkita **bo'lgan** jadvalni almashish. **Almashtirish** ga teging, boshqa band jadvalni tanlang va tasdiqlang. Ikki sessiya o'rin almashadi.
+
+Agar mos keladigan manzil bo'lmasa (o'tkazish uchun bo'sh jadval yoki almashtirish uchun boshqa band bo'lmagan jadval bo'lmasa), dialog sizga bu haqda xabar beradi.
+
+<Note>O‘tkazish va almashtirishni **Buyurtmalar** tezkor amallar varaqasidan ham olish mumkin: buyurtmani oching, **O‘tkazish**-ni tanlang va yangi jadvalni tanlang.</Note>
+
+## Oshxonaga ovqat yuboring
+
+Buyumlar oshxonaga qanday etib borishi buyurtma turiga bog'liq.
+
+### Olib ketish va yetkazib berish
+
+Olib ketish va yetkazib berish uchun buyurtmalar panelida **Oshxonaga yuborish** tugmasi ko'rsatiladi. Butun buyurtmani birdaniga yoqish va oshxona chiptasini chop etish uchun unga teging.
+
+### Ovqatlanish: o'z-o'zidan olov
+
+Ovqatlanish uchun buyurtmalar **kurslarni** qo'llab-quvvatlaydi, shuning uchun oshxona ovqatni tezlashtirishi mumkin - birinchi navbatda ishtaha, dasturxon tayyor bo'lganda. Har bir taom aravachasida kichik raqamlangan **kurs nishoni** (1 dan 4 gacha) mavjud:
+
+1. Elementni keyingi kursga (1 → 2 → 3 → 4 → 1 ga qaytish) o‘tkazish uchun **belgiga** bosing.
+2. Roʻyxatdan kurs tanlash uchun nishonni **bosing va ushlab turing**.
+3. Har bir elementni o'zingiz xohlagan kursni belgilang.
+
+Buyurtma panelida hali ham ochilmagan narsalar mavjud bo'lgan har bir kurs uchun bitta **Yong'in kursi N** tugmasi ko'rsatiladi. Aynan shu narsalarni oshxonaga yuborish va ularning chiptasini chop etish uchun kurs tugmasini bosing. Allaqachon ishga tushirilgan elementlarda o‘chirilgan nishon ko‘rinadi va ularni ko‘chirib bo‘lmaydi.
+
+<Tip>To'g'ridan-to'g'ri jadvallar uchun hamma narsani 1-kursda qoldiring va barchasini birdaniga yoqing. Mehmon o'zining boshlang'ich va asosiy kurslarini alohida yuborishni xohlasagina bir nechta kurslarga kiring.</Tip>
+
+<Warning>Oshxona chiptalari ushbu terminalning printer roliga tayinlangan printerda chop etiladi. **Turli narsalarni turli oshxona stantsiyalariga yo‘naltirish (ko‘p stantsiyali marshrutlash) hali mavjud emas** — chiptalar buyurtma uchun sozlangan oshxona printeriga tushadi, har bir stantsiya printerlariga emas. Chop etish qanday sozlanganligi uchun [Printerni sozlash](/uz/hardware/printers) ga qarang.</Warning>
+
+## Buyurtmani shaxsga qarab taqsimlang
+
+Agar bir nechta mehmonlar chekni baham ko'rsa, lekin ularning buyumlari alohida kuzatilishini xohlasa, bo'lingan buyurtmadan foydalaning (etkazib berish emas, balki ovqatlanish va olib ketish uchun mavjud):
+
+1. Buyurtmalar panelida shaxs rejimini yoqish uchun **Ajratish** ga teging.
+2. Mehmonlarni qo‘shish uchun **+ Shaxs** tugmasini bosing (10 tagacha).
+3. Elementlarni qo‘shsangiz, ular faol shaxsga tayinlanadi. Har qanday arava qatorida kimga tegishli ekanligini aylantirish uchun rangli odam nishoniga **bosing** yoki ro‘yxatdan tanlash uchun **bosib ushlab turing**. Elementlarni **Birgalikda** qoldirish ham mumkin.
+4. Ajratish rejimidan chiqish uchun **Chiqish** ga teging.
+
+Bu har bir kishining buyumlarini savatda guruhlangan holda saqlaydi, bu esa to‘lov vaqtida hisobni ajratishni ancha osonlashtiradi. Bo‘linish to‘lovga qanday o‘tishini bilish uchun [To'lovlar](/uz/pos/payments) ga qarang.
+
+## Buyurtmani tugating
+
+Buyurtma to'g'ri ko'rinsa:
+
+- **To'lash** — pastdagi katta tugma buyurtma jamini ko'rsatadi. Buyurtmani bajarish va toʻlov ekraniga oʻtish uchun uni bosing. Pul olish uchun [To'lovlar](/uz/pos/payments) ga qarang.
+- **Chegirma** — agar sizning rolingiz ruxsat bersa, buyurtma paneli sarlavhasidagi teg belgisi chegirma dialogini ochadi.
+- **Mijoz biriktiring** — **Mijozlar** sahifasidan mehmonni jalb qilish ularni buyurtma bilan bog‘laydi (sodiqlik va tarix uchun qulay).
+- **Clear** — axlat qutisi belgisi savatni bo'shatadi. Agar siz uni tasodifan o'chirib tashlasangiz, ekrandagi xabarda **Bekor qilish** mavjud.
+
+<Note>Aniq summalar — soliq, xizmat haqi va har qanday yetkazib berish toʻlovi — filialingiz sozlamalaridan hisoblanadi. Ular administrator panelida sozlanganligiga ishonch hosil qiling (Sozlamalar → Soliq va sozlamalar → Xizmat toʻlovlari), shunda POS kerakli miqdorni chaqiradi.</Note>
+
+## Toʻlov olishdan oldin tekshirish qoidalari
+
+Horyco **To'lash** va **Oshxonaga jo‘natish** funksiyalarini bloklaydi, agar biror narsa noto‘g‘ri tekshiruvga olib keladi. Xatolar ekranning pastki qismida qizil tostlar ko'rinishida paydo bo'ladi — xabarni o'qing; nima tuzatish kerakligini aniq aytadi.
+
+### To'lov (buyurtma berish)
+
+**qoralama** buyurtmasidagi **To‘lov** tugmasini bosish tekshiruvdan o‘tadi, so‘ngra buyurtma mahalliy sifatida saqlanadi va to‘lovni ochadi. Agar biron bir qoida bajarilmasa, siz buyurtma ekranida qolasiz.
+
+| Qoida | Siz ko'rasiz xato | Tuzatish |
+| --- | --- | --- |
+| Bo'sh savat | Boʻsh buyurtma yuborib boʻlmaydi… | Kamida bitta element qo'shing |
+| To'lov seansi yo'q | Hech qanday toʻlov seansi ochiq emas… | Menejer kunlik kassa sessiyasini ochadi — [Login & shifts](/uz/pos/login-shifts) |
+| 24 soatdan eski menyu | Menyu 24 soatdan ortiq vaqt davomida sinxronlanmadi… | Qayta ulanish Wi-Fi → **Sozlamalar → To‘liq yangilashni ishga tushirish** |
+| Stolsiz ovqatlanish | Ovqatlanish buyurtmalarida stol tayinlangan bo'lishi kerak | **Jadval tanlash** ga teging yoki **Jadvallar** | dan seans boshlang
+| Nomisiz olib ketish | Olib ketish | uchun mijoz nomi talab qilinadi Olib ketish nomini to'ldiring (bog'langan mijozlar soni) |
+| Yetkazib berishda etishmayotgan tafsilotlar | Ism / telefon / manzil talab qilinadi | To'liq yetkazib berish uchun belgilangan maydonlar |
+
+<Note>**Eskirgan menyu haqida ogohlantirish:** **1 soatdan** keyin menyu sinxronlanmasdan, kichik kesh indikatori narxlar eskirganligi haqida ogohlantiradi. **24 soatdan** so‘ng, **To'lash** yangilanmaguningizcha qattiq bloklanadi — bu sizni administrator o‘zgarishidan keyin kechagi narxlarni qo‘ng‘iroq qilishdan himoya qiladi.</Note>
+
+### Modifikator varaqasi
+
+**Buyurtmaga qo'shish** tugmasi kerakli o'zgartirish guruhlari qondirilmaguncha o'chiriladi:
+
+- **Bir marta tanlash kerak** (oʻlcham, sut): aynan bitta variantni tanlang
+- **Ko‘p tanlov talab qilinadi** (minimal qo‘shimchalar): kamida guruh yorlig‘ida ko‘rsatilgan minimal sonni tanlang
+
+Ixtiyoriy guruhlar va qo'shimchalar tugmani hech qachon bloklamaydi.
+
+### Elementni ochish
+
+| Qoida | Xato |
+| --- | --- |
+| Bo'sh nom | Element nomi talab qilinadi |
+| Nol yoki salbiy narx | Narx noldan katta bo'lishi kerak |
+| Noto'g'ri boshqaruvchi PIN | PIN kod rad etildi — qayta urinib ko'ring yoki boshqa menejerni tanlang |
+
+### Buyurtma holati — siz nimalarni tahrirlashingiz mumkin
+
+Buyurtma oshxonadan o'tgandan so'ng, tahrirlash cheklovlari kuchaytiriladi:
+
+| Harakat | Qoralama / Faol | Tayyorlash / Pishirish | Tayyor | Yuborilgan / Tugallangan |
+| --- | --- | --- | --- | --- |
+| Elementlarni qo'shish | ✅ | ✅ | ✅ | ❌ |
+| Miqdorni tahrirlash / modifikatorlar | ✅ | ✅ | ✅ | ❌ |
+| Ishlatilmagan elementni olib tashlang | ✅ | ✅ | ❌ | ❌ |
+| Yopilgan elementni olib tashlang | Menejer bekor | Menejer bekor | Menejer bekor | — |
+
+Bir xil elementlar (bir xil mahsulot + modifikatorlar + qo'shimchalar + mehmon) **bir qatorga birlashtiriladi** ko'paytirilgan qatorlar o'rniga.
+
+### Oshxonaga yuborish qoidalari
+
+| Qoida | Qachon amal qiladi |
+| --- | --- |
+| Bo'sh buyurtma | Bo'sh buyurtma yuborib bo'lmaydi |
+| Ovqatlanish kurslari | **Yong'in o'chirish kursi N** faqat o't o'chirilmagan buyumlari bo'lgan kurslar uchun; allaqachon yoqilgan elementlar kursni o'zgartira olmaydi |
+| Barcha kurslar yuborildi | "Barcha kurslar allaqachon yuborilgan..." |
+| Bir vaqtda yuborish | "Buyurtma allaqachon yuborilmoqda ..." - joriy olov tugashini kuting |
+
+---
+
+## Edge holatlari
+
+<AccordionGroup>  <Accordion title="Zaryadlash kulrang, lekin aravada narsalar bor">Maslahat tugmachasini kursorga olib boring yoki uzoq bosing. Odatda **soat belgilanmagan** yoki **to‘lov seansi yopilgan** — arava muammosi emas. [Login & shifts](/uz/pos/login-shifts) ga qarang.  </Accordion>  <Accordion title="Buyurtma allaqachon bajarilgan - to'lov to'g'ridan-to'g'ri to'lovga o'tadi">Agar buyurtma qoralama boʻlmasa (allaqachon yuborilgan yoki qisman toʻlangan), **Toʻlov** majburiyatni oʻtkazib yuboradi va toʻgʻridan-toʻgʻri toʻlov ekranini ochadi.  </Accordion>  <Accordion title="Bog'langan mijoz avtomatik ravishda olib ketish nomini to'ldiradi">Buyurtmani tuzishdan oldin **Mijozlar** sahifasida mehmonni tanlash, aravadagi manzil boʻsh boʻlsa, ularning nomi (va kerak boʻlganda telefon) manzil maydonlariga koʻchiriladi.  </Accordion>  <Accordion title="Yetkazib berishda shaxsni taqsimlash rejimi mavjud emas">Har bir mehmonga boʻlingan buyurtma berish faqat **ovqatlanish** va **olish** uchun ishlaydi — yetkazib berish emas.  </Accordion>  <Accordion title="Chegirma belgisi yo‘q">Rolingizda “buyurtmalar: chegirma” yoʻq. Menejer administratorda **Xodimlar → Rollar** ruxsatini tayinlaydi.  </Accordion>  <Accordion title="86-band hali ham administrator menyusida">Darajagacha **sotilgan** kartani **faqat shu terminalda** yashiradi. Boshqa planshetlar ham uni 86 yoki administrator tomonidan global miqyosda mavjud emas deb belgilamaguncha ko'rishadi.  </Accordion></AccordionGroup>
+
+---
+
+## Kim nima qiladi (POV)
+
+### Kassir
+
+- Qo'ng'iroq elementlari, modifikatorlar va olib ketish nomlari
+- Yong'in **Oshxonaga yuborish** yoki xizmat vaqtida kurs tugmalari
+- Mehmon to‘lashga tayyor bo‘lganda **To‘lash** tugmasini bosing
+- Ruxsat/PIN-kodsiz **ochiq narsalarni** qo‘shib bo‘lmaydi yoki chegirmalarni qo‘llab bo‘lmaydi
+
+### Shift simi
+
+- Kassirlar cheklar tuzayotganda **Jadvallar** va **Buyurtmalarni** kuzatib boring
+- **Mehmonlar ko'chganda jadvallarni o'tkazish / almashtirish**
+- Menyuda SKU bo'lmasa, menejer PIN-kodi bilan **ochiq elementlarni** ma'qullang
+- Agar narxlar eskirgan bo'lsa, administrator menyusi o'zgargandan so'ng **To'liq yangilashni** ishga tushiring
+
+### Menejer
+
+- Administratorda chegirma va ochiq ob'ektlarga kirish huquqini sozlang
+- **Void Item** oqimi orqali joʻnatilgan mahsulotlarni kompilyatsiya qilish (qarang: [Toʻlovlarni qaytarish va bekor qilish](/uz/pos/refunds-voids))
+- Jadval seanslarini yakunlang va yaqinda qavat holatini yarashtiring
+
+---
+
+## Oxir-oqibat stsenariylar
+
+### A stsenariysi - hisoblagich olib ketish (kassir)
+
+1. **Uy** → buyurtma turi **Olib ketish**
+2. Mahsulotlar ga teging → so‘ralganda **olish nomi** ni kiriting
+3. **Oshxonaga yuborish** (agar siz oshxona printeridan foydalansangiz)
+4. **To‘lov** → to‘lov ekrani → naqd pul → kvitansiya
+
+### B stsenariysi - ovqatlangan taom bilan ovqatlanish (ofitsiant + oshxona)
+
+1. **Jadvallar** → o‘rindiqlar stoli 12 → **Boshlash va yangi buyurtma**
+2. **1-kurs**ga boshlang‘ich, **2-kurs**ga asosiy qo‘shing
+3. **Yong‘in kursi 1** → oshxona chiptasi chop etiladi
+4. Mehmonlar tayyor bo'lgach, **Yong'in kursi 2**
+5. Stol paneli yoki buyurtma ekranidan **zaryadlash jadvali**
+
+### S stsenariysi - Yong'in oldidan noto'g'ri modifikator (kassir)
+
+1. Arava chizig‘iga teging → sut tanlovini o‘zgartiring → **Yangilash**
+2. Menejerning PIN-kodi yo'q — element hali yuborilmagan
+
+### D stsenariysi - Administrator narxlarni smena o'rtasida o'zgartirdi (smenada etakchi)
+
+1. Kassir **To‘lovda** “Menyu sinxronlanmagan…”ni ko‘radi.
+2. O‘zgartirish simi: vites → **To‘liq yangilashni ishga tushirish**
+3. Kassir qayta urinishlari **To'lov** — yangi narxlar amal qiladi
+
+### E stsenariysi - oshxonadan ishdan bo'shatilgandan keyin VIP kompi (menejer)
+
+1. Kassir yuborilgan qatorni o‘chirishga harakat qiladi → **Void Item** varaqasi ochiladi
+2. Menejer nom tanlaydi, PIN-kodni kiritadi, sababni tanlaydi
+3. Chiziq olib tashlandi; umumiy tushish; audit qayd etilgan
+
+---
+
+## Keyingi qayerga borish kerak
+
+<CardGroup cols={2}>  <Card title="To'lovlar" href="/uz/pos/payments">Naqd pul va kartani oling, hisobni ajrating, maslahatlar qo'shing va chekni yoping.  </Card>  <Card title="Printerni sozlash" href="/uz/hardware/printers">Ushbu terminal uchun kvitansiya va oshxona printerlarini tayinlang.  </Card>  <Card title="Terminal sozlamalari" href="/uz/pos/settings-terminal">Mavzu, til, printerlar va toʻliq yangilanish.  </Card>  <Card title="Menyuni boshqarish" href="/uz/admin/menu">Kategoriyalar, mahsulotlar, modifikatorlar, qo'shimchalar va allergenlarni o'rnating.  </Card>  <Card title="Qavat rejasi va jadvallar" href="/uz/admin/branches">POS jadvallari yorlig'ida ko'rsatiladigan zallar va jadvallarni yarating.  </Card></CardGroup>

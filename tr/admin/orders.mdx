@@ -1,0 +1,178 @@
+---
+title: "Siparişler"
+description: "Monitor live orders across your branches, advance them through the kitchen, fix mistakes, change payment status, and search completed history — all from the admin dashboard without touching the POS."
+---
+
+The **Siparişler** section is your back-office command centre for every check that runs through Horyco — whether it was rung up on a POS tablet, placed through your web menu, or received from Telegram. Managers and owners use it to see what's happening right now, step an order forward when the kitchen is slow, fix a wrong item before the guest pays, and pull up last week's receipts for a dispute.
+
+<Note>
+**Who should use this page?** Owners and managers with the **orders:view** permission (or higher). Cashiers normally work on the POS; they only need the admin Siparişler screen when you're troubleshooting from the office or running a delivery hub without a till in front of you.
+</Note>
+
+## Where to find it
+
+Open **Kontrol paneli → Siparişler** in the left-hand menu. You'll land on **Active Siparişler** — a card grid of in-progress checks, newest first.
+
+Two sub-pages live under Siparişler:
+
+| Page | Path | What it's for |
+| --- | --- | --- |
+| **Active Siparişler** | Kontrol paneli → Siparişler | Everything that isn't finished yet — from just-created to ready for pickup |
+| **Order History** | Kontrol paneli → Siparişler → History | Completed orders only, defaulting to the last 7 days |
+
+Click any order card (or row in History) to open the full **Order detail** page.
+
+## Active Siparişler at a glance
+
+The Active Siparişler screen shows each open order as a card with:
+
+- **Order number** and short item summary (first three lines, then "+N more")
+- **Status badge** — where the order is in its lifecycle
+- **Ödeme badge** — Paid, Not paid, or Partially paid
+- **Source** — where the order came from (POS, Web App, Telegram, Aggregator)
+- **Delivery type** — Table (dine-in), Pickup (takeaway), or Delivery
+- **Total** and **time created**
+
+### Filter and sort
+
+Use the filter bar at the top to narrow the grid. Filters combine (AND logic) and reset to page 1 when you change one:
+
+| Filter | Options | When to use it |
+| --- | --- | --- |
+| **Status** | Created, Preparing, Cooking, Ready, Sent, Completed, Cancelled, Refunded | Focus on one kitchen stage or find stuck orders |
+| **Ödeme** | Paid, Not paid, Partially paid | Find checks still open on the till |
+| **Source** | POS, Web App, Telegram, Aggregator | Separate floor orders from online channels |
+| **Delivery type** | Table, Pickup, Delivery | Dine-in vs takeaway vs delivery ops |
+| **Date range** | Custom from/to | Busy weekends, event nights |
+| **Branch** | Your locations | Multi-site managers |
+
+Horyco remembers your last filter choices in the browser, so returning tomorrow keeps your setup.
+
+<Tip>
+**Manager morning routine:** Filter **Ödeme → Not paid** and **Status → Ready or Sent** to see checks waiting for pickup or payment without walking the floor.
+</Tip>
+
+## Order statuses — what they mean
+
+Siparişler move through a fixed lifecycle. The admin panel only offers **valid next steps** for each status — you can't skip stages.
+
+| Status | Meaning | Typical next action |
+| --- | --- | --- |
+| **Created** | Order exists; kitchen may not have started | Start Preparing |
+| **Preparing** | Mutfak acknowledged / prep started | Start Cooking |
+| **Cooking** | Actively on the line | Mark Ready |
+| **Ready** | Food at the pass / waiting for guest | Send (out for delivery) or Complete |
+| **Sent** | Handed off (delivery driver, runner) | Complete |
+| **Completed** | Closed and paid | — (moves to History) |
+| **Cancelled** | Voided before completion | — |
+| **Refunded** | Money returned after completion | — |
+
+<Note>
+Status names on the POS **Siparişler** tab use slightly different groupings (New, In Mutfak, Ready, Paid). The admin panel shows the precise backend status. Both views reflect the same order.
+</Note>
+
+## Order detail — full control
+
+Click an order to open its detail page. Everything you can do from here:
+
+### Header and quick actions
+
+The top shows order number, order code, status, payment status, source, and delivery type. **Action buttons** offer only the transitions valid for the current status — for example, **Mark Ready** when the order is Cooking.
+
+**Cancel** is always available as a separate destructive action with a confirmation dialog.
+
+### Line items
+
+Each row shows product name, quantity, unit price, modifiers, additions, and line total. From here a manager can:
+
+- **Add item** — search the menu and append a product (same catalog as the POS)
+- **Edit quantity** — fix a wrong count
+- **Edit notes** — update kitchen or customer notes on a line
+- **Remove item** — drop a line before the guest pays
+
+Every change is logged in the modification history (audit trail).
+
+### Financial breakdown
+
+| Field | Meaning |
+| --- | --- |
+| Subtotal | Sum of items before discounts |
+| Discount | Any order-level or loyalty discount |
+| Service charge | Branch service charge if configured |
+| Tax | Tax calculated from branch settings |
+| **Total** | What the guest owes |
+
+### Ödeme status
+
+Use **Change Ödeme** to mark an order Paid, Not paid, or Partially paid — useful when a guest paid cash at the counter but the POS still shows open, or when you're reconciling a phone order.
+
+<Warning>
+Changing payment status in admin does **not** take money on a card terminal or open the cash drawer. It updates Horyco's records only. The actual tender still happens on the POS or your payment gateway.
+</Warning>
+
+### Customer, table, and timestamps
+
+The **Information** card shows linked customer, table number, branch, guest count, and delivery type. **Timestamps** record created time, estimated ready, actual ready, and completed — handy for SLA disputes on delivery orders.
+
+## Order History
+
+Switch to **Order History** for finished business. This table:
+
+- Shows **Completed** orders only (cancelled and refunded live in Active Siparişler with those status filters)
+- Defaults to the **last 7 days**
+- Supports branch filter and the same status/payment/source filters as Active Siparişler
+- Opens the same detail page when you click a row
+
+<Tip>
+**End-of-week audit:** Set date range to Mon–Sun, filter **Source → Web App**, and spot-check totals against your delivery partner statements.
+</Tip>
+
+## Scenarios by role
+
+### Restaurant owner
+
+- Review **Active Siparişler** during service without leaving the office
+- Compare **Channels** analytics with order **Source** filters to see if Telegram is worth the effort
+- Use History to settle a guest complaint ("we were charged twice on Tuesday")
+
+### Café manager
+
+- Advance **Ready** takeaway orders when the barista is heads-down on the machine
+- Cancel a duplicate web order before the kitchen fires it
+- Add a forgotten pastry to an open check from the detail page
+
+### Staff with limited admin access
+
+If your role includes **orders:view** only, you can browse and read detail but action buttons may be hidden. **orders:edit** is required to change items; **orders:cancel** to cancel. Your administrator sets this under **Staff → Roles**.
+
+## Siparişler from other channels
+
+| Source | What it means | What to watch for |
+| --- | --- | --- |
+| **POS** | Rung up on your tablet | Default for dine-in and counter |
+| **Web App** | Guest ordered via your online menu | May arrive unpaid — filter Ödeme → Not paid |
+| **Telegram** | Order placed through your Telegram bot | Same payment vigilance as web |
+| **Aggregator** | Third-party delivery platform | Reconcile totals against partner reports |
+
+<Note>
+Online orders follow the same status lifecycle. A manager can advance them through the kitchen from admin if you run a delivery kitchen without a POS at the pass.
+</Note>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Finance & payments" href="/tr/admin/finance">
+    Sessions, refunds, and transaction history after orders complete.
+  </Card>
+  <Card title="POS Siparişler tab" href="/tr/pos/orders-and-receipts">
+    How floor staff see the same orders on the tablet.
+  </Card>
+  <Card title="Custom analytics views" href="/tr/admin/analytics-views">
+    Build a saved "cancelled orders this week" view.
+  </Card>
+  <Card title="Troubleshooting refunds" href="/tr/help/troubleshooting#refunds-and-voids">
+    When voids and refunds fail from Check History on the POS.
+  </Card>
+</CardGroup>
+
+

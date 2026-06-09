@@ -1,0 +1,111 @@
+---
+title: "Tavsiya etilgan uskunalar"
+description: "Horyco uchun apparat sotib olish boʻyicha halol qoʻllanma — bugungi kunda ishlab chiqarishda nima ishlaydi, nimadan qochish kerak va joy oʻlchamiga koʻra odatiy toʻplamlar."
+---
+Ushbu sahifaning oxirida sizda umumiy POS katalogi emas, balki Horyco ishga tushirilganda oʻzini qanday tutishiga mos keladigan xaridlar roʻyxati boʻladi.
+
+<Warning>Xarid qilishdan oldin [Ma’lum cheklovlar](/uz/help/known-limitiments) bilan tekshiring. Bu sahifa ishga tushirish-maqsad harakatini aks ettiradi; asosiy ilova yangilanishlaridan keyin qayta tekshiring.</Warning>
+
+## Registrlar (bitta asosiy yo'lni tanlang)
+
+| Darajali | Uskuna | Qachon |
+| --- | --- | --- |
+| **Eng yaxshi sinovdan o'tgan** | Windows 10/11 sensorli kompyuter, 15"+, 8 GB RAM | Ruxsat etilgan hisoblagich, toʻliq xizmat, asosiy |
+| **Yaxshi** | Android planshet 10"+, oxirgi operatsion tizim, doim rozetkaga ulangan | APK nashr etilganda ixcham hisoblagich |
+| **Nashr etilganda** | iPad 10-avlod+ oʻrnatilgan | Estetik hisoblagich; Faqat LAN orqali chop etish |
+| **Ishlab chiqarishdan qoching** | Iste'molchi noutbuklari o'rnatilmagan, telefonlar asosiy sifatida | Juda kichik; tor ko'rish oynalarida yashirin qidiruv |
+
+Yuklab olish yoʻli: [Platformani oʻrnatish boʻyicha qoʻllanmalar](/uz/getting-started/pos-setup#by-platform).
+
+## Printerlar (eng muhim aksessuar)
+
+**80 mm termal ESC/POS** printerlarni xarid qiling — ofis uchun inkjet emas, yorliqli printerlar emas, balki “faqat AirPrint” uy qurilmalari emas.
+
+| Rol | Spec | Ulanish ustuvorligi |
+| --- | --- | --- |
+| **Kvitansiya** | 80 mm, avtomatik kesuvchi, ESC/POS | **Ethernet yoki Wi-Fi LAN** > USB > Bluetooth (faqat Android) |
+| **Oshxona** | Xuddi shu xususiyat, uyning orqa tomoni | **LAN** kuchli afzal ko'rgan — zaif oshxona Wi-Fi chiptalarni o'ldiradi |
+| **Ikkalasi bittada** | Yagona printer, ikkala rol ham | Kafe retsepti 1 — [Konfiguratsiyalar](/uz/hardware/configurations) |
+
+** Qochish:**
+
+- AirPrint-jonli sotuv sinovisiz faqat kashfiyot — [jimsiz xato](/uz/hardware/printers#airprint-and-ipp-silent-failures)
+- 58 mm, agar bo'sh joy cheklangan bo'lmasa - Horyco da 80 mm standart hisoblanadi
+- PDF formatini faqat IPP orqali qabul qiladigan printerlar
+
+**Brendlar:** Epson TM-T seriyasi, Star Micronics TSP, Bixolon SRP, Xprinter XP-80 — LAN portiga ega har qanday ESC/POS yaxshi; registrda hech qanday haydovchi o'rnatilmagan.
+
+## Naqd pul tortmasi
+
+| Spec | Eslatmalar |
+| --- | --- |
+| **Interfeys** | RJ11/RJ12 dan **kvitansiya printeri** tortma porti |
+| **Kuchlanish** | Printer spetsifikatsiyasiga mos keladi (odatda 24V yoki 12V — printer qoʻllanmasi) |
+| **Kalit** | 3-pozitsiya - poezd **elektron** o'rta pozitsiya |
+
+Printer kesilganda, tortma naqd savdoda ochiladi — **ilova zarbasi barcha qurilmalarda ishga tushmasligi mumkin**. Ochilish kunidan oldin haqiqiy naqd savdo bilan sinab ko'ring. [Kassa tortmasi](/uz/hardware/printers#cash-drawer) ga qarang.
+
+## Oshxona displeyi (ixtiyoriy)
+
+| Element | Eslatmalar |
+| --- | --- |
+| Zaxira planshet yoki kichik kompyuter | Xuddi shu POS ilovasi, oshxona marshruti |
+| O'rnatish + har doim yoqilgan quvvat | Oshxona moyi — foydalanish qutisi |
+| **Shuningdek, oshxona printerini sotib oling** | KDS birlamchi yuborish uchun etarli darajada ishonchli emas — [Oshxona displeyi](/uz/pos/kitchen-kds#set-up-a-kitchen-device) |
+
+## Tarmoq
+
+| Element | Eslatmalar |
+| --- | --- |
+| Biznes darajasidagi router | POS SSID | da mijoz izolyatsiyasi **o'chirilgan**
+| AP qoplamali peshtaxta + oshxona | Yoki Ethernet oshxona printeriga ishlaydi |
+| Ixtiyoriy 4G uzilish | Internet-provayder xabarlarini saqlaydi — [Tarmoqni tekshirish roʻyxati](/uz/hardware/tarmoq-nazorat roʻyxati)ga qarang |
+
+## Qo'llab-quvvatlanmaydi — hali Horyco uchun xarid qilmang
+
+| Qurilma | Holati |
+| --- | --- |
+| **Shtrix-kod skaneri** | Integratsiyalanmagan — [Shtrix-kod skaneri](/uz/help/malum-cheklashlar#barcode-scanner) |
+| **Mijoz qutbli displey** | Qo'llab-quvvatlanmaydi |
+| **Integratsiyalashgan karta terminali** | Kassir tomonidan kiritilgan karta/Faqat EPS |
+| **Yorliqli printer roli** | POS-da emas |
+| **Uchinchi oshxona printerining roli** | Faqat kvitansiya + Oshxona |
+
+## Joy bo'yicha to'plamlar
+
+### Yagona kafe (1-retsept)
+
+- 1× Windows sensorli ekranli kompyuter yoki Android planshet
+- 1 × 80 mm LAN/USB termal printer (kvitansiya + oshxona)
+- 1 × kassa tortmasi (ixtiyoriy)
+- Qattiq hisoblagich qoplamali marshrutizator
+
+### Peshtaxta + orqa oshxona (2-retsept)
+
+- 1 × ro'yxatdan o'tish
+- 2 × 80 mm termal (oldindan kvitansiya, oshxona orqasi)
+- kvitansiya printeridagi 1 × tortma
+- Agar Wi-Fi zaif bo'lsa, oshxona printeriga Ethernet
+
+### To'liq xizmat multi-till (retsept 3)
+
+- 2+ registr (Windows asosiy)
+- kassa uchun kvitansiya printeri
+- 1 × umumiy oshxona printeri yoki KDS + **zaxira oshxona printeri**
+- Kuchli Wi-Fi yoki simli orqa ofis
+
+## Xariddan oldin sinov skripti (videoga tayyor)
+
+1. POS-ni maqsadli platformaga o'rnating
+2. Printerni **Scan** orqali qo‘shing — faqat AirPrint emas
+3. Kvitansiya + Oshxona rollarini tayinlang
+4. Test nashri + **jonli naqd sotish** kvitansiyasi
+5. Oshxonaga yuboring - qog'ozdagi chipta
+6. Kassa qutisi sotuvda ochiladi (yoki qo'lda kalit rejasi hujjatlashtirilgan)
+7. Oflayn 5 min — naqd sotish hali ham ishlaydi
+
+Har qanday qadam muvaffaqiyatsiz tugadi → ochilish kunidan oldin uskunani o'zgartiring.
+
+## Tegishli sahifalar
+
+<CardGroup cols={2}>  <Card title="Konfiguratsiya retseptlari" href="/uz/hardware/configurations">Qurilmalar joy turiga qarab qanday ulanadi.  </Card>  <Card title="Printerlar" href="/uz/hardware/printers">Juftlik, rollar, muammolarni bartaraf etish.  </Card>  <Card title="Platformani o'rnatish bo'yicha ko'rsatmalar" href="/uz/getting-started/pos-setup#by-platform">Windows, Android, iPad, macOS.  </Card>  <Card title="Qo'llab-quvvatlash xizmatiga murojaat qiling" href="/uz/help/contact-support">Mintaqangizning nashr etilgan inshootlari haqida so'rang.  </Card></CardGroup>

@@ -3,7 +3,15 @@
 **Completed:** 2026-06-08 (single end-to-end pass)  
 **Content restructure:** 2026-06-08 (v3) — merge duplicates, job-based pages, honesty upfront  
 **Public launch prep:** 2026-06-08 — brand theme, navigation, Mintlify features, CI, GitHub remote  
-**Scope:** ~52 MDX pages + `docs.json` — text-first; screenshot pipeline documented in `images/README.md`.
+**Scope:** ~52 MDX pages × 4 locales + `docs.json` — text-first; screenshot pipeline documented in `images/README.md`.
+
+## v5 i18n complete (2026-06-08)
+
+1. **Locales** — `en` (root), `ru/`, `uz/` (new), `tr/` — 208 MDX files, 52 pages each
+2. **Pipeline** — `batch-translate.py`, `i18n-check.py`, `translate-missing.py`, `apply-glossary-fixes.py`, `glossary.json`
+3. **CI** — `npm run i18n:check` in GitHub Actions before broken-link check
+4. **English source fixes** — Overview title, limitations (cash drawer, analytics export), roles-permissions user-facing copy
+5. **Human review** — tracked in `_issues-found.md` § i18n (POS + help priority for uz/ru/tr)
 
 ## v4 public-ready (2026-06-08)
 
